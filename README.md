@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.17.1.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.17.2.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.17.1.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.17.2.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 
 **Wer vorher `espocrm-betreuung.php` benutzt hat:** Dieses Skript legt die Entität `CBetreuter` mit `c`-Feldern
@@ -94,7 +94,7 @@ umdatieren. Die Standardzeiträume stehen in `Tools/Fristen/Berichtsfristen.php`
 
 | Reiter | Inhalt |
 |---|---|
-| **Allgemein** | Person (auch Geburtsname/-ort, Kinder, tatsächlicher Aufenthalt, Versicherungs- und Steuernummern), Betreuung, Betreuungsverfahren (Richter/in, Rechtspfleger/in, Verfahrenspfleger/in, Gutachten, Betreuerausweis), Notizen, Zuständig |
+| **Allgemein** | Person (auch Geburtsname/-ort, Kinder, tatsächlicher Aufenthalt, Versicherungs- und Steuernummern), Betreuung, Betreuungsverfahren (Richter/in, Rechtspfleger/in, Verfahrenspfleger/in, Gutachten, Betreuerausweis), Notizen; rechts Zuständig, **Aktive Vorgänge** (mit Vorgangsart und Institution, „+“ = Vorgänge aus Stammdaten) und **Institutionen und Kontakte** (aktive Beteiligte mit Rolle, Zusatz, Telefon, Notfallkontakt; Klick auf die Rolle ändert, „+“ fügt hinzu) |
 | **Person & Wünsche** | Verständigung und Absprachen (Leichte Sprache, Dolmetschen …, Erreichbarkeit, Kontakthäufigkeit), Sicht der Person (§ 1821 Abs. 2 BGB, acht Fragen aus dem Erstgespräch), Biografie |
 | **Gesundheit & Vorsorge** | Pflegegrad, GdB, Diagnosen, Medikamente, Allergien, Hilfsmittel; Vorsorgevollmacht, Patientenverfügung, Testament, Bestattungswünsche, Organspende, Online-Konten (ohne Passwörter), Post |
 | **Wohnen** | Wohnform, Schlüssel/Hausnotruf, zu versorgende Kinder, Angehörige, Haustiere |

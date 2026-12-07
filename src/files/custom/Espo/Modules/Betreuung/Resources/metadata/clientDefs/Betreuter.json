@@ -6,6 +6,16 @@
     "sidePanels": {
         "detail": [
             {
+                "name": "aktiveVorgaenge",
+                "label": "Aktive Vorgänge",
+                "view": "betreuung:views/betreuter/panels/aktive-vorgaenge"
+            },
+            {
+                "name": "beteiligteKurz",
+                "label": "Institutionen und Kontakte",
+                "view": "betreuung:views/betreuter/panels/beteiligte-kurz"
+            },
+            {
                 "name": "activities",
                 "reference": "activities"
             },
@@ -191,7 +201,9 @@
                 "*"
             ],
             "panels": [
-                "default"
+                "default",
+                "aktiveVorgaenge",
+                "beteiligteKurz"
             ]
         },
         {
