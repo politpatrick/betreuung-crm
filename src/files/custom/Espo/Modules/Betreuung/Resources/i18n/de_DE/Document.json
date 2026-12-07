@@ -9,14 +9,16 @@
         "dokumentDatum": "Dokumentdatum",
         "paperlessId": "paperless",
         "ansprechpartner": "Ansprechpartner/in",
-        "paperlessDateiId": "In paperless abgelegte Datei"
+        "paperlessDateiId": "In paperless abgelegte Datei",
+        "merkmale": "Stammblatt-Merkmale"
     },
     "links": {
         "betreute": "Betreute Personen",
         "vorgang": "Vorgang",
         "absender": "Absender",
         "empfaenger": "Empfänger",
-        "ansprechpartner": "Ansprechpartner/in"
+        "ansprechpartner": "Ansprechpartner/in",
+        "merkmale": "Stammblatt-Merkmale"
     },
     "options": {
         "richtung": {

@@ -64,7 +64,7 @@
         },
         "vorgaenger": {
             "type": "link",
-            "readOnly": true
+            "readOnlyAfterCreate": true
         },
         "bescheid": {
             "type": "link"

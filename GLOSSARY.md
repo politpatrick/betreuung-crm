@@ -93,6 +93,10 @@ Die strukturierte Übersicht über die Lebenslage der betreuten Person (Basisdat
 Vorsorge), die nach dem Erstgespräch über Wochen wächst.
 _Avoid_: Akte (ist die ganze Ablage), Anamnese
 
+**Neuer Stand**:
+Eine Veränderung an einem Stammblatt-Merkmal ab einem Datum; der bisherige Stand endet am Vortag und bleibt im Verlauf.
+_Avoid_: Bearbeiten (überschreibt, nur für Korrekturen)
+
 **Stammblatt-Merkmal**:
 Eine Zeile des Stammblatts in einem Lebensbereich mit Ist-Stand, Ressourcen, Wunsch der Person, Ziel/Maßnahme sowie
 Quelle (Person, Dokument, Dritte, eigene Beobachtung) und Status (bestätigt, offen, nicht erforderlich).

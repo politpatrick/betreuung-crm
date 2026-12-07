@@ -96,7 +96,8 @@
         },
         "aktenzeichen": {
             "type": "varchar",
-            "maxLength": 100
+            "maxLength": 100,
+            "audited": true
         },
         "status": {
             "type": "enum",
@@ -154,7 +155,8 @@
         },
         "einwilligungsvorbehaltUmfang": {
             "type": "varchar",
-            "maxLength": 255
+            "maxLength": 255,
+            "audited": true
         },
         "wohnform": {
             "type": "enum",
@@ -166,7 +168,8 @@
                 "Gleichgestellte ambulante Wohnform",
                 "Sonstige"
             ],
-            "maxLength": 100
+            "maxLength": 100,
+            "audited": true
         },
         "verguetung": {
             "type": "enum",
@@ -183,7 +186,8 @@
             "readOnly": true
         },
         "betreuungsgericht": {
-            "type": "link"
+            "type": "link",
+            "audited": true
         },
         "paperlessTagId": {
             "type": "int",
@@ -210,7 +214,8 @@
                 "Geschieden",
                 "Verwitwet"
             ],
-            "maxLength": 50
+            "maxLength": 50,
+            "audited": true
         },
         "sterbedatum": {
             "type": "date",
@@ -247,7 +252,8 @@
         "gdb": {
             "type": "int",
             "min": 0,
-            "max": 100
+            "max": 100,
+            "audited": true
         },
         "merkzeichen": {
             "type": "multiEnum",
@@ -262,7 +268,8 @@
                 "B",
                 "RF",
                 "1. Kl."
-            ]
+            ],
+            "audited": true
         },
         "hilfsmittel": {
             "type": "text"
@@ -298,7 +305,8 @@
         "aufenthalt": {
             "type": "text",
             "rows": 3,
-            "tooltip": true
+            "tooltip": true,
+            "audited": true
         },
         "kinder": {
             "type": "text",
@@ -358,7 +366,8 @@
                 "Hör-/Sehhilfe",
                 "Unterstützte Kommunikation"
             ],
-            "allowCustomOptions": false
+            "allowCustomOptions": false,
+            "audited": true
         },
         "sprache": {
             "type": "varchar",
@@ -441,7 +450,8 @@
                 "gewünscht",
                 "läuft"
             ],
-            "maxLength": 60
+            "maxLength": 60,
+            "audited": true
         },
         "schuldnerberatungBei": {
             "type": "varchar",
@@ -455,7 +465,8 @@
                 "vorhanden",
                 "unklar"
             ],
-            "maxLength": 60
+            "maxLength": 60,
+            "audited": true
         },
         "vorsorgevollmachtOrt": {
             "type": "varchar",
@@ -470,7 +481,8 @@
                 "vorhanden",
                 "unklar"
             ],
-            "maxLength": 60
+            "maxLength": 60,
+            "audited": true
         },
         "patientenverfuegungOrt": {
             "type": "varchar",
@@ -489,7 +501,8 @@
                 "vorhanden",
                 "unklar"
             ],
-            "maxLength": 60
+            "maxLength": 60,
+            "audited": true
         },
         "testamentOrt": {
             "type": "varchar",
@@ -508,7 +521,8 @@
                 "keine Erklärung",
                 "unklar"
             ],
-            "maxLength": 60
+            "maxLength": 60,
+            "audited": true
         },
         "onlineKonten": {
             "type": "text",
@@ -588,6 +602,15 @@
                 },
                 "rueckmeldungAm": {
                     "type": "date"
+                },
+                "seit": {
+                    "type": "date"
+                },
+                "bis": {
+                    "type": "date"
+                },
+                "nachweise": {
+                    "type": "text"
                 }
             }
         },
@@ -619,6 +642,15 @@
                 },
                 "rueckmeldungAm": {
                     "type": "date"
+                },
+                "seit": {
+                    "type": "date"
+                },
+                "bis": {
+                    "type": "date"
+                },
+                "nachweise": {
+                    "type": "text"
                 }
             }
         },

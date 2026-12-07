@@ -9,10 +9,18 @@
         "wunsch": "Wunsch der Person",
         "ziel": "Ziel / Maßnahme",
         "quelle": "Quelle",
-        "status": "Status"
+        "status": "Status",
+        "gueltigAb": "Gültig ab",
+        "gueltigBis": "Gültig bis",
+        "nachweise": "Nachweise (Dokumente)",
+        "vorgaenger": "Vorheriger Stand",
+        "nachfolger": "Neuere Stände"
     },
     "links": {
-        "betreuter": "Betreute Person"
+        "betreuter": "Betreute Person",
+        "nachweise": "Nachweise",
+        "vorgaenger": "Vorheriger Stand",
+        "nachfolger": "Neuere Stände"
     },
     "options": {
         "bereich": {
@@ -37,9 +45,13 @@
         }
     },
     "tooltips": {
-        "quelle": "Woher stammt die Angabe: von der Person, aus einem Dokument, von Dritten oder aus eigener Beobachtung."
+        "quelle": "Woher stammt die Angabe: von der Person, aus einem Dokument, von Dritten oder aus eigener Beobachtung.",
+        "gueltigAb": "Seit wann gilt dieser Stand? Für Veränderungen „Neuer Stand“ nutzen – der bisherige endet dann am Vortag.",
+        "gueltigBis": "Wird bei einem neuen Stand automatisch gesetzt.",
+        "nachweise": "Dokumente aus der Akte, die die Angabe belegen (Quelle D)."
     },
     "labels": {
-        "Create BetreuungMerkmal": "Merkmal erfassen"
+        "Create BetreuungMerkmal": "Merkmal erfassen",
+        "Neuer Stand": "Neuer Stand"
     }
 }

@@ -36,7 +36,23 @@
             ],
             [
                 {
+                    "name": "gueltigAb"
+                },
+                {
+                    "name": "gueltigBis"
+                }
+            ],
+            [
+                {
+                    "name": "nachweise"
+                },
+                {
                     "name": "betreuter"
+                }
+            ],
+            [
+                {
+                    "name": "vorgaenger"
                 },
                 false
             ]

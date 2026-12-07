@@ -75,6 +75,15 @@
                 },
                 "rueckmeldungAm": {
                     "type": "date"
+                },
+                "seit": {
+                    "type": "date"
+                },
+                "bis": {
+                    "type": "date"
+                },
+                "nachweise": {
+                    "type": "text"
                 }
             }
         },

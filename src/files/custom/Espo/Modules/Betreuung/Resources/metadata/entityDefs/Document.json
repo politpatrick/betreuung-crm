@@ -116,6 +116,13 @@
         "ansprechpartner": {
             "type": "belongsTo",
             "entity": "Contact"
+        },
+        "merkmale": {
+            "type": "hasMany",
+            "entity": "BetreuungMerkmal",
+            "relationName": "betreuungMerkmalNachweis",
+            "foreign": "nachweise",
+            "layoutRelationshipsDisabled": true
         }
     },
     "indexes": {

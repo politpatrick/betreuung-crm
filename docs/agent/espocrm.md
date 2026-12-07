@@ -11,6 +11,9 @@ Jeder Punkt hat schon einmal Zeit gekostet. Neue Erkenntnisse hier ergänzen, ü
   Migration in `AfterInstall.php` anpassen (siehe `ensureAuswahlwerte`).
 - `bottomPanelsDetail`-Layout schaltet aufgeführte Panels **ein**: `activities`/`history` dort mit `"disabled": true`
   führen, sonst stehen sie doppelt (unten und in der Seitenspalte).
+- `readOnly`-Felder verwirft EspoCRM beim Anlegen über die Oberfläche/API (nur PHP-Hooks dürfen sie setzen). Felder, die
+  der Client beim Anlegen vorbelegt und danach fest sind (z. B. `vorgaenger` bei „Neuer Stand“/„Folgezahlung“), brauchen
+  `readOnlyAfterCreate`. Tests solcher Abläufe über den Record-Dienst (`ServiceContainer`) statt `createEntity` führen.
 - Objekt abschalten: `metadata/scopes/<Objekt>.json` mit `"disabled": true` – sperrt per ACL überall.
 - Standardansicht je Feldtyp: `metadata/fields/<typ>.json` `{"view": …}` (genutzt für `link`, `linkMultiple`, `linkParent`,
   `enum`, `personName`). Enum-Suchfeld: `nativeSelect` nur während `super.afterRender()` setzen, sonst bricht der Filter.

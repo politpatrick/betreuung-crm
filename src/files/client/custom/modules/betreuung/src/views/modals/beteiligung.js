@@ -5,7 +5,8 @@
  *
  * Beteiligte/n einer Person erfassen oder ändern (Rolle in der Akte): Institution oder Kontaktperson wählen bzw. neu
  * anlegen, Rolle (Vorschläge passend zur Stammblatt-Zeile zuerst), Zusatz als Qualifier (z. B. „Neurologie“,
- * „Tochter“), Aktenzeichen, Notfallkontakt, informiert am, Rückmeldung am. Optionen: personId, eintrag (vorhanden),
+ * „Tochter“), Aktenzeichen, Notfallkontakt, informiert am, Rückmeldung am, seit/bis (Verlauf) und Nachweise (Dokumente).
+ * Optionen: personId, eintrag (vorhanden),
  * rollen (Vorschläge), nachSpeichern.
  */
 define('betreuung:views/modals/beteiligung', ['views/modal'], function (ModalView) {
@@ -35,12 +36,21 @@ define('betreuung:views/modals/beteiligung', ['views/modal'], function (ModalVie
                     <input type="date" class="form-control" name="informiertAm"></div>
                 <div class="form-group col-sm-6"><label>Rückmeldung am</label>
                     <input type="date" class="form-control" name="rueckmeldungAm"></div>
-            </div></div>`
+            </div>
+            <div class="row">
+                <div class="form-group col-sm-6"><label>In dieser Rolle seit</label>
+                    <input type="date" class="form-control" name="seit"></div>
+                <div class="form-group col-sm-6"><label>bis <span class="text-muted small">(z. B. Arztwechsel, Umzug)</span></label>
+                    <input type="date" class="form-control" name="bis"></div>
+            </div>
+            <div class="form-group"><label>Nachweise (Dokumente)</label>
+                <div class="bt-nachweise" style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"></div></div></div>`
 
         setup() {
             const e = this.options.eintrag || {};
 
             this.wahl = e.id ? {typ: e.typ, id: e.id, name: e.name} : null;
+            this.nachweise = (e.nachweise || []).map(d => ({...d}));
             this.headerText = e.id ? 'Beteiligte/n bearbeiten' : 'Beteiligte/n hinzufügen';
             this.buttonList = [
                 {name: 'speichern', label: 'Speichern', style: 'primary'},
@@ -57,7 +67,8 @@ define('betreuung:views/modals/beteiligung', ['views/modal'], function (ModalVie
             this.$el.find('#bt-rollen').html([...vorschlag, ...alle.filter(r => !vorschlag.includes(r))]
                 .map(r => `<option value="${esc(r)}">`).join(''));
             this.$el.find('[name="rolle"]').val(e.rolle ?? vorschlag[0] ?? '');
-            ['zusatz', 'aktenzeichen', 'informiertAm', 'rueckmeldungAm'].forEach(f => this.$el.find(`[name="${f}"]`).val(e[f] || ''));
+            ['zusatz', 'aktenzeichen', 'informiertAm', 'rueckmeldungAm', 'seit', 'bis'].forEach(f => this.$el.find(`[name="${f}"]`).val(e[f] || ''));
+            this.zeigeNachweise();
             this.$el.find('[name="notfallkontakt"]').prop('checked', !!e.notfallkontakt);
             this.zeigeWahl();
         }
@@ -73,6 +84,29 @@ define('betreuung:views/modals/beteiligung', ['views/modal'], function (ModalVie
                     <button type="button" class="btn btn-default btn-sm" data-typ="Contact">
                         <span class="fas fa-user"></span> Kontaktperson wählen …</button>`));
             $wer.find('[data-typ]').on('click', e => this.waehle(e.currentTarget.dataset.typ));
+        }
+
+        zeigeNachweise() {
+            const $n = this.$el.find('.bt-nachweise');
+
+            $n.html(this.nachweise.map((d, i) => `<span class="label label-default" style="font-size: 12px">
+                    <span class="fas fa-paperclip fa-sm"></span> ${esc(d.name)}
+                    <a role="button" data-weg="${i}" title="Entfernen" style="color: inherit; margin-left: 4px">×</a></span>`).join('')
+                + `<button type="button" class="btn btn-default btn-sm" data-dok><span class="fas fa-plus fa-sm"></span> Dokument</button>`);
+            $n.find('[data-weg]').on('click', e => {
+                this.nachweise.splice(+e.currentTarget.dataset.weg, 1);
+                this.zeigeNachweise();
+            });
+            $n.find('[data-dok]').on('click', () => this.createView('dokAuswahl', 'views/modals/select-records', {
+                scope: 'Document',
+                entityType: 'Document',
+                multiple: true,
+                createButton: false,
+                onSelect: modelle => {
+                    modelle.forEach(m => this.nachweise.some(d => d.id === m.id) || this.nachweise.push({id: m.id, name: m.get('name')}));
+                    this.zeigeNachweise();
+                },
+            }, v => v.render()));
         }
 
         waehle(typ) {
@@ -124,6 +158,9 @@ define('betreuung:views/modals/beteiligung', ['views/modal'], function (ModalVie
                 notfallkontakt: this.$el.find('[name="notfallkontakt"]').is(':checked'),
                 informiertAm: wert('informiertAm') || null,
                 rueckmeldungAm: wert('rueckmeldungAm') || null,
+                seit: wert('seit') || null,
+                bis: wert('bis') || null,
+                nachweiseIds: this.nachweise.map(d => d.id),
             });
         }
 

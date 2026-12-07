@@ -13,13 +13,15 @@ use Espo\ORM\EntityManager;
 
 /**
  * Rollen in der Akte (Glossar: Beteiligte): Rolle, Zusatz (Qualifier, z. B. Fachrichtung oder „Tochter“), Aktenzeichen,
- * Notfallkontakt, informiert am und Rückmeldung am stehen an der Verknüpfung Person↔Institution bzw. Person↔Kontakt –
- * dieselbe Institution kann bei zwei Personen verschiedene Rollen haben. Rollenkatalog: metadata/app/betreuungRollen.
+ * Notfallkontakt, informiert am, Rückmeldung am, seit/bis und Nachweise (Dokumente) stehen an der Verknüpfung
+ * Person↔Institution bzw. Person↔Kontakt – dieselbe Institution kann bei zwei Personen verschiedene Rollen haben.
+ * Aktiv ist eine Rolle zum Stichtag zwischen seit und bis; beendete bleiben im Verlauf (ADR 0011).
+ * Rollenkatalog: metadata/app/betreuungRollen.
  */
 class Beteiligte
 {
     public const LINKS = ['Account' => 'institutionen', 'Contact' => 'kontakte'];
-    private const SPALTEN = ['rolle', 'zusatz', 'aktenzeichen', 'notfallkontakt', 'informiertAm', 'rueckmeldungAm'];
+    private const SPALTEN = ['rolle', 'zusatz', 'aktenzeichen', 'notfallkontakt', 'informiertAm', 'rueckmeldungAm', 'seit', 'bis'];
 
     public function __construct(
         private EntityManager $entityManager,
@@ -27,12 +29,14 @@ class Beteiligte
     ) {}
 
     /**
-     * Alle Beteiligten der Person mit den Angaben an der Verknüpfung, nach Rolle (Katalogreihenfolge) und Name.
+     * Alle Beteiligten der Person mit den Angaben an der Verknüpfung (aktiv = zum Stichtag zwischen seit und bis), nach
+     * aktiv/beendet, Rolle (Katalogreihenfolge) und Name.
      *
      * @return list<array<string, mixed>>
      */
-    public function liste(string $personId): array
+    public function liste(string $personId, ?string $stichtag = null): array
     {
+        $stichtag ??= date('Y-m-d');
         $person = $this->entityManager->getEntityById('Betreuter', $personId);
         $zeilen = [];
 
@@ -51,13 +55,15 @@ class Beteiligte
                 $z['zusatz'] = (string) $z['zusatz'];
                 $z['aktenzeichen'] = (string) $z['aktenzeichen'];
                 $z['notfallkontakt'] = (bool) $z['notfallkontakt'];
+                $z['aktiv'] = (!$z['seit'] || $z['seit'] <= $stichtag) && (!$z['bis'] || $z['bis'] >= $stichtag);
+                $z['nachweise'] = $this->dokumente((string) $beziehung->getColumn($e, 'nachweise'));
                 $zeilen[] = $z;
             }
         }
 
         $rang = array_flip($this->rollenLabels());
-        usort($zeilen, fn ($x, $y) => [$x['rolle'] === '' ? 1 : 0, $rang[$x['rolle']] ?? 999, $x['name']]
-            <=> [$y['rolle'] === '' ? 1 : 0, $rang[$y['rolle']] ?? 999, $y['name']]);
+        usort($zeilen, fn ($x, $y) => [$x['aktiv'] ? 0 : 1, $x['rolle'] === '' ? 1 : 0, $rang[$x['rolle']] ?? 999, $x['name']]
+            <=> [$y['aktiv'] ? 0 : 1, $y['rolle'] === '' ? 1 : 0, $rang[$y['rolle']] ?? 999, $y['name']]);
 
         return $zeilen;
     }
@@ -80,9 +86,15 @@ class Beteiligte
         foreach (array_intersect_key($werte, array_flip(self::SPALTEN)) as $k => $v) {
             $spalten[$k] = match ($k) {
                 'notfallkontakt' => (bool) $v,
-                'informiertAm', 'rueckmeldungAm' => is_string($v) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $v) ? $v : null,
+                'informiertAm', 'rueckmeldungAm', 'seit', 'bis' => is_string($v) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $v) ? $v : null,
                 default => mb_substr(trim((string) $v), 0, $k === 'zusatz' ? 150 : 100),
             };
+        }
+
+        if (array_key_exists('nachweiseIds', $werte)) {
+            $ids = array_values(array_filter((array) $werte['nachweiseIds'], fn ($id) => is_string($id)
+                && $this->entityManager->getEntityById('Document', $id)));
+            $spalten['nachweise'] = $ids ? (string) json_encode($ids) : null;
         }
 
         $beziehung = $this->entityManager->getRDBRepository('Betreuter')->getRelation($person, self::LINKS[$typ]);
@@ -128,9 +140,9 @@ class Beteiligte
      *
      * @return array<string, string|list<array<string, string>>>
      */
-    public function platzhalter(Entity $person): array
+    public function platzhalter(Entity $person, ?string $stichtag = null): array
     {
-        $liste = $this->liste($person->getId());
+        $liste = array_values(array_filter($this->liste($person->getId(), $stichtag), fn ($z) => $z['aktiv']));
         $datum = fn (?string $d) => $d ? date('d.m.Y', strtotime($d)) : '';
         $kurz = fn (array $z) => $z['name'] . ($z['zusatz'] !== '' ? ' (' . $z['zusatz'] . ')' : '')
             . ($z['telefon'] !== '' ? ', Tel. ' . $z['telefon'] : '') . ($z['aktenzeichen'] !== '' ? ' (Az. ' . $z['aktenzeichen'] . ')' : '');
@@ -160,6 +172,23 @@ class Beteiligte
         }, $notfall));
 
         return $werte;
+    }
+
+    /**
+     * Nachweise aus der Spalte (JSON-Liste von Dokument-IDs) mit Namen; gelöschte Dokumente fallen weg.
+     *
+     * @return list<array{id: string, name: string}>
+     */
+    private function dokumente(string $json): array
+    {
+        $liste = [];
+
+        foreach ((array) json_decode($json ?: '[]', true) as $id) {
+            $doc = is_string($id) ? $this->entityManager->getEntityById('Document', $id) : null;
+            $doc && $liste[] = ['id' => $id, 'name' => (string) $doc->get('name')];
+        }
+
+        return $liste;
     }
 
     /**

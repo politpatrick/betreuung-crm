@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  *
  * Panel „Beteiligte“ an der betreuten Person: Institutionen und Kontaktpersonen mit Rolle in der Akte, Zusatz,
- * Telefon/E-Mail, Aktenzeichen, Notfallkontakt, informiert am / Rückmeldung am. Klick auf eine Zeile ändert,
- * „+“ fügt hinzu (auch neu im Adressbuch).
+ * Telefon/E-Mail, Aktenzeichen, Notfallkontakt, informiert am / Rückmeldung am, seit/bis und Nachweisen. Beendete
+ * Rollen stehen blass am Ende (Verlauf). Klick auf eine Zeile ändert, „+“ fügt hinzu (auch neu im Adressbuch).
  */
 define('betreuung:views/betreuter/panels/beteiligte', ['views/record/panels/bottom'], function (BottomPanel) {
 
@@ -65,15 +65,17 @@ define('betreuung:views/betreuter/panels/beteiligte', ['views/record/panels/bott
             this.liste = liste;
 
             this.$el.find('.bt-bet').html(liste.length ? `<table class="table table-condensed table-hover">
-                <thead><tr><th>Rolle in der Akte</th><th>Name</th><th>Telefon / E-Mail</th><th>Aktenzeichen</th>
+                <thead><tr><th>Rolle in der Akte</th><th>Name</th><th>Telefon / E-Mail</th><th>Aktenzeichen / Nachweise</th>
                     <th>Informiert / Rückmeldung</th></tr></thead>
-                <tbody>${liste.map((z, i) => `<tr data-zeile="${i}" title="${this.darf ? 'Bearbeiten' : ''}">
+                <tbody>${liste.map((z, i) => `<tr data-zeile="${i}" title="${this.darf ? 'Bearbeiten' : ''}"${z.aktiv ? '' : ' style="opacity: .5"'}>
                     <td>${esc(z.rolle) || '<span class="text-muted">–</span>'}${z.zusatz ? `<div class="bt-sub">${esc(z.zusatz)}</div>` : ''}
-                        ${z.notfallkontakt ? '<div><span class="label label-danger">Notfallkontakt</span></div>' : ''}</td>
+                        ${z.notfallkontakt ? '<div><span class="label label-danger">Notfallkontakt</span></div>' : ''}
+                        ${z.seit || z.bis ? `<div class="bt-sub">${z.seit ? 'seit ' + datum(z.seit) : ''}${z.bis ? ' bis ' + datum(z.bis) : ''}</div>` : ''}</td>
                     <td><a href="#${z.typ}/view/${esc(z.id)}">${esc(z.name)}</a>
                         <div class="bt-sub">${z.typ === 'Account' ? 'Institution' : 'Kontaktperson'}</div></td>
                     <td>${esc(z.telefon)}${z.email ? `<div class="bt-sub">${esc(z.email)}</div>` : ''}</td>
-                    <td>${esc(z.aktenzeichen)}</td>
+                    <td>${esc(z.aktenzeichen)}${z.nachweise.map(d => `<div class="bt-sub"><a href="#Document/view/${esc(d.id)}">
+                        <span class="fas fa-paperclip fa-sm"></span> ${esc(d.name)}</a></div>`).join('')}</td>
                     <td>${datum(z.informiertAm)}${z.rueckmeldungAm ? `<div class="bt-sub">Rückmeldung ${datum(z.rueckmeldungAm)}</div>` : ''}</td>
                 </tr>`).join('')}</tbody></table>` : '<span class="text-muted">Noch keine Beteiligten.</span>');
         }

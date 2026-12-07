@@ -513,10 +513,14 @@ def merkmal_tabelle(bereich):
                  k('Ziel / Maßnahme', b[4]), k('Quelle / Status', b[5]), kopf=True)
     z = lambda f, w, bold=False: zelle(run('{{merkmale.%s.%s}}' % (bereich, f), size=16, bold=bold), w)
     # unter dem Merkmal die Beteiligten in den Rollen der Zeile („Rolle (Zusatz): Name“)
+    # Quelle/Status, darunter „seit“ und die Nachweise (Dokumente)
+    quelle = zelle(para(run('{{merkmale.%s.quelleStatus}}' % bereich, size=16))
+                   + para(run('{{merkmale.%s.seit}}' % bereich, size=14, color='4A4A4A'))
+                   + para(run('{{merkmale.%s.nachweise}}' % bereich, size=14, color='4A4A4A')), b[5])
     merkmal = zelle(para(run('{{merkmale.%s.merkmal}}' % bereich, size=16, bold=True))
                     + para(run('{{merkmale.%s.beteiligte}}' % bereich, size=14, color='4A4A4A')), b[0])
     return tabelle([kopf, zeile(merkmal, z('istStand', b[1]), z('ressourcen', b[2]), z('wunsch', b[3]),
-                                z('ziel', b[4]), z('quelleStatus', b[5]))], b)
+                                z('ziel', b[4]), quelle)], b)
 
 def beteiligte_tabelle():
     """Beteiligte mit Rolle in der Akte (Zusatz als Qualifier), Kontakt, Aktenzeichen, informiert/Rückmeldung."""

@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.13.1.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.14.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.13.1.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.14.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 
 **Wer vorher `espocrm-betreuung.php` benutzt hat:** Dieses Skript legt die Entität `CBetreuter` mit `c`-Feldern
@@ -118,6 +118,16 @@ Betreuungsverfahren und alle Bereiche aus der Akte. Platzhalter: eine Tabellenze
 `{{merkmale.wohnen.istStand}}`, `…ressourcen`, `…wunsch`, `…ziel`, `…quelleStatus` wird je Merkmal wiederholt (Bereiche
 `biografie`, `sozial`, `gesundheit`, `wohnen`, `behoerden`, `vorsorge`); `{{merkmale.wohnen.text}}` fasst die erfassten
 Zeilen als Stichpunkte zusammen, z. B. für Berichte.
+
+**Verlauf und Quellen:** Jede Stammblatt-Zeile zeigt den heutigen Stand mit „seit …“. Ändert sich etwas (Pflegegrad
+2 → 3, Umzug), nimm **„Neuer Stand“**: Die Angaben werden übernommen, du änderst sie, und der bisherige Stand endet am
+Vortag; **„Verlauf (n)“** klappt die früheren Stände mit Zeitraum auf. Einfaches Bearbeiten bleibt für Korrekturen.
+Als **Nachweise** hängst du Dokumente an die Zeile (Feld „Nachweise“, Büroklammer im Panel). Auch Rollen in der Akte
+haben *seit/bis* (z. B. Arztwechsel: beim alten Arzt „bis“ setzen) und Nachweise (Vollmacht, Mietvertrag);
+beendete Rollen erscheinen blass im Panel „Beteiligte“ und nicht mehr in Notfallübersicht und Platzhaltern. Vorlagen
+zeigen Merkmale und Rollen zum **Stichtag** des Briefdialogs. Wichtige Einzelfelder (Pflegegrad, GdB, Merkzeichen,
+Wohnform, Familienstand, Aufgabenkreise, Einwilligungsvorbehalt, Vorsorge …) erscheinen bei Änderungen mit Datum im
+Panel „Ereignisse“. Platzhalter je Zeile zusätzlich `{{merkmale.<bereich>.seit}}`, `{{merkmale.<bereich>.nachweise}}`.
 
 **Beteiligte (Rollen in der Akte):** Im Reiter *Beteiligte* stehen alle Institutionen und Kontaktpersonen der Person mit
 ihrer **Rolle in dieser Akte** (Hausarzt/-ärztin, Krankenkasse, Vermieter/in, Angehörige/r …), einem **Zusatz** als

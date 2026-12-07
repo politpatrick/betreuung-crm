@@ -68,6 +68,22 @@
                 "nicht erforderlich": "default"
             }
         },
+        "gueltigAb": {
+            "type": "date",
+            "tooltip": true
+        },
+        "gueltigBis": {
+            "type": "date",
+            "tooltip": true
+        },
+        "nachweise": {
+            "type": "linkMultiple",
+            "tooltip": true
+        },
+        "vorgaenger": {
+            "type": "link",
+            "readOnlyAfterCreate": true
+        },
         "assignedUser": {
             "type": "link",
             "view": "views/fields/assigned-user"
@@ -118,6 +134,23 @@
         "modifiedBy": {
             "type": "belongsTo",
             "entity": "User"
+        },
+        "nachweise": {
+            "type": "hasMany",
+            "entity": "Document",
+            "relationName": "betreuungMerkmalNachweis",
+            "foreign": "merkmale"
+        },
+        "vorgaenger": {
+            "type": "belongsTo",
+            "entity": "BetreuungMerkmal",
+            "foreign": "nachfolger"
+        },
+        "nachfolger": {
+            "type": "hasMany",
+            "entity": "BetreuungMerkmal",
+            "foreign": "vorgaenger",
+            "layoutRelationshipsDisabled": true
         }
     },
     "collection": {

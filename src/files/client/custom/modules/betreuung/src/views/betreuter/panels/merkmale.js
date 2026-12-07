@@ -6,7 +6,8 @@
  * Panel „Stammblatt-Merkmale“ eines Bereichs (clientDefs: bereich): alle Katalogzeilen mit Ist-Stand, Ressourcen,
  * Wunsch, Ziel/Maßnahme, Quelle und Status; unerfasste Zeilen blass. Klick auf eine Zeile erfasst bzw. bearbeitet sie,
  * „+ eigenes Merkmal“ legt eine Zeile außerhalb des Katalogs an. Zeilen mit Rollen (z. B. Hausarzt, Vermieter) zeigen die
- * Beteiligten der Person in diesen Rollen („Rolle (Zusatz): Name“); „+“ in der Zeile verknüpft weitere.
+ * Beteiligten der Person in diesen Rollen („Rolle (Zusatz): Name“); „+“ in der Zeile verknüpft weitere. Je Zeile gilt der
+ * heutige Stand („seit …“, Nachweise als Büroklammer); „Neuer Stand“ beendet ihn am Vortag, „Verlauf“ zeigt frühere.
  */
 define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom', 'helpers/record-modal'],
     function (BottomPanel, RecordModal) {
@@ -14,6 +15,8 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
     const zeichen = {'bestätigt': '✓', 'offen': '?', 'nicht erforderlich': '–'};
     const text = s => esc(s).replace(/\n/g, '<br>');
+    const datum = d => d ? d.split('-').reverse().join('.') : '';
+    const heute = () => new Date().toISOString().slice(0, 10);
 
     return class extends BottomPanel {
 
@@ -22,11 +25,13 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
             <style>.bt-merk table { margin-bottom: 4px; table-layout: fixed; } .bt-merk td, .bt-merk th { vertical-align: top; }
                 .bt-merk tr[data-zeile] { cursor: pointer; } .bt-merk tr.bt-leer td:not(:first-child) { opacity: .5; }
                 .bt-merk tr.bt-leer td:first-child { opacity: .75; }
-                .bt-merk tr.bt-leer td:first-child .bt-bet-zeile { opacity: 1; } .bt-merk .bt-qs { white-space: nowrap; }</style>`
+                .bt-merk tr.bt-leer td:first-child .bt-bet-zeile { opacity: 1; }
+                .bt-merk tr.bt-alt td { border-top: 0; background: rgba(127,127,127,.06); } .bt-merk .bt-qs { white-space: nowrap; }</style>`
 
         setup() {
             super.setup();
             this.bereich = this.defs.bereich;
+            this.offen = {};
             this.darf = this.getAcl().check('BetreuungMerkmal', 'create');
             this.listenTo(this.model, 'bt-beteiligte', () => this.isRendered() && this.laden());
             this.buttonList = this.darf ? [
@@ -44,7 +49,18 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
 
                 const z = this.zeilen[e.currentTarget.dataset.zeile];
 
-                $ziel.closest('[data-beteiligt]').length ? this.beteiligte(z) : this.oeffne(z);
+                if ($ziel.closest('[data-beteiligt]').length) {
+                    this.beteiligte(z);
+                } else if ($ziel.closest('[data-neu-stand]').length) {
+                    this.neuerStand(z);
+                } else if ($ziel.closest('[data-verlauf]').length) {
+                    this.offen[z.merkmal] = !this.offen[z.merkmal];
+                    this.zeige(this.zeilen);
+                } else if ($ziel.closest('[data-alt]').length) {
+                    this.oeffne({id: $ziel.closest('[data-alt]').get(0).dataset.alt});
+                } else {
+                    this.oeffne(z);
+                }
             });
             this.laden();
         }
@@ -79,6 +95,15 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
             });
         }
 
+        async neuerStand(z) {
+            const felder = ['istStand', 'ressourcen', 'wunsch', 'ziel', 'quelle', 'status'];
+            const attribute = {betreuterId: this.model.id, betreuterName: this.model.get('name'), bereich: this.bereich,
+                merkmal: z.merkmal, gueltigAb: heute(), vorgaengerId: z.id, vorgaengerName: z.merkmal};
+
+            felder.forEach(f => attribute[f] = z[f]);
+            await new RecordModal().showCreate(this, {entityType: 'BetreuungMerkmal', attributes: attribute, afterSave: () => this.laden()});
+        }
+
         beteiligte(z) {
             this.createView('beteiligung', 'betreuung:views/modals/beteiligung', {
                 personId: this.model.id,
@@ -111,8 +136,17 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
                 <tbody>${zeilen.map((z, i) => `<tr data-zeile="${i}" class="${z.id ? '' : 'bt-leer'}"
                     title="${z.id ? 'Öffnen' : (this.darf ? 'Erfassen' : '')}">
                     <td>${esc(z.merkmal)}${beteiligte(z)}</td><td>${text(z.istStand)}</td><td>${text(z.ressourcen)}</td><td>${text(z.wunsch)}</td>
-                    <td>${text(z.ziel)}</td><td class="bt-qs">${esc(z.quelle.join(', '))}${z.status ? ' · ' + esc(zeichen[z.status] || z.status) : ''}</td>
-                </tr>`).join('')}</tbody></table>
+                    <td>${text(z.ziel)}</td><td class="bt-qs">${esc(z.quelle.join(', '))}${z.status ? ' · ' + esc(zeichen[z.status] || z.status) : ''}
+                        ${z.seit ? `<div class="small text-muted">seit ${datum(z.seit)}</div>` : ''}
+                        ${z.nachweise.map(d => `<div class="small"><a href="#Document/view/${esc(d.id)}" title="Nachweis">
+                            <span class="fas fa-paperclip fa-sm"></span> ${esc(d.name)}</a></div>`).join('')}
+                        ${z.id && this.darf ? `<button type="button" class="btn btn-link btn-xs" data-neu-stand style="padding: 0"
+                            title="Veränderung erfassen: der bisherige Stand endet am Vortag"><span class="fas fa-forward fa-sm"></span> Neuer Stand</button>` : ''}
+                        ${z.verlauf.length ? `<button type="button" class="btn btn-link btn-xs" data-verlauf style="padding: 0; display: block">
+                            <span class="fas fa-history fa-sm"></span> Verlauf (${z.verlauf.length})</button>` : ''}</td>
+                </tr>${this.offen[z.merkmal] ? z.verlauf.map(v => `<tr data-zeile="${i}" data-alt="${esc(v.id)}" class="bt-alt">
+                    <td class="small text-muted">${v.gueltigAb ? datum(v.gueltigAb) : '…'} – ${v.gueltigBis ? datum(v.gueltigBis) : 'offen'}</td>
+                    <td colspan="5" class="small text-muted">${text(v.istStand)}</td></tr>`).join('') : ''}`).join('')}</tbody></table>
                 <div class="small text-muted">${erfasst} von ${zeilen.length} erfasst · Quelle: P Person, D Dokument, Dr Dritte,
                     B eigene Beobachtung · Status: ✓ bestätigt, ? offen, – nicht erforderlich</div>`);
         }

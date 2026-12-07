@@ -13,7 +13,7 @@ use Espo\ORM\Entity;
 use Espo\ORM\EntityManager;
 
 /**
- * Stammblatt-Merkmale (ADR 0010): je Bereich (B2–B5, B10, B11) die Katalogzeilen aus metadata/app/betreuungStammblatt
+ * Stammblatt-Merkmale (ADR 0010, Verlauf ADR 0011): je Bereich (B2–B5, B10, B11) die Katalogzeilen aus metadata/app/betreuungStammblatt
  * mit den erfassten Einträgen der Person (Ist-Stand, Ressourcen, Wunsch, Ziel, Quelle, Status); unerfasste
  * Katalogzeilen bleiben leer, eigene Merkmale kommen dazu. Zeilen mit Rollen (Katalog: rollen) zeigen die Beteiligten
  * der Person in diesen Rollen („Rolle (Zusatz): Name“). Platzhalter je Bereich als Tabellenliste und Kurzfassung.
@@ -37,13 +37,14 @@ class Stammblatt
     }
 
     /**
-     * Katalogzeilen des Bereichs mit den Einträgen der Person, danach eigene Merkmale.
+     * Katalogzeilen des Bereichs mit dem zum Stichtag gültigen Eintrag (gültig ab ≤ Stichtag ≤ gültig bis, sonst leer)
+     * und dem übrigen Verlauf, danach eigene Merkmale.
      *
-     * @return list<array{id: ?string, merkmal: string, istStand: string, ressourcen: string, wunsch: string, ziel: string,
-     *     quelle: list<string>, status: string}>
+     * @return list<array<string, mixed>>
      */
-    public function zeilen(string $personId, string $bereich): array
+    public function zeilen(string $personId, string $bereich, ?string $stichtag = null): array
     {
+        $stichtag ??= date('Y-m-d');
         $katalog = [];
         $rollenJeMerkmal = [];
 
@@ -55,32 +56,56 @@ class Stammblatt
         }
 
         $rollen = $this->beteiligte->rollen();
-        $alle = $rollenJeMerkmal ? $this->beteiligte->liste($personId) : [];
-
+        $alle = $rollenJeMerkmal ? array_filter($this->beteiligte->liste($personId, $stichtag), fn ($z) => $z['aktiv']) : [];
         $eintraege = [];
 
         foreach ($this->entityManager->getRDBRepository('BetreuungMerkmal')
             ->where(['betreuterId' => $personId, 'bereich' => $bereich])->order('createdAt')->find() as $m) {
-            $eintraege[(string) $m->get('merkmal')] ??= $m;
+            $eintraege[(string) $m->get('merkmal')][] = $m;
         }
 
-        $zeile = fn (string $merkmal, ?Entity $m) => [
-            'id' => $m?->getId(),
-            'merkmal' => $merkmal,
-            'istStand' => (string) $m?->get('istStand'),
-            'ressourcen' => (string) $m?->get('ressourcen'),
-            'wunsch' => (string) $m?->get('wunsch'),
-            'ziel' => (string) $m?->get('ziel'),
-            'quelle' => array_values((array) $m?->get('quelle')),
-            'status' => (string) $m?->get('status'),
-            'rollen' => $labels = array_values(array_filter(array_map(fn ($r) => $rollen[$r] ?? null, $rollenJeMerkmal[$merkmal] ?? []))),
-            'beteiligte' => array_values(array_map(fn ($z) => ['typ' => $z['typ'], 'id' => $z['id'], 'name' => $z['name'],
-                'anzeige' => Beteiligte::anzeige($z)], array_filter($alle, fn ($z) => in_array($z['rolle'], $labels, true)))),
-        ];
-        $zeilen = array_map(fn ($k) => $zeile($k, $eintraege[$k] ?? null), $katalog);
+        $zeile = function (string $merkmal) use ($eintraege, $stichtag, $rollen, $rollenJeMerkmal, $alle) {
+            $liste = $eintraege[$merkmal] ?? [];
+            // neuester gültiger Eintrag zum Stichtag (ohne „gültig ab“ = schon immer)
+            usort($liste, fn ($x, $y) => [(string) $y->get('gueltigAb'), $y->get('createdAt')] <=> [(string) $x->get('gueltigAb'), $x->get('createdAt')]);
+            $m = null;
 
-        foreach ($eintraege as $merkmal => $m) {
-            in_array($merkmal, $katalog, true) || $zeilen[] = $zeile((string) $merkmal, $m);
+            foreach ($liste as $e) {
+                if ((string) $e->get('gueltigAb') <= $stichtag && (!$e->get('gueltigBis') || $e->get('gueltigBis') >= $stichtag)) {
+                    $m = $e;
+                    break;
+                }
+            }
+
+            $m?->loadLinkMultipleField('nachweise');
+            $labels = array_values(array_filter(array_map(fn ($r) => $rollen[$r] ?? null, $rollenJeMerkmal[$merkmal] ?? [])));
+
+            return [
+                'id' => $m?->getId(),
+                'merkmal' => $merkmal,
+                'istStand' => (string) $m?->get('istStand'),
+                'ressourcen' => (string) $m?->get('ressourcen'),
+                'wunsch' => (string) $m?->get('wunsch'),
+                'ziel' => (string) $m?->get('ziel'),
+                'quelle' => array_values((array) $m?->get('quelle')),
+                'status' => (string) $m?->get('status'),
+                'seit' => $m?->get('gueltigAb'),
+                'bis' => $m?->get('gueltigBis'),
+                'nachweise' => $m ? array_map(fn ($id) => ['id' => $id, 'name' => (string) (((array) ($m->get('nachweiseNames') ?? []))[$id] ?? '')],
+                    $m->getLinkMultipleIdList('nachweise')) : [],
+                'verlauf' => array_values(array_map(fn ($e) => ['id' => $e->getId(), 'istStand' => (string) $e->get('istStand'),
+                    'gueltigAb' => $e->get('gueltigAb'), 'gueltigBis' => $e->get('gueltigBis')],
+                    array_filter($liste, fn ($e) => $e !== $m))),
+                'rollen' => $labels,
+                'beteiligte' => array_values(array_map(fn ($z) => ['typ' => $z['typ'], 'id' => $z['id'], 'name' => $z['name'],
+                    'anzeige' => Beteiligte::anzeige($z)], array_filter($alle, fn ($z) => in_array($z['rolle'], $labels, true)))),
+            ];
+        };
+
+        $zeilen = array_map($zeile, $katalog);
+
+        foreach (array_keys($eintraege) as $merkmal) {
+            in_array((string) $merkmal, $katalog, true) || $zeilen[] = $zeile((string) $merkmal);
         }
 
         return $zeilen;
@@ -91,12 +116,12 @@ class Stammblatt
      *
      * @return array<string, string|list<array<string, string>>>
      */
-    public function platzhalter(Entity $p): array
+    public function platzhalter(Entity $p, ?string $stichtag = null): array
     {
         $werte = [];
 
         foreach ($this->bereiche() as $b) {
-            $zeilen = $this->zeilen($p->getId(), $b['name']);
+            $zeilen = $this->zeilen($p->getId(), $b['name'], $stichtag);
             $werte['merkmale.' . $b['name']] = array_map(fn ($z) => [
                 'merkmal' => $z['merkmal'],
                 'istStand' => $z['istStand'],
@@ -107,6 +132,8 @@ class Stammblatt
                 'status' => $z['status'],
                 'quelleStatus' => implode(' · ', array_filter([implode(', ', $z['quelle']), self::STATUS[$z['status']] ?? ''])),
                 'beteiligte' => implode("\n", array_column($z['beteiligte'], 'anzeige')),
+                'seit' => $z['seit'] ? date('d.m.Y', strtotime($z['seit'])) : '',
+                'nachweise' => implode(', ', array_column($z['nachweise'], 'name')),
             ], $zeilen);
             $werte['merkmale.' . $b['name'] . '.text'] = implode("\n", array_filter(array_map(fn ($z) => $this->kurz($z), $zeilen)));
         }
@@ -114,10 +141,18 @@ class Stammblatt
         return $werte;
     }
 
-    /** Vor dem Speichern: Name = Merkmal, Zuständigkeit von der Person. */
+    /** Vor dem Speichern: Name = Merkmal, Zuständigkeit von der Person; ein neuer Stand beendet den vorherigen am Vortag. */
     public function vorbereiten(Entity $m): void
     {
         $m->set('name', $m->get('merkmal'));
+        $vorher = $m->isNew() && $m->get('vorgaengerId') ? $this->entityManager->getEntityById('BetreuungMerkmal', $m->get('vorgaengerId')) : null;
+        $vortag = $m->get('gueltigAb') ? date('Y-m-d', strtotime($m->get('gueltigAb') . ' -1 day')) : null;
+
+        if ($vorher && $vortag && (!$vorher->get('gueltigBis') || $vorher->get('gueltigBis') > $vortag)) {
+            $vorher->set('gueltigBis', $vortag);
+            $this->entityManager->saveEntity($vorher);
+        }
+
         $person = $m->isNew() && $m->get('betreuterId') ? $this->entityManager->getEntityById('Betreuter', $m->get('betreuterId')) : null;
 
         if ($person) {

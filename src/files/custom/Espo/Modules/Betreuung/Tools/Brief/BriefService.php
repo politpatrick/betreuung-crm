@@ -313,8 +313,8 @@ class BriefService
         return $this->werte($p, $this->beteiligter((string) ($data->absender ?? ''), 'Absender'),
             $this->beteiligter((string) ($data->empfaenger ?? ''), 'Empfänger'), $vorgang, trim((string) ($data->betreff ?? '')))
             + $this->berichtsdaten->werte($p, $stichtag)
-            + $this->stammblatt->platzhalter($p)
-            + $this->beteiligte->platzhalter($p)
+            + $this->stammblatt->platzhalter($p, $stichtag)
+            + $this->beteiligte->platzhalter($p, $stichtag)
             // jedes weitere Feld der Person, ohne eigene Formatierung (die gebauten Platzhalter oben haben Vorrang)
             + $this->feldwerte->alle($p, 'betreuter.');
     }
