@@ -567,7 +567,7 @@ def stammblatt_dokument():
                  z('Verfahrenspfleger/in', '{{betreuter.verfahrenspfleger}}'),
                  z('Sachverständigengutachten vom', '{{betreuter.gutachtenAm}}'), z('Sozialbericht vom', '{{betreuter.sozialberichtAm}}'),
                  z('Betreuerausweis erhalten am', '{{betreuter.betreuerausweisAm}}')], [l, r]),
-        h('Beteiligte', 'Institutionen und Kontaktpersonen mit ihrer Rolle in dieser Akte (Reiter „Beteiligte“).'),
+        h('Beteiligte', 'Institutionen und Kontaktpersonen mit ihrer Rolle in dieser Akte (Allgemein, Listen Institutionen/Kontaktpersonen).'),
         beteiligte_tabelle(),
     ]
     for bereich, titel in STAMMBLATT_BEREICHE:
@@ -611,7 +611,7 @@ def notfall_dokument():
     teile = [
         para(k.an(run('Notfallübersicht', bold=True, size=36, color=AKZENT),
                   'Aus der Akte gefüllt: Notfallkontakte, Hausarzt, Fachärzte, Krankenkasse und Pflegedienst aus den Beteiligten '
-                  '(Reiter „Beteiligte“, Häkchen „Notfallkontakt“ bzw. Rolle), Diagnosen (notfallrelevant), Medikamente, Allergien, '
+                  '(Rolle in der Akte unter Allgemein, Häkchen „Notfallkontakt“ bzw. Rolle), Diagnosen (notfallrelevant), Medikamente, Allergien, '
                   'Vorsorge und Schlüssel aus den Feldern der Person. Getrennt aufbewahren, z. B. bei der Person oder in der Einrichtung.'),
              after=40),
         para(run('Getrennt aufzubewahren · Stand {{datum}}', color='6B6B6B', size=18), after=240),

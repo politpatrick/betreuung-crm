@@ -4,21 +4,8 @@
         "link": true
     },
     {
-        "name": "rolle",
-        "width": 20
-    },
-    {
-        "name": "addressCity",
-        "width": 18
-    },
-    {
-        "name": "phoneNumber",
-        "width": 18,
-        "notSortable": true
-    },
-    {
-        "name": "emailAddress",
-        "width": 22,
-        "notSortable": true
+        "name": "betreuterRolle",
+        "notSortable": true,
+        "view": "betreuung:views/fields/rolle-in-akte"
     }
 ]

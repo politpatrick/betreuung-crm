@@ -20,7 +20,10 @@
         "shippingAddressState": "Hausanschrift Bundesland",
         "shippingAddressCountry": "Hausanschrift Land",
         "betreuungAufgaben": "Aufgaben",
-        "betreuungMerkmale": "Stammblatt-Merkmale"
+        "betreuungMerkmale": "Stammblatt-Merkmale",
+        "betreuterRolle": "Rolle",
+        "betreuterZusatz": "Zusatz",
+        "betreuterBis": "Rolle bis"
     },
     "options": {
         "institutionsart": {

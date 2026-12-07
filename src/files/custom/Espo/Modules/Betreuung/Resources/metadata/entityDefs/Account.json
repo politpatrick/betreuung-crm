@@ -37,6 +37,48 @@
         },
         "billingAddress": {
             "tooltip": true
+        },
+        "betreuterRolle": {
+            "type": "varchar",
+            "notStorable": true,
+            "readOnly": true,
+            "utility": true,
+            "layoutDetailDisabled": true,
+            "layoutMassUpdateDisabled": true,
+            "layoutFiltersDisabled": true,
+            "layoutAvailabilityList": [
+                "listForBetreuter"
+            ],
+            "importDisabled": true,
+            "exportDisabled": true
+        },
+        "betreuterZusatz": {
+            "type": "varchar",
+            "notStorable": true,
+            "readOnly": true,
+            "utility": true,
+            "layoutDetailDisabled": true,
+            "layoutMassUpdateDisabled": true,
+            "layoutFiltersDisabled": true,
+            "layoutAvailabilityList": [
+                "listForBetreuter"
+            ],
+            "importDisabled": true,
+            "exportDisabled": true
+        },
+        "betreuterBis": {
+            "type": "date",
+            "notStorable": true,
+            "readOnly": true,
+            "utility": true,
+            "layoutDetailDisabled": true,
+            "layoutMassUpdateDisabled": true,
+            "layoutFiltersDisabled": true,
+            "layoutAvailabilityList": [
+                "listForBetreuter"
+            ],
+            "importDisabled": true,
+            "exportDisabled": true
         }
     },
     "links": {
@@ -85,6 +127,11 @@
                 "nachweise": {
                     "type": "text"
                 }
+            },
+            "columnAttributeMap": {
+                "rolle": "betreuterRolle",
+                "zusatz": "betreuterZusatz",
+                "bis": "betreuterBis"
             }
         },
         "uebergeordnet": {

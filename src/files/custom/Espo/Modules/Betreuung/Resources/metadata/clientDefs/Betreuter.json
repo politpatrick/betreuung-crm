@@ -8,14 +8,16 @@
             {
                 "name": "institutionen",
                 "label": "Institutionen",
-                "view": "views/record/panels/relationship",
-                "layout": "listForBetreuter"
+                "view": "betreuung:views/betreuter/panels/beteiligt-liste",
+                "layout": "listForBetreuter",
+                "rowActionsView": "betreuung:views/betreuter/row-actions/beteiligt"
             },
             {
                 "name": "kontakte",
                 "label": "Kontaktpersonen",
-                "view": "views/record/panels/relationship",
-                "layout": "listForBetreuter"
+                "view": "betreuung:views/betreuter/panels/beteiligt-liste",
+                "layout": "listForBetreuter",
+                "rowActionsView": "betreuung:views/betreuter/row-actions/beteiligt"
             },
             {
                 "name": "activities",
@@ -34,11 +36,6 @@
     },
     "bottomPanels": {
         "detail": [
-            {
-                "name": "beteiligte",
-                "label": "Beteiligte",
-                "view": "betreuung:views/betreuter/panels/beteiligte"
-            },
             {
                 "name": "stammblattVorsorge",
                 "label": "Vorsorge, Digitales, Post",
@@ -268,10 +265,9 @@
         },
         {
             "name": "behoerden",
-            "label": "Beteiligte",
+            "label": "Rechtliches",
             "felder": [],
             "panels": [
-                "beteiligte",
                 "stammblattBehoerden"
             ],
             "imBearbeiten": true

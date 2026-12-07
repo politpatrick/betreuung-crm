@@ -205,7 +205,8 @@ Platzhalter-Übersicht im README bzw. als Knopf im Briefdialog.
      bearbeitbar, Listen von Angaben (Diagnosen mit ICD-10-GM-Suche, Medikamente, Allergien, Hilfsmittel), Einschätzung;
      Aufbewahrungsorte als ergänzbare Auswahl; alte Freitextfelder übernommen. **Erledigt in 1.19.0**; in 1.19.1 jede Karte
      mit Auswahlfeldern (Versicherung, Pflegeleistungen, EGH, Krisenplan, Einwilligungsfähigkeit, Bestattung, Postweg …). Nächster Schritt:
-     Wohnen, Person & Wünsche und Beteiligte/Behörden im selben Aufbau – **erledigt in 1.20.0**.
+     Wohnen, Person & Wünsche und Beteiligte/Behörden im selben Aufbau – **erledigt in 1.20.0**. 1.20.1: Reiter
+     „Rechtliches“ statt „Beteiligte“; Rollen in der Akte in den Listen unter Allgemein (Spalte Rolle, Zeilenmenü).
 2b.4 **Zahlungen, Vermögen, Schulden erweitern** (S–M): Kategorie, Zahlweg, Fälligkeit, Vertragsnummer, Kündigungsfrist,
      Bewertung; Zugriff/Vollmachten, P-Konto; Titel/Pfändung, Rate, nächster Schritt. *Prüfkriterium:* B7a, B8, B9
      vollständig aus den Daten.

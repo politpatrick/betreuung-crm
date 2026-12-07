@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.20.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.20.1.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.20.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.20.1.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 
 **Wer vorher `espocrm-betreuung.php` benutzt hat:** Dieses Skript legt die Entität `CBetreuter` mit `c`-Feldern
@@ -100,7 +100,7 @@ umdatieren. Die Standardzeiträume stehen in `Tools/Fristen/Berichtsfristen.php`
 | **Gesundheit & Vorsorge** | Pflegegrad, GdB, Diagnosen, Medikamente, Allergien, Hilfsmittel; Vorsorgevollmacht, Patientenverfügung, Testament, Bestattungswünsche, Organspende, Online-Konten (ohne Passwörter), Post |
 | **Wohnen** | Wohnform, Schlüssel/Hausnotruf, zu versorgende Kinder, Angehörige, Haustiere |
 | **Finanzen** | Schuldnerberatung, Zahlungen, Vermögen, Vergütungsabrechnungen |
-| **Beteiligte** | Rollen in der Akte (ausführlich, mit Verlauf) und Stammblatt B10 |
+| **Rechtliches** | Behörden und Rechtliches: Ausweisdokument, Verfahren, PKH, Strafverfahren, Bewährung, Verteidigung |
 | **Dokumente** | Schriftstücke, Dokumente |
 
 Beim **Bearbeiten** bleiben die Reiter nutzbar und schalten die Felder um (Reiter ohne Felder sind dann gesperrt);
@@ -109,7 +109,7 @@ gewählte Reiter bleibt beim Zurückkehren erhalten. In **Panels anordnen** legs
 es steht; Feldbereiche, die du im Layout-Manager hinzufügst, erscheinen unter *Allgemein*.
 
 **Stammblatt-Merkmale:** In den Reitern *Person & Wünsche* (Biografie, Soziales Netz), *Gesundheit & Vorsorge*
-(Gesundheit, Vorsorge), *Wohnen* und *Beteiligte* (Behörden und Rechtliches) steht je Bereich die Tabelle aus dem
+(Gesundheit, Vorsorge), *Wohnen* und *Rechtliches* (Behörden und Rechtliches) steht je Bereich die Tabelle aus dem
 Stammblatt (die Nummern B2–B11 des Formulars nur noch in der Word-Vorlage): alle Merkmale des
 Formulars mit Ist-Stand, Ressourcen/Selbstständigkeit, Wunsch der Person, Ziel/Maßnahme (in einer Spalte untereinander,
 nur die ausgefüllten Abschnitte), in einer eigenen Spalte die Beteiligten, Vorgänge und Aufgaben der Zeile, dazu Quelle
@@ -150,7 +150,7 @@ wurden bei der Installation als Einträge übernommen.
 Vortag; **„Verlauf (n)“** klappt die früheren Stände mit Zeitraum auf. Einfaches Bearbeiten bleibt für Korrekturen.
 Als **Nachweise** hängst du Dokumente an die Zeile (Feld „Nachweise“, Büroklammer im Panel). Auch Rollen in der Akte
 haben *seit/bis* (z. B. Arztwechsel: beim alten Arzt „bis“ setzen) und Nachweise (Vollmacht, Mietvertrag);
-beendete Rollen erscheinen blass im Panel „Beteiligte“ und nicht mehr in Notfallübersicht und Platzhaltern. Vorlagen
+beendete Rollen erscheinen nicht mehr in Notfallübersicht und Platzhaltern. Vorlagen
 zeigen Merkmale und Rollen zum **Stichtag** des Briefdialogs. Wichtige Einzelfelder (Pflegegrad, GdB, Merkzeichen,
 Wohnform, Familienstand, Aufgabenkreise, Einwilligungsvorbehalt, Vorsorge …) erscheinen bei Änderungen mit Datum im
 Panel „Ereignisse“. Platzhalter je Zeile zusätzlich `{{merkmale.<bereich>.seit}}`, `{{merkmale.<bereich>.nachweise}}`.
@@ -176,7 +176,7 @@ Felder der Person (z. B. Versichertennummer) und die Beteiligten in den zuständ
 
 **Merkmal erfassen:** Im Dialog und im kompletten Formular eines Stammblatt-Merkmals wählst du **Institutionen** und
 **Kontaktpersonen** (mit „+“ auch neu; die Beteiligten in den Rollen der Zeile sind schon eingetragen, auch eine neue Rolle
-im Panel „Beteiligte“ erscheint am Merkmal) – sie werden Beteiligte der Person, ohne Rolle mit der Rolle der Zeile –, den
+in der Akte erscheint am Merkmal) – sie werden Beteiligte der Person, ohne Rolle mit der Rolle der Zeile –, den
 **Vorgang** (vorbelegt mit dem Themen-Vorgang der Zeile; Auswahl auf die Vorgänge der Person beschränkt, „+“ legt einen
 neuen an, der beim Speichern den Standardvorgang der Zeile bekommt) und **„Aufgaben aus Vorlage anlegen“** (passende
 Vorlagen vorgefiltert): beim Speichern entstehen die Aufgaben zu dieser Zeile im gewählten Vorgang.
@@ -204,8 +204,11 @@ Erledigen automatisch ein neuer Stand der Stammblatt-Zeile angelegt (Dokumente d
 Stammblatt-Zeile zeigt ihre offenen Aufgaben und erledigte mit Ergebnis. **Fristen aus bis-Daten:** Hat ein
 Stammblatt-Stand oder eine Rolle in der Akte ein „bis“, legt „Frist“ per Klick eine Aufgabe vor dem Ablauf an.
 
-**Beteiligte (Rollen in der Akte):** Im Reiter *Beteiligte* stehen alle Institutionen und Kontaktpersonen der Person mit
-ihrer **Rolle in dieser Akte** (Hausarzt/-ärztin, Krankenkasse, Vermieter/in, Angehörige/r …), einem **Zusatz** als
+**Beteiligte (Rollen in der Akte):** Unter *Allgemein* stehen in den Listen **Institutionen** und **Kontaktpersonen** alle
+Beteiligten der Person mit ihrer **Rolle in dieser Akte**. Im Zeilenmenü öffnet **„Rolle in der Akte“** den Dialog mit
+allen Angaben, **„Frist vor Rollenende“** legt bei einer Rolle mit „bis“ eine Aufgabe vier Wochen vorher an, und „+“
+fügt Beteiligte gleich mit Rolle hinzu. Zu jedem Eintrag gehören die Rolle (Hausarzt/-ärztin, Krankenkasse,
+Vermieter/in, Angehörige/r …), ein **Zusatz** als
 Qualifier (z. B. „Neurologie“, „Tochter“ – wichtig, wenn mehrere in derselben Rolle stehen), Aktenzeichen bzw.
 Kundennummer, **Notfallkontakt** sowie *informiert am* und *Rückmeldung am*. Dieselbe Institution kann bei zwei Personen
 verschiedene Rollen haben. In den Stammblatt-Zeilen erscheinen die Beteiligten der passenden Rollen („Hausarzt/-ärztin

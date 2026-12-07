@@ -193,7 +193,7 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
             this.createView('beteiligung', 'betreuung:views/modals/beteiligung', {
                 personId: this.model.id,
                 rollen: z.rollen,
-                // alle Panels mit Beteiligten (andere Bereiche, „Beteiligte“) neu laden
+                // alle Panels mit Beteiligten (andere Bereiche, Listen unter Allgemein) neu laden
                 nachSpeichern: () => this.model.trigger('bt-beteiligte'),
             }, v => v.render());
         }
