@@ -22,7 +22,7 @@ const seite = ['default', 'activities', 'history', 'tasks'];
 let v = RL.verteilung(PA.reiter(view({})), haupt, seite);
 const r = name => v.find(x => x.name === name);
 check('Reiter ohne Feldbereiche (Weitere nur bei Bedarf)', v.map(x => x.label),
-    ['Allgemein', 'Finanzen', 'Beteiligte', 'Vorgänge & Aufgaben', 'Dokumente', 'Weitere']);
+    ['Allgemein', 'Vorgänge & Aufgaben', 'Finanzen', 'Beteiligte', 'Dokumente', 'Weitere']);
 check('Allgemein: Zuständig', [r('allgemein').haupt, r('allgemein').seite], [[], ['default']]);
 check('Beteiligte-Reiter', r('behoerden').haupt, ['beteiligte']);
 check('Vorgänge & Aufgaben beidseitig', [r('vorgaenge').haupt, r('vorgaenge').seite], [['fristen', 'vorgaenge', 'genehmigungen', 'stream'], ['activities', 'history', 'tasks']]);
@@ -31,7 +31,7 @@ check('Unbekanntes in Weitere', r('weitere').haupt, ['meetings']);
 
 v = RL.verteilung(PA.reiter(view({Betreuter: {reiter: {zahlungen: 'allgemein', history: 'dokumente'}}})), haupt.slice(0, 6), seite);
 check('eigene Zuordnung', [r('allgemein').haupt, r('dokumente').seite], [['zahlungen'], ['history']]);
-check('Reiter mit Inhalt bleiben, Reihenfolge aus den Metadaten', v.map(x => x.name), ['allgemein', 'finanzen', 'vorgaenge', 'dokumente']);
+check('Reiter mit Inhalt bleiben, Reihenfolge aus den Metadaten', v.map(x => x.name), ['allgemein', 'vorgaenge', 'finanzen', 'dokumente']);
 
 v = RL.verteilung(PA.reiter(view({})), ['vorgaenge'], ['default']);
 check('Reiter ohne Panels entfallen', v.map(x => x.name), ['allgemein', 'vorgaenge']);
@@ -42,12 +42,12 @@ check('unbekannter gespeicherter Reiter → Standard', [v.find(r => r.name === '
 // Feldbereiche je Reiter: Namen aus den Metadaten, „*“ nimmt unbekannte Bereiche (z. B. aus dem Layout-Manager)
 const mitte = ['person', 'betreuung', 'verfahren', 'notizen', 'verstaendigung', 'sicht', 'biografie', 'gesundheit', 'vorsorge', 'wohnen', 'finanzen', 'panel-9'];
 v = RL.verteilung(PA.reiter(view({})), ['zahlungen', 'beteiligte', 'fristen', 'schriftstuecke'], ['default', 'history'], mitte);
-check('Reiter mit Feldbereichen', v.map(r => r.label), ['Allgemein', 'Person & Wünsche', 'Gesundheit & Vorsorge', 'Wohnen', 'Finanzen',
-    'Beteiligte', 'Vorgänge & Aufgaben', 'Dokumente']);
+check('Reiter mit Feldbereichen', v.map(r => r.label), ['Allgemein', 'Vorgänge & Aufgaben', 'Person & Wünsche', 'Gesundheit & Vorsorge',
+    'Wohnen', 'Finanzen', 'Beteiligte', 'Dokumente']);
 check('Allgemein: eigene Bereiche und unbekannte', v[0].mitte, ['person', 'betreuung', 'verfahren', 'notizen', 'panel-9']);
-check('Person & Wünsche: nur Felder', [v[1].mitte, v[1].haupt, v[1].seite], [['verstaendigung', 'sicht', 'biografie'], [], []]);
-check('Finanzen: Feldbereich und Panels', [v[4].mitte, v[4].haupt], [['finanzen'], ['zahlungen']]);
-check('Beteiligte: nur Panels', [v[5].mitte, v[5].haupt], [[], ['beteiligte']]);
+check('Person & Wünsche: nur Felder', [r('wuensche').mitte, r('wuensche').haupt, r('wuensche').seite], [['verstaendigung', 'sicht', 'biografie'], [], []]);
+check('Finanzen: Feldbereich und Panels', [r('finanzen').mitte, r('finanzen').haupt], [['finanzen'], ['zahlungen']]);
+check('Beteiligte: nur Panels', [r('behoerden').mitte, r('behoerden').haupt], [[], ['beteiligte']]);
 v = RL.verteilung({reiter: [{name: 'a', label: 'A', felder: true, panels: []}, {name: 'b', label: 'B', panels: ['x']}], von: n => n === 'x' ? 'b' : 'a'}, ['x'], [], ['p1', 'p2']);
 check('felder: true nimmt alle Bereiche (wie bisher)', v[0].mitte, ['p1', 'p2']);
 

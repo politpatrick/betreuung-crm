@@ -6,14 +6,16 @@
     "sidePanels": {
         "detail": [
             {
-                "name": "aktiveVorgaenge",
-                "label": "Aktive Vorgänge",
-                "view": "betreuung:views/betreuter/panels/aktive-vorgaenge"
+                "name": "institutionen",
+                "label": "Institutionen",
+                "view": "views/record/panels/relationship",
+                "layout": "listForBetreuter"
             },
             {
-                "name": "beteiligteKurz",
-                "label": "Institutionen und Kontakte",
-                "view": "betreuung:views/betreuter/panels/beteiligte-kurz"
+                "name": "kontakte",
+                "label": "Kontaktpersonen",
+                "view": "views/record/panels/relationship",
+                "layout": "listForBetreuter"
             },
             {
                 "name": "activities",
@@ -202,8 +204,22 @@
             ],
             "panels": [
                 "default",
-                "aktiveVorgaenge",
-                "beteiligteKurz"
+                "institutionen",
+                "kontakte"
+            ]
+        },
+        {
+            "name": "vorgaenge",
+            "label": "Vorgänge & Aufgaben",
+            "felder": [],
+            "panels": [
+                "fristen",
+                "vorgaenge",
+                "genehmigungen",
+                "tasks",
+                "activities",
+                "history",
+                "stream"
             ]
         },
         {
@@ -260,20 +276,6 @@
             "panels": [
                 "beteiligte",
                 "stammblattBehoerden"
-            ]
-        },
-        {
-            "name": "vorgaenge",
-            "label": "Vorgänge & Aufgaben",
-            "felder": [],
-            "panels": [
-                "fristen",
-                "vorgaenge",
-                "genehmigungen",
-                "tasks",
-                "activities",
-                "history",
-                "stream"
             ]
         },
         {
