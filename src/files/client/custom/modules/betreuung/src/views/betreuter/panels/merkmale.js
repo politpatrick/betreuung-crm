@@ -30,7 +30,9 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
                 .bt-merk tr[data-zeile] { cursor: pointer; } .bt-merk tr.bt-leer td:not(:first-child) { opacity: .5; }
                 .bt-merk tr.bt-leer td:first-child { opacity: .75; }
                 .bt-merk tr.bt-leer td:first-child .bt-bet-zeile { opacity: 1; }
-                .bt-merk tr.bt-alt td { border-top: 0; background: rgba(127,127,127,.06); } .bt-merk .bt-qs { white-space: nowrap; }</style>`
+                .bt-merk tr.bt-alt td { border-top: 0; background: rgba(127,127,127,.06); }
+                .bt-merk .bt-abschnitt + .bt-abschnitt { margin-top: 6px; }
+                .bt-merk .bt-abschnitt-titel { font-size: 11px; text-transform: uppercase; letter-spacing: .02em; opacity: .6; } .bt-merk .bt-qs { white-space: nowrap; }</style>`
 
         setup() {
             super.setup();
@@ -113,11 +115,17 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
             });
         }
 
-        /** Vorgang der Zeile (offener Themen-Vorgang) zum Vorbelegen des Merkmal-Formulars. */
+        /** Vorbelegung des Merkmal-Formulars: Vorgang der Zeile (offener Themen-Vorgang) und Beteiligte der Zeile. */
         vorgangVon(z) {
             const v = (z.vorgaenge || []).find(c => c.status !== 'Abgeschlossen');
+            const je = typ => (z.beteiligte || []).filter(b => b.typ === typ);
+            // die Beteiligten der Zeile stehen gleich als ausgewählt im Formular
+            const beteiligte = {
+                institutionenIds: je('Account').map(b => b.id), institutionenNames: Object.fromEntries(je('Account').map(b => [b.id, b.name])),
+                kontakteIds: je('Contact').map(b => b.id), kontakteNames: Object.fromEntries(je('Contact').map(b => [b.id, b.name])),
+            };
 
-            return v ? {vorgangId: v.id, vorgangName: v.name} : {};
+            return {...beteiligte, ...(v ? {vorgangId: v.id, vorgangName: v.name} : {})};
         }
 
         /** Einzelne Aufgabe zur Zeile – im Themen-Vorgang der Zeile (sonst an der Person), mit den Beteiligten der Zeile. */
@@ -186,6 +194,13 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
         zeige(zeilen) {
             this.zeilen = zeilen;
             const bearbeiten = this.getAcl().checkModel(this.model, 'edit');
+            // eine Spalte mit Abschnitten je Inhalt (nur gefüllte), statt vier schmaler Spalten
+            const ABSCHNITTE = [['istStand', 'Ist-Stand'], ['ressourcen', 'Ressourcen / Selbstständigkeit'], ['wunsch', 'Wunsch der Person'],
+                ['ziel', 'Ziel / Maßnahme']];
+            const inhalt = z => ABSCHNITTE.filter(([f]) => (z[f] || '').trim()).map(([f, titel]) => `<div class="bt-abschnitt">
+                    <div class="bt-abschnitt-titel">${titel}</div><div>${text(z[f])}</div></div>`).join('')
+                || `<span class="text-muted small">${z.id ? '–' : 'noch nicht erfasst'}</span>`;
+
             // unter dem Merkmal: Beteiligte, Themen-Vorgang und Aufgaben; die Aktionen der Zeile im Menü „⋯“
             const aufgabe = this.getAcl().check('Task', 'create');
             const eintrag = (attr, icon, text, titel = '') => `<li><a role="button" ${attr} title="${esc(titel)}">
@@ -217,13 +232,11 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
             const erfasst = zeilen.filter(z => z.id).length;
 
             this.$el.find('.bt-merk').html(`<table class="table table-condensed table-hover">
-                <colgroup><col style="width: 19%"><col><col><col><col><col style="width: 9%"></colgroup>
-                <thead><tr><th>Merkmal</th><th>Ist-Stand</th><th>Ressourcen / Selbstständigkeit</th><th>Wunsch der Person</th>
-                    <th>Ziel / Maßnahme</th><th>Quelle · Status</th></tr></thead>
+                <colgroup><col style="width: 30%"><col><col style="width: 16%"></colgroup>
+                <thead><tr><th>Merkmal</th><th>Ist-Stand · Ressourcen · Wunsch · Ziel</th><th>Quelle · Status</th></tr></thead>
                 <tbody>${zeilen.map((z, i) => `<tr data-zeile="${i}" class="${z.id ? '' : 'bt-leer'}"
                     title="${z.id ? 'Öffnen' : (this.darf ? 'Erfassen' : '')}">
-                    <td>${menue(z)}${esc(z.merkmal)}${beteiligte(z)}</td><td>${text(z.istStand)}</td><td>${text(z.ressourcen)}</td><td>${text(z.wunsch)}</td>
-                    <td>${text(z.ziel)}</td><td class="bt-qs">${esc(z.quelle.join(', '))}${z.status ? ' · ' + esc(zeichen[z.status] || z.status) : ''}
+                    <td>${menue(z)}${esc(z.merkmal)}${beteiligte(z)}</td><td>${inhalt(z)}</td><td class="bt-qs">${esc(z.quelle.join(', '))}${z.status ? ' · ' + esc(zeichen[z.status] || z.status) : ''}
                         ${z.seit ? `<div class="small text-muted">seit ${datum(z.seit)}</div>` : ''}
                         ${z.nachweise.map(d => `<div class="small"><a href="#Document/view/${esc(d.id)}" title="Nachweis">
                             <span class="fas fa-paperclip fa-sm"></span> ${esc(d.name)}</a></div>`).join('')}
@@ -233,7 +246,7 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
                             <span class="fas fa-history fa-sm"></span> Verlauf (${z.verlauf.length})</button>` : ''}</td>
                 </tr>${this.offen[z.merkmal] ? z.verlauf.map(v => `<tr data-zeile="${i}" data-alt="${esc(v.id)}" class="bt-alt">
                     <td class="small text-muted">${v.gueltigAb ? datum(v.gueltigAb) : '…'} – ${v.gueltigBis ? datum(v.gueltigBis) : 'offen'}</td>
-                    <td colspan="5" class="small text-muted">${text(v.istStand)}</td></tr>`).join('') : ''}`).join('')}</tbody></table>
+                    <td colspan="2" class="small text-muted">${text(v.istStand)}</td></tr>`).join('') : ''}`).join('')}</tbody></table>
                 <div class="small text-muted">${erfasst} von ${zeilen.length} erfasst · Quelle: P Person, D Dokument, Dr Dritte,
                     B eigene Beobachtung · Status: ✓ bestätigt, ? offen, – nicht erforderlich</div>`);
         }

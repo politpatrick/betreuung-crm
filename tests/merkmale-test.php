@@ -78,6 +78,22 @@ check('vorhandener Standardvorgang bleibt', $em->getRDBRepository('BetreuungStan
 $z = array_values(array_filter($s->zeilen($p->getId(), 'gesundheit'), fn ($x) => $x['merkmal'] === 'Hilfebedarf im Alltag'))[0];
 check('Zeile zeigt auch einen Vorgang anderen Themas, wenn am Merkmal gewählt', in_array('Anderes Thema (Test)', array_column($z['vorgaenge'], 'name'), true), true);
 
+// Beteiligte der Zeilen-Rollen stehen auch im Merkmal (Formular zeigt sie als ausgewählt)
+$kasse = $em->createEntity('Account', ['name' => 'Test-Kasse']);
+$bt = $t->create(Espo\Modules\Betreuung\Tools\Beteiligte\Beteiligte::class);
+$bt->setzen($p, 'Account', $kasse->getId(), ['rolle' => 'Krankenkasse']);
+$mk = $em->createEntity('BetreuungMerkmal', ['betreuterId' => $p->getId(), 'bereich' => 'gesundheit',
+    'merkmal' => 'Kranken- und Pflegekasse, Zuzahlungsbefreiung', 'istStand' => 'AOK']);
+$ids = fn ($e, $l) => array_map(fn ($x) => $x->getId(), iterator_to_array($em->getRDBRepository('BetreuungMerkmal')
+    ->getRelation($em->getEntityById('BetreuungMerkmal', $e->getId()), $l)->find()));
+check('neues Merkmal übernimmt Beteiligte der Zeilen-Rolle', $ids($mk, 'institutionen'), [$kasse->getId()]);
+$pk2 = $em->createEntity('Account', ['name' => 'Test-Pflegekasse 2']);
+$t->create(Espo\Modules\Betreuung\Tools\Stammblatt\Zeilenbeteiligte::class)->setzenUndAbgleichen($p, 'Account', $pk2->getId(), ['rolle' => 'Pflegekasse']);
+check('neue Rolle erscheint im vorhandenen Merkmal', in_array($pk2->getId(), $ids($mk, 'institutionen'), true), true);
+$mk2 = $em->createEntity('BetreuungMerkmal', ['betreuterId' => $p->getId(), 'bereich' => 'gesundheit',
+    'merkmal' => 'Kranken- und Pflegekasse, Zuzahlungsbefreiung', 'istStand' => 'neu', 'vorgaengerId' => $mk->getId(), 'gueltigAb' => date('Y-m-d')]);
+check('neuer Stand übernimmt die Beteiligten', count($ids($mk2, 'institutionen')), 2);
+
 // Vorlage „Stammblatt“ vollständig aus der Akte
 $p->set(['geburtsort' => 'Teststadt', 'richter' => 'Richterin Test']);
 $em->saveEntity($p);

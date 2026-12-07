@@ -65,14 +65,16 @@ define('betreuung:views/case/panels/stammdaten', ['views/record/panels/bottom', 
             }
 
             const darf = this.getAcl().check('BetreuungMerkmal', 'create');
-            const zeilen = r.zeilen.length ? `<table class="table table-condensed"><thead><tr><th>Stammblatt</th><th>Ist-Stand</th>
-                    <th>Wunsch / Ziel</th><th></th></tr></thead><tbody>${r.zeilen.map((z, i) => `<tr>
+            const abschnitte = z => [['istStand', 'Ist-Stand'], ['ressourcen', 'Ressourcen / Selbstständigkeit'], ['wunsch', 'Wunsch der Person'],
+                ['ziel', 'Ziel / Maßnahme']].filter(([f]) => (z[f] || '').trim()).map(([f, titel]) => `<div style="margin-bottom: 4px">
+                    <div class="bt-sub" style="text-transform: uppercase; font-size: 11px">${titel}</div>${text(z[f])}</div>`).join('') || '–';
+            const zeilen = r.zeilen.length ? `<table class="table table-condensed"><thead><tr><th style="width: 30%">Stammblatt</th>
+                    <th>Ist-Stand · Ressourcen · Wunsch · Ziel</th><th></th></tr></thead><tbody>${r.zeilen.map((z, i) => `<tr>
                     <td>${esc(z.merkmal)}<div class="bt-sub">${esc(z.bereichLabel)}</div></td>
-                    <td>${z.id ? text(z.istStand) : '<span class="text-muted">noch nicht erfasst</span>'}
+                    <td>${z.id ? abschnitte(z) : '<span class="text-muted">noch nicht erfasst</span>'}
                         ${z.seit ? `<div class="bt-sub">seit ${datum(z.seit)}</div>` : ''}
                         ${z.nachweise.map(d => `<div class="bt-sub"><a href="#Document/view/${esc(d.id)}"><span class="fas fa-paperclip fa-sm"></span>
                             ${esc(d.name)}</a></div>`).join('')}</td>
-                    <td>${text(z.wunsch)}${z.ziel ? `<div class="bt-sub">Ziel: ${text(z.ziel)}</div>` : ''}</td>
                     <td style="width: 1%; white-space: nowrap">${darf ? `<button type="button" class="btn btn-default btn-xs" data-stand="${i}">
                         <span class="fas fa-forward fa-sm"></span> ${z.id ? 'Neuer Stand' : 'Erfassen'}</button>` : ''}</td>
                 </tr>`).join('')}</tbody></table>` : '';

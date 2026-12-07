@@ -190,6 +190,16 @@ class AfterInstall
         $this->createAufgabenvorlagen($entityManager, $container);
         $this->vorgaengeZuordnen($entityManager);
 
+        // Bestand mitziehen: Beteiligte der Zeilen-Rollen auch an den vorhandenen Stammblatt-Merkmalen (Formular = Zeile)
+        $zeilen = $container->getByClass(InjectableFactory::class)->create(\Espo\Modules\Betreuung\Tools\Stammblatt\Zeilenbeteiligte::class);
+        $personen = array_unique(array_map(fn ($m) => (string) $m->get('betreuterId'), iterator_to_array(
+            $entityManager->getRDBRepository('BetreuungMerkmal')->select(['betreuterId'])->find())));
+
+        foreach ($personen as $id) {
+            $person = $entityManager->getEntityById('Betreuter', $id);
+            $person && $zeilen->abgleichen($person);
+        }
+
         // Menü: Aufgabenvorlagen einmalig (erste Installation) ans Ende; den Eintrag aus 1.15.0 (Vorgangsvorlage) entfernen
         $tabList = $config->get('tabList') ?? [];
         $neu = array_values(array_diff($tabList, ['BetreuungVorgangsvorlage']));

@@ -11,6 +11,7 @@ use Espo\Core\Hook\Hook\AfterSave;
 use Espo\Modules\Betreuung\Tools\Aufgaben\Aufgabenvorlagen;
 use Espo\Modules\Betreuung\Tools\Beteiligte\Beteiligte;
 use Espo\Modules\Betreuung\Tools\Stammblatt\Stammblatt;
+use Espo\Modules\Betreuung\Tools\Stammblatt\Zeilenbeteiligte;
 use Espo\Modules\Betreuung\Tools\Vorgaenge\Themen;
 use Espo\ORM\Entity;
 use Espo\ORM\EntityManager;
@@ -18,7 +19,8 @@ use Espo\ORM\Repository\Option\SaveOptions;
 
 /**
  * Nach dem Speichern eines Merkmals: gewählte Institutionen und Kontakte werden Beteiligte der Person (ohne Rolle
- * bekommen sie die erste Rolle der Zeile); ein gewählter Vorgang ohne Thema bekommt den Standardvorgang der Zeile; eine
+ * bekommen sie die erste Rolle der Zeile), umgekehrt stehen die Beteiligten der Zeilen-Rollen auch am Merkmal (ein neuer
+ * Stand übernimmt die des vorherigen); ein gewählter Vorgang ohne Thema bekommt den Standardvorgang der Zeile; eine
  * neu gewählte Aufgabenvorlage legt ihre Aufgaben zu dieser Zeile an – im gewählten Vorgang, sonst im Vorschlag der
  * Vorlage – einmal je Auswahl.
  */
@@ -32,6 +34,7 @@ class Folgen implements AfterSave
         private Stammblatt $stammblatt,
         private Aufgabenvorlagen $aufgabenvorlagen,
         private Themen $themen,
+        private Zeilenbeteiligte $zeilenbeteiligte,
     ) {}
 
     public function afterSave(Entity $entity, SaveOptions $options): void
@@ -58,6 +61,10 @@ class Folgen implements AfterSave
                 }
             }
         }
+
+        // Neuer Stand übernimmt die Beteiligten; Beteiligte der Zeilen-Rollen stehen auch am Merkmal
+        $entity->isNew() && $this->zeilenbeteiligte->vonVorgaenger($entity);
+        $this->zeilenbeteiligte->abgleichen($person);
 
         $vorgang = $entity->get('vorgangId') ? $this->entityManager->getEntityById('Case', $entity->get('vorgangId')) : null;
         $thema = $this->themen->fuerZeile((string) $entity->get('bereich'), (string) $entity->get('merkmal'))[0] ?? null;

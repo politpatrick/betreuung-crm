@@ -16,6 +16,7 @@ use Espo\Core\Exceptions\BadRequest;
 use Espo\Core\Exceptions\Forbidden;
 use Espo\Core\Exceptions\NotFound;
 use Espo\Modules\Betreuung\Tools\Beteiligte\Beteiligte as BeteiligteTool;
+use Espo\Modules\Betreuung\Tools\Stammblatt\Zeilenbeteiligte;
 use Espo\ORM\EntityManager;
 
 /**
@@ -27,6 +28,7 @@ class Beteiligte implements Action
 {
     public function __construct(
         private BeteiligteTool $beteiligte,
+        private Zeilenbeteiligte $zeilenbeteiligte,
         private EntityManager $entityManager,
         private Acl $acl,
     ) {}
@@ -66,7 +68,7 @@ class Beteiligte implements Action
 
         $request->getMethod() === 'DELETE'
             ? $this->beteiligte->entfernen($person, $typ, $id)
-            : $this->beteiligte->setzen($person, $typ, $id, get_object_vars($daten));
+            : $this->zeilenbeteiligte->setzenUndAbgleichen($person, $typ, $id, get_object_vars($daten));
 
         return ResponseComposer::json(['liste' => $this->beteiligte->liste($person->getId())]);
     }

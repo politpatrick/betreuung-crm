@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.18.1.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.18.2.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.18.1.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.18.2.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 
 **Wer vorher `espocrm-betreuung.php` benutzt hat:** Dieses Skript legt die Entität `CBetreuter` mit `c`-Feldern
@@ -110,7 +110,8 @@ es steht; Feldbereiche, die du im Layout-Manager hinzufügst, erscheinen unter *
 
 **Stammblatt-Merkmale:** In den Reitern *Person & Wünsche* (B2 Biografie, B3 Soziales Netz), *Gesundheit & Vorsorge*
 (B4, B11), *Wohnen* (B5) und *Beteiligte* (B10) steht je Bereich die Tabelle aus dem Stammblatt: alle Merkmale des
-Formulars mit Ist-Stand, Ressourcen/Selbstständigkeit, Wunsch der Person, Ziel/Maßnahme, Quelle (P Person, D Dokument,
+Formulars mit Ist-Stand, Ressourcen/Selbstständigkeit, Wunsch der Person, Ziel/Maßnahme (in einer Spalte untereinander,
+nur die ausgefüllten Abschnitte), Quelle (P Person, D Dokument,
 Dr Dritte, B eigene Beobachtung) und Status (✓ bestätigt, ? offen, – nicht erforderlich). Klick auf eine Zeile erfasst
 bzw. öffnet sie, „+“ im Panelkopf legt ein eigenes Merkmal an. Der Katalog steht in
 `metadata/app/betreuungStammblatt.json` und lässt sich dort erweitern. Die Briefvorlage **Stammblatt** erzeugt Basisdaten,
@@ -149,7 +150,8 @@ Themas mit heutigem Stand, „seit“, Nachweisen und Wunsch/Ziel („Neuer Stan
 Felder der Person (z. B. Versichertennummer) und die Beteiligten in den zuständigen Rollen – immer aktuell.
 
 **Merkmal erfassen:** Im Dialog und im kompletten Formular eines Stammblatt-Merkmals wählst du **Institutionen** und
-**Kontaktpersonen** (mit „+“ auch neu) – sie werden Beteiligte der Person, ohne Rolle mit der Rolle der Zeile –, den
+**Kontaktpersonen** (mit „+“ auch neu; die Beteiligten in den Rollen der Zeile sind schon eingetragen, auch eine neue Rolle
+im Panel „Beteiligte“ erscheint am Merkmal) – sie werden Beteiligte der Person, ohne Rolle mit der Rolle der Zeile –, den
 **Vorgang** (vorbelegt mit dem Themen-Vorgang der Zeile; Auswahl auf die Vorgänge der Person beschränkt, „+“ legt einen
 neuen an, der beim Speichern den Standardvorgang der Zeile bekommt) und **„Aufgaben aus Vorlage anlegen“** (passende
 Vorlagen vorgefiltert): beim Speichern entstehen die Aufgaben zu dieser Zeile im gewählten Vorgang.
