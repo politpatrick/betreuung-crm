@@ -9,6 +9,7 @@ namespace Espo\Modules\Betreuung\Tools\Stammblatt;
 
 use Espo\Core\Utils\Metadata;
 use Espo\Modules\Betreuung\Tools\Beteiligte\Beteiligte;
+use Espo\Modules\Betreuung\Tools\Vorgaenge\Themen;
 use Espo\ORM\Entity;
 use Espo\ORM\EntityManager;
 
@@ -26,6 +27,7 @@ class Stammblatt
         private EntityManager $entityManager,
         private Metadata $metadata,
         private Beteiligte $beteiligte,
+        private Themen $themen,
     ) {}
 
     /**
@@ -77,7 +79,11 @@ class Stammblatt
                 'status' => (string) $a->get('status'), 'faellig' => $a->get('dateEndDate'), 'ergebnis' => (string) $a->get('ergebnis')];
         }
 
-        $zeile = function (string $merkmal) use ($eintraege, $stichtag, $rollen, $rollenJeMerkmal, $alle, $aufgaben) {
+        $vorgaengeJe = $this->themen->vorgaengeDerPerson($personId);
+
+        $zeile = function (string $merkmal) use ($eintraege, $stichtag, $rollen, $rollenJeMerkmal, $alle, $aufgaben, $bereich, $vorgaengeJe) {
+            $themen = $this->themen->fuerZeile($bereich, $merkmal);
+
             $liste = $eintraege[$merkmal] ?? [];
             // neuester gültiger Eintrag zum Stichtag (ohne „gültig ab“ = schon immer)
             usort($liste, fn ($x, $y) => [(string) $y->get('gueltigAb'), $y->get('createdAt')] <=> [(string) $x->get('gueltigAb'), $x->get('createdAt')]);
@@ -110,6 +116,10 @@ class Stammblatt
                     'gueltigAb' => $e->get('gueltigAb'), 'gueltigBis' => $e->get('gueltigBis')],
                     array_filter($liste, fn ($e) => $e !== $m))),
                 'aufgaben' => $aufgaben[$merkmal] ?? [],
+                // Themen-Vorgänge der Person, die diese Zeile abdecken, und die passenden Standardvorgänge
+                'vorgaenge' => array_merge(...array_map(fn ($sv) => $vorgaengeJe[$sv->getId()] ?? [], $themen) ?: [[]]),
+                'standardvorgaenge' => array_map(fn ($sv) => ['id' => $sv->getId(), 'kennung' => (string) $sv->get('kennung'),
+                    'name' => (string) $sv->get('name')], $themen),
                 'rollen' => $labels,
                 'beteiligte' => array_values(array_map(fn ($z) => ['typ' => $z['typ'], 'id' => $z['id'], 'name' => $z['name'],
                     'anzeige' => Beteiligte::anzeige($z)], array_filter($alle, fn ($z) => in_array($z['rolle'], $labels, true)))),

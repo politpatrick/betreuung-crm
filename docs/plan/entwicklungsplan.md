@@ -192,6 +192,15 @@ Platzhalter-Übersicht im README bzw. als Knopf im Briefdialog.
      *Prüfkriterium:* Vorlage „Pflegegrad“ legt drei Aufgaben im Vorgang „Krankenversicherung“ an, kein neuer Vorgang;
      Erledigen mit „Pflegegrad 3 ab 01.03.“ wird neuer Stand in B4. **Erledigt in 1.16.0** (1.15.0 legte fälschlich
      Vorgänge an).
+2b.3c **Standardvorgänge** (M; [ADR 0012](../adr/0012-standardvorgaenge.md)): Katalog von 27 Themen-Vorgängen nach
+     Aufgabenkreisen (Krankenversicherung, Pflegekasse, Medizinische Versorgung, Schwerbehinderung, Eingliederungshilfe,
+     Krisen, Bank und Konten, Schulden, Rente, Steuern, Haftpflicht, Hausrat, Bestattungsvorsorge, Mietwohnung,
+     Einrichtung, Energie und Rundfunk, Schlüssel/Hausnotruf, Bürgergeld, Grundsicherung, Wohngeld, Behörden und
+     Ausweise, Unterbringung, Gerichts-/Strafverfahren, Post/Telefon/digitale Konten, Vorsorge, Arbeit und
+     Tagesstruktur, Familie und soziales Umfeld); „Vorgänge aus Stammdaten“ mit Begründung; Stammblatt-Zeile zeigt ihren
+     Vorgang und legt ihn an; Aufgaben aus Vorlage auch im Vorgang. *Prüfkriterium:* jede Stammblatt-Zeile (außer
+     Biografie) hat einen Standardvorgang; eine Krankenkasse als Beteiligte schlägt „Krankenversicherung“ vor.
+     **Erledigt in 1.17.0** (bestehende Vorgänge zugeordnet; Aktionen der Stammblatt-Zeile im Menü „⋯“).
 2b.4 **Zahlungen, Vermögen, Schulden erweitern** (S–M): Kategorie, Zahlweg, Fälligkeit, Vertragsnummer, Kündigungsfrist,
      Bewertung; Zugriff/Vollmachten, P-Konto; Titel/Pfändung, Rate, nächster Schritt. *Prüfkriterium:* B7a, B8, B9
      vollständig aus den Daten.

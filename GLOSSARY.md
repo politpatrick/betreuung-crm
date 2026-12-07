@@ -93,6 +93,11 @@ Die strukturierte Übersicht über die Lebenslage der betreuten Person (Basisdat
 Vorsorge), die nach dem Erstgespräch über Wochen wächst.
 _Avoid_: Akte (ist die ganze Ablage), Anamnese
 
+**Standardvorgang**:
+Ein Thema aus dem Katalog der Vorgänge (z. B. Krankenversicherung, Mietwohnung), mit zuständigen Rollen und
+Stammblatt-Zeilen; aus den Stammdaten wird vorgeschlagen, welche Standardvorgänge eine Person als Vorgang braucht.
+_Avoid_: Vorgangsvorlage
+
 **Aufgabenvorlage**:
 Muster für einen wiederkehrenden Ablauf (z. B. Pflegegrad beantragen): legt Aufgaben mit Fristen in einem bestehenden
 Vorgang an, mit Beteiligten der zuständigen Rolle, vorbefüllter Beschreibung und Stammblatt-Zeile.

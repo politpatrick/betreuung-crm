@@ -1,0 +1,11 @@
+{
+    "controller": "controllers/record",
+    "iconClass": "fas fa-folder-tree",
+    "relationshipPanels": {
+        "aufgabenvorlagen": {
+            "layout": "listSmall",
+            "select": false,
+            "create": false
+        }
+    }
+}

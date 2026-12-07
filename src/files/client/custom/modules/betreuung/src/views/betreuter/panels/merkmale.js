@@ -9,7 +9,8 @@
  * Beteiligten der Person in diesen Rollen („Rolle (Zusatz): Name“); „+“ in der Zeile verknüpft weitere. Je Zeile gilt der
  * heutige Stand („seit …“, Nachweise als Büroklammer); „Neuer Stand“ beendet ihn am Vortag, „Verlauf“ zeigt frühere.
  * Aufgaben der Zeile stehen unter dem Merkmal; „+ Aufgaben“ legt sie aus einer passenden Aufgabenvorlage an (in einen
- * bestehenden Vorgang), „Frist“ eine Aufgabe vor dem „bis“-Datum des Stands (ADR 0001: Arbeit ist Aufgabe, nie Vorgang).
+ * bestehenden Vorgang), „+ Aufgabe“ eine einzelne, „Frist“ eine Aufgabe vor dem „bis“-Datum des Stands (ADR 0001: Arbeit
+ * ist Aufgabe). Der Themen-Vorgang der Zeile steht dabei; fehlt er, legt „+ Vorgang“ ihn aus dem Standardvorgang an.
  */
 define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom', 'helpers/record-modal'],
     function (BottomPanel, RecordModal) {
@@ -46,7 +47,7 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
             this.$el.find('.bt-merk').on('click', 'tr[data-zeile]', e => {
                 const $ziel = $(e.target);
 
-                if ($ziel.closest('a').length) {
+                if ($ziel.closest('a[href], .dropdown-toggle').length) {
                     return;
                 }
 
@@ -59,6 +60,13 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
                         personId: this.model.id, bereich: this.bereich, merkmal: z.merkmal,
                         nachher: () => this.model.trigger('bt-aufgaben'),
                     }, v => v.render());
+                } else if ($ziel.closest('[data-thema]').length) {
+                    this.createView('vorgaengeAusStammdaten', 'betreuung:views/modals/vorgaenge-aus-stammdaten', {
+                        personId: this.model.id, kennungen: z.standardvorgaenge.map(v => v.kennung),
+                        nachher: () => this.model.trigger('bt-aufgaben'),
+                    }, v => v.render());
+                } else if ($ziel.closest('[data-aufgabe]').length) {
+                    this.aufgabe(z);
                 } else if ($ziel.closest('[data-frist]').length) {
                     this.frist(z);
                 } else if ($ziel.closest('[data-neu-stand]').length) {
@@ -102,6 +110,23 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
                 attributes: {betreuterId: this.model.id, betreuterName: this.model.get('name'), bereich: this.bereich,
                     merkmal: z.merkmal},
                 afterSave: () => this.laden(),
+            });
+        }
+
+        /** Einzelne Aufgabe zur Zeile – im Themen-Vorgang der Zeile (sonst an der Person), mit den Beteiligten der Zeile. */
+        async aufgabe(z) {
+            const vorgang = z.vorgaenge.find(c => c.status !== 'Abgeschlossen');
+            const ids = typ => z.beteiligte.filter(b => b.typ === typ);
+
+            await new RecordModal().showCreate(this, {
+                entityType: 'Task',
+                attributes: {status: 'Not Started', parentType: vorgang ? 'Case' : 'Betreuter', parentId: vorgang ? vorgang.id : this.model.id,
+                    parentName: vorgang ? vorgang.name : this.model.get('name'), betreuterId: this.model.id, betreuterName: this.model.get('name'),
+                    stammblattBereich: this.bereich, stammblattMerkmal: z.merkmal,
+                    institutionenIds: ids('Account').map(b => b.id), institutionenNames: Object.fromEntries(ids('Account').map(b => [b.id, b.name])),
+                    kontakteIds: ids('Contact').map(b => b.id), kontakteNames: Object.fromEntries(ids('Contact').map(b => [b.id, b.name])),
+                    assignedUserId: this.model.get('assignedUserId'), assignedUserName: this.model.get('assignedUserName')},
+                afterSave: () => this.model.trigger('bt-aufgaben'),
             });
         }
 
@@ -154,20 +179,34 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
         zeige(zeilen) {
             this.zeilen = zeilen;
             const bearbeiten = this.getAcl().checkModel(this.model, 'edit');
-            const beteiligte = z => (z.beteiligte.length || z.rollen.length || z.aufgaben.length || z.bis
-                || (this.vorlagen || []).some(v => v.stammblattBereich === this.bereich && v.stammblattMerkmal === z.merkmal)) ? `<div class="bt-bet-zeile small" style="margin-top: 4px">
+            // unter dem Merkmal: Beteiligte, Themen-Vorgang und Aufgaben; die Aktionen der Zeile im Menü „⋯“
+            const aufgabe = this.getAcl().check('Task', 'create');
+            const eintrag = (attr, icon, text, titel = '') => `<li><a role="button" ${attr} title="${esc(titel)}">
+                <span class="fas fa-${icon} fa-sm fa-fw"></span> ${text}</a></li>`;
+            const aktionen = z => [
+                !z.vorgaenge.length && z.standardvorgaenge.length && this.getAcl().check('Case', 'create')
+                    ? eintrag('data-thema', 'folder-plus', 'Vorgang zum Thema anlegen', z.standardvorgaenge.map(v => v.name).join(', ')) : '',
+                aufgabe && (this.vorlagen || []).some(v => v.stammblattBereich === this.bereich && v.stammblattMerkmal === z.merkmal)
+                    ? eintrag('data-vorlage', 'list-check', 'Aufgaben aus Vorlage') : '',
+                aufgabe ? eintrag('data-aufgabe', 'plus', 'Aufgabe anlegen') : '',
+                aufgabe && z.bis ? eintrag('data-frist', 'bell', `Frist vor Ablauf (${datum(z.bis)})`) : '',
+                z.rollen.length && bearbeiten ? eintrag('data-beteiligt', 'user-plus', `Beteiligte/n: ${esc(z.rollen.join(', '))}`) : '',
+            ].join('');
+            const beteiligte = z => `<div class="bt-bet-zeile small" style="margin-top: 4px">
                 ${z.beteiligte.map(b => `<div><a href="#${b.typ}/view/${esc(b.id)}">${esc(b.anzeige)}</a></div>`).join('')}
+                ${z.vorgaenge.map(c => `<div><a href="#Case/view/${esc(c.id)}"><span class="fas fa-briefcase fa-sm"></span>
+                    ${esc(c.name)}</a></div>`).join('')}
                 ${z.aufgaben.map(a => `<div><a href="#Task/view/${esc(a.id)}"><span class="fas fa-${a.status === 'Completed' ? 'check' : 'tasks'} fa-sm"></span>
                     ${esc(a.name)}</a> <span class="text-muted">${a.status === 'Completed' ? '– ' + esc(a.ergebnis) : (a.faellig ? 'bis ' + datum(a.faellig) : '')}</span></div>`).join('')}
-                ${(this.vorlagen || []).some(v => v.stammblattBereich === this.bereich && v.stammblattMerkmal === z.merkmal)
-                    ? `<button type="button" class="btn btn-link btn-xs" data-vorlage style="padding: 0; display: block"
-                        title="Aufgaben aus einer passenden Vorlage anlegen"><span class="fas fa-list-check fa-sm"></span> Aufgaben</button>` : ''}
-                ${z.bis && this.getAcl().check('Task', 'create') ? `<button type="button" class="btn btn-link btn-xs" data-frist
-                    style="padding: 0; display: block" title="Aufgabe vor dem Ablauf (${datum(z.bis)}) anlegen">
-                    <span class="fas fa-bell fa-sm"></span> Frist bis ${datum(z.bis)}</button>` : ''}
-                ${z.rollen.length && bearbeiten ? `<button type="button" class="btn btn-link btn-xs" data-beteiligt
-                    style="padding: 0" title="${esc(z.rollen.join(', '))} verknüpfen"><span class="fas fa-plus fa-sm"></span>
-                    ${esc(z.rollen[0])}${z.rollen.length > 1 ? ' …' : ''}</button>` : ''}</div>` : '';
+                </div>`;
+            const menue = z => {
+                const inhalt = aktionen(z);
+
+                return inhalt ? `<div class="btn-group bt-zeile-menue" style="float: right">
+                    <button type="button" class="btn btn-link btn-xs dropdown-toggle" data-toggle="dropdown" title="Aktionen zur Zeile"
+                        style="padding: 0 4px"><span class="fas fa-ellipsis-h"></span></button>
+                    <ul class="dropdown-menu">${inhalt}</ul></div>` : '';
+            };
             const erfasst = zeilen.filter(z => z.id).length;
 
             this.$el.find('.bt-merk').html(`<table class="table table-condensed table-hover">
@@ -176,7 +215,7 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
                     <th>Ziel / Maßnahme</th><th>Quelle · Status</th></tr></thead>
                 <tbody>${zeilen.map((z, i) => `<tr data-zeile="${i}" class="${z.id ? '' : 'bt-leer'}"
                     title="${z.id ? 'Öffnen' : (this.darf ? 'Erfassen' : '')}">
-                    <td>${esc(z.merkmal)}${beteiligte(z)}</td><td>${text(z.istStand)}</td><td>${text(z.ressourcen)}</td><td>${text(z.wunsch)}</td>
+                    <td>${menue(z)}${esc(z.merkmal)}${beteiligte(z)}</td><td>${text(z.istStand)}</td><td>${text(z.ressourcen)}</td><td>${text(z.wunsch)}</td>
                     <td>${text(z.ziel)}</td><td class="bt-qs">${esc(z.quelle.join(', '))}${z.status ? ' · ' + esc(zeichen[z.status] || z.status) : ''}
                         ${z.seit ? `<div class="small text-muted">seit ${datum(z.seit)}</div>` : ''}
                         ${z.nachweise.map(d => `<div class="small"><a href="#Document/view/${esc(d.id)}" title="Nachweis">

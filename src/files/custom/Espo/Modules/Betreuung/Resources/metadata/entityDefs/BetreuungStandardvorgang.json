@@ -1,0 +1,103 @@
+{
+    "fields": {
+        "name": {
+            "type": "varchar",
+            "required": true,
+            "maxLength": 150,
+            "tooltip": true
+        },
+        "aktiv": {
+            "type": "bool",
+            "default": true
+        },
+        "vorgangsart": {
+            "type": "varchar",
+            "maxLength": 100
+        },
+        "aufgabenkreis": {
+            "type": "varchar",
+            "maxLength": 100,
+            "tooltip": true
+        },
+        "rollen": {
+            "type": "text",
+            "rows": 4,
+            "tooltip": true
+        },
+        "stammblattZeilen": {
+            "type": "text",
+            "rows": 5,
+            "tooltip": true
+        },
+        "signale": {
+            "type": "text",
+            "rows": 3,
+            "tooltip": true
+        },
+        "beschreibung": {
+            "type": "text",
+            "rows": 6,
+            "tooltip": true
+        },
+        "hinweise": {
+            "type": "text",
+            "rows": 2
+        },
+        "kennung": {
+            "type": "varchar",
+            "maxLength": 50,
+            "readOnly": true
+        },
+        "standardHash": {
+            "type": "varchar",
+            "maxLength": 32,
+            "readOnly": true
+        },
+        "createdAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "modifiedAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "createdBy": {
+            "type": "link",
+            "readOnly": true,
+            "view": "views/fields/user"
+        },
+        "modifiedBy": {
+            "type": "link",
+            "readOnly": true,
+            "view": "views/fields/user"
+        }
+    },
+    "links": {
+        "vorgaenge": {
+            "type": "hasMany",
+            "entity": "Case",
+            "foreign": "standardvorgang"
+        },
+        "aufgabenvorlagen": {
+            "type": "hasMany",
+            "entity": "BetreuungAufgabenvorlage",
+            "foreign": "standardvorgang"
+        },
+        "createdBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "modifiedBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        }
+    },
+    "collection": {
+        "orderBy": "name",
+        "order": "asc",
+        "textFilterFields": [
+            "name",
+            "vorgangsart"
+        ]
+    }
+}

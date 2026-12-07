@@ -139,6 +139,14 @@
             "iconClass": "fas fa-file-alt"
         },
         {
+            "name": "vorgaengeAusStammdaten",
+            "label": "Vorgänge aus Stammdaten",
+            "handler": "betreuung:handlers/vorgaenge-aus-stammdaten",
+            "actionFunction": "oeffnen",
+            "checkVisibilityFunction": "isVerfuegbar",
+            "iconClass": "fas fa-folder-tree"
+        },
+        {
             "name": "aufgabenAusVorlage",
             "label": "Aufgaben aus Vorlage",
             "handler": "betreuung:handlers/aufgaben-aus-vorlage",

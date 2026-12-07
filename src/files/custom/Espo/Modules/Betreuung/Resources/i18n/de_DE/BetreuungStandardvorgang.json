@@ -1,0 +1,31 @@
+{
+    "fields": {
+        "name": "Name des Vorgangs",
+        "aktiv": "Aktiv",
+        "vorgangsart": "Vorgangsart",
+        "aufgabenkreis": "Aufgabenkreis",
+        "rollen": "Zuständige Rollen",
+        "stammblattZeilen": "Stammblatt-Zeilen",
+        "signale": "Hinweise aus der Akte",
+        "beschreibung": "Beschreibung (mit Platzhaltern)",
+        "hinweise": "Hinweise",
+        "kennung": "Kennung (mitgeliefert)",
+        "vorgaenge": "Vorgänge",
+        "aufgabenvorlagen": "Aufgabenvorlagen"
+    },
+    "links": {
+        "vorgaenge": "Vorgänge",
+        "aufgabenvorlagen": "Aufgabenvorlagen"
+    },
+    "tooltips": {
+        "name": "Name des Vorgangs; Platzhalter möglich, z. B. „Mietwohnung – {{betreuter.strasse}}“.",
+        "aufgabenkreis": "Aufgabenkreis, zu dem der Vorgang gehört (nur zur Orientierung).",
+        "rollen": "Rollen in der Akte, je Zeile eine (z. B. Krankenkasse). Beteiligte in diesen Rollen begründen den Vorschlag und werden Institution bzw. Kontakte des Vorgangs.",
+        "stammblattZeilen": "Stammblatt-Zeilen dieses Themas, je Zeile „Bereich | Merkmal“ (z. B. „gesundheit | Pflegegrad, Pflegedienst“). Dort erscheint der Vorgang; erfasste Zeilen begründen den Vorschlag.",
+        "signale": "Weitere Hinweise, je Zeile: „feld:pflegegrad“ (Feld der Person gefüllt), „zahlung:Rente“ (Zahlung mit diesem Wort), „vermoegen:Vermögen“ bzw. „vermoegen:Verbindlichkeit“.",
+        "beschreibung": "Wird beim Anlegen mit den Daten der Person gefüllt – dieselben Platzhalter wie in Briefvorlagen."
+    },
+    "labels": {
+        "Create BetreuungStandardvorgang": "Standardvorgang anlegen"
+    }
+}

@@ -5,7 +5,8 @@
  *
  * Aufgaben aus Vorlage (ADR 0001/0011): 1. Vorlage wählen (passende zur Stammblatt-Zeile oben; Optionen bereich, merkmal),
  * 2. Vorgang wählen, in den die Aufgaben kommen – vorgeschlagen wird der offene Vorgang zum Thema; ein neuer
- * Themen-Vorgang nur auf Wunsch, sonst an der Person. Es entstehen Aufgaben, kein Vorgang je Verfahren.
+ * Themen-Vorgang nur auf Wunsch, sonst an der Person. Es entstehen Aufgaben, kein Vorgang je Verfahren. Aus einem
+ * Vorgang heraus (Option vorgangId) landen die Aufgaben direkt dort; passende Vorlagen (Standardvorgang) stehen oben.
  */
 define('betreuung:views/modals/aufgaben-aus-vorlage', ['views/modal'], function (ModalView) {
 
@@ -36,7 +37,9 @@ define('betreuung:views/modals/aufgaben-aus-vorlage', ['views/modal'], function 
         }
 
         zeige(suche) {
-            const passt = v => v.stammblattBereich === this.options.bereich && v.stammblattMerkmal === this.options.merkmal;
+            const passt = v => this.options.vorgangId
+                ? (this.options.standardvorgangId ? v.standardvorgangId === this.options.standardvorgangId : v.vorgangsart === this.options.vorgangsart)
+                : v.stammblattBereich === this.options.bereich && v.stammblattMerkmal === this.options.merkmal;
             const treffer = this.liste.filter(v => !suche || (v.name + ' ' + v.vorgangsart + ' ' + v.aufgaben.join(' ')).toLowerCase().includes(suche));
             const gruppen = {};
             const eintrag = v => `<a class="list-group-item" data-id="${esc(v.id)}"><strong>${esc(v.name)}</strong>
@@ -46,7 +49,7 @@ define('betreuung:views/modals/aufgaben-aus-vorlage', ['views/modal'], function 
             treffer.filter(v => !passt(v)).forEach(v => (gruppen[v.vorgangsart || 'Sonstiges'] ??= []).push(v));
             const oben = treffer.filter(passt);
 
-            this.$el.find('.bt-vorlagen').html((oben.length ? `<h5>Passend zu „${esc(this.options.merkmal)}“</h5>
+            this.$el.find('.bt-vorlagen').html((oben.length ? `<h5>Passend zu „${esc(this.options.vorgangName || this.options.merkmal)}“</h5>
                     <div class="list-group">${oben.map(eintrag).join('')}</div>` : '')
                 + Object.keys(gruppen).sort().map(g => `<h5>${esc(g)}</h5><div class="list-group">${gruppen[g].map(eintrag).join('')}</div>`).join('')
                 || '<span class="text-muted">Keine Vorlage gefunden.</span>');
@@ -54,6 +57,13 @@ define('betreuung:views/modals/aufgaben-aus-vorlage', ['views/modal'], function 
 
         waehle(v) {
             this.vorlage = v;
+
+            if (this.options.vorgangId) {
+                this.anlegen(this.options.vorgangId, false);
+
+                return;
+            }
+
             Espo.Ajax.getRequest(`Betreuung/person/${this.options.personId}/aufgaben`, {vorlageId: v.id}).then(r => {
                 const neu = v.vorgangName || v.vorgangsart || v.name;
 
@@ -82,11 +92,15 @@ define('betreuung:views/modals/aufgaben-aus-vorlage', ['views/modal'], function 
         actionAnlegen() {
             const ziel = this.$el.find('[name="ziel"]').val();
 
+            this.anlegen(['neu', 'person'].includes(ziel) ? null : ziel, ziel === 'neu');
+        }
+
+        anlegen(vorgangId, neuerVorgang) {
             Espo.Ui.notify(' ... ');
             Espo.Ajax.postRequest(`Betreuung/person/${this.options.personId}/aufgaben`, {
                 vorlageId: this.vorlage.id,
-                vorgangId: ['neu', 'person'].includes(ziel) ? null : ziel,
-                neuerVorgang: ziel === 'neu',
+                vorgangId: vorgangId,
+                neuerVorgang: neuerVorgang,
             }).then(r => {
                 Espo.Ui.success(`${r.aufgaben.length} Aufgaben angelegt`);
                 this.options.nachher && this.options.nachher(r);

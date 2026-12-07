@@ -8,9 +8,9 @@
 namespace Espo\Modules\Betreuung\Tools\Aufgaben;
 
 use Espo\Core\Utils\Metadata;
-use Espo\Entities\User;
 use Espo\Modules\Betreuung\Tools\Beteiligte\Beteiligte;
-use Espo\Modules\Betreuung\Tools\Brief\BriefService;
+use Espo\Modules\Betreuung\Tools\Brief\Aktentext;
+use Espo\Modules\Betreuung\Tools\Vorgaenge\Standardvorgaenge;
 use Espo\ORM\Entity;
 use Espo\ORM\EntityManager;
 use Espo\Core\ORM\Repository\Option\SaveOption;
@@ -18,7 +18,8 @@ use Espo\Core\ORM\Repository\Option\SaveOption;
 /**
  * Aufgabenvorlagen (ADR 0001, 0011): eine Vorlage legt **Aufgaben** an – in einem bestehenden Vorgang (Thema der Akte),
  * nie einen Vorgang je Verfahren. Vorgeschlagen wird ein offener Vorgang der Person mit passender Vorgangsart bzw. Name;
- * ein neuer Themen-Vorgang entsteht nur auf Wunsch, ohne Vorgang hängen die Aufgaben an der Person. Jede Aufgabe trägt
+ * ein neuer Themen-Vorgang entsteht nur auf Wunsch (über den Standardvorgang der Vorlage), ohne Vorgang hängen die
+ * Aufgaben an der Person. Jede Aufgabe trägt
  * die Beteiligten der zuständigen Rolle (Institutionen, Kontakte), die Stammblatt-Zeile und die Vorlage; die erste die
  * Beschreibung mit Platzhaltern aus der Akte. Rückfluss: Wird eine Aufgabe mit Ergebnis erledigt, wird das Ergebnis neuer
  * Stand ihrer Stammblatt-Zeile (Dokumente der Aufgabe als Nachweis), einmal je Aufgabe.
@@ -29,9 +30,9 @@ class Aufgabenvorlagen
     public function __construct(
         private EntityManager $entityManager,
         private Metadata $metadata,
-        private BriefService $briefService,
+        private Aktentext $aktentext,
         private Beteiligte $beteiligte,
-        private User $user,
+        private Standardvorgaenge $standardvorgaenge,
     ) {}
 
     /**
@@ -64,13 +65,19 @@ class Aufgabenvorlagen
         return $zeilen;
     }
 
-    /** Offener Vorgang der Person zum Thema der Vorlage: gleicher Name, sonst gleiche Vorgangsart (neuester zuerst). */
+    /**
+     * Offener Vorgang der Person zum Thema der Vorlage: zum Standardvorgang der Vorlage, sonst gleicher Name, sonst gleiche
+     * Vorgangsart (neuester zuerst).
+     */
     public function vorschlag(Entity $person, Entity $vorlage): ?Entity
     {
         $offen = ['betreuterId' => $person->getId(), 'status!=' => 'Abgeschlossen'];
         $repo = $this->entityManager->getRDBRepository('Case');
+        $sv = $vorlage->get('standardvorgangId') ? $this->entityManager->getEntityById('BetreuungStandardvorgang', $vorlage->get('standardvorgangId')) : null;
 
-        return ($vorlage->get('vorgangName') ? $repo->where($offen + ['name' => $vorlage->get('vorgangName')])->findOne() : null)
+        return ($sv ? $repo->where($offen + ['standardvorgangId' => $sv->getId()])->findOne() : null)
+            ?? ($sv ? $repo->where($offen + ['name' => $sv->get('name')])->findOne() : null)
+            ?? ($vorlage->get('vorgangName') ? $repo->where($offen + ['name' => $vorlage->get('vorgangName')])->findOne() : null)
             ?? ($vorlage->get('vorgangsart') ? $repo->where($offen + ['vorgangsart' => $vorlage->get('vorgangsart')])
                 ->order('createdAt', 'DESC')->findOne() : null);
     }
@@ -82,8 +89,7 @@ class Aufgabenvorlagen
      */
     public function anwenden(Entity $person, Entity $vorlage, ?string $vorgangId, bool $neuerVorgang = false): array
     {
-        $werte = $this->briefService->platzhalter((object) ['betreuterId' => $person->getId(),
-            'absender' => 'User:' . $this->user->getId(), 'empfaenger' => 'Betreuter:' . $person->getId()]);
+        $werte = $this->aktentext->werte($person);
         $rolle = (string) $vorlage->get('rolle');
         $zustaendig = $rolle === '' ? [] : array_filter($this->beteiligte->liste($person->getId()), fn ($z) => $z['aktiv'] && $z['rolle'] === $rolle);
         $ids = fn (string $typ) => array_values(array_column(array_filter($zustaendig, fn ($z) => $z['typ'] === $typ), 'id'));
@@ -94,7 +100,11 @@ class Aufgabenvorlagen
             throw new \InvalidArgumentException('Der Vorgang gehört zu einer anderen Person.');
         }
 
-        if (!$vorgang && $neuerVorgang) {
+        $sv = $vorlage->get('standardvorgangId') ? $this->entityManager->getEntityById('BetreuungStandardvorgang', $vorlage->get('standardvorgangId')) : null;
+
+        if (!$vorgang && $neuerVorgang && $sv) {
+            $vorgang = $this->standardvorgaenge->anlegen($person, $sv);
+        } elseif (!$vorgang && $neuerVorgang) {
             $vorgang = $this->entityManager->createEntity('Case', [
                 'name' => $vorlage->get('vorgangName') ?: ($vorlage->get('vorgangsart') ?: $vorlage->get('name')),
                 'vorgangsart' => $vorlage->get('vorgangsart'),
@@ -116,7 +126,7 @@ class Aufgabenvorlagen
                 'parentType' => $vorgang ? 'Case' : 'Betreuter',
                 'parentId' => $vorgang ? $vorgang->getId() : $person->getId(),
                 'betreuterId' => $person->getId(),
-                'description' => $i === 0 ? $this->fuellen((string) $vorlage->get('beschreibung'), $werte) : null,
+                'description' => $i === 0 ? $this->aktentext->fuellen((string) $vorlage->get('beschreibung'), $werte) : null,
                 'institutionenIds' => $ids('Account'),
                 'kontakteIds' => $ids('Contact'),
                 'stammblattBereich' => $vorlage->get('stammblattBereich'),
@@ -167,18 +177,5 @@ class Aufgabenvorlagen
 
         $aufgabe->set('ergebnisUebernommen', true);
         $this->entityManager->saveEntity($aufgabe, [SaveOption::SKIP_HOOKS => true, SaveOption::SILENT => true]);
-    }
-
-    /**
-     * Platzhalter {{…}} in einem Text durch Werte ersetzen; leere Werte werden „–“, unbekannte und Listen leer.
-     *
-     * @param array<string, mixed> $werte
-     */
-    private function fuellen(string $text, array $werte): string
-    {
-        return trim((string) preg_replace_callback('/\{\{\s*([\w.]+)\s*\}\}/u',
-            // leere Werte als „–“: so sieht man im Vorgang, was in der Akte noch fehlt
-            fn ($m) => !array_key_exists($m[1], $werte) || is_array($werte[$m[1]]) ? ''
-                : (trim((string) $werte[$m[1]]) === '' ? '–' : (string) $werte[$m[1]]), $text));
     }
 }

@@ -15,14 +15,16 @@
                     "name": "vorgangsart"
                 },
                 {
-                    "name": "vorgangName"
+                    "name": "standardvorgang"
                 }
             ],
             [
                 {
-                    "name": "rolle"
+                    "name": "vorgangName"
                 },
-                false
+                {
+                    "name": "rolle"
+                }
             ],
             [
                 {

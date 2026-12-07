@@ -15,6 +15,10 @@
             "maxLength": 150,
             "tooltip": true
         },
+        "standardvorgang": {
+            "type": "link",
+            "tooltip": true
+        },
         "aktiv": {
             "type": "bool",
             "default": true
@@ -98,6 +102,11 @@
         "modifiedBy": {
             "type": "belongsTo",
             "entity": "User"
+        },
+        "standardvorgang": {
+            "type": "belongsTo",
+            "entity": "BetreuungStandardvorgang",
+            "foreign": "aufgabenvorlagen"
         }
     },
     "collection": {

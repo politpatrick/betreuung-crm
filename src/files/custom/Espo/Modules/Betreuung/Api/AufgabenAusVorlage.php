@@ -45,6 +45,7 @@ class AufgabenAusVorlage implements Action
                 $liste[] = ['id' => $v->getId(), 'name' => (string) $v->get('name'), 'vorgangsart' => (string) $v->get('vorgangsart'),
                     'vorgangName' => (string) $v->get('vorgangName'), 'rolle' => (string) $v->get('rolle'),
                     'stammblattBereich' => (string) $v->get('stammblattBereich'), 'stammblattMerkmal' => (string) $v->get('stammblattMerkmal'),
+                    'standardvorgangId' => (string) $v->get('standardvorgangId'),
                     'hinweise' => (string) $v->get('hinweise'), 'aufgaben' => array_column($this->aufgabenvorlagen->aufgabenZeilen((string) $v->get('aufgaben')), 'name')];
             }
 

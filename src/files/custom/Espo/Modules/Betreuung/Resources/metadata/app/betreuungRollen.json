@@ -93,6 +93,14 @@
             "label": "Wohngeldstelle"
         },
         {
+            "name": "finanzamt",
+            "label": "Finanzamt"
+        },
+        {
+            "name": "buergeramt",
+            "label": "Bürgeramt/Ausländerbehörde"
+        },
+        {
             "name": "eingliederungshilfe",
             "label": "Eingliederungshilfe"
         },

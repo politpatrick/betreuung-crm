@@ -58,6 +58,10 @@
         },
         "contacts": {
             "view": "betreuung:views/fields/link-multiple-with-primary"
+        },
+        "standardvorgang": {
+            "type": "link",
+            "tooltip": true
         }
     },
     "links": {
@@ -86,6 +90,11 @@
             "type": "hasMany",
             "entity": "BetreuungGenehmigung",
             "foreign": "vorgang"
+        },
+        "standardvorgang": {
+            "type": "belongsTo",
+            "entity": "BetreuungStandardvorgang",
+            "foreign": "vorgaenge"
         }
     }
 }

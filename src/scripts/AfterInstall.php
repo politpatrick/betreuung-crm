@@ -185,12 +185,16 @@ class AfterInstall
         $this->createBerichtsvorlagen($entityManager);
         $this->vorgangsvorlagenUmstellen($entityManager);
         $erstmals = !$entityManager->getRDBRepository('BetreuungAufgabenvorlage')->count();
+        $erstmalsStandard = !$entityManager->getRDBRepository('BetreuungStandardvorgang')->count();
+        $this->createStandardvorgaenge($entityManager, $container);
         $this->createAufgabenvorlagen($entityManager, $container);
+        $this->vorgaengeZuordnen($entityManager);
 
         // Menü: Aufgabenvorlagen einmalig (erste Installation) ans Ende; den Eintrag aus 1.15.0 (Vorgangsvorlage) entfernen
         $tabList = $config->get('tabList') ?? [];
         $neu = array_values(array_diff($tabList, ['BetreuungVorgangsvorlage']));
         $erstmals && !in_array('BetreuungAufgabenvorlage', $neu, true) && $neu[] = 'BetreuungAufgabenvorlage';
+        $erstmalsStandard && !in_array('BetreuungStandardvorgang', $neu, true) && $neu[] = 'BetreuungStandardvorgang';
 
         if ($neu !== $tabList) {
             $configWriter->set('tabList', $neu);
@@ -405,6 +409,50 @@ class AfterInstall
             $neu = array_intersect_key($def, array_flip($felder));
             $vorhanden = $repo->where(['kennung' => $def['kennung']])->findOne();
 
+            // Thema der Vorlage: Standardvorgang über seine Kennung (nur setzen, wenn noch keiner gewählt ist)
+            $sv = !empty($def['standardvorgang'])
+                ? $entityManager->getRDBRepository('BetreuungStandardvorgang')->where(['kennung' => $def['standardvorgang']])->findOne() : null;
+
+            if ($vorhanden) {
+                $jetzt = $summe(array_map(fn ($f) => $vorhanden->get($f), array_combine($felder, $felder)));
+
+                if ($jetzt === $vorhanden->get('standardHash') && $jetzt !== $summe($neu)) {
+                    $vorhanden->set($neu + ['standardHash' => $summe($neu)]);
+                }
+
+                $sv && !$vorhanden->get('standardvorgangId') && $vorhanden->set('standardvorgangId', $sv->getId());
+                $vorhanden->isAttributeChanged('standardHash') || $vorhanden->isAttributeChanged('standardvorgangId')
+                    ? $entityManager->saveEntity($vorhanden) : null;
+
+                continue;
+            }
+
+            $neu['standardvorgangId'] = $sv?->getId();
+            $geloescht = $pdo->prepare('SELECT COUNT(*) FROM betreuung_aufgabenvorlage WHERE kennung = ? AND deleted = 1');
+            $geloescht->execute([$def['kennung']]);
+
+            if (!$geloescht->fetchColumn()) {
+                $entityManager->createEntity('BetreuungAufgabenvorlage', $neu + ['kennung' => $def['kennung'], 'aktiv' => true,
+                    'standardHash' => $summe($neu)]);
+            }
+        }
+    }
+
+    /**
+     * Mitgelieferte Standardvorgänge (metadata/app/betreuungStandardvorgaenge) anlegen bzw. erneuern – wie bei den
+     * Aufgabenvorlagen: geänderte bleiben, gelöschte kommen nicht wieder.
+     */
+    private function createStandardvorgaenge(EntityManager $entityManager, Container $container): void
+    {
+        $felder = ['name', 'vorgangsart', 'aufgabenkreis', 'rollen', 'stammblattZeilen', 'signale', 'beschreibung', 'hinweise'];
+        $summe = fn (array $w) => md5((string) json_encode(array_map(fn ($f) => (string) ($w[$f] ?? ''), $felder)));
+        $repo = $entityManager->getRDBRepository('BetreuungStandardvorgang');
+        $pdo = $entityManager->getPDO();
+
+        foreach ((array) $container->get('metadata')->get(['app', 'betreuungStandardvorgaenge', 'vorgaenge']) as $def) {
+            $neu = array_intersect_key($def, array_flip($felder));
+            $vorhanden = $repo->where(['kennung' => $def['kennung']])->findOne();
+
             if ($vorhanden) {
                 $jetzt = $summe(array_map(fn ($f) => $vorhanden->get($f), array_combine($felder, $felder)));
 
@@ -416,12 +464,40 @@ class AfterInstall
                 continue;
             }
 
-            $geloescht = $pdo->prepare('SELECT COUNT(*) FROM betreuung_aufgabenvorlage WHERE kennung = ? AND deleted = 1');
+            $geloescht = $pdo->prepare('SELECT COUNT(*) FROM betreuung_standardvorgang WHERE kennung = ? AND deleted = 1');
             $geloescht->execute([$def['kennung']]);
 
             if (!$geloescht->fetchColumn()) {
-                $entityManager->createEntity('BetreuungAufgabenvorlage', $neu + ['kennung' => $def['kennung'], 'aktiv' => true,
+                $entityManager->createEntity('BetreuungStandardvorgang', $neu + ['kennung' => $def['kennung'], 'aktiv' => true,
                     'standardHash' => $summe($neu)]);
+            }
+        }
+    }
+
+    /**
+     * Bestand mitziehen: vorhandene Vorgänge ohne Standardvorgang über ihren Namen zuordnen (gleicher Name, bekannte
+     * Varianten, „Mietwohnung …“). Ändert nur das leere Feld „Standardvorgang“.
+     */
+    private function vorgaengeZuordnen(EntityManager $entityManager): void
+    {
+        $standard = [];
+
+        foreach ($entityManager->getRDBRepository('BetreuungStandardvorgang')->where(['kennung!=' => null])->find() as $sv) {
+            $standard[(string) $sv->get('kennung')] = $sv;
+            $standard['name:' . mb_strtolower((string) $sv->get('name'))] = $sv;
+        }
+
+        $varianten = ['pflegeheim' => 'einrichtung', 'heim' => 'einrichtung', 'medizinische unterlagen' => 'medizin',
+            'pflegeversicherung' => 'pflegekasse', 'jobcenter' => 'buergergeld', 'sozialhilfe' => 'grundsicherung', 'grundsicherung' => 'grundsicherung'];
+
+        foreach ($entityManager->getRDBRepository('Case')->where(['standardvorgangId' => null, 'betreuterId!=' => null])->find() as $c) {
+            $name = mb_strtolower(trim((string) $c->get('name')));
+            $sv = $standard['name:' . $name] ?? (isset($varianten[$name]) ? ($standard[$varianten[$name]] ?? null) : null)
+                ?? (str_starts_with($name, 'mietwohnung') ? ($standard['mietwohnung'] ?? null) : null);
+
+            if ($sv) {
+                $c->set('standardvorgangId', $sv->getId());
+                $entityManager->saveEntity($c, ['skipHooks' => true, 'silent' => true]);
             }
         }
     }
@@ -656,6 +732,7 @@ class AfterInstall
                 'BetreuungVermoegensstand' => $noStream($full('team')),
                 'BetreuungMerkmal' => $noStream($full('team')),
                 'BetreuungAufgabenvorlage' => $noStream($read('all')),
+                'BetreuungStandardvorgang' => $noStream($read('all')),
                 'BetreuungGenehmigung' => $noStream($full('team')),
                 'BetreuungPosteingang' => true,
                 'BetreuungBriefvorlage' => $noStream($read('all')),
@@ -677,6 +754,7 @@ class AfterInstall
                 'BetreuungVermoegensstand' => $noStream($full('all')),
                 'BetreuungMerkmal' => $noStream($full('all')),
                 'BetreuungAufgabenvorlage' => $noStream($full('all', 'no')),
+                'BetreuungStandardvorgang' => $noStream($full('all', 'no')),
                 'BetreuungGenehmigung' => $noStream($full('all')),
                 'BetreuungPosteingang' => true,
                 'BetreuungBriefvorlage' => $noStream($full('all', 'no')),
@@ -698,6 +776,7 @@ class AfterInstall
                 'BetreuungVermoegensstand' => $noStream($read('team')),
                 'BetreuungMerkmal' => $noStream($read('team')),
                 'BetreuungAufgabenvorlage' => $noStream($read('all')),
+                'BetreuungStandardvorgang' => $noStream($read('all')),
                 'BetreuungGenehmigung' => $noStream($read('team')),
                 'BetreuungPosteingang' => false,
                 'BetreuungBriefvorlage' => $noStream($read('all')),

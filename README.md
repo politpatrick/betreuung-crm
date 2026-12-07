@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.16.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.17.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.16.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.17.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 
 **Wer vorher `espocrm-betreuung.php` benutzt hat:** Dieses Skript legt die Entität `CBetreuter` mit `c`-Feldern
@@ -129,9 +129,23 @@ zeigen Merkmale und Rollen zum **Stichtag** des Briefdialogs. Wichtige Einzelfel
 Wohnform, Familienstand, Aufgabenkreise, Einwilligungsvorbehalt, Vorsorge …) erscheinen bei Änderungen mit Datum im
 Panel „Ereignisse“. Platzhalter je Zeile zusätzlich `{{merkmale.<bereich>.seit}}`, `{{merkmale.<bereich>.nachweise}}`.
 
+**Vorgänge aus Stammdaten:** Vorgänge sind die Themen der Akte. Der Katalog **Standardvorgänge** (Navigation) deckt alle
+Stammdaten ab – 27 Themen von Krankenversicherung, Pflegekasse und Medizinischer Versorgung über Bank und Konten, Schulden,
+Rente, Versicherungen, Mietwohnung, Einrichtung, Energie bis Bürgergeld, Grundsicherung, Wohngeld, Verfahren, Post und
+Vorsorge; jeder mit zuständigen Rollen, Stammblatt-Zeilen und einer Beschreibung aus der Akte. **„Vorgänge aus
+Stammdaten“** (Menü ▾ an der Person) zeigt, welche Vorgänge die Akte nahelegt – mit Begründung (z. B. „Beteiligte: AOK
+(Krankenkasse)“, „Pflegegrad: 2“, „Zahlung: Altersrente“, „2 Vermögensposten“) –, vorhandene sind markiert; angehakt
+und angelegt bekommt der Vorgang Institution und Kontakte aus den Beteiligten. Jede Stammblatt-Zeile zeigt ihren
+Themen-Vorgang; fehlt er, legt „⋯ → Vorgang zum Thema anlegen“ ihn an. Bestehende Vorgänge wurden über ihren Namen dem
+Standardvorgang zugeordnet (Feld „Standardvorgang“ am Vorgang, änderbar).
+
+**Aktionen der Stammblatt-Zeile** (Menü „⋯“ an der Zeile): Vorgang zum Thema anlegen · Aufgaben aus Vorlage · Aufgabe
+anlegen (im Themen-Vorgang der Zeile, mit ihren Beteiligten) · Frist vor Ablauf · Beteiligte/n verknüpfen.
+
 **Aufgaben aus Vorlage:** Vorgänge bleiben die Themen der Akte; aus Vorlagen entstehen **Aufgaben**. „Aufgaben aus
 Vorlage“ (Menü ▾ an der Person) oder „+ Aufgaben“ in einer Stammblatt-Zeile (passende Vorlagen oben): erst die Vorlage
-wählen, dann den **Vorgang**, in den die Aufgaben kommen – vorgeschlagen wird der offene Vorgang zum Thema (z. B.
+wählen, dann den **Vorgang**, in den die Aufgaben kommen (aus einem Vorgang heraus – Menü ▾ am Vorgang – landen sie
+direkt dort, die Vorlagen seines Themas stehen oben) – vorgeschlagen wird der offene Vorgang zum Thema (z. B.
 „Krankenversicherung“), ein neuer Themen-Vorgang nur auf Wunsch, sonst an der Person. Die Aufgaben bekommen Fristen, die
 Beteiligten der zuständigen Rolle (z. B. die Pflegekasse – die Aufgaben erscheinen dann auch dort) und die erste eine
 Beschreibung aus Stammdaten und Erstgespräch (fehlende Angaben als „–“). Mitgeliefert sind 19 Vorlagen (Pflegegrad,

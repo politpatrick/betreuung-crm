@@ -10,10 +10,12 @@
         "aufgaben": "Aufgaben",
         "hinweise": "Hinweise",
         "kennung": "Kennung (mitgeliefert)",
-        "vorgangName": "Vorgang (Vorschlag)"
+        "vorgangName": "Vorgang (Vorschlag)",
+        "standardvorgang": "Standardvorgang"
     },
     "links": {
-        "aufgaben": "Aufgaben"
+        "aufgaben": "Aufgaben",
+        "standardvorgang": "Standardvorgang"
     },
     "options": {
         "stammblattBereich": {
@@ -32,7 +34,8 @@
         "stammblattMerkmal": "Zeile im Stammblatt (genauer Wortlaut): dort erscheinen die Aufgaben, und ihr Ergebnis wird neuer Stand.",
         "beschreibung": "Kommt in die erste Aufgabe, gefüllt mit den Daten der Person – dieselben Platzhalter wie in Briefvorlagen.",
         "aufgaben": "Eine Aufgabe je Zeile: Name | Aufgabenart | Tage bis fällig, z. B. „Antrag stellen | Antrag | 3“.",
-        "vorgangName": "Name, falls die Person noch keinen passenden Vorgang hat und du einen neuen Themen-Vorgang anlegst (z. B. „Pflegeversicherung“)."
+        "vorgangName": "Name, falls die Person noch keinen passenden Vorgang hat und du einen neuen Themen-Vorgang anlegst (z. B. „Pflegeversicherung“).",
+        "standardvorgang": "Thema der Aufgaben: vorgeschlagen wird der Vorgang der Person zu diesem Standardvorgang; fehlt er, wird er auf Wunsch angelegt."
     },
     "labels": {
         "Create BetreuungAufgabenvorlage": "Aufgabenvorlage anlegen"
