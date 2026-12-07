@@ -53,12 +53,15 @@
             ],
             [
                 {
-                    "name": "nachweise"
+                    "name": "vorgang"
+                },
+                {
+                    "name": "aufgabenvorlage"
                 }
             ],
             [
                 {
-                    "name": "aufgabenvorlage"
+                    "name": "nachweise"
                 }
             ]
         ]

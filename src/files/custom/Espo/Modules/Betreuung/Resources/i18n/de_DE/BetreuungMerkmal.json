@@ -17,7 +17,8 @@
         "nachfolger": "Neuere Stände",
         "institutionen": "Institutionen",
         "kontakte": "Kontaktpersonen",
-        "aufgabenvorlage": "Aufgaben aus Vorlage anlegen"
+        "aufgabenvorlage": "Aufgaben aus Vorlage anlegen",
+        "vorgang": "Vorgang"
     },
     "links": {
         "betreuter": "Betreute Person",
@@ -26,7 +27,8 @@
         "nachfolger": "Neuere Stände",
         "institutionen": "Institutionen",
         "kontakte": "Kontaktpersonen",
-        "aufgabenvorlage": "Aufgabenvorlage"
+        "aufgabenvorlage": "Aufgabenvorlage",
+        "vorgang": "Vorgang"
     },
     "options": {
         "bereich": {
@@ -57,7 +59,8 @@
         "nachweise": "Dokumente aus der Akte, die die Angabe belegen (Quelle D).",
         "institutionen": "Institutionen zu dieser Zeile; sie werden Beteiligte der Person (ohne Rolle bekommen sie die Rolle der Zeile, z. B. Hausarzt/-ärztin).",
         "kontakte": "Kontaktpersonen zu dieser Zeile; sie werden Beteiligte der Person (ohne Rolle bekommen sie die Rolle der Zeile).",
-        "aufgabenvorlage": "Beim Speichern legt die gewählte Vorlage ihre Aufgaben zu dieser Zeile an – im Themen-Vorgang der Zeile. Passende Vorlagen sind vorgefiltert."
+        "aufgabenvorlage": "Beim Speichern legt die gewählte Vorlage ihre Aufgaben zu dieser Zeile an – im Themen-Vorgang der Zeile. Passende Vorlagen sind vorgefiltert.",
+        "vorgang": "Vorgang (Thema der Akte), zu dem diese Zeile gehört – mit „+“ neu anlegen. Ohne Thema bekommt er beim Speichern den passenden Standardvorgang; Aufgaben aus einer gewählten Vorlage kommen in diesen Vorgang."
     },
     "labels": {
         "Create BetreuungMerkmal": "Merkmal erfassen",

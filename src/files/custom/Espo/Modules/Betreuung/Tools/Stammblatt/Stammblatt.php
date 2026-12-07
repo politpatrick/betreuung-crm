@@ -122,7 +122,7 @@ class Stammblatt
                     array_filter($liste, fn ($e) => $e !== $m))),
                 'aufgaben' => $aufgaben[$merkmal] ?? [],
                 // Themen-Vorgänge der Person, die diese Zeile abdecken, und die passenden Standardvorgänge
-                'vorgaenge' => array_merge(...array_map(fn ($sv) => $vorgaengeJe[$sv->getId()] ?? [], $themen) ?: [[]]),
+                'vorgaenge' => $this->mitVorgangDesMerkmals(array_merge(...array_map(fn ($sv) => $vorgaengeJe[$sv->getId()] ?? [], $themen) ?: [[]]), $m),
                 'standardvorgaenge' => array_map(fn ($sv) => ['id' => $sv->getId(), 'kennung' => (string) $sv->get('kennung'),
                     'name' => (string) $sv->get('name')], $themen),
                 'rollen' => $labels,
@@ -139,6 +139,20 @@ class Stammblatt
         }
 
         return $zeilen;
+    }
+
+    /**
+     * Den am Merkmal gewählten Vorgang ergänzen, wenn er nicht schon über den Standardvorgang dabei ist.
+     *
+     * @param list<array{id: string, name: string, status: string}> $vorgaenge
+     * @return list<array{id: string, name: string, status: string}>
+     */
+    private function mitVorgangDesMerkmals(array $vorgaenge, ?Entity $m): array
+    {
+        $id = $m?->get('vorgangId');
+        $c = $id && !in_array($id, array_column($vorgaenge, 'id'), true) ? $this->entityManager->getEntityById('Case', $id) : null;
+
+        return $c ? [...$vorgaenge, ['id' => $c->getId(), 'name' => (string) $c->get('name'), 'status' => (string) $c->get('status')]] : $vorgaenge;
     }
 
     /**

@@ -41,7 +41,8 @@ define('betreuung:views/case/panels/stammdaten', ['views/record/panels/bottom', 
 
         async stand(z) {
             const attribute = {betreuterId: this.model.get('betreuterId'), betreuterName: this.model.get('betreuterName'),
-                bereich: z.bereich, merkmal: z.merkmal, gueltigAb: new Date().toISOString().slice(0, 10)};
+                bereich: z.bereich, merkmal: z.merkmal, gueltigAb: new Date().toISOString().slice(0, 10),
+                vorgangId: this.model.id, vorgangName: this.model.get('name')};
 
             if (z.id) {
                 ['istStand', 'ressourcen', 'wunsch', 'ziel', 'quelle', 'status'].forEach(f => attribute[f] = z[f]);

@@ -52,7 +52,7 @@
             ],
             [
                 {
-                    "name": "nachweise"
+                    "name": "vorgang"
                 },
                 {
                     "name": "aufgabenvorlage"
@@ -60,11 +60,17 @@
             ],
             [
                 {
-                    "name": "betreuter"
+                    "name": "nachweise"
                 },
                 {
-                    "name": "vorgaenger"
+                    "name": "betreuter"
                 }
+            ],
+            [
+                {
+                    "name": "vorgaenger"
+                },
+                false
             ]
         ]
     }

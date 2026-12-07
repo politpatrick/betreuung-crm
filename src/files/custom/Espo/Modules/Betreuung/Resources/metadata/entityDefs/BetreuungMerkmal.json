@@ -88,6 +88,11 @@
             "type": "linkMultiple",
             "tooltip": true
         },
+        "vorgang": {
+            "type": "link",
+            "tooltip": true,
+            "view": "betreuung:views/merkmal/fields/vorgang"
+        },
         "aufgabenvorlage": {
             "type": "link",
             "tooltip": true,
@@ -181,6 +186,11 @@
             "type": "belongsTo",
             "entity": "BetreuungAufgabenvorlage",
             "foreign": "merkmale"
+        },
+        "vorgang": {
+            "type": "belongsTo",
+            "entity": "Case",
+            "foreign": "betreuungMerkmale"
         }
     },
     "collection": {

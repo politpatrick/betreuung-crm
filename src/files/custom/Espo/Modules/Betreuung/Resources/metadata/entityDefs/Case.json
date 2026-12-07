@@ -95,6 +95,12 @@
             "type": "belongsTo",
             "entity": "BetreuungStandardvorgang",
             "foreign": "vorgaenge"
+        },
+        "betreuungMerkmale": {
+            "type": "hasMany",
+            "entity": "BetreuungMerkmal",
+            "foreign": "vorgang",
+            "layoutRelationshipsDisabled": true
         }
     }
 }

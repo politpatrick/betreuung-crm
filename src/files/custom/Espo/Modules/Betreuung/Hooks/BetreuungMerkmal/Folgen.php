@@ -11,14 +11,16 @@ use Espo\Core\Hook\Hook\AfterSave;
 use Espo\Modules\Betreuung\Tools\Aufgaben\Aufgabenvorlagen;
 use Espo\Modules\Betreuung\Tools\Beteiligte\Beteiligte;
 use Espo\Modules\Betreuung\Tools\Stammblatt\Stammblatt;
+use Espo\Modules\Betreuung\Tools\Vorgaenge\Themen;
 use Espo\ORM\Entity;
 use Espo\ORM\EntityManager;
 use Espo\ORM\Repository\Option\SaveOptions;
 
 /**
  * Nach dem Speichern eines Merkmals: gewählte Institutionen und Kontakte werden Beteiligte der Person (ohne Rolle
- * bekommen sie die erste Rolle der Zeile); eine neu gewählte Aufgabenvorlage legt ihre Aufgaben zu dieser Zeile an,
- * im Themen-Vorgang (Vorschlag der Vorlage) – einmal je Auswahl.
+ * bekommen sie die erste Rolle der Zeile); ein gewählter Vorgang ohne Thema bekommt den Standardvorgang der Zeile; eine
+ * neu gewählte Aufgabenvorlage legt ihre Aufgaben zu dieser Zeile an – im gewählten Vorgang, sonst im Vorschlag der
+ * Vorlage – einmal je Auswahl.
  */
 class Folgen implements AfterSave
 {
@@ -29,6 +31,7 @@ class Folgen implements AfterSave
         private Beteiligte $beteiligte,
         private Stammblatt $stammblatt,
         private Aufgabenvorlagen $aufgabenvorlagen,
+        private Themen $themen,
     ) {}
 
     public function afterSave(Entity $entity, SaveOptions $options): void
@@ -56,10 +59,19 @@ class Folgen implements AfterSave
             }
         }
 
+        $vorgang = $entity->get('vorgangId') ? $this->entityManager->getEntityById('Case', $entity->get('vorgangId')) : null;
+        $thema = $this->themen->fuerZeile((string) $entity->get('bereich'), (string) $entity->get('merkmal'))[0] ?? null;
+
+        if ($vorgang && $thema && !$vorgang->get('standardvorgangId') && $vorgang->get('betreuterId') === $person->getId()) {
+            $vorgang->set('standardvorgangId', $thema->getId());
+            $this->entityManager->saveEntity($vorgang);
+        }
+
         if ($entity->get('aufgabenvorlageId') && $entity->isAttributeChanged('aufgabenvorlageId')) {
             $vorlage = $this->entityManager->getEntityById('BetreuungAufgabenvorlage', $entity->get('aufgabenvorlageId'));
 
-            $vorlage && $this->aufgabenvorlagen->anwenden($person, $vorlage, $this->aufgabenvorlagen->vorschlag($person, $vorlage)?->getId(),
+            $vorlage && $this->aufgabenvorlagen->anwenden($person, $vorlage,
+                $vorgang?->getId() ?? $this->aufgabenvorlagen->vorschlag($person, $vorlage)?->getId(),
                 false, [(string) $entity->get('bereich'), (string) $entity->get('merkmal')]);
         }
     }

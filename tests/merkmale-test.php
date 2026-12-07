@@ -56,6 +56,28 @@ check('Merkmal: Vorlage nur einmal angewendet', $em->getRDBRepository('Task')->w
 $z = array_values(array_filter($s->zeilen($p->getId(), 'gesundheit'), fn ($x) => $x['merkmal'] === 'Hausarzt, Fachärzte, Therapien'))[0];
 check('Merkmal: Zeile zeigt verknüpfte Beteiligte', array_column($z['beteiligte'], 'name'), ['Hans Test-Hausarzt', 'Test-Praxis']);
 
+// Merkmal-Formular: Vorgang wählen – bekommt den Standardvorgang der Zeile, Aufgaben der Vorlage landen dort
+$vg = $em->createEntity('Case', ['name' => 'Ärzte (Test)', 'status' => 'Offen', 'betreuterId' => $p->getId()]);
+$m3 = $em->createEntity('BetreuungMerkmal', ['betreuterId' => $p->getId(), 'bereich' => 'gesundheit',
+    'merkmal' => 'Zahnarzt, Impfausweis, Arztberichte, Versichertenkarte', 'istStand' => 'Zahnarzt fehlt', 'vorgangId' => $vg->getId(),
+    'aufgabenvorlageId' => $em->getRDBRepository('BetreuungAufgabenvorlage')->where(['kennung' => 'hilfsmittel'])->findOne()->getId()]);
+$vg = $em->getEntityById('Case', $vg->getId());
+check('Merkmal-Vorgang bekommt den Standardvorgang der Zeile',
+    $em->getEntityById('BetreuungStandardvorgang', (string) $vg->get('standardvorgangId'))?->get('kennung'), 'medizin');
+check('Aufgaben der Vorlage im gewählten Vorgang', array_unique(array_map(fn ($a) => $a->get('parentId'), iterator_to_array(
+    $em->getRDBRepository('Task')->where(['betreuterId' => $p->getId(), 'stammblattMerkmal' => 'Zahnarzt, Impfausweis, Arztberichte, Versichertenkarte'])->find()))),
+    [$vg->getId()]);
+$z = array_values(array_filter($s->zeilen($p->getId(), 'gesundheit'), fn ($x) => $x['merkmal'] === 'Zahnarzt, Impfausweis, Arztberichte, Versichertenkarte'))[0];
+check('Zeile zeigt den Vorgang', array_column($z['vorgaenge'], 'name'), ['Ärzte (Test)']);
+$vg2 = $em->createEntity('Case', ['name' => 'Anderes Thema (Test)', 'status' => 'Offen', 'betreuterId' => $p->getId(),
+    'standardvorgangId' => $em->getRDBRepository('BetreuungStandardvorgang')->where(['kennung' => 'krisen'])->findOne()->getId()]);
+$em->createEntity('BetreuungMerkmal', ['betreuterId' => $p->getId(), 'bereich' => 'gesundheit', 'merkmal' => 'Hilfebedarf im Alltag',
+    'istStand' => 'x', 'vorgangId' => $vg2->getId()]);
+check('vorhandener Standardvorgang bleibt', $em->getRDBRepository('BetreuungStandardvorgang')
+    ->where(['id' => $em->getEntityById('Case', $vg2->getId())->get('standardvorgangId')])->findOne()->get('kennung'), 'krisen');
+$z = array_values(array_filter($s->zeilen($p->getId(), 'gesundheit'), fn ($x) => $x['merkmal'] === 'Hilfebedarf im Alltag'))[0];
+check('Zeile zeigt auch einen Vorgang anderen Themas, wenn am Merkmal gewählt', in_array('Anderes Thema (Test)', array_column($z['vorgaenge'], 'name'), true), true);
+
 // Vorlage „Stammblatt“ vollständig aus der Akte
 $p->set(['geburtsort' => 'Teststadt', 'richter' => 'Richterin Test']);
 $em->saveEntity($p);

@@ -108,9 +108,16 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
             await helfer.showCreate(this, {
                 entityType: 'BetreuungMerkmal',
                 attributes: {betreuterId: this.model.id, betreuterName: this.model.get('name'), bereich: this.bereich,
-                    merkmal: z.merkmal},
+                    merkmal: z.merkmal, ...this.vorgangVon(z)},
                 afterSave: () => this.laden(),
             });
+        }
+
+        /** Vorgang der Zeile (offener Themen-Vorgang) zum Vorbelegen des Merkmal-Formulars. */
+        vorgangVon(z) {
+            const v = (z.vorgaenge || []).find(c => c.status !== 'Abgeschlossen');
+
+            return v ? {vorgangId: v.id, vorgangName: v.name} : {};
         }
 
         /** Einzelne Aufgabe zur Zeile – im Themen-Vorgang der Zeile (sonst an der Person), mit den Beteiligten der Zeile. */
@@ -148,7 +155,7 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
         async neuerStand(z) {
             const felder = ['istStand', 'ressourcen', 'wunsch', 'ziel', 'quelle', 'status'];
             const attribute = {betreuterId: this.model.id, betreuterName: this.model.get('name'), bereich: this.bereich,
-                merkmal: z.merkmal, gueltigAb: heute(), vorgaengerId: z.id, vorgaengerName: z.merkmal};
+                merkmal: z.merkmal, gueltigAb: heute(), vorgaengerId: z.id, vorgaengerName: z.merkmal, ...this.vorgangVon(z)};
 
             felder.forEach(f => attribute[f] = z[f]);
             await new RecordModal().showCreate(this, {entityType: 'BetreuungMerkmal', attributes: attribute, afterSave: () => this.laden()});
