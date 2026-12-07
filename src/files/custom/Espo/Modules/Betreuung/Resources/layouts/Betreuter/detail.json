@@ -37,19 +37,6 @@
             ],
             [
                 {
-                    "name": "religion"
-                },
-                {
-                    "name": "sterbedatum"
-                }
-            ],
-            [
-                {
-                    "name": "kinder"
-                }
-            ],
-            [
-                {
                     "name": "emailAddress"
                 },
                 {
@@ -71,6 +58,12 @@
                 {
                     "name": "steuerId"
                 }
+            ],
+            [
+                {
+                    "name": "sterbedatum"
+                },
+                false
             ]
         ]
     },
@@ -239,37 +232,6 @@
                 },
                 {
                     "name": "sichtBetreuung"
-                }
-            ]
-        ]
-    },
-    {
-        "name": "biografie",
-        "label": "Biografie",
-        "rows": [
-            [
-                {
-                    "name": "biografie"
-                }
-            ]
-        ]
-    },
-    {
-        "name": "wohnen",
-        "label": "Wohnen",
-        "rows": [
-            [
-                {
-                    "name": "wohnform"
-                },
-                false
-            ],
-            [
-                {
-                    "name": "schluessel"
-                },
-                {
-                    "name": "zuVersorgen"
                 }
             ]
         ]

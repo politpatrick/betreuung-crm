@@ -807,6 +807,433 @@
             ],
             "maxLength": 100,
             "audited": true
+        },
+        "schulabschluss": {
+            "type": "enum",
+            "options": [
+                "",
+                "ohne Abschluss",
+                "Förderschulabschluss",
+                "Hauptschulabschluss",
+                "Mittlerer Abschluss",
+                "Fachhochschulreife/Abitur",
+                "unbekannt"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "berufsabschluss": {
+            "type": "enum",
+            "options": [
+                "",
+                "keiner",
+                "angelernt",
+                "abgeschlossene Ausbildung",
+                "Meister/Techniker",
+                "Studium",
+                "unbekannt"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "interessen": {
+            "type": "multiEnum",
+            "options": [
+                "Musik",
+                "Sport/Bewegung",
+                "Natur/Garten",
+                "Tiere",
+                "Handarbeit/Basteln",
+                "Lesen",
+                "Kochen/Backen",
+                "Spiele",
+                "Religion/Gemeinde",
+                "Fernsehen/Medien",
+                "Ausflüge/Reisen",
+                "Technik/Computer"
+            ],
+            "storeArrayValues": true,
+            "allowCustomOptions": true
+        },
+        "ernaehrung": {
+            "type": "multiEnum",
+            "options": [
+                "vegetarisch",
+                "vegan",
+                "halal",
+                "koscher",
+                "kein Schweinefleisch",
+                "Diabeteskost",
+                "passierte Kost",
+                "Unverträglichkeiten beachten"
+            ],
+            "storeArrayValues": true,
+            "allowCustomOptions": true
+        },
+        "kontaktAngehoerige": {
+            "type": "enum",
+            "options": [
+                "",
+                "regelmäßig",
+                "gelegentlich",
+                "selten",
+                "kein Kontakt",
+                "Kontakt nicht gewünscht",
+                "keine Angehörigen"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "sozialeEinbindung": {
+            "type": "enum",
+            "options": [
+                "",
+                "gut eingebunden",
+                "wenige Kontakte",
+                "isoliert / einsam"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "belastungen": {
+            "type": "multiEnum",
+            "options": [
+                "finanzielle Ausnutzung",
+                "Gewalt",
+                "Bedrohung/Stalking",
+                "Suchtumfeld",
+                "Abhängigkeit/Vereinnahmung",
+                "Betrug/Haustürgeschäfte"
+            ],
+            "storeArrayValues": true,
+            "allowCustomOptions": true
+        },
+        "schutzmassnahmen": {
+            "type": "enum",
+            "options": [
+                "",
+                "keine",
+                "Absprache mit der Person",
+                "Hausverbot",
+                "Kontakt-/Näherungsverbot (GewSchG)",
+                "Strafanzeige gestellt"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "erwerbsstatus": {
+            "type": "enum",
+            "options": [
+                "",
+                "erwerbstätig",
+                "Werkstatt für behinderte Menschen",
+                "Tagesförderstätte",
+                "Tagesstätte",
+                "Schule/Ausbildung",
+                "arbeitsuchend",
+                "erwerbsgemindert",
+                "Altersrente",
+                "ohne Beschäftigung"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "mobilitaet": {
+            "type": "multiEnum",
+            "options": [
+                "zu Fuß",
+                "Fahrrad",
+                "ÖPNV",
+                "eigenes Auto",
+                "Fahrdienst",
+                "Taxi/Krankenfahrten",
+                "Rollstuhl/Rollator",
+                "auf Begleitung angewiesen"
+            ],
+            "storeArrayValues": true
+        },
+        "fuehrerschein": {
+            "type": "enum",
+            "options": [
+                "",
+                "ja",
+                "nein",
+                "entzogen/gesperrt"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "versorgungKinder": {
+            "type": "enum",
+            "options": [
+                "",
+                "bei der Person",
+                "beim anderen Elternteil",
+                "bei Verwandten",
+                "Pflegefamilie/Jugendhilfe",
+                "volljährig/selbstständig",
+                "nicht zutreffend"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "wohnenSeit": {
+            "type": "date",
+            "audited": true
+        },
+        "mietvertrag": {
+            "type": "enum",
+            "options": [
+                "",
+                "unbefristeter Mietvertrag",
+                "befristeter Mietvertrag",
+                "Untermiete",
+                "Wohn- und Betreuungsvertrag (WBVG)",
+                "Wohneigentum",
+                "Wohnrecht",
+                "kein Vertrag"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "mietrueckstand": {
+            "type": "enum",
+            "options": [
+                "",
+                "keine Rückstände",
+                "Rückstand",
+                "Ratenzahlung vereinbart",
+                "Kündigung angedroht",
+                "Kündigung erhalten",
+                "Räumungsklage"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "wohnungZustand": {
+            "type": "enum",
+            "options": [
+                "",
+                "gut",
+                "renovierungsbedürftig",
+                "vermüllt/verwahrlost",
+                "gesundheitsgefährdend",
+                "Schimmel/Mängel gemeldet"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "barrieren": {
+            "type": "multiEnum",
+            "options": [
+                "Treppen ohne Aufzug",
+                "Stufen am Eingang",
+                "Bad nicht barrierefrei",
+                "Türschwellen",
+                "enge Türen",
+                "Wohnung zu groß"
+            ],
+            "storeArrayValues": true,
+            "allowCustomOptions": true
+        },
+        "haushaltsfuehrung": {
+            "type": "enum",
+            "options": [
+                "",
+                "selbstständig",
+                "mit Unterstützung",
+                "durch Dritte"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "haushaltshilfen": {
+            "type": "multiEnum",
+            "options": [
+                "Haushaltshilfe",
+                "Essen auf Rädern",
+                "Einkaufsdienst",
+                "Wäschedienst",
+                "Nachbarschaftshilfe",
+                "Angehörige"
+            ],
+            "storeArrayValues": true,
+            "allowCustomOptions": true
+        },
+        "rundfunkbeitrag": {
+            "type": "enum",
+            "options": [
+                "",
+                "zahlt",
+                "befreit",
+                "ermäßigt (RF)",
+                "Befreiung beantragt",
+                "nicht beitragspflichtig (Einrichtung)"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "rundfunkbefreitBis": {
+            "type": "date"
+        },
+        "energieSperre": {
+            "type": "enum",
+            "options": [
+                "",
+                "keine",
+                "Sperre angedroht",
+                "gesperrt",
+                "Ratenzahlung"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "kaution": {
+            "type": "enum",
+            "options": [
+                "",
+                "keine",
+                "gezahlt",
+                "Kautionskonto",
+                "Darlehen/Übernahme Jobcenter oder Sozialamt",
+                "offen"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "vertragsunterlagen": {
+            "type": "multiEnum",
+            "options": [
+                "Mietvertrag",
+                "Hausordnung",
+                "Übergabeprotokoll",
+                "Nebenkostenabrechnung",
+                "Heimvertrag",
+                "Leistungs- und Entgeltvereinbarung"
+            ],
+            "storeArrayValues": true
+        },
+        "meldeadresse": {
+            "type": "enum",
+            "options": [
+                "",
+                "wie Wohnanschrift",
+                "abweichend",
+                "ohne festen Wohnsitz",
+                "Postanschrift beim Betreuer"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "hausnotruf": {
+            "type": "enum",
+            "options": [
+                "",
+                "vorhanden",
+                "beantragt",
+                "nicht erforderlich",
+                "abgelehnt"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "inventar": {
+            "type": "enum",
+            "options": [
+                "",
+                "Verzeichnis vorhanden",
+                "bei Heimeinzug erstellt",
+                "fehlt",
+                "nicht erforderlich"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "ausweisdokument": {
+            "type": "enum",
+            "options": [
+                "",
+                "Personalausweis",
+                "Reisepass",
+                "Aufenthaltstitel",
+                "Duldung/Aufenthaltsgestattung",
+                "kein gültiges Dokument"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "ausweisBis": {
+            "type": "date"
+        },
+        "gerichtsverfahren": {
+            "type": "multiEnum",
+            "options": [
+                "Zivilverfahren",
+                "Sozialgerichtsverfahren",
+                "Familiengerichtsverfahren",
+                "Verwaltungsgerichtsverfahren",
+                "Arbeitsgerichtsverfahren",
+                "Insolvenzverfahren",
+                "Zwangsvollstreckung"
+            ],
+            "storeArrayValues": true,
+            "allowCustomOptions": true
+        },
+        "prozesskostenhilfe": {
+            "type": "enum",
+            "options": [
+                "",
+                "nicht beantragt",
+                "beantragt",
+                "bewilligt",
+                "abgelehnt"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "strafverfahren": {
+            "type": "enum",
+            "options": [
+                "",
+                "keine bekannt",
+                "Ermittlungsverfahren",
+                "Anklage/Hauptverhandlung",
+                "Strafbefehl",
+                "Bewährung",
+                "Haft",
+                "Maßregelvollzug",
+                "Führungsaufsicht"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "bewaehrungBis": {
+            "type": "date"
+        },
+        "auflagen": {
+            "type": "multiEnum",
+            "options": [
+                "Meldeauflage",
+                "Therapieauflage",
+                "Abstinenzauflage",
+                "Geldauflage",
+                "Arbeitsstunden",
+                "Kontaktverbot"
+            ],
+            "storeArrayValues": true,
+            "allowCustomOptions": true
+        },
+        "verteidigung": {
+            "type": "enum",
+            "options": [
+                "",
+                "Pflichtverteidigung",
+                "Wahlverteidigung",
+                "keine",
+                "beantragt"
+            ],
+            "maxLength": 100,
+            "audited": true
         }
     },
     "links": {

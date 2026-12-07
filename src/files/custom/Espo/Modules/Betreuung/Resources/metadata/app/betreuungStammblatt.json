@@ -9,7 +9,32 @@
                 "Interessen, Stärken, Gewohnheiten",
                 "Überzeugungen und Werte"
             ],
-            "rollen": {}
+            "rollen": {},
+            "darstellung": "karten",
+            "angaben": {
+                "Herkunft, Familie, prägende Ereignisse": {
+                    "felder": [
+                        "biografie"
+                    ]
+                },
+                "Schule, Ausbildung, Berufsweg": {
+                    "felder": [
+                        "schulabschluss",
+                        "berufsabschluss"
+                    ]
+                },
+                "Interessen, Stärken, Gewohnheiten": {
+                    "felder": [
+                        "interessen"
+                    ]
+                },
+                "Überzeugungen und Werte": {
+                    "felder": [
+                        "religion",
+                        "ernaehrung"
+                    ]
+                }
+            }
         },
         {
             "name": "sozial",
@@ -40,6 +65,42 @@
                     "angehoerige",
                     "jugendamt"
                 ]
+            },
+            "darstellung": "karten",
+            "angaben": {
+                "Angehörige, Vertrauenspersonen": {
+                    "felder": [
+                        "kontaktAngehoerige"
+                    ]
+                },
+                "Freundschaften, Nachbarschaft": {
+                    "felder": [
+                        "sozialeEinbindung"
+                    ]
+                },
+                "Belastende oder riskante Kontakte": {
+                    "felder": [
+                        "belastungen",
+                        "schutzmassnahmen"
+                    ]
+                },
+                "Arbeit, WfbM, Tagesstätte": {
+                    "felder": [
+                        "erwerbsstatus"
+                    ]
+                },
+                "Freizeit, Vereine, Mobilität": {
+                    "felder": [
+                        "mobilitaet",
+                        "fuehrerschein"
+                    ]
+                },
+                "Minderjährige Kinder, pflegebedürftige Angehörige (Versorgung, Jugendamt)": {
+                    "felder": [
+                        "kinder",
+                        "versorgungKinder"
+                    ]
+                }
             }
         },
         {
@@ -197,6 +258,59 @@
                     "schluesselinhaber",
                     "hausnotruf"
                 ]
+            },
+            "darstellung": "karten",
+            "angaben": {
+                "Wohnform, Vermieter / Einrichtung": {
+                    "felder": [
+                        "wohnform",
+                        "wohnenSeit"
+                    ]
+                },
+                "Mietvertrag, Miethöhe, Rückstände": {
+                    "felder": [
+                        "mietvertrag",
+                        "mietrueckstand"
+                    ]
+                },
+                "Zustand der Wohnung, Barrieren": {
+                    "felder": [
+                        "wohnungZustand",
+                        "barrieren"
+                    ]
+                },
+                "Haushaltsführung, Versorgung": {
+                    "felder": [
+                        "haushaltsfuehrung",
+                        "haushaltshilfen",
+                        "zuVersorgen"
+                    ]
+                },
+                "Energieversorger, Rundfunkbeitrag": {
+                    "felder": [
+                        "rundfunkbeitrag",
+                        "rundfunkbefreitBis",
+                        "energieSperre"
+                    ]
+                },
+                "Miet- oder Heimvertrag mit allen Anlagen, Kaution": {
+                    "felder": [
+                        "vertragsunterlagen",
+                        "kaution"
+                    ]
+                },
+                "Meldeadresse, Schlüsselinhaber, Hausnotruf": {
+                    "felder": [
+                        "meldeadresse",
+                        "hausnotruf",
+                        "schluessel"
+                    ]
+                },
+                "Inventar, persönliches Eigentum (auch im Heim)": {
+                    "felder": [
+                        "inventar"
+                    ]
+                }
             }
         },
         {
@@ -228,6 +342,33 @@
                     "anwalt",
                     "bewaehrungshilfe"
                 ]
+            },
+            "darstellung": "karten",
+            "angaben": {
+                "Zuständige Behörden, Ansprechpersonen": {
+                    "felder": [
+                        "ausweisdokument",
+                        "ausweisBis"
+                    ]
+                },
+                "Gerichtsverfahren (Zivil, Sozial, Familie)": {
+                    "felder": [
+                        "gerichtsverfahren",
+                        "prozesskostenhilfe"
+                    ]
+                },
+                "Strafverfahren, Bewährung, Auflagen": {
+                    "felder": [
+                        "strafverfahren",
+                        "bewaehrungBis",
+                        "auflagen"
+                    ]
+                },
+                "Verteidigung, Bewährungshilfe": {
+                    "felder": [
+                        "verteidigung"
+                    ]
+                }
             }
         },
         {

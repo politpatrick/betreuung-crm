@@ -40,13 +40,13 @@ v = RL.verteilung(PA.reiter(view({Betreuter: {reiter: {zahlungen: 'akte', vorgae
 check('unbekannter gespeicherter Reiter → Standard', [v.find(r => r.name === 'finanzen').haupt, v.find(r => r.name === 'vorgaenge').haupt], [['zahlungen'], ['vorgaenge']]);
 
 // Feldbereiche je Reiter: Namen aus den Metadaten, „*“ nimmt unbekannte Bereiche (z. B. aus dem Layout-Manager)
-// Gesundheit & Vorsorge hat keine Feldbereiche mehr (Themenkarten, ADR 0013)
-const mitte = ['person', 'betreuung', 'verfahren', 'notizen', 'verstaendigung', 'sicht', 'biografie', 'wohnen', 'finanzen', 'panel-9'];
+// Gesundheit & Vorsorge, Wohnen, Biografie und Behörden haben keine Feldbereiche mehr (Themenkarten, ADR 0013)
+const mitte = ['person', 'betreuung', 'verfahren', 'notizen', 'verstaendigung', 'sicht', 'finanzen', 'panel-9'];
 v = RL.verteilung(PA.reiter(view({})), ['zahlungen', 'beteiligte', 'fristen', 'schriftstuecke'], ['default', 'history'], mitte);
 check('Reiter mit Feldbereichen', v.map(r => r.label), ['Allgemein', 'Vorgänge & Aufgaben', 'Person & Wünsche',
-    'Wohnen', 'Finanzen', 'Beteiligte', 'Dokumente']);
+    'Finanzen', 'Beteiligte', 'Dokumente']);
 check('Allgemein: eigene Bereiche und unbekannte', v[0].mitte, ['person', 'betreuung', 'verfahren', 'notizen', 'panel-9']);
-check('Person & Wünsche: nur Felder', [r('wuensche').mitte, r('wuensche').haupt, r('wuensche').seite], [['verstaendigung', 'sicht', 'biografie'], [], []]);
+check('Person & Wünsche: nur Felder', [r('wuensche').mitte, r('wuensche').haupt, r('wuensche').seite], [['verstaendigung', 'sicht'], [], []]);
 check('Finanzen: Feldbereich und Panels', [r('finanzen').mitte, r('finanzen').haupt], [['finanzen'], ['zahlungen']]);
 check('Beteiligte: nur Panels', [r('behoerden').mitte, r('behoerden').haupt], [[], ['beteiligte']]);
 v = RL.verteilung({reiter: [{name: 'a', label: 'A', felder: true, panels: []}, {name: 'b', label: 'B', panels: ['x']}], von: n => n === 'x' ? 'b' : 'a'}, ['x'], [], ['p1', 'p2']);
@@ -54,7 +54,7 @@ check('felder: true nimmt alle Bereiche (wie bisher)', v[0].mitte, ['p1', 'p2'])
 
 // Themenkarten: Reiter ohne Feldbereiche, im Bearbeiten trotzdem anklickbar
 v = RL.verteilung(PA.reiter(view({})), [...haupt, 'stammblattGesundheit'], seite, mitte);
-check('Gesundheit im Bearbeiten anklickbar', v.filter(r => r.imBearbeiten).map(r => r.name), ['gesundheit']);
+check('Reiter mit Karten im Bearbeiten anklickbar', v.filter(r => r.imBearbeiten).map(r => r.name), ['wuensche', 'gesundheit', 'behoerden']);
 
 check('Bereich ohne Reiter', PA.reiter({scope: 'X', getMetadata: () => ({get: () => null}), getPreferences: () => ({get: () => ({})})}), null);
 console.log(fehler ? `\n${fehler} Fehler` : '\nAlle Tests bestanden.');

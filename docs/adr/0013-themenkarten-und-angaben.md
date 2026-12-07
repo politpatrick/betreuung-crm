@@ -33,4 +33,6 @@ Aufbewahrungsort), und Feld und Zeile waren nicht verbunden. Beim Umbau waren di
 - Hinweise `feld:diagnosen` … in Standardvorgängen gelten als `angabe:<art>`; neue Hinweise heißen `angabe:diagnose`.
 - Die ICD-Suchliste (`Daten/icd10gm.json`) erzeugt `tools/icd-erzeugen.py` aus der aufbereiteten Fassung des
   BfArM; bei einer neuen ICD-Version neu erzeugen.
-- Weitere Bereiche (Wohnen, Soziales, Behörden) folgen im selben Aufbau, sobald der Nutzer das Muster bestätigt hat.
+- Seit 1.20.0 sind alle Stammblatt-Bereiche Karten; jede Karte hat mindestens ein Feld oder eine Liste (Test). Die
+  Feldbereiche „Wohnen“ und „Biografie“ und die Felder Kinder/Religion im Personen-Bereich entfallen dafür.
+- Reiter mit Karten (`imBearbeiten` in `betreuungReiter`) bleiben unter „Bearbeiten“ anklickbar und zeigen ihre Karten.

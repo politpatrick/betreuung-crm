@@ -82,11 +82,12 @@ foreach (array_filter($s->bereiche(), fn ($b) => ($b['darstellung'] ?? '') === '
 
 check('jede Karte mit Feldern oder Listen', $ohne, []);
 check('Kartenfelder vorhanden, Auswahlen mit Optionen', $fehlt, []);
-check('Felder nicht doppelt im Layout', array_values(array_intersect(['krankenversichertennummer'], array_merge(...array_map(
+check('Felder nicht doppelt im Layout', array_values(array_intersect(['krankenversichertennummer', 'kinder', 'religion', 'biografie',
+    'wohnform', 'schluessel', 'zuVersorgen'], array_merge(...array_map(
     fn ($p) => array_map(fn ($c) => $c['name'] ?? '', array_merge(...$p['rows'])), json_decode((string) file_get_contents(
     'custom/Espo/Modules/Betreuung/Resources/layouts/Betreuter/detail.json'), true))))), []);
 check('Bereich als Karten', array_column(array_filter($s->bereiche(), fn ($b) => ($b['darstellung'] ?? '') === 'karten'), 'name'),
-    ['gesundheit', 'vorsorge']);
+    ['biografie', 'sozial', 'gesundheit', 'wohnen', 'behoerden', 'vorsorge']);
 
 // Standardvorgang „Medizinische Versorgung“ erkennt die Angaben
 $v = array_values(array_filter($t->create(Standardvorgaenge::class)->vorschlaege($p), fn ($x) => $x['kennung'] === 'medizin'))[0];

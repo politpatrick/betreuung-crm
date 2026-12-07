@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.19.1.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.20.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.19.1.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.20.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 
 **Wer vorher `espocrm-betreuung.php` benutzt hat:** Dieses Skript legt die Entität `CBetreuter` mit `c`-Feldern
@@ -122,8 +122,13 @@ Betreuungsverfahren und alle Bereiche aus der Akte. Platzhalter: eine Tabellenze
 `biografie`, `sozial`, `gesundheit`, `wohnen`, `behoerden`, `vorsorge`); `{{merkmale.wohnen.text}}` fasst die erfassten
 Zeilen als Stichpunkte zusammen, z. B. für Berichte.
 
-**Themenkarten (Gesundheit & Vorsorge):** In diesem Reiter ist jede Stammblatt-Zeile eine Karte, und jede Angabe steht
-nur einmal: oben die Felder zum Thema – meist Auswahllisten: Versicherungsart, Zuzahlungsbefreiung (mit „befreit bis“),
+**Themenkarten:** In allen Stammblatt-Bereichen (Person & Wünsche, Gesundheit & Vorsorge, Wohnen, Beteiligte) ist jede
+Stammblatt-Zeile eine Karte, und jede Angabe steht nur einmal. Wohnen: Wohnform und seit wann, Vertrag und Rückstände,
+Zustand und Barrieren, Haushalt und Hilfen, Rundfunkbeitrag (befreit bis), Strom/Gas, Kaution und Vertragsunterlagen,
+Meldeadresse, Hausnotruf, Schlüssel, Inventar. Person & Wünsche: Biografie, Schul- und Berufsabschluss, Interessen,
+Religion und Ernährung, Kontakt zu Angehörigen, soziale Einbindung, belastende Kontakte und Schutz, Tätigkeit (Arbeit,
+WfbM, Rente …), Mobilität und Führerschein, Kinder. Beteiligte/Behörden: Ausweisdokument (gültig bis), laufende
+Verfahren und PKH, Strafverfahren mit Bewährung und Auflagen, Verteidigung. In Gesundheit & Vorsorge: oben die Felder zum Thema – meist Auswahllisten: Versicherungsart, Zuzahlungsbefreiung (mit „befreit bis“),
 Pflegegrad seit und Leistungen der Pflegekasse, GdB/Merkzeichen mit Ausweis-Ablauf, Leistungen der Eingliederungshilfe und
 Gesamtplan bis, Therapien, Suchtmittel und Krisenplan, Einwilligungsfähigkeit, vorhandene Unterlagen, Zusatzversicherungen
 und Reha, Hilfebedarf im Alltag; Vorsorgevollmacht (erteilt am, Umfang, Aufbewahrung), Patientenverfügung, Testament und

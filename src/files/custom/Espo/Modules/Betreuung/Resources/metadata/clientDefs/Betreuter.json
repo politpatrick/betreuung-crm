@@ -227,13 +227,13 @@
             "label": "Person & Wünsche",
             "felder": [
                 "verstaendigung",
-                "sicht",
-                "biografie"
+                "sicht"
             ],
             "panels": [
                 "stammblattBiografie",
                 "stammblattSozial"
-            ]
+            ],
+            "imBearbeiten": true
         },
         {
             "name": "gesundheit",
@@ -248,12 +248,11 @@
         {
             "name": "wohnen",
             "label": "Wohnen",
-            "felder": [
-                "wohnen"
-            ],
+            "felder": [],
             "panels": [
                 "stammblattWohnen"
-            ]
+            ],
+            "imBearbeiten": true
         },
         {
             "name": "finanzen",
@@ -274,7 +273,8 @@
             "panels": [
                 "beteiligte",
                 "stammblattBehoerden"
-            ]
+            ],
+            "imBearbeiten": true
         },
         {
             "name": "dokumente",
