@@ -60,8 +60,31 @@ $zeile = fn ($b, $m) => array_values(array_filter($s->zeilen($p->getId(), $b), f
 check('Zeile mit Liste', array_keys($zeile('gesundheit', 'Diagnosen (soweit erforderlich)')['angaben']), ['diagnose']);
 check('Zeile mit drei Listen', array_map('count', $zeile('gesundheit', 'Medikation, Allergien, Hilfsmittel')['angaben']),
     ['medikament' => 2, 'allergie' => 1, 'hilfsmittel' => 1]);
-check('Zeile mit Feldern', $zeile('gesundheit', 'Pflegegrad, Pflegedienst')['felder'], ['pflegegrad']);
-check('Vorsorge-Felder', $zeile('vorsorge', 'Vorsorgevollmacht')['felder'], ['vorsorgevollmacht', 'vorsorgevollmachtOrt']);
+check('Zeile mit Feldern', $zeile('gesundheit', 'Pflegegrad, Pflegedienst')['felder'], ['pflegegrad', 'pflegegradSeit', 'pflegeleistungen']);
+check('Vorsorge-Felder', $zeile('vorsorge', 'Vorsorgevollmacht')['felder'],
+    ['vorsorgevollmacht', 'vorsorgevollmachtDatum', 'vorsorgevollmachtUmfang', 'vorsorgevollmachtOrt']);
+
+// jede Karte in Gesundheit & Vorsorge hat Felder oder Listen; jedes Feld gibt es, Auswahlen haben Optionen
+$md = (new ReflectionProperty($t, 'app'))->getValue($t)->getContainer()->get('metadata');
+$ohne = $fehlt = [];
+
+foreach (array_filter($s->bereiche(), fn ($b) => ($b['darstellung'] ?? '') === 'karten') as $b) {
+    foreach ($b['merkmale'] as $m) {
+        $k = $b['angaben'][$m] ?? [];
+        ($k['felder'] ?? []) || ($k['listen'] ?? []) || $ohne[] = $m;
+
+        foreach ($k['felder'] ?? [] as $f) {
+            $d = $md->get(['entityDefs', 'Betreuter', 'fields', $f]);
+            (!$d || in_array($d['type'], ['enum', 'multiEnum'], true) && count(array_filter($d['options'] ?? [])) < 2) && $fehlt[] = $f;
+        }
+    }
+}
+
+check('jede Karte mit Feldern oder Listen', $ohne, []);
+check('Kartenfelder vorhanden, Auswahlen mit Optionen', $fehlt, []);
+check('Felder nicht doppelt im Layout', array_values(array_intersect(['krankenversichertennummer'], array_merge(...array_map(
+    fn ($p) => array_map(fn ($c) => $c['name'] ?? '', array_merge(...$p['rows'])), json_decode((string) file_get_contents(
+    'custom/Espo/Modules/Betreuung/Resources/layouts/Betreuter/detail.json'), true))))), []);
 check('Bereich als Karten', array_column(array_filter($s->bereiche(), fn ($b) => ($b['darstellung'] ?? '') === 'karten'), 'name'),
     ['gesundheit', 'vorsorge']);
 

@@ -98,6 +98,11 @@
                         "diagnose"
                     ]
                 },
+                "Hausarzt, Fachärzte, Therapien": {
+                    "felder": [
+                        "therapien"
+                    ]
+                },
                 "Medikation, Allergien, Hilfsmittel": {
                     "listen": [
                         "medikament",
@@ -105,15 +110,59 @@
                         "hilfsmittel"
                     ]
                 },
+                "Kranken- und Pflegekasse, Zuzahlungsbefreiung": {
+                    "felder": [
+                        "krankenversicherungArt",
+                        "krankenversichertennummer",
+                        "zuzahlungsbefreiung",
+                        "zuzahlungsbefreitBis"
+                    ]
+                },
                 "Pflegegrad, Pflegedienst": {
                     "felder": [
-                        "pflegegrad"
+                        "pflegegrad",
+                        "pflegegradSeit",
+                        "pflegeleistungen"
                     ]
                 },
                 "Grad der Behinderung, Merkzeichen": {
                     "felder": [
                         "gdb",
-                        "merkzeichen"
+                        "merkzeichen",
+                        "schwerbehindertenausweisBis"
+                    ]
+                },
+                "Eingliederungshilfe, Teilhabe-/Gesamtplan": {
+                    "felder": [
+                        "eghLeistungen",
+                        "gesamtplanBis"
+                    ]
+                },
+                "Suchtverhalten, Krisen, Krisenplan": {
+                    "felder": [
+                        "sucht",
+                        "krisenplan"
+                    ]
+                },
+                "Einwilligungsfähigkeit (je konkreter Maßnahme)": {
+                    "felder": [
+                        "einwilligungsfaehigkeit"
+                    ]
+                },
+                "Zahnarzt, Impfausweis, Arztberichte, Versichertenkarte": {
+                    "felder": [
+                        "unterlagen"
+                    ]
+                },
+                "Zusatzversicherungen, Reha-Bedarf": {
+                    "felder": [
+                        "zusatzversicherungen",
+                        "rehaBedarf"
+                    ]
+                },
+                "Hilfebedarf im Alltag": {
+                    "felder": [
+                        "hilfebedarf"
                     ]
                 },
                 "Organspendeerklärung": {
@@ -201,12 +250,15 @@
                 "Vorsorgevollmacht": {
                     "felder": [
                         "vorsorgevollmacht",
+                        "vorsorgevollmachtDatum",
+                        "vorsorgevollmachtUmfang",
                         "vorsorgevollmachtOrt"
                     ]
                 },
                 "Patientenverfügung, Behandlungswünsche": {
                     "felder": [
                         "patientenverfuegung",
+                        "patientenverfuegungDatum",
                         "patientenverfuegungOrt",
                         "behandlungswuensche"
                     ]
@@ -215,16 +267,20 @@
                     "felder": [
                         "testament",
                         "testamentOrt",
+                        "bestattungsart",
+                        "bestattungsvorsorge",
                         "bestattungswuensche"
                     ]
                 },
                 "E-Mail, Online-Banking, Konten (keine Passwörter notieren)": {
                     "felder": [
+                        "digitaleKonten",
                         "onlineKonten"
                     ]
                 },
                 "Umgang mit Post, Ablage von Unterlagen": {
                     "felder": [
+                        "postweg",
                         "postregelung"
                     ]
                 }

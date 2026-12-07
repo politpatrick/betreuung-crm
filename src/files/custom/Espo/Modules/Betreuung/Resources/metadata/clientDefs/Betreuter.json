@@ -242,7 +242,8 @@
             "panels": [
                 "stammblattGesundheit",
                 "stammblattVorsorge"
-            ]
+            ],
+            "imBearbeiten": true
         },
         {
             "name": "wohnen",

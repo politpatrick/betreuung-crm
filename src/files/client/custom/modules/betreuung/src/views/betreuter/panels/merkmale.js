@@ -40,7 +40,7 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
                 .bt-karte-kopf .bt-qs { white-space: normal; } .bt-karte-kopf .bt-qs > div, .bt-karte-kopf .bt-qs > button { display: inline !important; margin-left: 6px; }
                 .bt-karte-rumpf { display: flex; gap: 12px; } .bt-karte-haupt { flex: 1 1 auto; min-width: 0; } .bt-karte-seite { flex: 0 0 34%; min-width: 0; }
                 .bt-karte-seite:empty, .bt-karte-seite:has(> .bt-bet-zeile:empty) { display: none; }
-                .bt-felder { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 2px 12px; margin-bottom: 6px; }
+                .bt-felder { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 2px 12px; margin-bottom: 6px; }
                 .bt-feld { margin-bottom: 4px; } .bt-feld .control-label { margin-bottom: 0; opacity: .7; } .bt-feld .none-value { opacity: .45; }
                 .bt-liste { margin-bottom: 6px; } .bt-liste ul { list-style: none; padding: 0; margin: 2px 0 0; }
                 .bt-liste li[data-angabe] { cursor: pointer; padding: 1px 0; } .bt-liste li[data-angabe]:hover { text-decoration: underline dotted; }

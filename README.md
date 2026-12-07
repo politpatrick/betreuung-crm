@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.19.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.19.1.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.19.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.19.1.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 
 **Wer vorher `espocrm-betreuung.php` benutzt hat:** Dieses Skript legt die Entität `CBetreuter` mit `c`-Feldern
@@ -123,8 +123,12 @@ Betreuungsverfahren und alle Bereiche aus der Akte. Platzhalter: eine Tabellenze
 Zeilen als Stichpunkte zusammen, z. B. für Berichte.
 
 **Themenkarten (Gesundheit & Vorsorge):** In diesem Reiter ist jede Stammblatt-Zeile eine Karte, und jede Angabe steht
-nur einmal: oben die Felder zum Thema (Pflegegrad, GdB/Merkzeichen, Vorsorgevollmacht mit Aufbewahrung, Patientenverfügung,
-Testament …) – zum Ändern mit der Maus darüberfahren und den Stift anklicken –, darunter die Listen **Diagnosen**,
+nur einmal: oben die Felder zum Thema – meist Auswahllisten: Versicherungsart, Zuzahlungsbefreiung (mit „befreit bis“),
+Pflegegrad seit und Leistungen der Pflegekasse, GdB/Merkzeichen mit Ausweis-Ablauf, Leistungen der Eingliederungshilfe und
+Gesamtplan bis, Therapien, Suchtmittel und Krisenplan, Einwilligungsfähigkeit, vorhandene Unterlagen, Zusatzversicherungen
+und Reha, Hilfebedarf im Alltag; Vorsorgevollmacht (erteilt am, Umfang, Aufbewahrung), Patientenverfügung, Testament und
+Bestattung (Art, Vorsorge), Konten und Geräte, Postweg. Bei Therapien, EGH-Leistungen, Suchtmitteln, Zusatzversicherungen, Hilfebedarf und Konten kannst du auch eigene Einträge tippen.
+Zum Ändern mit der Maus darüberfahren und den Stift anklicken; der Reiter bleibt auch unter „Bearbeiten“ offen – darunter die Listen **Diagnosen**,
 **Medikamente**, **Allergien/Unverträglichkeiten** und **Hilfsmittel** („+“ legt einen Eintrag an, Klick öffnet ihn), dann
 die Einschätzung (Ist-Stand, Ressourcen, Wunsch, Ziel); rechts Beteiligte, Vorgang und Aufgaben. Diagnosen suchst du im
 **ICD-10-GM 2026**: ein paar Buchstaben oder den Kode tippen, Treffer wählen – Kode und amtliche Bezeichnung werden

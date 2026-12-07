@@ -36,6 +36,7 @@ define('betreuung:reiter-leiste', ['betreuung:panel-anordnung'], function (Panel
             .bt-reiter-leiste > .btn.bt-ungueltig { color: var(--danger, #c0392b); }
             .tabs.bt-reiter-leiste > .btn.btn-text { padding-left: 12px; padding-right: 12px; }
             .record-grid.bt-bearbeiten > .left > .bottom { display: none; }
+            .record-grid.bt-bearbeiten.bt-karten-reiter > .left > .bottom { display: block; }
         </style>`);
     };
 
@@ -59,6 +60,8 @@ define('betreuung:reiter-leiste', ['betreuung:panel-anordnung'], function (Panel
                 mitte: bereiche(r),
                 haupt: haupt.filter(n => z.von(n) === r.name),
                 seite: seite.filter(n => z.von(n) === r.name),
+                // Reiter mit Themenkarten: im Bearbeiten anklickbar, seine Panels bleiben sichtbar
+                imBearbeiten: !!r.imBearbeiten,
             }))
             .filter(r => r.mitte.length || r.haupt.length || r.seite.length);
     };
@@ -120,6 +123,7 @@ define('betreuung:reiter-leiste', ['betreuung:panel-anordnung'], function (Panel
                 aeussere($haupt).get().forEach(el => el.classList.toggle(AUS, !r.haupt.includes(el.dataset.name)));
                 aeussere($seite).get().forEach(el => el.classList.toggle(AUS, !r.seite.includes(el.dataset.name)));
                 $grid.toggleClass('bt-ohne-seite', !r.seite.length);
+                $grid.toggleClass('bt-karten-reiter', r.imBearbeiten);
 
                 try {
                     sessionStorage.setItem(schluessel, r.name);
@@ -134,15 +138,16 @@ define('betreuung:reiter-leiste', ['betreuung:panel-anordnung'], function (Panel
 
             // aktuellen Reiter erneut anwenden (nach Neuzeichnen einer Spalte)
             view.btReiterZeigen = () => zeigen(aktuell);
-            // Bearbeiten: Reiter schalten nur Feldbereiche um, Reiter ohne Felder sind gesperrt, Panels ruhen
+            // Bearbeiten: Reiter schalten nur Feldbereiche um, Reiter ohne Felder sind gesperrt, Panels ruhen – außer bei
+            // Reitern mit Themenkarten (imBearbeiten): die bleiben anklickbar und zeigen ihre Karten
             view.btReiterBearbeiten = an => {
                 $grid.toggleClass('bt-bearbeiten', an);
                 $leiste.find('button').each((i, el) => {
-                    el.disabled = an && !reiter[i].mitte.length;
+                    el.disabled = an && !reiter[i].mitte.length && !reiter[i].imBearbeiten;
                     an || el.classList.remove('bt-ungueltig');
                 });
 
-                if (an && !reiter[aktuell].mitte.length) {
+                if (an && !reiter[aktuell].mitte.length && !reiter[aktuell].imBearbeiten) {
                     zeigen(Math.max(0, reiter.findIndex(r => r.mitte.length)));
                 }
             };

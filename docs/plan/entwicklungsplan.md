@@ -203,7 +203,8 @@ Platzhalter-Übersicht im README bzw. als Knopf im Briefdialog.
      **Erledigt in 1.17.0** (bestehende Vorgänge zugeordnet; Aktionen der Stammblatt-Zeile im Menü „⋯“).
 2b.3d **Themenkarten** (M, ADR 0013): Gesundheit & Vorsorge als Karten je Stammblatt-Zeile – Felder der Person direkt
      bearbeitbar, Listen von Angaben (Diagnosen mit ICD-10-GM-Suche, Medikamente, Allergien, Hilfsmittel), Einschätzung;
-     Aufbewahrungsorte als ergänzbare Auswahl; alte Freitextfelder übernommen. **Erledigt in 1.19.0.** Nächster Schritt:
+     Aufbewahrungsorte als ergänzbare Auswahl; alte Freitextfelder übernommen. **Erledigt in 1.19.0**; in 1.19.1 jede Karte
+     mit Auswahlfeldern (Versicherung, Pflegeleistungen, EGH, Krisenplan, Einwilligungsfähigkeit, Bestattung, Postweg …). Nächster Schritt:
      Wohnen, Person & Wünsche und Beteiligte/Behörden im selben Aufbau (nach Rückmeldung des Nutzers).
 2b.4 **Zahlungen, Vermögen, Schulden erweitern** (S–M): Kategorie, Zahlweg, Fälligkeit, Vertragsnummer, Kündigungsfrist,
      Bewertung; Zugriff/Vollmachten, P-Konto; Titel/Pfändung, Rate, nächster Schritt. *Prüfkriterium:* B7a, B8, B9

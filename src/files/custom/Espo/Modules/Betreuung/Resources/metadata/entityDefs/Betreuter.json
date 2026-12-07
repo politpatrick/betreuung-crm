@@ -546,6 +546,267 @@
         "postregelung": {
             "type": "text",
             "rows": 3
+        },
+        "therapien": {
+            "type": "multiEnum",
+            "options": [
+                "Physiotherapie",
+                "Ergotherapie",
+                "Logopädie",
+                "Psychotherapie",
+                "Soziotherapie",
+                "Ambulante psychiatrische Pflege (APP)",
+                "Psychiatrische Institutsambulanz (PIA)",
+                "Tagesklinik",
+                "Podologie",
+                "Schmerztherapie"
+            ],
+            "storeArrayValues": true,
+            "allowCustomOptions": true
+        },
+        "krankenversicherungArt": {
+            "type": "enum",
+            "options": [
+                "",
+                "gesetzlich versichert",
+                "familienversichert",
+                "privat versichert",
+                "Basistarif",
+                "Betreuung nach § 264 SGB V (Sozialamt)",
+                "nicht versichert / ungeklärt"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "zuzahlungsbefreiung": {
+            "type": "enum",
+            "options": [
+                "",
+                "nicht beantragt",
+                "beantragt",
+                "befreit",
+                "nicht erforderlich"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "zuzahlungsbefreitBis": {
+            "type": "date"
+        },
+        "pflegegradSeit": {
+            "type": "date",
+            "audited": true
+        },
+        "pflegeleistungen": {
+            "type": "multiEnum",
+            "options": [
+                "Pflegegeld",
+                "Pflegesachleistung",
+                "Kombinationsleistung",
+                "Entlastungsbetrag",
+                "Verhinderungspflege",
+                "Kurzzeitpflege",
+                "Tages-/Nachtpflege",
+                "Vollstationäre Pflege",
+                "Pflegehilfsmittel",
+                "Wohnumfeldverbesserung"
+            ],
+            "storeArrayValues": true
+        },
+        "schwerbehindertenausweisBis": {
+            "type": "date"
+        },
+        "eghLeistungen": {
+            "type": "multiEnum",
+            "options": [
+                "Besondere Wohnform",
+                "Assistenz in eigener Wohnung (ambulant betreutes Wohnen)",
+                "Werkstatt für behinderte Menschen",
+                "Tagesförderstätte",
+                "Tagesstätte",
+                "Persönliches Budget",
+                "Budget für Arbeit",
+                "Freizeitassistenz",
+                "Hilfen zur Schulbildung"
+            ],
+            "storeArrayValues": true,
+            "allowCustomOptions": true
+        },
+        "gesamtplanBis": {
+            "type": "date"
+        },
+        "sucht": {
+            "type": "multiEnum",
+            "options": [
+                "Alkohol",
+                "Cannabis",
+                "Opioide",
+                "Stimulanzien",
+                "Beruhigungs-/Schlafmittel",
+                "Glücksspiel",
+                "Nikotin",
+                "Medien/Internet"
+            ],
+            "storeArrayValues": true,
+            "allowCustomOptions": true
+        },
+        "krisenplan": {
+            "type": "enum",
+            "options": [
+                "",
+                "vorhanden",
+                "in Erarbeitung",
+                "nicht vorhanden",
+                "nicht erforderlich"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "einwilligungsfaehigkeit": {
+            "type": "enum",
+            "options": [
+                "",
+                "grundsätzlich gegeben",
+                "je Maßnahme zu prüfen",
+                "eingeschränkt",
+                "nicht gegeben",
+                "ungeklärt"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "unterlagen": {
+            "type": "multiEnum",
+            "options": [
+                "Versichertenkarte",
+                "Impfausweis",
+                "Medikationsplan",
+                "Allergiepass",
+                "Arztberichte/Entlassbriefe",
+                "Zahnbonusheft",
+                "Notfallausweis",
+                "Implantat-/Schrittmacherausweis"
+            ],
+            "storeArrayValues": true
+        },
+        "zusatzversicherungen": {
+            "type": "multiEnum",
+            "options": [
+                "Zahnzusatzversicherung",
+                "Krankenhauszusatzversicherung",
+                "Pflegezusatzversicherung",
+                "Sterbegeldversicherung",
+                "Unfallversicherung",
+                "Auslandsreise-Krankenversicherung"
+            ],
+            "storeArrayValues": true,
+            "allowCustomOptions": true
+        },
+        "rehaBedarf": {
+            "type": "enum",
+            "options": [
+                "",
+                "kein Bedarf",
+                "zu prüfen",
+                "beantragt",
+                "bewilligt",
+                "läuft",
+                "abgeschlossen",
+                "abgelehnt"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "hilfebedarf": {
+            "type": "multiEnum",
+            "options": [
+                "Körperpflege",
+                "Ernährung",
+                "Mobilität",
+                "Haushalt",
+                "Einkauf",
+                "Medikamenteneinnahme",
+                "Arztbesuche",
+                "Geldeinteilung",
+                "Post und Behörden",
+                "Tagesstruktur",
+                "Soziale Kontakte",
+                "Nachtversorgung"
+            ],
+            "storeArrayValues": true,
+            "allowCustomOptions": true
+        },
+        "vorsorgevollmachtDatum": {
+            "type": "date"
+        },
+        "vorsorgevollmachtUmfang": {
+            "type": "multiEnum",
+            "options": [
+                "Gesundheitssorge",
+                "Aufenthalt",
+                "Wohnung",
+                "Vermögen",
+                "Behörden",
+                "Post",
+                "umfassend (Generalvollmacht)"
+            ],
+            "storeArrayValues": true
+        },
+        "patientenverfuegungDatum": {
+            "type": "date"
+        },
+        "bestattungsart": {
+            "type": "enum",
+            "options": [
+                "",
+                "Erdbestattung",
+                "Feuerbestattung",
+                "Seebestattung",
+                "Baum-/Waldbestattung",
+                "anonyme Bestattung",
+                "keine Festlegung"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "bestattungsvorsorge": {
+            "type": "multiEnum",
+            "options": [
+                "Bestattungsvorsorgevertrag",
+                "Sterbegeldversicherung",
+                "Treuhandkonto",
+                "Grabstelle vorhanden",
+                "keine Vorsorge"
+            ],
+            "storeArrayValues": true
+        },
+        "digitaleKonten": {
+            "type": "multiEnum",
+            "options": [
+                "E-Mail",
+                "Online-Banking",
+                "Smartphone/Mobilfunk",
+                "Soziale Netzwerke",
+                "Streaming/Abos",
+                "Onlinehandel",
+                "Cloud/Fotos"
+            ],
+            "storeArrayValues": true,
+            "allowCustomOptions": true
+        },
+        "postweg": {
+            "type": "enum",
+            "options": [
+                "",
+                "Post an Betreuer/in (Nachsendung)",
+                "Post an die Person",
+                "Person gibt Post weiter",
+                "Einrichtung leitet weiter",
+                "Postfach",
+                "digitale Zustellung"
+            ],
+            "maxLength": 100,
+            "audited": true
         }
     },
     "links": {

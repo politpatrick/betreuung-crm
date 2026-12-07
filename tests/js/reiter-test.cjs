@@ -52,6 +52,10 @@ check('Beteiligte: nur Panels', [r('behoerden').mitte, r('behoerden').haupt], [[
 v = RL.verteilung({reiter: [{name: 'a', label: 'A', felder: true, panels: []}, {name: 'b', label: 'B', panels: ['x']}], von: n => n === 'x' ? 'b' : 'a'}, ['x'], [], ['p1', 'p2']);
 check('felder: true nimmt alle Bereiche (wie bisher)', v[0].mitte, ['p1', 'p2']);
 
+// Themenkarten: Reiter ohne Feldbereiche, im Bearbeiten trotzdem anklickbar
+v = RL.verteilung(PA.reiter(view({})), [...haupt, 'stammblattGesundheit'], seite, mitte);
+check('Gesundheit im Bearbeiten anklickbar', v.filter(r => r.imBearbeiten).map(r => r.name), ['gesundheit']);
+
 check('Bereich ohne Reiter', PA.reiter({scope: 'X', getMetadata: () => ({get: () => null}), getPreferences: () => ({get: () => ({})})}), null);
 console.log(fehler ? `\n${fehler} Fehler` : '\nAlle Tests bestanden.');
 process.exit(fehler ? 1 : 0);

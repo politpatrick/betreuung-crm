@@ -66,17 +66,11 @@
             ],
             [
                 {
-                    "name": "krankenversichertennummer"
-                },
-                {
                     "name": "rentenversicherungsnummer"
-                }
-            ],
-            [
+                },
                 {
                     "name": "steuerId"
-                },
-                false
+                }
             ]
         ]
     },
