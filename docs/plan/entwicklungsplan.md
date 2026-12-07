@@ -1,4 +1,4 @@
-# Entwicklungsplan Betreuung-CRM (Stand 1.8.8, Dezember 2026)
+# Entwicklungsplan Betreuung-CRM (Stand 1.10.1, Dezember 2026)
 
 Review des Setups auf Funktionalität und Produktivität für rechtliche Betreuer:innen. Grundlage: Funktionsumfang laut
 README und Wissensgraph (`graphify-out/`), Pflichten aus §§ 1821, 1831, 1835, 1863–1872 BGB, §§ 329 ff. FamFG, BtOG
@@ -93,6 +93,91 @@ Fristen-Regeln PHP-Hooks.
     „zuständiges Jobcenter“), Liste mit Telefon und E-Mail an der Person. Begriff vorher klären: das vorhandene
     Kontaktfeld *Rolle* ist die allgemeine Rolle des Kontakts, nicht die Rolle in einer bestimmten Akte.
     *Prüfkriterium:* Derselbe Arzt kann bei zwei Personen unterschiedliche Rollen haben.
+    **Aufgegangen in 2b.3** (mit Aktenzeichen, Notfallkontakt, informiert am).
+
+### Phase 2b – Erstgespräch und Stammblatt (Vorlage des Nutzers, Dezember 2026)
+
+Quelle: Formular „Erstgespräch und Stammblatt Betreuung“ (Teil A Erstgespräch, Teil B Stammblatt B1–B13, Teil C
+Erstmaßnahmen und Fristen, Notfallübersicht). Ziel: **alles in der Oberfläche der Person erfassen**, nach Themen auf
+Reiter verteilt, und **jede Angabe in jeder Vorlage abrufbar** – das Formular selbst wird zur vorbefüllten Vorlage.
+Grundsatzentscheidung in [ADR 0010](../adr/0010-stammblatt-als-merkmale-und-objekte.md).
+
+**Abbildung der Formularteile**
+
+| Formular | Abbildung | Stand |
+|---|---|---|
+| A1 Eckdaten (Gericht, Az., Bestellung, Überprüfung, Aufgabenbereiche, EV) | Felder der Person, Fristen | vorhanden |
+| A1 Verständigung | neue Felder *Verständigung* (Leichte Sprache, Dolmetschen, Hör-/Sehhilfe, Unterstützte Kommunikation), *Sprache* | neu |
+| A1 Datum, Ort, Anwesende; A5 Eindruck | persönlicher Kontakt (Termin) mit Kontaktart **Erstgespräch** | Kontaktart neu |
+| A2 Ankommen | nur in der Vorlage „Erstgespräch“ (Ablauf, keine Daten) | Vorlage |
+| A3 Sicht der Person (§ 1821 Abs. 2) | acht Textfelder „Sicht der Person“ – fließen in Bericht 5.1 | neu |
+| A4 Akutcheck | Feld *Akuter Handlungsbedarf* (Themenliste); je neu angekreuztem Thema eine Aufgabe „Akut: …“ (3 Tage) | neu |
+| A5 Absprachen | Felder Erreichbarkeit/Kontaktform, Kontaktvereinbarung, „übernimmt selbst“; „erledige ich“ = Aufgaben, „nächster Termin“ = Termin | neu |
+| B1 Basisdaten | neue Felder Geburtsname, Geburtsort, tatsächlicher Aufenthalt, Kinder, Kranken-/Rentenversicherungsnr., Steuer-ID, Religion (nur bei Bedarf); **Ausweise und Aufenthaltstitel → Objekt „Ausweis/Befreiung“** | neu |
+| B1a Betreuungsverfahren | Felder Richter/in, Rechtspfleger/in, Verfahrenspfleger/in, Vorbetreuung, Gutachten/Sozialbericht (Datum), Betreuerausweis am; Betreuungsbehörde/-verein als Institution mit Rolle (B-Rollen) | neu |
+| B2–B5, B10, B11 Matrix (Ist-Stand · Ressourcen · Wunsch · Ziel · Quelle/Status) | **Objekt „Stammblatt-Merkmal“** mit festem Katalog je Bereich; Panel je Bereich im passenden Reiter | neu |
+| B4 notfallrelevant | Felder Medikamente, Allergien, Notfalldiagnosen; vorhandene Pflegegrad, GdB, Merkzeichen, Hilfsmittel, Diagnosen bleiben | teils neu |
+| B5 Wohnen (Typisiertes) | Wohnform vorhanden; neu: Schlüssel/Hausnotruf, Haustiere | teils neu |
+| B6 Einkommen, Sozialleistungen | regelmäßige Zahlungen (Einnahmen) mit **Kategorie**; offene Anträge = Vorgänge; Aktenzeichen der Leistungsträger = **Aktenzeichen an der Rolle** | erweitert |
+| B7 Konten und Vermögen | Vermögensposten; neu: *Zugriff/Vollmachten*, *P-Konto* | erweitert |
+| B7a Monatliche Einnahmen/Ausgaben | Zahlungen; neu: *Kategorie*, *Zahlweg*, *Fälligkeit* | erweitert |
+| B7b Befreiungen und Ermäßigungen | Objekt **„Ausweis/Befreiung“** (Art, Nummer, gültig bis, ausstellende Stelle, Nachweis) mit Aufgabe „Verlängerung beantragen“ 8 Wochen vorher | neu |
+| B7c Sicherung des Vermögens | Aufgaben bei Bestellung, wenn Vermögenssorge angeordnet (Saldenbestätigungen, Vollmachten, Daueraufträge, Sperrvereinbarung § 1845, auffällige Überweisungen); Ergebnis im Aufgabentext | neu (Erstfristen) |
+| B8 Schulden | Vermögensposten „Verbindlichkeit“; neu: *Titel/Pfändung*, *Rate*, *nächster Schritt*; Feld *Schuldnerberatung* an der Person | erweitert |
+| B9 Versicherungen und Verträge | Zahlungen (Ausgabe) mit Kategorie Versicherung/Vertrag; neu: *Vertragsnummer*, *Kündigungsfrist*, *behalten/prüfen/kündigen* | erweitert |
+| B10 Behörden und Rechtliches | Rollen in der Akte (Institutionen/Kontakte) + Merkmale; Verfahren = Vorgänge | erweitert |
+| B11 Vorsorge, Digitales, Post | Felder Vorsorgevollmacht, Patientenverfügung (je Status + Aufbewahrungsort), Testament, Bestattungswünsche, Organspende, Online-Konten (ohne Passwörter), Umgang mit Post | neu |
+| B12 Betreuungsziele, B13 Eigene Besorgung stärken (§ 1821 Abs. 6) | Objekt **„Ziel“** (Art Betreuungsziel/Fähigkeit stärken; Wunsch, Ziel, durchgeführt, beabsichtigt, wer, bis wann, Sicht der Person, Status) – fließt in Bericht 5.1–5.3 | neu |
+| C1 Informierte Stellen | **Rolle in der Akte** (Punkt 6b) mit *informiert am*, *Rückmeldung am*; Wiedervorlage = Aufgabe | neu |
+| C2 Genehmigungsbedarf | Objekt Genehmigung | vorhanden |
+| C3 Fristen | Aufgaben/Fristen | vorhanden |
+| Notfallübersicht | Vorlage aus Feldern + Rollen (Notfallkontakt, Hausarzt, Krankenkasse, Pflegedienst) | Vorlage |
+
+**Platzhalter für alle Vorlagen:** Jedes Feld der Person steht automatisch als `{{betreuter.<feld>}}` bereit (Auswahl
+übersetzt, Datum deutsch, Mehrfachauswahl mit Komma, ja/nein, Verknüpfung mit Namen); Listen (Merkmale je Bereich,
+Ziele, Ausweise, Rollen, Zahlungen nach Kategorie, Vermögen, Schulden) als wiederholte Tabellenzeilen. Eine
+Platzhalter-Übersicht im README bzw. als Knopf im Briefdialog.
+
+**Auswirkungen auf Bestehendes**
+- **Reiter** neu geschnitten: *Allgemein* (Person, Betreuung/Verfahren, Zuständig) · *Person & Wünsche* (Sicht der
+  Person, Absprachen, Verständigung, Biografie/Soziales, Ziele) · *Gesundheit & Vorsorge* · *Wohnen* · *Finanzen*
+  (Zahlungen, Vermögen, Ausweise/Befreiungen, Abrechnungen) · *Beteiligte* · *Vorgänge & Aufgaben* ·
+  *Dokumente*. Dafür verteilt die Reiterleiste auch die **Feldbereiche** einzeln (nicht mehr alle Felder in
+  „Allgemein“); „Bearbeiten“ zeigt alle Feldbereiche, nach Speichern/Abbrechen gilt wieder der Reiter.
+- **Biografie** (Textfeld) bleibt als Freitext; die Matrix B2 ergänzt sie. Diagnosen/Hilfsmittel bleiben Felder.
+- **Kontakt-Feld „Rolle“** bleibt die allgemeine Rolle; neu ist die Rolle *in dieser Akte* (Punkt 6b) – Hausarzt bei
+  Person A, Facharzt bei Person B. Bestehende Verknüpfungen bekommen keine Rolle (bleibt leer).
+- **Berichte**: Anfangsbericht 5.1–5.3 füllen sich aus Sicht der Person und Zielen; Abschnitte 1–3 und 4.2 bekommen
+  die Merkmale der Bereiche als Stichpunkte. Vorlagen-MD5 in `$frueher` nachtragen.
+- **Zahlungen**: neue Kategorie leer bei Bestand; Monatstabellen gruppieren erst, wenn vergeben.
+- **Panels anordnen**: neue Panels erscheinen dort; Feldbereiche bleiben je Reiter fest (Metadaten).
+- **Datenschutz**: neue Felder sind Gesundheits- und Identitätsdaten (Art. 9 DSGVO) – Sichtbarkeit über Team-Rechte
+  der Person wie bisher; Steuer-ID/Versicherungsnummern ins Änderungsprotokoll (14c). Online-Konten: Hinweis „keine
+  Passwörter“ im Feld.
+
+**Schritte** (jeweils eigene Version, Test, Browserprüfung mit Beispielperson):
+
+2b.1 **Reiter für Feldbereiche + Felder der Person** (M): Reiterleiste verteilt Feldbereiche; neue Felder aus A1, A3,
+     A5, B1, B1a, B4 (Notfall), B5, B8 (Schuldnerberatung), B11; generische Platzhalter `{{betreuter.<feld>}}`.
+     *Prüfkriterium:* jede Formularzeile aus A1/A3/A5/B1/B1a/B11 hat ein Feld im passenden Reiter; ein Feld erscheint
+     ohne Codeänderung als Platzhalter in einer Vorlage. **Erledigt in 1.11.0** (Notfallübersicht kommt mit 2b.3, weil
+     sie Hausarzt, Krankenkasse und Notfallkontakte aus den Rollen braucht).
+2b.2 **Stammblatt-Merkmale** (M): Objekt mit Katalog (B2–B5, B10, B11), Panel je Bereich mit allen Katalog-Zeilen
+     (fehlende als „offen“), Quelle P/D/Dr/B und Status ✓/?/–; Platzhalter je Bereich. *Prüfkriterium:* Stammblatt-Vorlage
+     zeigt alle Bereiche mit den erfassten Zeilen.
+2b.3 **Rollen in der Akte** (= 6b, M): Rolle, Aktenzeichen, Notfallkontakt, informiert am, Rückmeldung am an der
+     Verknüpfung Person↔Institution/Kontakt; Panel „Beteiligte“. *Prüfkriterium:* derselbe Arzt hat bei zwei Personen
+     unterschiedliche Rollen; Vorlage **Notfallübersicht** nennt Hausarzt und Krankenkasse mit Versichertennummer.
+2b.4 **Zahlungen, Vermögen, Schulden erweitern** (S–M): Kategorie, Zahlweg, Fälligkeit, Vertragsnummer, Kündigungsfrist,
+     Bewertung; Zugriff/Vollmachten, P-Konto; Titel/Pfändung, Rate, nächster Schritt. *Prüfkriterium:* B7a, B8, B9
+     vollständig aus den Daten.
+2b.5 **Ausweise und Befreiungen** (S–M): Objekt mit Ablauf-Aufgabe. *Prüfkriterium:* Rundfunkbefreiung bis 31.03. →
+     Aufgabe am 03.02.
+2b.6 **Ziele** (M): Objekt, Panel, Platzhalter, Bericht 5.1–5.3 vorbefüllt. *Prüfkriterium:* Ziel erscheint im
+     Anfangs- und Jahresbericht.
+2b.7 **Erstgespräch und Erstmaßnahmen** (M): Kontaktart Erstgespräch, Akutcheck mit Aufgaben, Vermögenssicherung als
+     Erstfristen, Vorlagen **Erstgespräch** und **Stammblatt** (vorbefüllt, mit A2-Checkliste). *Prüfkriterium:* das
+     Formular des Nutzers lässt sich vollständig aus der Akte erzeugen.
 
 ### Phase 3 – rechtliche Lücken schließen
 

@@ -286,6 +286,238 @@
             "type": "date",
             "audited": true,
             "tooltip": true
+        },
+        "geburtsname": {
+            "type": "varchar",
+            "maxLength": 150
+        },
+        "geburtsort": {
+            "type": "varchar",
+            "maxLength": 150
+        },
+        "aufenthalt": {
+            "type": "text",
+            "rows": 3,
+            "tooltip": true
+        },
+        "kinder": {
+            "type": "text",
+            "rows": 3
+        },
+        "krankenversichertennummer": {
+            "type": "varchar",
+            "maxLength": 20,
+            "audited": true
+        },
+        "rentenversicherungsnummer": {
+            "type": "varchar",
+            "maxLength": 20,
+            "audited": true
+        },
+        "steuerId": {
+            "type": "varchar",
+            "maxLength": 11,
+            "audited": true
+        },
+        "religion": {
+            "type": "varchar",
+            "maxLength": 60,
+            "tooltip": true
+        },
+        "richter": {
+            "type": "varchar",
+            "maxLength": 150
+        },
+        "rechtspfleger": {
+            "type": "varchar",
+            "maxLength": 150
+        },
+        "verfahrenspfleger": {
+            "type": "varchar",
+            "maxLength": 150
+        },
+        "vorbetreuung": {
+            "type": "varchar",
+            "maxLength": 150,
+            "tooltip": true
+        },
+        "gutachtenAm": {
+            "type": "date"
+        },
+        "sozialberichtAm": {
+            "type": "date"
+        },
+        "betreuerausweisAm": {
+            "type": "date"
+        },
+        "verstaendigung": {
+            "type": "multiEnum",
+            "options": [
+                "Leichte Sprache",
+                "Dolmetschen",
+                "Hör-/Sehhilfe",
+                "Unterstützte Kommunikation"
+            ],
+            "allowCustomOptions": false
+        },
+        "sprache": {
+            "type": "varchar",
+            "maxLength": 100
+        },
+        "erreichbarkeit": {
+            "type": "text",
+            "rows": 3,
+            "tooltip": true
+        },
+        "kontaktvereinbarung": {
+            "type": "text",
+            "rows": 3,
+            "tooltip": true
+        },
+        "selbstUebernimmt": {
+            "type": "text",
+            "rows": 3
+        },
+        "sichtGut": {
+            "type": "text",
+            "rows": 3
+        },
+        "sichtBelastung": {
+            "type": "text",
+            "rows": 3
+        },
+        "sichtKoennen": {
+            "type": "text",
+            "rows": 3
+        },
+        "sichtBleiben": {
+            "type": "text",
+            "rows": 3
+        },
+        "sichtUnterstuetzung": {
+            "type": "text",
+            "rows": 3
+        },
+        "sichtKeineEinmischung": {
+            "type": "text",
+            "rows": 3
+        },
+        "sichtPersonen": {
+            "type": "text",
+            "rows": 3
+        },
+        "sichtBetreuung": {
+            "type": "text",
+            "rows": 3
+        },
+        "notfallDiagnosen": {
+            "type": "text",
+            "rows": 3,
+            "tooltip": true
+        },
+        "medikamente": {
+            "type": "text",
+            "rows": 3
+        },
+        "allergien": {
+            "type": "text",
+            "rows": 3
+        },
+        "schluessel": {
+            "type": "text",
+            "rows": 3,
+            "tooltip": true
+        },
+        "zuVersorgen": {
+            "type": "text",
+            "rows": 3,
+            "tooltip": true
+        },
+        "schuldnerberatung": {
+            "type": "enum",
+            "options": [
+                "",
+                "nicht erforderlich",
+                "gewünscht",
+                "läuft"
+            ],
+            "maxLength": 60
+        },
+        "schuldnerberatungBei": {
+            "type": "varchar",
+            "maxLength": 150
+        },
+        "vorsorgevollmacht": {
+            "type": "enum",
+            "options": [
+                "",
+                "keine",
+                "vorhanden",
+                "unklar"
+            ],
+            "maxLength": 60
+        },
+        "vorsorgevollmachtOrt": {
+            "type": "varchar",
+            "maxLength": 255,
+            "tooltip": true
+        },
+        "patientenverfuegung": {
+            "type": "enum",
+            "options": [
+                "",
+                "keine",
+                "vorhanden",
+                "unklar"
+            ],
+            "maxLength": 60
+        },
+        "patientenverfuegungOrt": {
+            "type": "varchar",
+            "maxLength": 255,
+            "tooltip": true
+        },
+        "behandlungswuensche": {
+            "type": "text",
+            "rows": 3
+        },
+        "testament": {
+            "type": "enum",
+            "options": [
+                "",
+                "keine",
+                "vorhanden",
+                "unklar"
+            ],
+            "maxLength": 60
+        },
+        "testamentOrt": {
+            "type": "varchar",
+            "maxLength": 255
+        },
+        "bestattungswuensche": {
+            "type": "text",
+            "rows": 3
+        },
+        "organspende": {
+            "type": "enum",
+            "options": [
+                "",
+                "Zustimmung",
+                "Widerspruch",
+                "keine Erklärung",
+                "unklar"
+            ],
+            "maxLength": 60
+        },
+        "onlineKonten": {
+            "type": "text",
+            "rows": 3,
+            "tooltip": true
+        },
+        "postregelung": {
+            "type": "text",
+            "rows": 3
         }
     },
     "links": {

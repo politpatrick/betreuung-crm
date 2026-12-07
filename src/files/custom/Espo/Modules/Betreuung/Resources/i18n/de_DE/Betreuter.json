@@ -35,7 +35,53 @@
         "einwilligungsvorbehaltBis": "Einwilligungsvorbehalt überprüfen bis",
         "vorlaeufigBis": "Vorläufige Bestellung bis",
         "vermoegen": "Vermögen",
-        "vermoegensstaende": "Vermögensstände"
+        "vermoegensstaende": "Vermögensstände",
+        "geburtsname": "Geburtsname",
+        "geburtsort": "Geburtsort",
+        "aufenthalt": "Tatsächlicher Aufenthalt",
+        "kinder": "Kinder",
+        "krankenversichertennummer": "Krankenversichertennummer",
+        "rentenversicherungsnummer": "Rentenversicherungsnummer",
+        "steuerId": "Steuer-ID",
+        "religion": "Religionszugehörigkeit",
+        "richter": "Richter/in",
+        "rechtspfleger": "Rechtspfleger/in",
+        "verfahrenspfleger": "Verfahrenspfleger/in",
+        "vorbetreuung": "Verhinderungs-/Vorbetreuung",
+        "gutachtenAm": "Sachverständigengutachten vom",
+        "sozialberichtAm": "Sozialbericht vom",
+        "betreuerausweisAm": "Betreuerausweis erhalten am",
+        "verstaendigung": "Verständigung",
+        "sprache": "Sprache",
+        "erreichbarkeit": "Erreichbarkeit und Kontaktform",
+        "kontaktvereinbarung": "Häufigkeit und Ort der Kontakte",
+        "selbstUebernimmt": "Übernimmt die Person selbst",
+        "sichtGut": "Was läuft gut?",
+        "sichtBelastung": "Was belastet am meisten?",
+        "sichtKoennen": "Was kann sie/er gut, was erledigt sie/er selbst?",
+        "sichtBleiben": "Was soll bleiben, wie es ist?",
+        "sichtUnterstuetzung": "Wobei ist Unterstützung gewünscht?",
+        "sichtKeineEinmischung": "Wo keine Einmischung?",
+        "sichtPersonen": "Wer ist wichtig, wen einbeziehen, wen nicht?",
+        "sichtBetreuung": "Sicht auf die Betreuung, Erwartungen",
+        "notfallDiagnosen": "Diagnosen (notfallrelevant)",
+        "medikamente": "Medikamente",
+        "allergien": "Allergien, Unverträglichkeiten",
+        "schluessel": "Schlüssel, Hausnotruf",
+        "zuVersorgen": "Zu versorgen (Kinder, Angehörige, Haustiere)",
+        "schuldnerberatung": "Schuldnerberatung",
+        "schuldnerberatungBei": "Schuldnerberatung bei",
+        "vorsorgevollmacht": "Vorsorgevollmacht",
+        "vorsorgevollmachtOrt": "Vorsorgevollmacht: Bevollmächtigte, Aufbewahrung",
+        "patientenverfuegung": "Patientenverfügung",
+        "patientenverfuegungOrt": "Patientenverfügung: Aufbewahrung",
+        "behandlungswuensche": "Behandlungswünsche",
+        "testament": "Testament",
+        "testamentOrt": "Testament: Aufbewahrung",
+        "bestattungswuensche": "Bestattungswünsche",
+        "organspende": "Organspendeerklärung",
+        "onlineKonten": "E-Mail, Online-Banking, Online-Konten",
+        "postregelung": "Umgang mit Post, Ablage"
     },
     "links": {
         "calls": "Anrufe",
@@ -115,6 +161,43 @@
             "3": "Pflegegrad 3",
             "4": "Pflegegrad 4",
             "5": "Pflegegrad 5"
+        },
+        "verstaendigung": {
+            "Leichte Sprache": "Leichte Sprache",
+            "Dolmetschen": "Dolmetschen",
+            "Hör-/Sehhilfe": "Hör-/Sehhilfe",
+            "Unterstützte Kommunikation": "Unterstützte Kommunikation"
+        },
+        "schuldnerberatung": {
+            "": "",
+            "nicht erforderlich": "nicht erforderlich",
+            "gewünscht": "gewünscht",
+            "läuft": "läuft"
+        },
+        "vorsorgevollmacht": {
+            "": "",
+            "keine": "keine",
+            "vorhanden": "vorhanden",
+            "unklar": "unklar"
+        },
+        "patientenverfuegung": {
+            "": "",
+            "keine": "keine",
+            "vorhanden": "vorhanden",
+            "unklar": "unklar"
+        },
+        "testament": {
+            "": "",
+            "keine": "keine",
+            "vorhanden": "vorhanden",
+            "unklar": "unklar"
+        },
+        "organspende": {
+            "": "",
+            "Zustimmung": "Zustimmung",
+            "Widerspruch": "Widerspruch",
+            "keine Erklärung": "keine Erklärung",
+            "unklar": "unklar"
         }
     },
     "tooltips": {
@@ -126,6 +209,17 @@
         "diagnosen": "Maßgebliche Diagnosen mit ICD-10-Kode, z. B. „F01.3 Gemischte Demenz“. Nur für das Team der Person sichtbar.",
         "letzterKontakt": "Jüngster stattgefundene Termin oder Anruf an der Person oder einem ihrer Vorgänge (jede Kontaktart). Rot, wenn länger her als die Warnfrist (Standard 3 Monate).",
         "einwilligungsvorbehaltBis": "Datum aus dem Beschluss, bis zu dem über die Aufhebung oder Verlängerung des Einwilligungsvorbehalts zu entscheiden ist. Drei Monate vorher entsteht eine Aufgabe.",
-        "vorlaeufigBis": "Ende der vorläufigen Bestellung (einstweilige Anordnung). Einen Monat vorher entsteht eine Aufgabe."
+        "vorlaeufigBis": "Ende der vorläufigen Bestellung (einstweilige Anordnung). Einen Monat vorher entsteht eine Aufgabe.",
+        "aufenthalt": "Nur wenn abweichend von der Meldeanschrift (z. B. Klinik, Einrichtung, bei Angehörigen).",
+        "religion": "Nur erfassen, wenn für die Aufgabenbereiche erforderlich (z. B. Kirchensteuer, Bestattung).",
+        "vorbetreuung": "Frühere Betreuerin bzw. Betreuer oder Verhinderungsbetreuung.",
+        "erreichbarkeit": "Wie und wann ist die Person erreichbar, welche Kontaktform bevorzugt sie?",
+        "kontaktvereinbarung": "Vereinbarte Häufigkeit und Ort der persönlichen Kontakte.",
+        "notfallDiagnosen": "Erscheint in der Notfallübersicht – nur, was im Notfall wichtig ist.",
+        "schluessel": "Wer hat Schlüssel? Hausnotruf vorhanden (Anbieter)?",
+        "zuVersorgen": "Minderjährige Kinder, pflegebedürftige Angehörige, Haustiere – erscheint in der Notfallübersicht.",
+        "vorsorgevollmachtOrt": "Wer ist bevollmächtigt, wo liegt das Original?",
+        "patientenverfuegungOrt": "Wo liegt das Original, wer hat eine Kopie?",
+        "onlineKonten": "Welche Konten gibt es (E-Mail, Online-Banking, Portale)? Keine Passwörter notieren."
     }
 }

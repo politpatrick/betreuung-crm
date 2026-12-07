@@ -3,12 +3,14 @@
  * Copyright (c) 2026 Patrick
  * SPDX-License-Identifier: AGPL-3.0-or-later
  *
- * Reiter über der ganzen Detailseite (beide Spalten): Jeder Reiter zeigt seine Feldbereiche (felder: true) und seine
- * Panels der Haupt- und Seitenspalte, die übrigen werden ausgeblendet. Zuordnung aus panel-anordnung.reiter()
+ * Reiter über der ganzen Detailseite (beide Spalten): Jeder Reiter zeigt seine Feldbereiche (felder: Namen der
+ * Layout-Bereiche, „*“ = alle sonst nicht zugeordneten, true = alle) und seine Panels der Haupt- und Seitenspalte,
+ * die übrigen werden ausgeblendet. Zuordnung aus panel-anordnung.reiter()
  * (Standard aus clientDefs.<Entität>.betreuungReiter, je Benutzer in „Panels anordnen“ änderbar). Reiter ohne
  * Inhalt erscheinen nicht; hat ein Reiter keine Panels in der Seitenspalte, nutzt er die volle Breite.
- * Der gewählte Reiter bleibt in der Sitzung erhalten. „Bearbeiten“ wechselt in den Reiter mit den Feldern; zeichnet
- * EspoCRM eine Spalte neu, wird der Reiter erneut angewendet.
+ * Der gewählte Reiter bleibt in der Sitzung erhalten. „Bearbeiten“ zeigt alle Feldbereiche (und die Seitenspalte)
+ * untereinander, nach Speichern/Abbrechen gilt wieder der Reiter; zeichnet EspoCRM eine Spalte neu, wird der Reiter
+ * erneut angewendet.
  */
 define('betreuung:reiter-leiste', ['betreuung:panel-anordnung'], function (PanelAnordnung) {
 
@@ -26,25 +28,41 @@ define('betreuung:reiter-leiste', ['betreuung:panel-anordnung'], function (Panel
             .bt-reiter-leiste { margin-bottom: 12px; }
             .record-grid.bt-ohne-seite { display: block; }
             .record-grid.bt-ohne-seite > .side { display: none; }
+            .bt-reiter-leiste { display: flex; flex-wrap: wrap; }
+            .record-grid.bt-bearbeiten { display: grid; }
+            .record-grid.bt-bearbeiten > .side { display: block; }
+            .record-grid.bt-bearbeiten > .left > .middle .${AUS}, .record-grid.bt-bearbeiten > .left > .extra.${AUS},
+                .record-grid.bt-bearbeiten > .side .panel[data-name="default"].${AUS} { display: block !important; }
+            .record-grid.bt-bearbeiten > .side .panel:not([data-name="default"]) { display: none; }
+            .tabs.bt-reiter-leiste > .btn.btn-text { padding-left: 12px; padding-right: 12px; }
+            .record-grid.bt-bearbeiten > .left > .bottom { display: none; }
+            .bt-reiter-leiste.bt-bearbeiten { opacity: .4; pointer-events: none; }
         </style>`);
     };
 
     /**
-     * Reine Verteilung (testbar): je Reiter, ob er Felder zeigt und welche der vorhandenen Panels er hat.
+     * Reine Verteilung (testbar): je Reiter seine Feldbereiche und die vorhandenen Panels; Reiter ohne Inhalt entfallen.
      *
      * @param {{reiter: Array, von: function(string): string}} z
      * @param {string[]} haupt Panels der Hauptspalte
      * @param {string[]} seite Panels der Seitenspalte
+     * @param {string[]} mitte Feldbereiche (Layout)
      */
-    const verteilung = (z, haupt, seite) => z.reiter
-        .map(r => ({
-            name: r.name,
-            label: r.label,
-            felder: !!r.felder,
-            haupt: haupt.filter(n => z.von(n) === r.name),
-            seite: seite.filter(n => z.von(n) === r.name),
-        }))
-        .filter(r => r.felder || r.haupt.length || r.seite.length);
+    const verteilung = (z, haupt, seite, mitte = []) => {
+        const benannt = z.reiter.flatMap(r => Array.isArray(r.felder) ? r.felder : []);
+        const bereiche = r => r.felder === true ? mitte : !Array.isArray(r.felder) ? []
+            : mitte.filter(n => r.felder.includes(n) || (r.felder.includes('*') && !benannt.includes(n)));
+
+        return z.reiter
+            .map(r => ({
+                name: r.name,
+                label: r.label,
+                mitte: bereiche(r),
+                haupt: haupt.filter(n => z.von(n) === r.name),
+                seite: seite.filter(n => z.von(n) === r.name),
+            }))
+            .filter(r => r.mitte.length || r.haupt.length || r.seite.length);
+    };
 
     /** Äußere Panels eines Bereichs (keine Panels innerhalb von Panels), auch gerade ausgeblendete. */
     const aeussere = $bereich => $bereich.find('.panel[data-name]')
@@ -67,9 +85,10 @@ define('betreuung:reiter-leiste', ['betreuung:panel-anordnung'], function (Panel
 
             stil();
 
+            const $mitte = $grid.find('> .left > .middle');
             const $haupt = $grid.find('> .left > .bottom');
             const $seite = $grid.find('> .side');
-            const reiter = verteilung(z, panelNamen($haupt), panelNamen($seite));
+            const reiter = verteilung(z, panelNamen($haupt), panelNamen($seite), panelNamen($mitte));
 
             if (reiter.length < 2) {
                 return;
@@ -85,7 +104,7 @@ define('betreuung:reiter-leiste', ['betreuung:panel-anordnung'], function (Panel
             $grid.prev('.bt-reiter-leiste').remove();
 
             const $leiste = $(`<div class="tabs btn-group bt-reiter-leiste">${reiter.map((r, i) =>
-                `<button type="button" class="btn btn-text btn-wide" data-reiter="${i}"></button>`).join('')}</div>`);
+                `<button type="button" class="btn btn-text" data-reiter="${i}"></button>`).join('')}</div>`);
 
             $leiste.find('button').each((i, el) => {
                 $(el).text(reiter[i].label);
@@ -97,7 +116,8 @@ define('betreuung:reiter-leiste', ['betreuung:panel-anordnung'], function (Panel
 
                 aktuell = i;
                 $leiste.find('button').removeClass('active').eq(i).addClass('active');
-                $grid.find('> .left > .middle, > .left > .extra').toggleClass(AUS, !r.felder);
+                aeussere($mitte).get().forEach(el => el.classList.toggle(AUS, !r.mitte.includes(el.dataset.name)));
+                $grid.find('> .left > .extra').toggleClass(AUS, !r.mitte.length);
                 aeussere($haupt).get().forEach(el => el.classList.toggle(AUS, !r.haupt.includes(el.dataset.name)));
                 aeussere($seite).get().forEach(el => el.classList.toggle(AUS, !r.seite.includes(el.dataset.name)));
                 $grid.toggleClass('bt-ohne-seite', !r.seite.length);
@@ -113,11 +133,13 @@ define('betreuung:reiter-leiste', ['betreuung:panel-anordnung'], function (Panel
 
             let aktuell = aktiv;
 
-            // null: aktuellen Reiter erneut anwenden; 'felder': in den Reiter mit den Feldern wechseln
-            view.btReiterZeigen = wunsch => {
-                const i = wunsch === 'felder' ? reiter.findIndex(r => r.felder) : aktuell;
-
-                i >= 0 && zeigen(i);
+            // aktuellen Reiter erneut anwenden (nach Neuzeichnen einer Spalte)
+            view.btReiterZeigen = () => zeigen(aktuell);
+            // Bearbeiten: alle Feldbereiche und die Seitenspalte zeigen, Reiterleiste ruht
+            view.btReiterBearbeiten = an => {
+                $grid.toggleClass('bt-bearbeiten', an);
+                $leiste.toggleClass('bt-bearbeiten', an);
+                an || zeigen(aktuell);
             };
 
             $leiste.on('click', 'button', e => zeigen(parseInt(e.currentTarget.dataset.reiter, 10)));
@@ -129,11 +151,12 @@ define('betreuung:reiter-leiste', ['betreuung:panel-anordnung'], function (Panel
 
             // nur einmal je Ansicht verbinden; view.btReiterZeigen zeigt immer auf die aktuelle Leiste
             view.btReiterVerbunden = true;
-            view.listenTo(view, 'after:set-edit-mode', () => view.btReiterZeigen && view.btReiterZeigen('felder'));
-            ['bottom', 'side'].forEach(name => {
+            view.listenTo(view, 'after:set-edit-mode', () => view.btReiterBearbeiten && view.btReiterBearbeiten(true));
+            view.listenTo(view, 'after:set-detail-mode', () => view.btReiterBearbeiten && view.btReiterBearbeiten(false));
+            ['middle', 'bottom', 'side'].forEach(name => {
                 const teil = view.getView(name);
 
-                teil && view.listenTo(teil, 'after:render', () => view.btReiterZeigen && view.btReiterZeigen(null));
+                teil && view.listenTo(teil, 'after:render', () => view.btReiterZeigen && view.btReiterZeigen());
             });
         },
     };

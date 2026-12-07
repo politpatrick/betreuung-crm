@@ -126,9 +126,61 @@
         {
             "name": "allgemein",
             "label": "Allgemein",
-            "felder": true,
+            "felder": [
+                "person",
+                "betreuung",
+                "verfahren",
+                "notizen",
+                "*"
+            ],
             "panels": [
-                "default",
+                "default"
+            ]
+        },
+        {
+            "name": "wuensche",
+            "label": "Person & Wünsche",
+            "felder": [
+                "verstaendigung",
+                "sicht",
+                "biografie"
+            ],
+            "panels": []
+        },
+        {
+            "name": "gesundheit",
+            "label": "Gesundheit & Vorsorge",
+            "felder": [
+                "gesundheit",
+                "vorsorge"
+            ],
+            "panels": []
+        },
+        {
+            "name": "wohnen",
+            "label": "Wohnen",
+            "felder": [
+                "wohnen"
+            ],
+            "panels": []
+        },
+        {
+            "name": "finanzen",
+            "label": "Finanzen",
+            "felder": [
+                "finanzen"
+            ],
+            "panels": [
+                "zahlungen",
+                "vermoegen",
+                "abrechnungen"
+            ]
+        },
+        {
+            "name": "behoerden",
+            "label": "Beteiligte",
+            "felder": [],
+            "panels": [
                 "institutionen",
                 "kontakte"
             ]
@@ -136,6 +188,7 @@
         {
             "name": "vorgaenge",
             "label": "Vorgänge & Aufgaben",
+            "felder": [],
             "panels": [
                 "fristen",
                 "vorgaenge",
@@ -149,18 +202,10 @@
         {
             "name": "dokumente",
             "label": "Dokumente",
+            "felder": [],
             "panels": [
                 "schriftstuecke",
                 "dokumente"
-            ]
-        },
-        {
-            "name": "finanzen",
-            "label": "Finanzen",
-            "panels": [
-                "zahlungen",
-                "vermoegen",
-                "abrechnungen"
             ]
         }
     ]

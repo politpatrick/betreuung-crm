@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.10.1.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.11.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.10.1.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.11.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 
 **Wer vorher `espocrm-betreuung.php` benutzt hat:** Dieses Skript legt die Entität `CBetreuter` mit `c`-Feldern
@@ -90,12 +90,27 @@ umdatieren. Die Standardzeiträume stehen in `Tools/Fristen/Berichtsfristen.php`
 
 ### Reiter an der betreuten Person
 
-Über der Seite der betreuten Person stehen Reiter, die die ganze Seite umschalten: **Allgemein** (Personen- und
-Betreuungsdaten, Zuständig, Institutionen, Kontaktpersonen), **Vorgänge & Aufgaben** (offene Aufgaben, Vorgänge,
-Genehmigungen, Aufgaben, Termine, Verlauf, Ereignisse), **Dokumente** (Schriftstücke, Dokumente) und **Finanzen** (Zahlungen,
-Abrechnungen, in voller Breite); weitere Panels unter „Weitere“. Der zuletzt gewählte Reiter bleibt beim Zurückkehren
-erhalten, „Bearbeiten“ springt zu Allgemein. In **Panels anordnen** legst du je Panel selbst fest, in welchem Reiter es
-steht.
+Über der Seite der betreuten Person stehen Reiter, die die ganze Seite umschalten – Felder und Panels beider Spalten:
+
+| Reiter | Inhalt |
+|---|---|
+| **Allgemein** | Person (auch Geburtsname/-ort, Kinder, tatsächlicher Aufenthalt, Versicherungs- und Steuernummern), Betreuung, Betreuungsverfahren (Richter/in, Rechtspfleger/in, Verfahrenspfleger/in, Gutachten, Betreuerausweis), Notizen, Zuständig |
+| **Person & Wünsche** | Verständigung und Absprachen (Leichte Sprache, Dolmetschen …, Erreichbarkeit, Kontakthäufigkeit), Sicht der Person (§ 1821 Abs. 2 BGB, acht Fragen aus dem Erstgespräch), Biografie |
+| **Gesundheit & Vorsorge** | Pflegegrad, GdB, Diagnosen, Medikamente, Allergien, Hilfsmittel; Vorsorgevollmacht, Patientenverfügung, Testament, Bestattungswünsche, Organspende, Online-Konten (ohne Passwörter), Post |
+| **Wohnen** | Wohnform, Schlüssel/Hausnotruf, zu versorgende Kinder, Angehörige, Haustiere |
+| **Finanzen** | Schuldnerberatung, Zahlungen, Vermögen, Vergütungsabrechnungen |
+| **Beteiligte** | Institutionen und Kontaktpersonen |
+| **Vorgänge & Aufgaben** | Offene Aufgaben, Vorgänge, Genehmigungen, Aufgaben, Termine, Verlauf, Ereignisse |
+| **Dokumente** | Schriftstücke, Dokumente |
+
+„Bearbeiten“ zeigt alle Felder untereinander; nach Speichern oder Abbrechen gilt wieder der gewählte Reiter. Der zuletzt
+gewählte Reiter bleibt beim Zurückkehren erhalten. In **Panels anordnen** legst du je Panel selbst fest, in welchem Reiter
+es steht; Feldbereiche, die du im Layout-Manager hinzufügst, erscheinen unter *Allgemein*.
+
+**Jedes Feld der Person ist ein Platzhalter:** `{{betreuter.<feldname>}}`, z. B. `{{betreuter.geburtsort}}`,
+`{{betreuter.krankenversichertennummer}}`, `{{betreuter.sichtUnterstuetzung}}`, `{{betreuter.patientenverfuegungOrt}}` –
+Datum deutsch, Mehrfachauswahl mit Komma, ja/nein, Verknüpfungen mit Namen. Den Feldnamen zeigt der Layout-Manager
+(Administration → Entity Manager → Betreute Person → Felder). Felder, die ein Benutzer nicht lesen darf, bleiben leer.
 
 ### Regelmäßige Zahlungen
 

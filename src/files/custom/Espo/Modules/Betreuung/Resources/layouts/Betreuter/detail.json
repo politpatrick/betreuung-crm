@@ -1,5 +1,6 @@
 [
     {
+        "name": "person",
         "label": "Person",
         "rows": [
             [
@@ -8,6 +9,14 @@
                 },
                 {
                     "name": "geburtsdatum"
+                }
+            ],
+            [
+                {
+                    "name": "geburtsname"
+                },
+                {
+                    "name": "geburtsort"
                 }
             ],
             [
@@ -28,9 +37,16 @@
             ],
             [
                 {
-                    "name": "sterbedatum"
+                    "name": "religion"
                 },
-                false
+                {
+                    "name": "sterbedatum"
+                }
+            ],
+            [
+                {
+                    "name": "kinder"
+                }
             ],
             [
                 {
@@ -44,11 +60,28 @@
                 {
                     "name": "address"
                 },
+                {
+                    "name": "aufenthalt"
+                }
+            ],
+            [
+                {
+                    "name": "krankenversichertennummer"
+                },
+                {
+                    "name": "rentenversicherungsnummer"
+                }
+            ],
+            [
+                {
+                    "name": "steuerId"
+                },
                 false
             ]
         ]
     },
     {
+        "name": "betreuung",
         "label": "Betreuung",
         "rows": [
             [
@@ -69,12 +102,6 @@
             ],
             [
                 {
-                    "name": "letzterKontakt"
-                },
-                false
-            ],
-            [
-                {
                     "name": "bestellungsdatum"
                 },
                 {
@@ -83,8 +110,7 @@
             ],
             [
                 {
-                    "name": "aufgabenkreise",
-                    "fullWidth": true
+                    "name": "aufgabenkreise"
                 }
             ],
             [
@@ -99,20 +125,144 @@
                 {
                     "name": "einwilligungsvorbehaltBis"
                 },
-                false
+                {
+                    "name": "letzterKontakt"
+                }
             ],
             [
                 {
-                    "name": "wohnform"
+                    "name": "verguetung"
+                },
+                false
+            ]
+        ]
+    },
+    {
+        "name": "verfahren",
+        "label": "Betreuungsverfahren",
+        "rows": [
+            [
+                {
+                    "name": "richter"
                 },
                 {
-                    "name": "verguetung"
+                    "name": "rechtspfleger"
+                }
+            ],
+            [
+                {
+                    "name": "verfahrenspfleger"
+                },
+                {
+                    "name": "vorbetreuung"
+                }
+            ],
+            [
+                {
+                    "name": "gutachtenAm"
+                },
+                {
+                    "name": "sozialberichtAm"
+                }
+            ],
+            [
+                {
+                    "name": "betreuerausweisAm"
+                },
+                false
+            ]
+        ]
+    },
+    {
+        "name": "notizen",
+        "label": "Notizen",
+        "rows": [
+            [
+                {
+                    "name": "description"
                 }
             ]
         ]
     },
     {
-        "label": "Gesundheit und Soziales",
+        "name": "verstaendigung",
+        "label": "Verständigung und Absprachen",
+        "rows": [
+            [
+                {
+                    "name": "verstaendigung"
+                },
+                {
+                    "name": "sprache"
+                }
+            ],
+            [
+                {
+                    "name": "erreichbarkeit"
+                },
+                {
+                    "name": "kontaktvereinbarung"
+                }
+            ],
+            [
+                {
+                    "name": "selbstUebernimmt"
+                }
+            ]
+        ]
+    },
+    {
+        "name": "sicht",
+        "label": "Sicht der Person (§ 1821 Abs. 2 BGB)",
+        "rows": [
+            [
+                {
+                    "name": "sichtGut"
+                },
+                {
+                    "name": "sichtBelastung"
+                }
+            ],
+            [
+                {
+                    "name": "sichtKoennen"
+                },
+                {
+                    "name": "sichtBleiben"
+                }
+            ],
+            [
+                {
+                    "name": "sichtUnterstuetzung"
+                },
+                {
+                    "name": "sichtKeineEinmischung"
+                }
+            ],
+            [
+                {
+                    "name": "sichtPersonen"
+                },
+                {
+                    "name": "sichtBetreuung"
+                }
+            ]
+        ]
+    },
+    {
+        "name": "biografie",
+        "label": "Biografie",
+        "rows": [
+            [
+                {
+                    "name": "biografie"
+                }
+            ]
+        ]
+    },
+    {
+        "name": "gesundheit",
+        "label": "Gesundheit und Pflege",
         "rows": [
             [
                 {
@@ -130,29 +280,108 @@
             ],
             [
                 {
-                    "name": "hilfsmittel"
-                },
-                false
-            ],
-            [
-                {
                     "name": "diagnosen"
                 },
-                false
-            ]
-        ]
-    },
-    {
-        "label": "Notizen",
-        "rows": [
-            [
                 {
-                    "name": "biografie"
+                    "name": "notfallDiagnosen"
                 }
             ],
             [
                 {
-                    "name": "description"
+                    "name": "medikamente"
+                },
+                {
+                    "name": "allergien"
+                }
+            ],
+            [
+                {
+                    "name": "hilfsmittel"
+                }
+            ]
+        ]
+    },
+    {
+        "name": "vorsorge",
+        "label": "Vorsorge, Digitales, Post",
+        "rows": [
+            [
+                {
+                    "name": "vorsorgevollmacht"
+                },
+                {
+                    "name": "vorsorgevollmachtOrt"
+                }
+            ],
+            [
+                {
+                    "name": "patientenverfuegung"
+                },
+                {
+                    "name": "patientenverfuegungOrt"
+                }
+            ],
+            [
+                {
+                    "name": "behandlungswuensche"
+                }
+            ],
+            [
+                {
+                    "name": "testament"
+                },
+                {
+                    "name": "testamentOrt"
+                }
+            ],
+            [
+                {
+                    "name": "bestattungswuensche"
+                },
+                {
+                    "name": "organspende"
+                }
+            ],
+            [
+                {
+                    "name": "onlineKonten"
+                },
+                {
+                    "name": "postregelung"
+                }
+            ]
+        ]
+    },
+    {
+        "name": "wohnen",
+        "label": "Wohnen",
+        "rows": [
+            [
+                {
+                    "name": "wohnform"
+                },
+                false
+            ],
+            [
+                {
+                    "name": "schluessel"
+                },
+                {
+                    "name": "zuVersorgen"
+                }
+            ]
+        ]
+    },
+    {
+        "name": "finanzen",
+        "label": "Finanzen",
+        "rows": [
+            [
+                {
+                    "name": "schuldnerberatung"
+                },
+                {
+                    "name": "schuldnerberatungBei"
                 }
             ]
         ]

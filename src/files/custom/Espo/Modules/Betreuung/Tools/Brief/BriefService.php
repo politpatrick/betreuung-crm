@@ -35,6 +35,7 @@ class BriefService
         private DocxMerge $merge,
         private Anschrift $anschrift,
         private Berichtsdaten $berichtsdaten,
+        private Feldwerte $feldwerte,
     ) {}
 
     /**
@@ -307,7 +308,9 @@ class BriefService
 
         return $this->werte($p, $this->beteiligter((string) ($data->absender ?? ''), 'Absender'),
             $this->beteiligter((string) ($data->empfaenger ?? ''), 'Empfänger'), $vorgang, trim((string) ($data->betreff ?? '')))
-            + $this->berichtsdaten->werte($p, $stichtag);
+            + $this->berichtsdaten->werte($p, $stichtag)
+            // jedes weitere Feld der Person, ohne eigene Formatierung (die gebauten Platzhalter oben haben Vorrang)
+            + $this->feldwerte->alle($p, 'betreuter.');
     }
 
     /**
