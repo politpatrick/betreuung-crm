@@ -12,7 +12,8 @@
         "BetreuungVermoegensstand": "Balance",
         "BetreuungMerkmal": "Profile item",
         "BetreuungAufgabenvorlage": "Task template",
-        "BetreuungStandardvorgang": "Standard case"
+        "BetreuungStandardvorgang": "Standard case",
+        "BetreuungVorlagen": "Templates"
     },
     "scopeNamesPlural": {
         "Betreuter": "Betreute Personen",
@@ -27,7 +28,8 @@
         "BetreuungVermoegensstand": "Balances",
         "BetreuungMerkmal": "Profile items",
         "BetreuungAufgabenvorlage": "Task templates",
-        "BetreuungStandardvorgang": "Standard cases"
+        "BetreuungStandardvorgang": "Standard cases",
+        "BetreuungVorlagen": "Templates"
     },
     "links": {
         "cases": "Vorgänge"

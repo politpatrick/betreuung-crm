@@ -196,7 +196,18 @@ class AfterInstall
         $erstmals && !in_array('BetreuungAufgabenvorlage', $neu, true) && $neu[] = 'BetreuungAufgabenvorlage';
         $erstmalsStandard && !in_array('BetreuungStandardvorgang', $neu, true) && $neu[] = 'BetreuungStandardvorgang';
 
-        if ($neu !== $tabList) {
+        // Einmalig: die Vorlagen-Einträge zu einem Menüpunkt „Vorlagen“ (Seite mit Reitern) zusammenfassen
+        $menueNeu = !$config->get('betreuungVorlagenMenue');
+
+        if ($menueNeu) {
+            $vorlagen = ['BetreuungStandardvorgang', 'BetreuungAufgabenvorlage', 'BetreuungBriefvorlage', 'BetreuungAbrechnungsvorlage'];
+            $stelle = min(array_keys(array_filter($neu, fn ($t) => in_array($t, $vorlagen, true))) ?: [count($neu)]);
+            $neu = array_values(array_filter($neu, fn ($t) => !in_array($t, $vorlagen, true)));
+            in_array('BetreuungVorlagen', $neu, true) || array_splice($neu, min($stelle, count($neu)), 0, ['BetreuungVorlagen']);
+            $configWriter->set('betreuungVorlagenMenue', true);
+        }
+
+        if ($neu !== $tabList || $menueNeu) {
             $configWriter->set('tabList', $neu);
             $configWriter->save();
         }

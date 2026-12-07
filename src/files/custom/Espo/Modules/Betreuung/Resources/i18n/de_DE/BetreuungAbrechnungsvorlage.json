@@ -54,5 +54,8 @@
         "steuerhinweis": "Pflichtangabe bei steuerfreien Leistungen (§ 14 Abs. 4 Nr. 8 UStG). Betreuerleistungen sind nach § 4 Nr. 16 Satz 1 Buchst. k UStG befreit.",
         "rechnungsnummerPraefix": "Optional, z. B. Kürzel des Betreuers. Die Nummer lautet dann z. B. PK-2026-0001. Fortlaufend je Präfix und Jahr.",
         "absenderName": "Leistender Unternehmer: vollständiger Name (§ 14 Abs. 4 Nr. 1 UStG)."
+    },
+    "labels": {
+        "Create BetreuungAbrechnungsvorlage": "Abrechnungsvorlage anlegen"
     }
 }

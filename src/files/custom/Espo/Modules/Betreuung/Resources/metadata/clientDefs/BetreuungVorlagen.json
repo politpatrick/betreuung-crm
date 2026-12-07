@@ -1,0 +1,22 @@
+{
+    "controller": "betreuung:controllers/vorlagen",
+    "iconClass": "fas fa-layer-group",
+    "reiter": [
+        {
+            "scope": "BetreuungStandardvorgang",
+            "text": "Themen-Vorgänge mit zuständigen Rollen und Stammblatt-Zeilen – Grundlage für „Vorgänge aus Stammdaten“."
+        },
+        {
+            "scope": "BetreuungAufgabenvorlage",
+            "text": "Aufgaben mit Fristen für wiederkehrende Abläufe – „Aufgaben aus Vorlage“ an Person, Stammblatt-Zeile und Vorgang."
+        },
+        {
+            "scope": "BetreuungBriefvorlage",
+            "text": "Word-Vorlagen mit Platzhaltern für Briefe, Berichte, Stammblatt, Notfallübersicht und Verzeichnisse."
+        },
+        {
+            "scope": "BetreuungAbrechnungsvorlage",
+            "text": "Vorlagen für Vergütungsanträge nach dem VBVG."
+        }
+    ]
+}

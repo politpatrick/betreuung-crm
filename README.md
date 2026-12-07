@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.17.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.17.1.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.17.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.17.1.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 
 **Wer vorher `espocrm-betreuung.php` benutzt hat:** Dieses Skript legt die Entität `CBetreuter` mit `c`-Feldern
@@ -128,6 +128,11 @@ beendete Rollen erscheinen blass im Panel „Beteiligte“ und nicht mehr in Not
 zeigen Merkmale und Rollen zum **Stichtag** des Briefdialogs. Wichtige Einzelfelder (Pflegegrad, GdB, Merkzeichen,
 Wohnform, Familienstand, Aufgabenkreise, Einwilligungsvorbehalt, Vorsorge …) erscheinen bei Änderungen mit Datum im
 Panel „Ereignisse“. Platzhalter je Zeile zusätzlich `{{merkmale.<bereich>.seit}}`, `{{merkmale.<bereich>.nachweise}}`.
+
+**Vorlagen an einem Ort:** Der Menüpunkt **Vorlagen** sammelt alles mit Reitern – *Standardvorgänge*, *Aufgabenvorlagen*,
+*Briefvorlagen* (auch Berichte, Stammblatt, Notfallübersicht, Verzeichnisse) und *Abrechnungsvorlagen* –, je Reiter die
+gewohnte Liste mit Suche und „… anlegen“. Die vier einzelnen Menüpunkte wurden beim Update einmalig zu diesem einen
+zusammengefasst; wer sie lieber einzeln hat, stellt das unter Einstellungen → Navigation um.
 
 **Vorgänge aus Stammdaten:** Vorgänge sind die Themen der Akte. Der Katalog **Standardvorgänge** (Navigation) deckt alle
 Stammdaten ab – 27 Themen von Krankenversicherung, Pflegekasse und Medizinischer Versorgung über Bank und Konten, Schulden,
