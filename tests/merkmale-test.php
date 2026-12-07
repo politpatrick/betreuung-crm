@@ -16,7 +16,7 @@ $em = $t->em();
 $s = $t->create(Stammblatt::class);
 
 check('Bereiche aus dem Katalog', array_column($s->bereiche(), 'name'), ['biografie', 'sozial', 'gesundheit', 'wohnen', 'behoerden', 'vorsorge']);
-check('Merkmale B5 Wohnen', count($s->bereiche()[3]['merkmale']), 8);
+check('Merkmale Wohnen (B5)', count($s->bereiche()[3]['merkmale']), 8);
 
 $p = $t->person(['lastName' => 'Merkmale']);
 $neu = fn (array $w) => $em->createEntity('BetreuungMerkmal', $w + ['betreuterId' => $p->getId()]);

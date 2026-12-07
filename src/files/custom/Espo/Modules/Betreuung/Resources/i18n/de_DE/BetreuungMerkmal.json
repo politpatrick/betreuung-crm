@@ -32,12 +32,12 @@
     },
     "options": {
         "bereich": {
-            "biografie": "B2 Biografie und Lebenssituation",
-            "sozial": "B3 Soziales Netz und Tagesstruktur",
-            "gesundheit": "B4 Gesundheit, Pflege, Teilhabe",
-            "wohnen": "B5 Wohnen",
-            "behoerden": "B10 Behörden und Rechtliches",
-            "vorsorge": "B11 Vorsorge, Digitales, Post"
+            "biografie": "Biografie und Lebenssituation",
+            "sozial": "Soziales Netz und Tagesstruktur",
+            "gesundheit": "Gesundheit, Pflege, Teilhabe",
+            "wohnen": "Wohnen",
+            "behoerden": "Behörden und Rechtliches",
+            "vorsorge": "Vorsorge, Digitales, Post"
         },
         "quelle": {
             "P": "P – Person",

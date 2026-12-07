@@ -27,9 +27,8 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
         templateContent = `
             <div class="bt-merk"><span class="text-muted">Lade …</span></div>
             <style>.bt-merk table { margin-bottom: 4px; table-layout: fixed; } .bt-merk td, .bt-merk th { vertical-align: top; }
-                .bt-merk tr[data-zeile] { cursor: pointer; } .bt-merk tr.bt-leer td:not(:first-child) { opacity: .5; }
+                .bt-merk tr[data-zeile] { cursor: pointer; } .bt-merk tr.bt-leer td:nth-child(2), .bt-merk tr.bt-leer td:nth-child(4) { opacity: .5; }
                 .bt-merk tr.bt-leer td:first-child { opacity: .75; }
-                .bt-merk tr.bt-leer td:first-child .bt-bet-zeile { opacity: 1; }
                 .bt-merk tr.bt-alt td { border-top: 0; background: rgba(127,127,127,.06); }
                 .bt-merk .bt-abschnitt + .bt-abschnitt { margin-top: 6px; }
                 .bt-merk .bt-abschnitt-titel { font-size: 11px; text-transform: uppercase; letter-spacing: .02em; opacity: .6; } .bt-merk .bt-qs { white-space: nowrap; }</style>`
@@ -201,7 +200,7 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
                     <div class="bt-abschnitt-titel">${titel}</div><div>${text(z[f])}</div></div>`).join('')
                 || `<span class="text-muted small">${z.id ? '–' : 'noch nicht erfasst'}</span>`;
 
-            // unter dem Merkmal: Beteiligte, Themen-Vorgang und Aufgaben; die Aktionen der Zeile im Menü „⋯“
+            // eigene Spalte: Beteiligte, Themen-Vorgang und Aufgaben der Zeile; die Aktionen der Zeile im Menü „⋯“ am Merkmal
             const aufgabe = this.getAcl().check('Task', 'create');
             const eintrag = (attr, icon, text, titel = '') => `<li><a role="button" ${attr} title="${esc(titel)}">
                 <span class="fas fa-${icon} fa-sm fa-fw"></span> ${text}</a></li>`;
@@ -214,7 +213,7 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
                 aufgabe && z.bis ? eintrag('data-frist', 'bell', `Frist vor Ablauf (${datum(z.bis)})`) : '',
                 z.rollen.length && bearbeiten ? eintrag('data-beteiligt', 'user-plus', `Beteiligte/n: ${esc(z.rollen.join(', '))}`) : '',
             ].join('');
-            const beteiligte = z => `<div class="bt-bet-zeile small" style="margin-top: 4px">
+            const beteiligte = z => `<div class="bt-bet-zeile small">
                 ${z.beteiligte.map(b => `<div><a href="#${b.typ}/view/${esc(b.id)}">${esc(b.anzeige)}</a></div>`).join('')}
                 ${z.vorgaenge.map(c => `<div><a href="#Case/view/${esc(c.id)}"><span class="fas fa-briefcase fa-sm"></span>
                     ${esc(c.name)}</a></div>`).join('')}
@@ -232,11 +231,12 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
             const erfasst = zeilen.filter(z => z.id).length;
 
             this.$el.find('.bt-merk').html(`<table class="table table-condensed table-hover">
-                <colgroup><col style="width: 30%"><col><col style="width: 16%"></colgroup>
-                <thead><tr><th>Merkmal</th><th>Ist-Stand · Ressourcen · Wunsch · Ziel</th><th>Quelle · Status</th></tr></thead>
+                <colgroup><col style="width: 22%"><col><col style="width: 24%"><col style="width: 14%"></colgroup>
+                <thead><tr><th>Merkmal</th><th>Ist-Stand · Ressourcen · Wunsch · Ziel</th><th>Beteiligte · Vorgänge</th>
+                    <th>Quelle · Status</th></tr></thead>
                 <tbody>${zeilen.map((z, i) => `<tr data-zeile="${i}" class="${z.id ? '' : 'bt-leer'}"
                     title="${z.id ? 'Öffnen' : (this.darf ? 'Erfassen' : '')}">
-                    <td>${menue(z)}${esc(z.merkmal)}${beteiligte(z)}</td><td>${inhalt(z)}</td><td class="bt-qs">${esc(z.quelle.join(', '))}${z.status ? ' · ' + esc(zeichen[z.status] || z.status) : ''}
+                    <td>${menue(z)}${esc(z.merkmal)}</td><td>${inhalt(z)}</td><td>${beteiligte(z)}</td><td class="bt-qs">${esc(z.quelle.join(', '))}${z.status ? ' · ' + esc(zeichen[z.status] || z.status) : ''}
                         ${z.seit ? `<div class="small text-muted">seit ${datum(z.seit)}</div>` : ''}
                         ${z.nachweise.map(d => `<div class="small"><a href="#Document/view/${esc(d.id)}" title="Nachweis">
                             <span class="fas fa-paperclip fa-sm"></span> ${esc(d.name)}</a></div>`).join('')}
@@ -246,7 +246,7 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
                             <span class="fas fa-history fa-sm"></span> Verlauf (${z.verlauf.length})</button>` : ''}</td>
                 </tr>${this.offen[z.merkmal] ? z.verlauf.map(v => `<tr data-zeile="${i}" data-alt="${esc(v.id)}" class="bt-alt">
                     <td class="small text-muted">${v.gueltigAb ? datum(v.gueltigAb) : '…'} – ${v.gueltigBis ? datum(v.gueltigBis) : 'offen'}</td>
-                    <td colspan="2" class="small text-muted">${text(v.istStand)}</td></tr>`).join('') : ''}`).join('')}</tbody></table>
+                    <td colspan="3" class="small text-muted">${text(v.istStand)}</td></tr>`).join('') : ''}`).join('')}</tbody></table>
                 <div class="small text-muted">${erfasst} von ${zeilen.length} erfasst · Quelle: P Person, D Dokument, Dr Dritte,
                     B eigene Beobachtung · Status: ✓ bestätigt, ? offen, – nicht erforderlich</div>`);
         }

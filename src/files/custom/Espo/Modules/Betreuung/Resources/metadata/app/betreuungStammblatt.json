@@ -2,7 +2,7 @@
     "bereiche": [
         {
             "name": "biografie",
-            "label": "B2 Biografie und Lebenssituation",
+            "label": "Biografie und Lebenssituation",
             "merkmale": [
                 "Herkunft, Familie, prägende Ereignisse",
                 "Schule, Ausbildung, Berufsweg",
@@ -13,7 +13,7 @@
         },
         {
             "name": "sozial",
-            "label": "B3 Soziales Netz und Tagesstruktur",
+            "label": "Soziales Netz und Tagesstruktur",
             "merkmale": [
                 "Angehörige, Vertrauenspersonen",
                 "Freundschaften, Nachbarschaft",
@@ -44,7 +44,7 @@
         },
         {
             "name": "gesundheit",
-            "label": "B4 Gesundheit, Pflege, Teilhabe",
+            "label": "Gesundheit, Pflege, Teilhabe",
             "merkmale": [
                 "Diagnosen (soweit erforderlich)",
                 "Hausarzt, Fachärzte, Therapien",
@@ -94,7 +94,7 @@
         },
         {
             "name": "wohnen",
-            "label": "B5 Wohnen",
+            "label": "Wohnen",
             "merkmale": [
                 "Wohnform, Vermieter / Einrichtung",
                 "Mietvertrag, Miethöhe, Rückstände",
@@ -121,7 +121,7 @@
         },
         {
             "name": "behoerden",
-            "label": "B10 Behörden und Rechtliches",
+            "label": "Behörden und Rechtliches",
             "merkmale": [
                 "Zuständige Behörden, Ansprechpersonen",
                 "Gerichtsverfahren (Zivil, Sozial, Familie)",
@@ -152,7 +152,7 @@
         },
         {
             "name": "vorsorge",
-            "label": "B11 Vorsorge, Digitales, Post",
+            "label": "Vorsorge, Digitales, Post",
             "merkmale": [
                 "Vorsorgevollmacht",
                 "Patientenverfügung, Behandlungswünsche",
