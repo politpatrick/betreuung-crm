@@ -23,6 +23,11 @@
     "bottomPanels": {
         "detail": [
             {
+                "name": "beteiligte",
+                "label": "Beteiligte",
+                "view": "betreuung:views/betreuter/panels/beteiligte"
+            },
+            {
                 "name": "stammblattVorsorge",
                 "label": "B11 Vorsorge, Digitales, Post",
                 "view": "betreuung:views/betreuter/panels/merkmale",
@@ -225,8 +230,7 @@
             "label": "Beteiligte",
             "felder": [],
             "panels": [
-                "institutionen",
-                "kontakte",
+                "beteiligte",
                 "stammblattBehoerden"
             ]
         },

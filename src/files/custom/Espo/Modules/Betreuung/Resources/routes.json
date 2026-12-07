@@ -125,5 +125,20 @@
         "route": "/Betreuung/person/:id/merkmale",
         "method": "get",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\GetMerkmale"
+    },
+    {
+        "route": "/Betreuung/person/:id/beteiligte",
+        "method": "delete",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Beteiligte"
+    },
+    {
+        "route": "/Betreuung/person/:id/beteiligte",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Beteiligte"
+    },
+    {
+        "route": "/Betreuung/person/:id/beteiligte",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Beteiligte"
     }
 ]

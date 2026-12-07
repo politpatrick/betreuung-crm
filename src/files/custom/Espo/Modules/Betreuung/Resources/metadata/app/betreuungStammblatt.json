@@ -8,7 +8,8 @@
                 "Schule, Ausbildung, Berufsweg",
                 "Interessen, Stärken, Gewohnheiten",
                 "Überzeugungen und Werte"
-            ]
+            ],
+            "rollen": {}
         },
         {
             "name": "sozial",
@@ -20,7 +21,26 @@
                 "Arbeit, WfbM, Tagesstätte",
                 "Freizeit, Vereine, Mobilität",
                 "Minderjährige Kinder, pflegebedürftige Angehörige (Versorgung, Jugendamt)"
-            ]
+            ],
+            "rollen": {
+                "Angehörige, Vertrauenspersonen": [
+                    "angehoerige",
+                    "vertrauensperson",
+                    "bevollmaechtigt"
+                ],
+                "Freundschaften, Nachbarschaft": [
+                    "nachbar",
+                    "vertrauensperson"
+                ],
+                "Arbeit, WfbM, Tagesstätte": [
+                    "arbeitgeber",
+                    "tagesstaette"
+                ],
+                "Minderjährige Kinder, pflegebedürftige Angehörige (Versorgung, Jugendamt)": [
+                    "angehoerige",
+                    "jugendamt"
+                ]
+            }
         },
         {
             "name": "gesundheit",
@@ -39,7 +59,38 @@
                 "Zusatzversicherungen, Reha-Bedarf",
                 "Hilfebedarf im Alltag",
                 "Organspendeerklärung"
-            ]
+            ],
+            "rollen": {
+                "Hausarzt, Fachärzte, Therapien": [
+                    "hausarzt",
+                    "facharzt",
+                    "therapeut"
+                ],
+                "Kranken- und Pflegekasse, Zuzahlungsbefreiung": [
+                    "krankenkasse",
+                    "pflegekasse"
+                ],
+                "Pflegegrad, Pflegedienst": [
+                    "pflegedienst",
+                    "einrichtung"
+                ],
+                "Grad der Behinderung, Merkzeichen": [
+                    "versorgungsamt"
+                ],
+                "Eingliederungshilfe, Teilhabe-/Gesamtplan": [
+                    "eingliederungshilfe"
+                ],
+                "Suchtverhalten, Krisen, Krisenplan": [
+                    "therapeut",
+                    "krankenhaus"
+                ],
+                "Zahnarzt, Impfausweis, Arztberichte, Versichertenkarte": [
+                    "zahnarzt"
+                ],
+                "Zusatzversicherungen, Reha-Bedarf": [
+                    "versicherung"
+                ]
+            }
         },
         {
             "name": "wohnen",
@@ -53,7 +104,20 @@
                 "Miet- oder Heimvertrag mit allen Anlagen, Kaution",
                 "Meldeadresse, Schlüsselinhaber, Hausnotruf",
                 "Inventar, persönliches Eigentum (auch im Heim)"
-            ]
+            ],
+            "rollen": {
+                "Wohnform, Vermieter / Einrichtung": [
+                    "vermieter",
+                    "einrichtung"
+                ],
+                "Energieversorger, Rundfunkbeitrag": [
+                    "energieversorger"
+                ],
+                "Meldeadresse, Schlüsselinhaber, Hausnotruf": [
+                    "schluesselinhaber",
+                    "hausnotruf"
+                ]
+            }
         },
         {
             "name": "behoerden",
@@ -63,7 +127,28 @@
                 "Gerichtsverfahren (Zivil, Sozial, Familie)",
                 "Strafverfahren, Bewährung, Auflagen",
                 "Verteidigung, Bewährungshilfe"
-            ]
+            ],
+            "rollen": {
+                "Zuständige Behörden, Ansprechpersonen": [
+                    "jobcenter",
+                    "sozialamt",
+                    "rentenversicherung",
+                    "betreuungsbehoerde",
+                    "betreuungsverein",
+                    "sachbearbeitung"
+                ],
+                "Gerichtsverfahren (Zivil, Sozial, Familie)": [
+                    "gericht",
+                    "anwalt"
+                ],
+                "Strafverfahren, Bewährung, Auflagen": [
+                    "strafverfolgung"
+                ],
+                "Verteidigung, Bewährungshilfe": [
+                    "anwalt",
+                    "bewaehrungshilfe"
+                ]
+            }
         },
         {
             "name": "vorsorge",
@@ -74,7 +159,12 @@
                 "Testament, Bestattungswünsche",
                 "E-Mail, Online-Banking, Konten (keine Passwörter notieren)",
                 "Umgang mit Post, Ablage von Unterlagen"
-            ]
+            ],
+            "rollen": {
+                "Vorsorgevollmacht": [
+                    "bevollmaechtigt"
+                ]
+            }
         }
     ]
 }

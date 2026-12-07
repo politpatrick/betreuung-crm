@@ -8,13 +8,15 @@
 namespace Espo\Modules\Betreuung\Tools\Stammblatt;
 
 use Espo\Core\Utils\Metadata;
+use Espo\Modules\Betreuung\Tools\Beteiligte\Beteiligte;
 use Espo\ORM\Entity;
 use Espo\ORM\EntityManager;
 
 /**
  * Stammblatt-Merkmale (ADR 0010): je Bereich (B2–B5, B10, B11) die Katalogzeilen aus metadata/app/betreuungStammblatt
  * mit den erfassten Einträgen der Person (Ist-Stand, Ressourcen, Wunsch, Ziel, Quelle, Status); unerfasste
- * Katalogzeilen bleiben leer, eigene Merkmale kommen dazu. Platzhalter je Bereich als Tabellenliste und Kurzfassung.
+ * Katalogzeilen bleiben leer, eigene Merkmale kommen dazu. Zeilen mit Rollen (Katalog: rollen) zeigen die Beteiligten
+ * der Person in diesen Rollen („Rolle (Zusatz): Name“). Platzhalter je Bereich als Tabellenliste und Kurzfassung.
  */
 class Stammblatt
 {
@@ -23,10 +25,11 @@ class Stammblatt
     public function __construct(
         private EntityManager $entityManager,
         private Metadata $metadata,
+        private Beteiligte $beteiligte,
     ) {}
 
     /**
-     * @return list<array{name: string, label: string, merkmale: list<string>}>
+     * @return list<array{name: string, label: string, merkmale: list<string>, rollen?: array<string, list<string>>}>
      */
     public function bereiche(): array
     {
@@ -42,10 +45,17 @@ class Stammblatt
     public function zeilen(string $personId, string $bereich): array
     {
         $katalog = [];
+        $rollenJeMerkmal = [];
 
         foreach ($this->bereiche() as $b) {
-            $b['name'] === $bereich && $katalog = $b['merkmale'];
+            if ($b['name'] === $bereich) {
+                $katalog = $b['merkmale'];
+                $rollenJeMerkmal = (array) ($b['rollen'] ?? []);
+            }
         }
+
+        $rollen = $this->beteiligte->rollen();
+        $alle = $rollenJeMerkmal ? $this->beteiligte->liste($personId) : [];
 
         $eintraege = [];
 
@@ -63,6 +73,9 @@ class Stammblatt
             'ziel' => (string) $m?->get('ziel'),
             'quelle' => array_values((array) $m?->get('quelle')),
             'status' => (string) $m?->get('status'),
+            'rollen' => $labels = array_values(array_filter(array_map(fn ($r) => $rollen[$r] ?? null, $rollenJeMerkmal[$merkmal] ?? []))),
+            'beteiligte' => array_values(array_map(fn ($z) => ['typ' => $z['typ'], 'id' => $z['id'], 'name' => $z['name'],
+                'anzeige' => Beteiligte::anzeige($z)], array_filter($alle, fn ($z) => in_array($z['rolle'], $labels, true)))),
         ];
         $zeilen = array_map(fn ($k) => $zeile($k, $eintraege[$k] ?? null), $katalog);
 
@@ -93,6 +106,7 @@ class Stammblatt
                 'quelle' => implode(', ', $z['quelle']),
                 'status' => $z['status'],
                 'quelleStatus' => implode(' · ', array_filter([implode(', ', $z['quelle']), self::STATUS[$z['status']] ?? ''])),
+                'beteiligte' => implode("\n", array_column($z['beteiligte'], 'anzeige')),
             ], $zeilen);
             $werte['merkmale.' . $b['name'] . '.text'] = implode("\n", array_filter(array_map(fn ($z) => $this->kurz($z), $zeilen)));
         }

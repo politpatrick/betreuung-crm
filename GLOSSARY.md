@@ -99,6 +99,17 @@ Quelle (Person, Dokument, Dritte, eigene Beobachtung) und Status (bestätigt, of
 
 ## Adressbuch
 
+**Rolle in der Akte**:
+Was eine Institution oder Kontaktperson für eine bestimmte betreute Person ist (Hausärztin, Krankenkasse, Vermieter,
+Tochter …), mit Zusatz als Unterscheidung bei mehreren in derselben Rolle. Gilt nur für diese Akte.
+_Avoid_: Rolle (Kontaktfeld) – das ist die allgemeine Rolle der Person im Adressbuch
+
+**Beteiligte**:
+Alle Institutionen und Kontaktpersonen, die mit einer betreuten Person verknüpft sind, mit ihrer Rolle in der Akte.
+
+**Notfallkontakt**:
+Beteiligte Person, die im Notfall zu benachrichtigen ist; erscheint in der Notfallübersicht.
+
 **Adressbuch**:
 Alle Institutionen und Kontakte, mit denen das Büro schreibt; zugleich die Liste der Absender und Empfänger.
 _Avoid_: Korrespondenten (außerhalb von paperless), Firmen, Accounts

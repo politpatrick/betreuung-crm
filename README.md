@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.12.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.13.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.12.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.13.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 
 **Wer vorher `espocrm-betreuung.php` benutzt hat:** Dieses Skript legt die Entität `CBetreuter` mit `c`-Feldern
@@ -117,6 +117,20 @@ Betreuungsverfahren und alle Bereiche aus der Akte. Platzhalter: eine Tabellenze
 `{{merkmale.wohnen.istStand}}`, `…ressourcen`, `…wunsch`, `…ziel`, `…quelleStatus` wird je Merkmal wiederholt (Bereiche
 `biografie`, `sozial`, `gesundheit`, `wohnen`, `behoerden`, `vorsorge`); `{{merkmale.wohnen.text}}` fasst die erfassten
 Zeilen als Stichpunkte zusammen, z. B. für Berichte.
+
+**Beteiligte (Rollen in der Akte):** Im Reiter *Beteiligte* stehen alle Institutionen und Kontaktpersonen der Person mit
+ihrer **Rolle in dieser Akte** (Hausarzt/-ärztin, Krankenkasse, Vermieter/in, Angehörige/r …), einem **Zusatz** als
+Qualifier (z. B. „Neurologie“, „Tochter“ – wichtig, wenn mehrere in derselben Rolle stehen), Aktenzeichen bzw.
+Kundennummer, **Notfallkontakt** sowie *informiert am* und *Rückmeldung am*. Dieselbe Institution kann bei zwei Personen
+verschiedene Rollen haben. In den Stammblatt-Zeilen erscheinen die Beteiligten der passenden Rollen („Hausarzt/-ärztin
+(seit 2020): Dr. Meier“); **„+ Rolle“ in der Zeile** verknüpft eine Institution oder Kontaktperson – auch neu angelegt –
+mit vorausgewählter Rolle. Rollenkatalog: `metadata/app/betreuungRollen.json`, Zuordnung zu den Zeilen in
+`betreuungStammblatt.json` (`rollen`). Platzhalter: `{{rolle.hausarzt}}`, `{{rolle.krankenkasse}}` … (Name, Zusatz,
+Telefon, Aktenzeichen), `{{notfallkontakte.text}}`, Tabellenzeile mit `{{beteiligte.rolleZusatz}}`, `{{beteiligte.name}}`,
+`{{beteiligte.telefon}}`, `{{beteiligte.email}}`, `{{beteiligte.aktenzeichen}}`, `{{beteiligte.informiertAm}}`,
+`{{beteiligte.rueckmeldungAm}}`; in Stammblatt-Zeilen `{{merkmale.<bereich>.beteiligte}}`. Briefvorlage
+**Notfallübersicht** (eine Seite zum getrennten Aufbewahren). Das Kontaktfeld *Rolle* bleibt die allgemeine Rolle der
+Person im Adressbuch.
 
 **Jedes Feld der Person ist ein Platzhalter:** `{{betreuter.<feldname>}}`, z. B. `{{betreuter.geburtsort}}`,
 `{{betreuter.krankenversichertennummer}}`, `{{betreuter.sichtUnterstuetzung}}`, `{{betreuter.patientenverfuegungOrt}}` –

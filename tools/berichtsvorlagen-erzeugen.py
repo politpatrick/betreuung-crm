@@ -512,8 +512,22 @@ def merkmal_tabelle(bereich):
     kopf = zeile(k('Merkmal', b[0]), k('Ist-Stand', b[1]), k('Ressourcen / Selbst\u00adständigkeit', b[2]), k('Wunsch der Person', b[3]),
                  k('Ziel / Maßnahme', b[4]), k('Quelle / Status', b[5]), kopf=True)
     z = lambda f, w, bold=False: zelle(run('{{merkmale.%s.%s}}' % (bereich, f), size=16, bold=bold), w)
-    return tabelle([kopf, zeile(z('merkmal', b[0], True), z('istStand', b[1]), z('ressourcen', b[2]), z('wunsch', b[3]),
+    # unter dem Merkmal die Beteiligten in den Rollen der Zeile („Rolle (Zusatz): Name“)
+    merkmal = zelle(para(run('{{merkmale.%s.merkmal}}' % bereich, size=16, bold=True))
+                    + para(run('{{merkmale.%s.beteiligte}}' % bereich, size=14, color='4A4A4A')), b[0])
+    return tabelle([kopf, zeile(merkmal, z('istStand', b[1]), z('ressourcen', b[2]), z('wunsch', b[3]),
                                 z('ziel', b[4]), z('quelleStatus', b[5]))], b)
+
+def beteiligte_tabelle():
+    """Beteiligte mit Rolle in der Akte (Zusatz als Qualifier), Kontakt, Aktenzeichen, informiert/Rückmeldung."""
+    b = [2300, 2300, 2100, 1400, 1538]
+    k = lambda t, w: zelle(run(t, bold=True, size=16), w, grau=True)
+    z = lambda f, w: zelle(run('{{beteiligte.%s}}' % f, size=16), w)
+    kontakt = zelle(para(run('{{beteiligte.telefon}}', size=16)) + para(run('{{beteiligte.email}}', size=14, color='4A4A4A')), b[2])
+    info = zelle(para(run('{{beteiligte.informiertAm}}', size=16)) + para(run('{{beteiligte.rueckmeldungAm}}', size=14, color='4A4A4A')), b[4])
+    return tabelle([zeile(k('Rolle in der Akte', b[0]), k('Name', b[1]), k('Telefon / E-Mail', b[2]), k('Aktenzeichen', b[3]),
+                          k('Informiert / Rückmeldung', b[4]), kopf=True),
+                    zeile(z('rolleZusatz', b[0]), z('name', b[1]), kontakt, z('aktenzeichen', b[3]), info)], b)
 
 def stammblatt_dokument():
     """Stammblatt zur Person, vorbefüllt aus der Akte (Felder der Person und Stammblatt-Merkmale)."""
@@ -549,6 +563,8 @@ def stammblatt_dokument():
                  z('Verfahrenspfleger/in', '{{betreuter.verfahrenspfleger}}'),
                  z('Sachverständigengutachten vom', '{{betreuter.gutachtenAm}}'), z('Sozialbericht vom', '{{betreuter.sozialberichtAm}}'),
                  z('Betreuerausweis erhalten am', '{{betreuter.betreuerausweisAm}}')], [l, r]),
+        h('Beteiligte', 'Institutionen und Kontaktpersonen mit ihrer Rolle in dieser Akte (Reiter „Beteiligte“).'),
+        beteiligte_tabelle(),
     ]
     for bereich, titel in STAMMBLATT_BEREICHE:
         teile.append(h(titel))
@@ -580,6 +596,49 @@ def stammblatt_dokument():
     seite = lambda c: feld(c, run('1', size=16, color='6B6B6B'))
     fuss = (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr {W}>'
             + para(run('Seite ', size=16, color='6B6B6B'), seite('PAGE'), run(' von ', size=16, color='6B6B6B'), seite('NUMPAGES'),
+                   align='center') + '</w:ftr>')
+    return doc, k.xml(), kopf, fuss
+
+def notfall_dokument():
+    """Notfallübersicht: eine Seite, getrennt aufzubewahren (Formular „Erstgespräch und Stammblatt“)."""
+    k = Kommentare()
+    l, r = 3600, 6038
+    z = lambda a, b: zeile(zelle(run(a, bold=True, size=20), l, grau=True), zelle(run(b, size=20), r))
+    teile = [
+        para(k.an(run('Notfallübersicht', bold=True, size=36, color=AKZENT),
+                  'Aus der Akte gefüllt: Notfallkontakte, Hausarzt, Fachärzte, Krankenkasse und Pflegedienst aus den Beteiligten '
+                  '(Reiter „Beteiligte“, Häkchen „Notfallkontakt“ bzw. Rolle), Diagnosen (notfallrelevant), Medikamente, Allergien, '
+                  'Vorsorge und Schlüssel aus den Feldern der Person. Getrennt aufbewahren, z. B. bei der Person oder in der Einrichtung.'),
+             after=40),
+        para(run('Getrennt aufzubewahren · Stand {{datum}}', color='6B6B6B', size=18), after=240),
+        tabelle([
+            z('Name, Geburtsdatum', '{{betreuter.name}}, geb. {{betreuter.geburtsdatum}}'),
+            z('Anschrift', '{{betreuter.anschrift}}'),
+            z('Rechtliche Betreuung', '{{absender.name}}\n{{absender.telefonZeile}}\n{{absender.email}}'),
+            z('Aufgabenbereiche', '{{betreuter.aufgabenkreise}}'),
+            z('Kontaktpersonen im Notfall', '{{notfallkontakte.text}}'),
+            z('Hausarzt', '{{rolle.hausarzt}}'),
+            z('Fachärzte', '{{rolle.facharzt}}'),
+            z('Krankenkasse', '{{rolle.krankenkasse}}'),
+            z('Versichertennummer', '{{betreuter.krankenversichertennummer}}'),
+            z('Diagnosen (notfallrelevant)', '{{betreuter.notfallDiagnosen}}'),
+            z('Medikamente', '{{betreuter.medikamente}}'),
+            z('Allergien, Unverträglichkeiten', '{{betreuter.allergien}}'),
+            z('Patientenverfügung', '{{betreuter.patientenverfuegung}}\n{{betreuter.patientenverfuegungOrt}}'),
+            z('Vorsorgevollmacht', '{{betreuter.vorsorgevollmacht}}\n{{betreuter.vorsorgevollmachtOrt}}'),
+            z('Pflegedienst', '{{rolle.pflegedienst}}'),
+            z('Hausnotruf, Schlüssel', '{{rolle.hausnotruf}}\n{{betreuter.schluessel}}'),
+            z('Zu versorgen (Kinder, Angehörige, Haustiere)', '{{betreuter.zuVersorgen}}'),
+        ], [l, r]),
+    ]
+    sect = ('<w:sectPr><w:headerReference w:type="default" r:id="rId4"/><w:footerReference w:type="default" r:id="rId5"/>'
+            '<w:pgSz w:w="11906" w:h="16838"/>'
+            '<w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr>')
+    doc = f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document {W}><w:body>{"".join(teile)}{sect}</w:body></w:document>'
+    kopf = (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr {W}>'
+            + para(run('Notfallübersicht · {{betreuter.name}} · vertraulich', size=16, color='6B6B6B'), align='right') + '</w:hdr>')
+    fuss = (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr {W}>'
+            + para(run('Im Notfall bitte die rechtliche Betreuung informieren: {{absender.telefonZeile}}', size=16, color='6B6B6B'),
                    align='center') + '</w:ftr>')
     return doc, k.xml(), kopf, fuss
 
@@ -615,7 +674,8 @@ class Fest:
         self.z.writestr(info, daten)
 
 def schreiben(art):
-    doc, kommentare, kopf, fuss = {'zahlungen': zahlungen_dokument, 'vermoegen': vermoegen_dokument, 'stammblatt': stammblatt_dokument}.get(art, lambda: dokument(art))()
+    doc, kommentare, kopf, fuss = {'zahlungen': zahlungen_dokument, 'vermoegen': vermoegen_dokument, 'stammblatt': stammblatt_dokument,
+                                     'notfall': notfall_dokument}.get(art, lambda: dokument(art))()
     ct = 'application/vnd.openxmlformats-officedocument.wordprocessingml'
     rel = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
     with zipfile.ZipFile(ZIEL / f'bericht-{art}.docx', 'w', zipfile.ZIP_DEFLATED) as zz:
@@ -647,5 +707,5 @@ def schreiben(art):
         z.writestr('word/footer1.xml', fuss)
     print(ZIEL / f'bericht-{art}.docx')
 
-for art in [*ARTEN, 'zahlungen', 'vermoegen', 'stammblatt']:
+for art in [*ARTEN, 'zahlungen', 'vermoegen', 'stammblatt', 'notfall']:
     schreiben(art)

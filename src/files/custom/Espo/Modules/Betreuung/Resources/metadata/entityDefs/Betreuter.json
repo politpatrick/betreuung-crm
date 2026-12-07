@@ -565,14 +565,62 @@
             "relationName": "betreuterInstitution",
             "foreign": "betreute",
             "entity": "Account",
-            "audited": false
+            "audited": false,
+            "additionalColumns": {
+                "rolle": {
+                    "type": "varchar",
+                    "len": 100
+                },
+                "zusatz": {
+                    "type": "varchar",
+                    "len": 150
+                },
+                "aktenzeichen": {
+                    "type": "varchar",
+                    "len": 100
+                },
+                "notfallkontakt": {
+                    "type": "bool",
+                    "default": false
+                },
+                "informiertAm": {
+                    "type": "date"
+                },
+                "rueckmeldungAm": {
+                    "type": "date"
+                }
+            }
         },
         "kontakte": {
             "type": "hasMany",
             "relationName": "betreuterKontakt",
             "foreign": "betreute",
             "entity": "Contact",
-            "audited": false
+            "audited": false,
+            "additionalColumns": {
+                "rolle": {
+                    "type": "varchar",
+                    "len": 100
+                },
+                "zusatz": {
+                    "type": "varchar",
+                    "len": 150
+                },
+                "aktenzeichen": {
+                    "type": "varchar",
+                    "len": 100
+                },
+                "notfallkontakt": {
+                    "type": "bool",
+                    "default": false
+                },
+                "informiertAm": {
+                    "type": "date"
+                },
+                "rueckmeldungAm": {
+                    "type": "date"
+                }
+            }
         },
         "vorgaenge": {
             "type": "hasMany",

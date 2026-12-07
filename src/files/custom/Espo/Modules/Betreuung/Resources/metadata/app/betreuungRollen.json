@@ -1,0 +1,160 @@
+{
+    "rollen": [
+        {
+            "name": "hausarzt",
+            "label": "Hausarzt/-ärztin"
+        },
+        {
+            "name": "facharzt",
+            "label": "Facharzt/-ärztin"
+        },
+        {
+            "name": "zahnarzt",
+            "label": "Zahnarzt/-ärztin"
+        },
+        {
+            "name": "therapeut",
+            "label": "Therapeut/in"
+        },
+        {
+            "name": "krankenhaus",
+            "label": "Klinik/Krankenhaus"
+        },
+        {
+            "name": "krankenkasse",
+            "label": "Krankenkasse"
+        },
+        {
+            "name": "pflegekasse",
+            "label": "Pflegekasse"
+        },
+        {
+            "name": "pflegedienst",
+            "label": "Pflegedienst"
+        },
+        {
+            "name": "einrichtung",
+            "label": "Einrichtung/Heim"
+        },
+        {
+            "name": "hausnotruf",
+            "label": "Hausnotruf"
+        },
+        {
+            "name": "angehoerige",
+            "label": "Angehörige/r"
+        },
+        {
+            "name": "vertrauensperson",
+            "label": "Vertrauensperson"
+        },
+        {
+            "name": "nachbar",
+            "label": "Nachbar/in"
+        },
+        {
+            "name": "schluesselinhaber",
+            "label": "Schlüsselinhaber/in"
+        },
+        {
+            "name": "bevollmaechtigt",
+            "label": "Bevollmächtigte/r"
+        },
+        {
+            "name": "vermieter",
+            "label": "Vermieter/in"
+        },
+        {
+            "name": "energieversorger",
+            "label": "Energieversorger"
+        },
+        {
+            "name": "telefonanbieter",
+            "label": "Telefon/Internet"
+        },
+        {
+            "name": "rentenversicherung",
+            "label": "Rentenversicherung"
+        },
+        {
+            "name": "jobcenter",
+            "label": "Jobcenter"
+        },
+        {
+            "name": "sozialamt",
+            "label": "Sozialamt/Grundsicherung"
+        },
+        {
+            "name": "eingliederungshilfe",
+            "label": "Eingliederungshilfe"
+        },
+        {
+            "name": "versorgungsamt",
+            "label": "Versorgungsamt"
+        },
+        {
+            "name": "jugendamt",
+            "label": "Jugendamt"
+        },
+        {
+            "name": "arbeitgeber",
+            "label": "Arbeitgeber/WfbM"
+        },
+        {
+            "name": "tagesstaette",
+            "label": "Tagesstätte"
+        },
+        {
+            "name": "bank",
+            "label": "Bank"
+        },
+        {
+            "name": "versicherung",
+            "label": "Versicherung"
+        },
+        {
+            "name": "glaeubiger",
+            "label": "Gläubiger"
+        },
+        {
+            "name": "schuldnerberatung",
+            "label": "Schuldnerberatung"
+        },
+        {
+            "name": "betreuungsbehoerde",
+            "label": "Betreuungsbehörde"
+        },
+        {
+            "name": "betreuungsverein",
+            "label": "Betreuungsverein"
+        },
+        {
+            "name": "sachbearbeitung",
+            "label": "Sachbearbeiter/in"
+        },
+        {
+            "name": "gericht",
+            "label": "Gericht (Verfahren)"
+        },
+        {
+            "name": "anwalt",
+            "label": "Rechtsanwalt/-anwältin"
+        },
+        {
+            "name": "strafverfolgung",
+            "label": "Staatsanwaltschaft/Strafgericht"
+        },
+        {
+            "name": "bewaehrungshilfe",
+            "label": "Bewährungshilfe"
+        },
+        {
+            "name": "vorbetreuung",
+            "label": "Vorbetreuer/in"
+        },
+        {
+            "name": "sonstige",
+            "label": "Sonstige"
+        }
+    ]
+}

@@ -169,6 +169,9 @@ Platzhalter-Übersicht im README bzw. als Knopf im Briefdialog.
 2b.3 **Rollen in der Akte** (= 6b, M): Rolle, Aktenzeichen, Notfallkontakt, informiert am, Rückmeldung am an der
      Verknüpfung Person↔Institution/Kontakt; Panel „Beteiligte“. *Prüfkriterium:* derselbe Arzt hat bei zwei Personen
      unterschiedliche Rollen; Vorlage **Notfallübersicht** nennt Hausarzt und Krankenkasse mit Versichertennummer.
+     **Erledigt in 1.13.0**, dazu auf Wunsch des Nutzers: Stammblatt-Zeilen zeigen die Beteiligten ihrer Rollen mit
+     Zusatz als Qualifier („Rolle (Zusatz): Name“) und verknüpfen neue direkt aus der Zeile; Panel „Beteiligte“ ersetzt
+     die Panels Institutionen/Kontaktpersonen an der Person.
 2b.4 **Zahlungen, Vermögen, Schulden erweitern** (S–M): Kategorie, Zahlweg, Fälligkeit, Vertragsnummer, Kündigungsfrist,
      Bewertung; Zugriff/Vollmachten, P-Konto; Titel/Pfändung, Rate, nächster Schritt. *Prüfkriterium:* B7a, B8, B9
      vollständig aus den Daten.

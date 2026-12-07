@@ -33,7 +33,31 @@
             "relationName": "betreuterKontakt",
             "foreign": "kontakte",
             "entity": "Betreuter",
-            "audited": false
+            "audited": false,
+            "additionalColumns": {
+                "rolle": {
+                    "type": "varchar",
+                    "len": 100
+                },
+                "zusatz": {
+                    "type": "varchar",
+                    "len": 150
+                },
+                "aktenzeichen": {
+                    "type": "varchar",
+                    "len": 100
+                },
+                "notfallkontakt": {
+                    "type": "bool",
+                    "default": false
+                },
+                "informiertAm": {
+                    "type": "date"
+                },
+                "rueckmeldungAm": {
+                    "type": "date"
+                }
+            }
         }
     }
 }
