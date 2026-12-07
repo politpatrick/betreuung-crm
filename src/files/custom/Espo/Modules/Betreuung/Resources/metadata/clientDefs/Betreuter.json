@@ -142,7 +142,8 @@
                 "genehmigungen",
                 "tasks",
                 "activities",
-                "history"
+                "history",
+                "stream"
             ]
         },
         {

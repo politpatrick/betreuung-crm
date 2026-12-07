@@ -1,0 +1,55 @@
+// Browserprüfung echter Masken über das DevTools-Protokoll (ohne Abhängigkeiten): meldet sich mit dem Claude-Konto aus
+// dienste.env in EspoCRM an und arbeitet Schritte ab. Aufruf:
+//   node tools/browser.mjs <Ausgabeordner> 'geh:#Betreuter/view/<id>' 'klick:<css>[|Text]' 'tipp:<css>|Wert' 'warte:<ms>' 'js:<Ausdruck>' 'bild:<name>'
+// Chromium aus dem Playwright-Cache (CHROME= überschreibt), EspoCRM unter ESPO_URL (Standard http://localhost:8090).
+// Nur mit Beispielpersonen (Musterstadt) arbeiten; angelegte Testeinträge danach entfernen.
+// SPDX-License-Identifier: AGPL-3.0-or-later
+import {spawn} from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+const [out, ...schritte] = process.argv.slice(2);
+const env = Object.fromEntries(fs.readFileSync(path.join(os.homedir(), 'Library/Application Support/Betreuung/dienste.env'), 'utf8')
+  .split('\n').filter(z => /^[A-Z_]+=/.test(z)).map(z => [z.slice(0, z.indexOf('=')), z.slice(z.indexOf('=') + 1)]));
+const cache = path.join(os.homedir(), 'Library/Caches/ms-playwright');
+const chrome = process.env.CHROME || fs.readdirSync(cache).filter(d => /^chromium-\d+$/.test(d)).sort().reverse()
+  .map(d => path.join(cache, d, fs.readdirSync(path.join(cache, d)).find(x => x.startsWith('chrome-mac')) || ''))
+  .map(d => path.join(d, 'Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing')).find(f => fs.existsSync(f));
+const basis = process.env.ESPO_URL || 'http://localhost:8090';
+fs.mkdirSync(out, {recursive: true});
+fs.rmSync(path.join(out, 'profil'), {recursive: true, force: true});
+const proc = spawn(chrome, ['--headless', '--remote-debugging-port=9333', '--window-size=1400,1000', `--user-data-dir=${out}/profil`, 'about:blank'], {stdio: 'ignore'});
+const warte = ms => new Promise(r => setTimeout(r, ms));
+let ws, id = 0; const offen = new Map(); const fehler = [];
+for (let i = 0; i < 50 && !ws; i++) { await warte(200); try { const t = await (await fetch('http://127.0.0.1:9333/json/list')).json(); const p = t.find(x => x.type === 'page'); if (p) ws = new WebSocket(p.webSocketDebuggerUrl); } catch {} }
+await new Promise(r => ws.onopen = r);
+ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && offen.has(m.id)) { offen.get(m.id)(m); offen.delete(m.id); }
+  if (m.method === 'Runtime.exceptionThrown') fehler.push(m.params.exceptionDetails.exception?.description?.split('\n')[0] || m.params.exceptionDetails.text);
+  if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') fehler.push(m.params.args.map(a => a.value ?? a.description).join(' ')); };
+const cdp = (method, params = {}) => new Promise(r => { const n = ++id; offen.set(n, r); ws.send(JSON.stringify({id: n, method, params})); });
+const js = async expr => (await cdp('Runtime.evaluate', {expression: expr, awaitPromise: true, returnByValue: true})).result?.result?.value;
+const bis = async (expr, ms = 15000) => { for (let t = 0; t < ms; t += 250) { if (await js(expr)) return true; await warte(250); } return false; };
+await cdp('Runtime.enable'); await cdp('Page.enable');
+await cdp('Page.navigate', {url: basis + '/'});
+await bis(`!!document.querySelector('#field-userName')`);
+await js(`(() => { const s = (q, v) => { const el = document.querySelector(q); el.value = v; el.dispatchEvent(new Event('input', {bubbles: true})); };
+  s('#field-userName', ${JSON.stringify(env.CLAUDE_BENUTZER)}); s('#field-password', ${JSON.stringify(env.CLAUDE_PASSWORT)}); document.querySelector('#btn-login').click(); })()`);
+console.log('angemeldet:', await bis(`!!document.querySelector('#navbar')`));
+let nr = 0;
+for (const s of schritte) {
+  const [art, wert] = [s.slice(0, s.indexOf(':')), s.slice(s.indexOf(':') + 1)];
+  if (art === 'geh') { await js(`location.hash = ${JSON.stringify(wert)}`); await warte(500); await bis(`!!document.querySelector('.record-grid')`); await warte(2500); }
+  if (art === 'klick') { console.log('klick', wert, await js(`(() => { const b = [...document.querySelectorAll(${JSON.stringify(wert.split('|')[0])})].find(x => !${JSON.stringify(wert.split('|')[1] || '')} || x.textContent.trim() === ${JSON.stringify(wert.split('|')[1] || '')}); b && b.click(); return !!b; })()`)); await warte(2000); }
+  if (art === 'tipp') { const [q, v] = wert.split('|'); await bis(`!!document.querySelector(${JSON.stringify(q)})`, 8000);
+    console.log('tipp', q, await js(`(() => { const el = document.querySelector(${JSON.stringify(q)}); if (!el) return false; el.value = ${JSON.stringify(v)};
+      el.dispatchEvent(new Event('input', {bubbles: true})); el.dispatchEvent(new Event('change', {bubbles: true})); return true; })()`)); }
+  if (art === 'warte') await warte(+wert);
+  if (art === 'js') console.log('js:', JSON.stringify(await js(wert)));
+  if (art === 'bild') { const b = await cdp('Page.captureScreenshot', {format: 'png', captureBeyondViewport: false}); fs.writeFileSync(`${out}/${wert}.png`, Buffer.from(b.result.data, 'base64')); console.log('bild', wert); }
+}
+console.log('JS-Fehler:', fehler.length ? fehler : 'keine');
+ws.close();
+const beendet = new Promise(r => proc.once('exit', r));
+proc.kill();
+await beendet;
+fs.rmSync(path.join(out, 'profil'), {recursive: true, force: true, maxRetries: 5, retryDelay: 200});

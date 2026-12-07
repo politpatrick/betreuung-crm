@@ -27,9 +27,11 @@ Aktenführung für ein Berufsbetreuungsbüro: EspoCRM 9 (nativ, http://localhost
 3. **Prüfen** auf der Server-Seite mit einem `php -r 'require "bootstrap.php"; …'`-Aufruf gegen die echte Instanz und
    `for t in tests/*.php; do php $t | tail -1; done` sowie `node tests/js/reiter-test.cjs`. Testdaten danach wieder entfernen (auch paperless-Tags und
    -Korrespondenten). Daten des Nutzers nicht verändern – er arbeitet parallel im Browser.
-4. **Browser**: Claude kann sich nicht anmelden (ein Test-Admin wurde abgelehnt – nicht umgehen). Einzelne
-   Browser-Bausteine im Headless-Chromium mit eigener Testseite prüfen; für die echte Maske den Nutzer bitten
-   (Cmd+Shift+R). Im Bericht klar trennen: geprüft vs. nicht im Browser gesehen.
+4. **Browser**: Claude hat ein eigenes Admin-Konto in EspoCRM und paperless (`CLAUDE_BENUTZER`/`CLAUDE_PASSWORT` in
+   `dienste.env`, nie ins Repository oder in Ausgaben). Echte Masken damit prüfen (`node tools/browser.mjs`, Schritte
+   siehe Dateikopf; Screenshots in den Scratchpad) – mit den
+   Beispielpersonen (Musterstadt), nicht mit Akten des Nutzers; Testeinträge danach entfernen. Im Bericht klar
+   trennen: im Browser geprüft vs. nur per Test.
 5. **Committen nur auf Zuruf**, dann: Version in `src/manifest.json` erhöhen, Paketname im README anpassen, neues
    `dist/`-Paket bauen (ersetzt das alte), installieren, Tests, gestagten Diff gegen die Werte aus
    `~/Library/Application Support/Betreuung/dienste.env` auf Zugangsdaten prüfen, deutsche Commit-Nachricht mit
