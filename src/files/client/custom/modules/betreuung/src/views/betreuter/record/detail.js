@@ -17,5 +17,10 @@ define('betreuung:views/betreuter/record/detail', ['views/record/detail', 'betre
             super.afterRender();
             ReiterLeiste.einrichten(this);
         }
+
+        onInvalid(felder) {
+            super.onInvalid(felder);
+            this.btReiterUngueltig && this.btReiterUngueltig(felder);
+        }
     };
 });

@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.13.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.13.1.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.13.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.13.1.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 
 **Wer vorher `espocrm-betreuung.php` benutzt hat:** Dieses Skript legt die Entität `CBetreuter` mit `c`-Feldern
@@ -103,7 +103,8 @@ umdatieren. Die Standardzeiträume stehen in `Tools/Fristen/Berichtsfristen.php`
 | **Vorgänge & Aufgaben** | Offene Aufgaben, Vorgänge, Genehmigungen, Aufgaben, Termine, Verlauf, Ereignisse |
 | **Dokumente** | Schriftstücke, Dokumente |
 
-„Bearbeiten“ zeigt alle Felder untereinander; nach Speichern oder Abbrechen gilt wieder der gewählte Reiter. Der zuletzt
+Beim **Bearbeiten** bleiben die Reiter nutzbar und schalten die Felder um (Reiter ohne Felder sind dann gesperrt);
+fehlt beim Speichern ein Pflichtfeld in einem anderen Reiter, wird dieser rot markiert und geöffnet. Der zuletzt
 gewählte Reiter bleibt beim Zurückkehren erhalten. In **Panels anordnen** legst du je Panel selbst fest, in welchem Reiter
 es steht; Feldbereiche, die du im Layout-Manager hinzufügst, erscheinen unter *Allgemein*.
 

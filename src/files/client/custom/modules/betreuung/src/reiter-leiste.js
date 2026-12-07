@@ -8,9 +8,9 @@
  * die übrigen werden ausgeblendet. Zuordnung aus panel-anordnung.reiter()
  * (Standard aus clientDefs.<Entität>.betreuungReiter, je Benutzer in „Panels anordnen“ änderbar). Reiter ohne
  * Inhalt erscheinen nicht; hat ein Reiter keine Panels in der Seitenspalte, nutzt er die volle Breite.
- * Der gewählte Reiter bleibt in der Sitzung erhalten. „Bearbeiten“ zeigt alle Feldbereiche (und die Seitenspalte)
- * untereinander, nach Speichern/Abbrechen gilt wieder der Reiter; zeichnet EspoCRM eine Spalte neu, wird der Reiter
- * erneut angewendet.
+ * Der gewählte Reiter bleibt in der Sitzung erhalten. Beim Bearbeiten bleiben die Reiter nutzbar und schalten die
+ * Feldbereiche um (Reiter ohne Felder sind dann gesperrt, Panels ruhen); scheitert das Speichern an einem Feld in einem
+ * anderen Reiter, wird dieser rot markiert und geöffnet. Zeichnet EspoCRM eine Spalte neu, gilt der Reiter erneut.
  */
 define('betreuung:reiter-leiste', ['betreuung:panel-anordnung'], function (PanelAnordnung) {
 
@@ -31,12 +31,11 @@ define('betreuung:reiter-leiste', ['betreuung:panel-anordnung'], function (Panel
             .bt-reiter-leiste { display: flex; flex-wrap: wrap; }
             .record-grid.bt-bearbeiten { display: grid; }
             .record-grid.bt-bearbeiten > .side { display: block; }
-            .record-grid.bt-bearbeiten > .left > .middle .${AUS}, .record-grid.bt-bearbeiten > .left > .extra.${AUS},
-                .record-grid.bt-bearbeiten > .side .panel[data-name="default"].${AUS} { display: block !important; }
+            .record-grid.bt-bearbeiten > .side .panel[data-name="default"].${AUS} { display: block !important; }
             .record-grid.bt-bearbeiten > .side .panel:not([data-name="default"]) { display: none; }
+            .bt-reiter-leiste > .btn.bt-ungueltig { color: var(--danger, #c0392b); }
             .tabs.bt-reiter-leiste > .btn.btn-text { padding-left: 12px; padding-right: 12px; }
             .record-grid.bt-bearbeiten > .left > .bottom { display: none; }
-            .bt-reiter-leiste.bt-bearbeiten { opacity: .4; pointer-events: none; }
         </style>`);
     };
 
@@ -135,11 +134,29 @@ define('betreuung:reiter-leiste', ['betreuung:panel-anordnung'], function (Panel
 
             // aktuellen Reiter erneut anwenden (nach Neuzeichnen einer Spalte)
             view.btReiterZeigen = () => zeigen(aktuell);
-            // Bearbeiten: alle Feldbereiche und die Seitenspalte zeigen, Reiterleiste ruht
+            // Bearbeiten: Reiter schalten nur Feldbereiche um, Reiter ohne Felder sind gesperrt, Panels ruhen
             view.btReiterBearbeiten = an => {
                 $grid.toggleClass('bt-bearbeiten', an);
-                $leiste.toggleClass('bt-bearbeiten', an);
-                an || zeigen(aktuell);
+                $leiste.find('button').each((i, el) => {
+                    el.disabled = an && !reiter[i].mitte.length;
+                    an || el.classList.remove('bt-ungueltig');
+                });
+
+                if (an && !reiter[aktuell].mitte.length) {
+                    zeigen(Math.max(0, reiter.findIndex(r => r.mitte.length)));
+                }
+            };
+            // Speichern gescheitert: Reiter mit ungültigen Feldern markieren und den ersten öffnen
+            view.btReiterUngueltig = felder => {
+                const nummern = felder.map(f => {
+                    const el = $mitte.find(`.cell[data-name="${f}"]`).get(0);
+                    const bereich = el && aeussere($mitte).get().find(p => p.contains(el));
+
+                    return bereich ? reiter.findIndex(r => r.mitte.includes(bereich.dataset.name)) : -1;
+                }).filter(i => i >= 0);
+
+                nummern.forEach(i => $leiste.find('button').eq(i).addClass('bt-ungueltig'));
+                nummern.length && !nummern.includes(aktuell) && zeigen(nummern[0]);
             };
 
             $leiste.on('click', 'button', e => zeigen(parseInt(e.currentTarget.dataset.reiter, 10)));
