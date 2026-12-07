@@ -7,16 +7,22 @@
                     "name": "name"
                 },
                 {
+                    "name": "aktiv"
+                }
+            ],
+            [
+                {
                     "name": "vorgangsart"
+                },
+                {
+                    "name": "vorgangName"
                 }
             ],
             [
                 {
                     "name": "rolle"
                 },
-                {
-                    "name": "aktiv"
-                }
+                false
             ],
             [
                 {
@@ -28,12 +34,12 @@
             ],
             [
                 {
-                    "name": "beschreibung"
+                    "name": "aufgaben"
                 }
             ],
             [
                 {
-                    "name": "aufgaben"
+                    "name": "beschreibung"
                 }
             ],
             [

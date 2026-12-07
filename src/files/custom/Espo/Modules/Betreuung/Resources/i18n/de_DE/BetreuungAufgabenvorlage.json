@@ -1,0 +1,40 @@
+{
+    "fields": {
+        "name": "Name",
+        "vorgangsart": "Thema (Vorgangsart)",
+        "aktiv": "Aktiv",
+        "rolle": "Zuständige Rolle",
+        "stammblattBereich": "Stammblatt-Bereich",
+        "stammblattMerkmal": "Stammblatt-Zeile",
+        "beschreibung": "Beschreibung (mit Platzhaltern)",
+        "aufgaben": "Aufgaben",
+        "hinweise": "Hinweise",
+        "kennung": "Kennung (mitgeliefert)",
+        "vorgangName": "Vorgang (Vorschlag)"
+    },
+    "links": {
+        "aufgaben": "Aufgaben"
+    },
+    "options": {
+        "stammblattBereich": {
+            "": "",
+            "biografie": "B2 Biografie und Lebenssituation",
+            "sozial": "B3 Soziales Netz und Tagesstruktur",
+            "gesundheit": "B4 Gesundheit, Pflege, Teilhabe",
+            "wohnen": "B5 Wohnen",
+            "behoerden": "B10 Behörden und Rechtliches",
+            "vorsorge": "B11 Vorsorge, Digitales, Post"
+        }
+    },
+    "tooltips": {
+        "vorgangsart": "Thema der Aufgaben. Beim Anwenden wird ein offener Vorgang dieser Art an der Person vorgeschlagen; die Aufgaben kommen in diesen Vorgang.",
+        "rolle": "Rolle in der Akte: deren Institutionen und Kontakte werden an den Aufgaben als Beteiligte eingetragen (z. B. Pflegekasse).",
+        "stammblattMerkmal": "Zeile im Stammblatt (genauer Wortlaut): dort erscheinen die Aufgaben, und ihr Ergebnis wird neuer Stand.",
+        "beschreibung": "Kommt in die erste Aufgabe, gefüllt mit den Daten der Person – dieselben Platzhalter wie in Briefvorlagen.",
+        "aufgaben": "Eine Aufgabe je Zeile: Name | Aufgabenart | Tage bis fällig, z. B. „Antrag stellen | Antrag | 3“.",
+        "vorgangName": "Name, falls die Person noch keinen passenden Vorgang hat und du einen neuen Themen-Vorgang anlegst (z. B. „Pflegeversicherung“)."
+    },
+    "labels": {
+        "Create BetreuungAufgabenvorlage": "Aufgabenvorlage anlegen"
+    }
+}

@@ -96,6 +96,13 @@
             "type": "hasMany",
             "entity": "Account",
             "foreign": "uebergeordnet"
+        },
+        "betreuungAufgaben": {
+            "type": "hasMany",
+            "entity": "Task",
+            "relationName": "betreuungAufgabeInstitution",
+            "foreign": "institutionen",
+            "layoutRelationshipsDisabled": true
         }
     }
 }

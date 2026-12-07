@@ -10,6 +10,11 @@
             "maxLength": 100,
             "tooltip": true
         },
+        "vorgangName": {
+            "type": "varchar",
+            "maxLength": 150,
+            "tooltip": true
+        },
         "aktiv": {
             "type": "bool",
             "default": true
@@ -81,9 +86,9 @@
         }
     },
     "links": {
-        "vorgaenge": {
+        "aufgaben": {
             "type": "hasMany",
-            "entity": "Case",
+            "entity": "Task",
             "foreign": "vorlage"
         },
         "createdBy": {

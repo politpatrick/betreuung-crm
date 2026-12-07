@@ -123,6 +123,13 @@
             "relationName": "betreuungMerkmalNachweis",
             "foreign": "nachweise",
             "layoutRelationshipsDisabled": true
+        },
+        "betreuungAufgaben": {
+            "type": "hasMany",
+            "entity": "Task",
+            "relationName": "betreuungAufgabeDokument",
+            "foreign": "dokumente",
+            "layoutRelationshipsDisabled": true
         }
     },
     "indexes": {

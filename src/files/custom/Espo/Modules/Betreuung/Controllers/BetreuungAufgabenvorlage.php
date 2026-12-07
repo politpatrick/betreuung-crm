@@ -9,6 +9,6 @@ namespace Espo\Modules\Betreuung\Controllers;
 
 use Espo\Core\Templates\Controllers\Base;
 
-class BetreuungVorgangsvorlage extends Base
+class BetreuungAufgabenvorlage extends Base
 {
 }

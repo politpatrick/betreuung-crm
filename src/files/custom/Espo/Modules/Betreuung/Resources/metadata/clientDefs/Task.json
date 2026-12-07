@@ -1,0 +1,17 @@
+{
+    "bottomPanels": {
+        "detail": [
+            "__APPEND__",
+            {
+                "name": "aufgabeDokumente",
+                "label": "Dokumente",
+                "view": "betreuung:views/task/panels/dokumente"
+            },
+            {
+                "name": "aufgabeAkte",
+                "label": "Akte",
+                "view": "betreuung:views/task/panels/akte"
+            }
+        ]
+    }
+}

@@ -51,6 +51,60 @@
         "zahlung": {
             "type": "link",
             "readOnly": true
+        },
+        "institutionen": {
+            "type": "linkMultiple",
+            "tooltip": true
+        },
+        "kontakte": {
+            "type": "linkMultiple",
+            "tooltip": true
+        },
+        "dokumente": {
+            "type": "linkMultiple",
+            "tooltip": true
+        },
+        "stammblattBereich": {
+            "type": "enum",
+            "options": [
+                "",
+                "biografie",
+                "sozial",
+                "gesundheit",
+                "wohnen",
+                "behoerden",
+                "vorsorge"
+            ],
+            "maxLength": 20
+        },
+        "stammblattMerkmal": {
+            "type": "varchar",
+            "maxLength": 255,
+            "tooltip": true
+        },
+        "ergebnis": {
+            "type": "text",
+            "rows": 2,
+            "tooltip": true,
+            "audited": true
+        },
+        "ergebnisAb": {
+            "type": "date",
+            "tooltip": true
+        },
+        "ergebnisUebernehmen": {
+            "type": "bool",
+            "default": true,
+            "tooltip": true
+        },
+        "ergebnisUebernommen": {
+            "type": "bool",
+            "readOnly": true,
+            "default": false
+        },
+        "vorlage": {
+            "type": "link",
+            "readOnlyAfterCreate": true
         }
     },
     "links": {
@@ -67,6 +121,29 @@
         "zahlung": {
             "type": "belongsTo",
             "entity": "BetreuungZahlung",
+            "foreign": "aufgaben"
+        },
+        "institutionen": {
+            "type": "hasMany",
+            "entity": "Account",
+            "relationName": "betreuungAufgabeInstitution",
+            "foreign": "betreuungAufgaben"
+        },
+        "kontakte": {
+            "type": "hasMany",
+            "entity": "Contact",
+            "relationName": "betreuungAufgabeKontakt",
+            "foreign": "betreuungAufgaben"
+        },
+        "dokumente": {
+            "type": "hasMany",
+            "entity": "Document",
+            "relationName": "betreuungAufgabeDokument",
+            "foreign": "betreuungAufgaben"
+        },
+        "vorlage": {
+            "type": "belongsTo",
+            "entity": "BetreuungAufgabenvorlage",
             "foreign": "aufgaben"
         }
     },

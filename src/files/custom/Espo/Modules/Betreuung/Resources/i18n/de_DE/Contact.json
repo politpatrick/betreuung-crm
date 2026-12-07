@@ -4,7 +4,8 @@
         "betreute": "Betreute Personen",
         "paperlessKorrespondentId": "paperless-Korrespondent",
         "cases": "Vorgänge",
-        "casesPrimary": "Vorgänge (primär)"
+        "casesPrimary": "Vorgänge (primär)",
+        "betreuungAufgaben": "Aufgaben"
     },
     "options": {
         "rolle": {
@@ -21,7 +22,8 @@
     "links": {
         "betreute": "Betreute Personen",
         "cases": "Vorgänge",
-        "casesPrimary": "Vorgänge (primär)"
+        "casesPrimary": "Vorgänge (primär)",
+        "betreuungAufgaben": "Aufgaben"
     },
     "presetFilters": {
         "privatpersonen": "Privatpersonen",

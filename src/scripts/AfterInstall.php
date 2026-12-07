@@ -175,12 +175,6 @@ class AfterInstall
             // Erstmals mit Briefvorlagen: Menüeintrag ans Ende (Büro).
             $tabList = $config->get('tabList') ?? [];
 
-            if (!in_array('BetreuungVorgangsvorlage', $tabList, true)) {
-                $tabList[] = 'BetreuungVorgangsvorlage';
-                $configWriter->set('tabList', $tabList);
-                $configWriter->save();
-            }
-
             if (!in_array('BetreuungBriefvorlage', $tabList, true)) {
                 $tabList[] = 'BetreuungBriefvorlage';
                 $configWriter->set('tabList', $tabList);
@@ -189,7 +183,19 @@ class AfterInstall
         }
 
         $this->createBerichtsvorlagen($entityManager);
-        $this->createVorgangsvorlagen($entityManager, $container);
+        $this->vorgangsvorlagenUmstellen($entityManager);
+        $erstmals = !$entityManager->getRDBRepository('BetreuungAufgabenvorlage')->count();
+        $this->createAufgabenvorlagen($entityManager, $container);
+
+        // Menü: Aufgabenvorlagen einmalig (erste Installation) ans Ende; den Eintrag aus 1.15.0 (Vorgangsvorlage) entfernen
+        $tabList = $config->get('tabList') ?? [];
+        $neu = array_values(array_diff($tabList, ['BetreuungVorgangsvorlage']));
+        $erstmals && !in_array('BetreuungAufgabenvorlage', $neu, true) && $neu[] = 'BetreuungAufgabenvorlage';
+
+        if ($neu !== $tabList) {
+            $configWriter->set('tabList', $neu);
+            $configWriter->save();
+        }
 
         // Seit 1.9 legt PHP die Berichtsfristen an (Tools/Fristen/Berichtsfristen). Eine eigene Formel mit dem alten
         // Block würde Fristen doppelt anlegen – melden statt still ändern.
@@ -385,17 +391,17 @@ class AfterInstall
     }
 
     /**
-     * Mitgelieferte Vorgangsvorlagen (metadata/app/betreuungVorgangsvorlagen) anlegen bzw. erneuern. Kennung + Prüfsumme:
+     * Mitgelieferte Aufgabenvorlagen (metadata/app/betreuungAufgabenvorlagen) anlegen bzw. erneuern. Kennung + Prüfsumme:
      * vom Nutzer geänderte Vorlagen bleiben, gelöschte kommen nicht wieder.
      */
-    private function createVorgangsvorlagen(EntityManager $entityManager, Container $container): void
+    private function createAufgabenvorlagen(EntityManager $entityManager, Container $container): void
     {
-        $felder = ['name', 'vorgangsart', 'rolle', 'stammblattBereich', 'stammblattMerkmal', 'beschreibung', 'aufgaben', 'hinweise'];
+        $felder = ['name', 'vorgangsart', 'vorgangName', 'rolle', 'stammblattBereich', 'stammblattMerkmal', 'beschreibung', 'aufgaben', 'hinweise'];
         $summe = fn (array $w) => md5((string) json_encode(array_map(fn ($f) => (string) ($w[$f] ?? ''), $felder)));
-        $repo = $entityManager->getRDBRepository('BetreuungVorgangsvorlage');
+        $repo = $entityManager->getRDBRepository('BetreuungAufgabenvorlage');
         $pdo = $entityManager->getPDO();
 
-        foreach ((array) $container->get('metadata')->get(['app', 'betreuungVorgangsvorlagen', 'vorlagen']) as $def) {
+        foreach ((array) $container->get('metadata')->get(['app', 'betreuungAufgabenvorlagen', 'vorlagen']) as $def) {
             $neu = array_intersect_key($def, array_flip($felder));
             $vorhanden = $repo->where(['kennung' => $def['kennung']])->findOne();
 
@@ -410,13 +416,49 @@ class AfterInstall
                 continue;
             }
 
-            $geloescht = $pdo->prepare('SELECT COUNT(*) FROM betreuung_vorgangsvorlage WHERE kennung = ? AND deleted = 1');
+            $geloescht = $pdo->prepare('SELECT COUNT(*) FROM betreuung_aufgabenvorlage WHERE kennung = ? AND deleted = 1');
             $geloescht->execute([$def['kennung']]);
 
             if (!$geloescht->fetchColumn()) {
-                $entityManager->createEntity('BetreuungVorgangsvorlage', $neu + ['kennung' => $def['kennung'], 'aktiv' => true,
+                $entityManager->createEntity('BetreuungAufgabenvorlage', $neu + ['kennung' => $def['kennung'], 'aktiv' => true,
                     'standardHash' => $summe($neu)]);
             }
+        }
+    }
+
+    /**
+     * 1.15.0 → 1.16: Vorgangsvorlagen werden Aufgabenvorlagen (ADR 0001). Eigene oder geänderte Vorlagen übernehmen,
+     * dann die alte Tabelle und die Vorgangs-Felder aus 1.15.0 entfernen (Ergebnis gehört an die Aufgabe).
+     */
+    private function vorgangsvorlagenUmstellen(EntityManager $entityManager): void
+    {
+        $pdo = $entityManager->getPDO();
+
+        if (!$pdo->query("SHOW TABLES LIKE 'betreuung_vorgangsvorlage'")->fetchColumn()) {
+            return;
+        }
+
+        $felder = ['name', 'vorgangsart', 'rolle', 'stammblattBereich', 'stammblattMerkmal', 'beschreibung', 'aufgaben', 'hinweise'];
+        $spalten = ['name', 'vorgangsart', 'rolle', 'stammblatt_bereich', 'stammblatt_merkmal', 'beschreibung', 'aufgaben', 'hinweise'];
+        $summe = fn (array $w) => md5((string) json_encode(array_map(fn ($f) => (string) ($w[$f] ?? ''), $felder)));
+
+        foreach ($pdo->query('SELECT kennung, standard_hash, aktiv, ' . implode(', ', $spalten)
+            . ' FROM betreuung_vorgangsvorlage WHERE deleted = 0')->fetchAll(\PDO::FETCH_ASSOC) as $alt) {
+            $werte = array_combine($felder, array_map(fn ($sp) => $alt[$sp], $spalten));
+
+            // unveränderte mitgelieferte kommen ohnehin neu; eigene bzw. geänderte übernehmen
+            if ($alt['kennung'] && $summe($werte) === $alt['standard_hash']) {
+                continue;
+            }
+
+            $entityManager->createEntity('BetreuungAufgabenvorlage', $werte + ['aktiv' => (bool) $alt['aktiv']]);
+        }
+
+        $pdo->exec('DROP TABLE betreuung_vorgangsvorlage');
+
+        foreach (['vorlage_id', 'stammblatt_bereich', 'stammblatt_merkmal', 'ergebnis', 'ergebnis_ab', 'ergebnis_uebernehmen',
+            'ergebnis_uebernommen'] as $spalte) {
+            $pdo->exec("ALTER TABLE `case` DROP COLUMN IF EXISTS `$spalte`");
         }
     }
 
@@ -613,7 +655,7 @@ class AfterInstall
                 'BetreuungVermoegen' => $noStream($full('team')),
                 'BetreuungVermoegensstand' => $noStream($full('team')),
                 'BetreuungMerkmal' => $noStream($full('team')),
-                'BetreuungVorgangsvorlage' => $noStream($read('all')),
+                'BetreuungAufgabenvorlage' => $noStream($read('all')),
                 'BetreuungGenehmigung' => $noStream($full('team')),
                 'BetreuungPosteingang' => true,
                 'BetreuungBriefvorlage' => $noStream($read('all')),
@@ -634,7 +676,7 @@ class AfterInstall
                 'BetreuungVermoegen' => $noStream($full('all')),
                 'BetreuungVermoegensstand' => $noStream($full('all')),
                 'BetreuungMerkmal' => $noStream($full('all')),
-                'BetreuungVorgangsvorlage' => $noStream($full('all', 'no')),
+                'BetreuungAufgabenvorlage' => $noStream($full('all', 'no')),
                 'BetreuungGenehmigung' => $noStream($full('all')),
                 'BetreuungPosteingang' => true,
                 'BetreuungBriefvorlage' => $noStream($full('all', 'no')),
@@ -655,7 +697,7 @@ class AfterInstall
                 'BetreuungVermoegen' => $noStream($read('team')),
                 'BetreuungVermoegensstand' => $noStream($read('team')),
                 'BetreuungMerkmal' => $noStream($read('team')),
-                'BetreuungVorgangsvorlage' => $noStream($read('all')),
+                'BetreuungAufgabenvorlage' => $noStream($read('all')),
                 'BetreuungGenehmigung' => $noStream($read('team')),
                 'BetreuungPosteingang' => false,
                 'BetreuungBriefvorlage' => $noStream($read('all')),

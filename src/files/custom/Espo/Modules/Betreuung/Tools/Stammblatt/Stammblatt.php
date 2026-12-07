@@ -64,15 +64,20 @@ class Stammblatt
             $eintraege[(string) $m->get('merkmal')][] = $m;
         }
 
-        $vorgaenge = [];
+        // Aufgaben der Zeile: offene nach Fälligkeit, erledigte nur mit Ergebnis und nicht älter als ein Jahr
+        $aufgaben = [];
 
-        foreach ($this->entityManager->getRDBRepository('Case')->select(['id', 'name', 'status', 'stammblattMerkmal'])
-            ->where(['betreuterId' => $personId, 'stammblattBereich' => $bereich])->order('createdAt', 'DESC')->find() as $c) {
-            $vorgaenge[(string) $c->get('stammblattMerkmal')][] = ['id' => $c->getId(), 'name' => (string) $c->get('name'),
-                'status' => (string) $c->get('status')];
+        foreach ($this->entityManager->getRDBRepository('Task')
+            ->select(['id', 'name', 'status', 'dateEndDate', 'stammblattMerkmal', 'ergebnis'])
+            ->where(['betreuterId' => $personId, 'stammblattBereich' => $bereich,
+                'OR' => [['status!=' => ['Completed', 'Canceled']],
+                    ['status' => 'Completed', 'ergebnis!=' => null, 'modifiedAt>=' => date('Y-m-d', strtotime('-1 year'))]]])
+            ->order('dateEndDate')->find() as $a) {
+            $aufgaben[(string) $a->get('stammblattMerkmal')][] = ['id' => $a->getId(), 'name' => (string) $a->get('name'),
+                'status' => (string) $a->get('status'), 'faellig' => $a->get('dateEndDate'), 'ergebnis' => (string) $a->get('ergebnis')];
         }
 
-        $zeile = function (string $merkmal) use ($eintraege, $stichtag, $rollen, $rollenJeMerkmal, $alle, $vorgaenge) {
+        $zeile = function (string $merkmal) use ($eintraege, $stichtag, $rollen, $rollenJeMerkmal, $alle, $aufgaben) {
             $liste = $eintraege[$merkmal] ?? [];
             // neuester gültiger Eintrag zum Stichtag (ohne „gültig ab“ = schon immer)
             usort($liste, fn ($x, $y) => [(string) $y->get('gueltigAb'), $y->get('createdAt')] <=> [(string) $x->get('gueltigAb'), $x->get('createdAt')]);
@@ -104,7 +109,7 @@ class Stammblatt
                 'verlauf' => array_values(array_map(fn ($e) => ['id' => $e->getId(), 'istStand' => (string) $e->get('istStand'),
                     'gueltigAb' => $e->get('gueltigAb'), 'gueltigBis' => $e->get('gueltigBis')],
                     array_filter($liste, fn ($e) => $e !== $m))),
-                'vorgaenge' => $vorgaenge[$merkmal] ?? [],
+                'aufgaben' => $aufgaben[$merkmal] ?? [],
                 'rollen' => $labels,
                 'beteiligte' => array_values(array_map(fn ($z) => ['typ' => $z['typ'], 'id' => $z['id'], 'name' => $z['name'],
                     'anzeige' => Beteiligte::anzeige($z)], array_filter($alle, fn ($z) => in_array($z['rolle'], $labels, true)))),

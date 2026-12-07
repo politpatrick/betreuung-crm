@@ -1,0 +1,9 @@
+{
+    "fields": {
+        "name": "Name",
+        "vorgangsart": "Topic",
+        "vorgangName": "Case name",
+        "rolle": "Role",
+        "aufgaben": "Tasks"
+    }
+}

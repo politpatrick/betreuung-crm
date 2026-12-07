@@ -8,7 +8,8 @@
  * „+ eigenes Merkmal“ legt eine Zeile außerhalb des Katalogs an. Zeilen mit Rollen (z. B. Hausarzt, Vermieter) zeigen die
  * Beteiligten der Person in diesen Rollen („Rolle (Zusatz): Name“); „+“ in der Zeile verknüpft weitere. Je Zeile gilt der
  * heutige Stand („seit …“, Nachweise als Büroklammer); „Neuer Stand“ beendet ihn am Vortag, „Verlauf“ zeigt frühere.
- * Vorgänge der Zeile stehen unter dem Merkmal; „+ Vorgang“ legt einen aus einer passenden Vorgangsvorlage an.
+ * Aufgaben der Zeile stehen unter dem Merkmal; „+ Aufgaben“ legt sie aus einer passenden Aufgabenvorlage an (in einen
+ * bestehenden Vorgang), „Frist“ eine Aufgabe vor dem „bis“-Datum des Stands (ADR 0001: Arbeit ist Aufgabe, nie Vorgang).
  */
 define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom', 'helpers/record-modal'],
     function (BottomPanel, RecordModal) {
@@ -18,6 +19,7 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
     const text = s => esc(s).replace(/\n/g, '<br>');
     const datum = d => d ? d.split('-').reverse().join('.') : '';
     const heute = () => new Date().toISOString().slice(0, 10);
+    const vorher = (iso, tage) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() - tage); return d.toISOString().slice(0, 10); };
 
     return class extends BottomPanel {
 
@@ -34,7 +36,7 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
             this.bereich = this.defs.bereich;
             this.offen = {};
             this.darf = this.getAcl().check('BetreuungMerkmal', 'create');
-            this.listenTo(this.model, 'bt-beteiligte', () => this.isRendered() && this.laden());
+            this.listenTo(this.model, 'bt-beteiligte bt-aufgaben', () => this.isRendered() && this.laden());
             this.buttonList = this.darf ? [
                 {action: 'eigenes', title: 'Eigenes Merkmal', iconHtml: '<span class="fas fa-plus"></span>'},
             ] : [];
@@ -52,10 +54,13 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
 
                 if ($ziel.closest('[data-beteiligt]').length) {
                     this.beteiligte(z);
-                } else if ($ziel.closest('[data-vorgang]').length) {
-                    this.createView('vorgangAusVorlage', 'betreuung:views/modals/vorgang-aus-vorlage', {
+                } else if ($ziel.closest('[data-vorlage]').length) {
+                    this.createView('aufgabenAusVorlage', 'betreuung:views/modals/aufgaben-aus-vorlage', {
                         personId: this.model.id, bereich: this.bereich, merkmal: z.merkmal,
+                        nachher: () => this.model.trigger('bt-aufgaben'),
                     }, v => v.render());
+                } else if ($ziel.closest('[data-frist]').length) {
+                    this.frist(z);
                 } else if ($ziel.closest('[data-neu-stand]').length) {
                     this.neuerStand(z);
                 } else if ($ziel.closest('[data-verlauf]').length) {
@@ -100,6 +105,21 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
             });
         }
 
+        /** Fristaufgabe vor dem Ende des Stands (sechs Wochen vorher, frühestens heute) – eine Aufgabe, kein Vorgang. */
+        async frist(z) {
+            const faellig = [vorher(z.bis, 42), heute()].sort().pop();
+
+            await new RecordModal().showCreate(this, {
+                entityType: 'Task',
+                attributes: {name: `Ablauf prüfen: ${z.merkmal} (bis ${datum(z.bis)})`, dateEndDate: faellig, status: 'Not Started',
+                    fristart: 'Sonstiges', parentType: 'Betreuter', parentId: this.model.id, parentName: this.model.get('name'),
+                    betreuterId: this.model.id, betreuterName: this.model.get('name'), stammblattBereich: this.bereich,
+                    stammblattMerkmal: z.merkmal, description: `Gültig bis ${datum(z.bis)}: ${z.istStand}`,
+                    assignedUserId: this.model.get('assignedUserId'), assignedUserName: this.model.get('assignedUserName')},
+                afterSave: () => this.model.trigger('bt-aufgaben'),
+            });
+        }
+
         async neuerStand(z) {
             const felder = ['istStand', 'ressourcen', 'wunsch', 'ziel', 'quelle', 'status'];
             const attribute = {betreuterId: this.model.id, betreuterName: this.model.get('name'), bereich: this.bereich,
@@ -120,8 +140,8 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
 
         laden() {
             const vorlagen = this.vorlagen ? Promise.resolve(this.vorlagen)
-                : this.getAcl().check('Case', 'create') && this.getAcl().checkScope('BetreuungVorgangsvorlage')
-                    ? Espo.Ajax.getRequest('Betreuung/vorgangsvorlagen').then(r => r.liste).catch(() => []) : Promise.resolve([]);
+                : this.getAcl().check('Task', 'create') && this.getAcl().checkScope('BetreuungAufgabenvorlage')
+                    ? Espo.Ajax.getRequest('Betreuung/aufgabenvorlagen').then(r => r.liste).catch(() => []) : Promise.resolve([]);
 
             Promise.all([Espo.Ajax.getRequest(`Betreuung/person/${this.model.id}/merkmale`, {bereich: this.bereich}), vorlagen])
                 .then(([r, v]) => {
@@ -134,14 +154,17 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
         zeige(zeilen) {
             this.zeilen = zeilen;
             const bearbeiten = this.getAcl().checkModel(this.model, 'edit');
-            const beteiligte = z => (z.beteiligte.length || z.rollen.length || z.vorgaenge.length
+            const beteiligte = z => (z.beteiligte.length || z.rollen.length || z.aufgaben.length || z.bis
                 || (this.vorlagen || []).some(v => v.stammblattBereich === this.bereich && v.stammblattMerkmal === z.merkmal)) ? `<div class="bt-bet-zeile small" style="margin-top: 4px">
                 ${z.beteiligte.map(b => `<div><a href="#${b.typ}/view/${esc(b.id)}">${esc(b.anzeige)}</a></div>`).join('')}
-                ${z.vorgaenge.map(c => `<div><a href="#Case/view/${esc(c.id)}"><span class="fas fa-briefcase fa-sm"></span>
-                    ${esc(c.name)}</a> <span class="text-muted">(${esc(c.status)})</span></div>`).join('')}
+                ${z.aufgaben.map(a => `<div><a href="#Task/view/${esc(a.id)}"><span class="fas fa-${a.status === 'Completed' ? 'check' : 'tasks'} fa-sm"></span>
+                    ${esc(a.name)}</a> <span class="text-muted">${a.status === 'Completed' ? '– ' + esc(a.ergebnis) : (a.faellig ? 'bis ' + datum(a.faellig) : '')}</span></div>`).join('')}
                 ${(this.vorlagen || []).some(v => v.stammblattBereich === this.bereich && v.stammblattMerkmal === z.merkmal)
-                    ? `<button type="button" class="btn btn-link btn-xs" data-vorgang style="padding: 0; display: block"
-                        title="Vorgang aus einer passenden Vorlage anlegen"><span class="fas fa-folder-plus fa-sm"></span> Vorgang</button>` : ''}
+                    ? `<button type="button" class="btn btn-link btn-xs" data-vorlage style="padding: 0; display: block"
+                        title="Aufgaben aus einer passenden Vorlage anlegen"><span class="fas fa-list-check fa-sm"></span> Aufgaben</button>` : ''}
+                ${z.bis && this.getAcl().check('Task', 'create') ? `<button type="button" class="btn btn-link btn-xs" data-frist
+                    style="padding: 0; display: block" title="Aufgabe vor dem Ablauf (${datum(z.bis)}) anlegen">
+                    <span class="fas fa-bell fa-sm"></span> Frist bis ${datum(z.bis)}</button>` : ''}
                 ${z.rollen.length && bearbeiten ? `<button type="button" class="btn btn-link btn-xs" data-beteiligt
                     style="padding: 0" title="${esc(z.rollen.join(', '))} verknüpfen"><span class="fas fa-plus fa-sm"></span>
                     ${esc(z.rollen[0])}${z.rollen.length > 1 ? ' …' : ''}</button>` : ''}</div>` : '';

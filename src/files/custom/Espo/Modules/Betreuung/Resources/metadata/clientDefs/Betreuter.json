@@ -139,6 +139,14 @@
             "iconClass": "fas fa-file-alt"
         },
         {
+            "name": "aufgabenAusVorlage",
+            "label": "Aufgaben aus Vorlage",
+            "handler": "betreuung:handlers/aufgaben-aus-vorlage",
+            "actionFunction": "oeffnen",
+            "checkVisibilityFunction": "isVerfuegbar",
+            "iconClass": "fas fa-list-check"
+        },
+        {
             "name": "panelsAnordnen",
             "label": "Panels anordnen",
             "handler": "betreuung:handlers/panels",
@@ -158,19 +166,6 @@
                     "iconHtml": "<span class=\"fas fa-list-ol fa-sm\"></span>",
                     "acl": "read",
                     "handler": "betreuung:handlers/bestandsliste",
-                    "actionFunction": "oeffnen"
-                }
-            ]
-        },
-        "detail": {
-            "buttons": [
-                {
-                    "label": "Vorgang aus Vorlage",
-                    "name": "vorgangAusVorlage",
-                    "iconHtml": "<span class=\"fas fa-folder-plus fa-sm\"></span>",
-                    "acl": "read",
-                    "aclScope": "Case",
-                    "handler": "betreuung:handlers/vorgang-aus-vorlage",
                     "actionFunction": "oeffnen"
                 }
             ]

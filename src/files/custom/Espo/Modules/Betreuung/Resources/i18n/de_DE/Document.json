@@ -10,7 +10,8 @@
         "paperlessId": "paperless",
         "ansprechpartner": "Ansprechpartner/in",
         "paperlessDateiId": "In paperless abgelegte Datei",
-        "merkmale": "Stammblatt-Merkmale"
+        "merkmale": "Stammblatt-Merkmale",
+        "betreuungAufgaben": "Aufgaben"
     },
     "links": {
         "betreute": "Betreute Personen",
@@ -18,7 +19,8 @@
         "absender": "Absender",
         "empfaenger": "Empfänger",
         "ansprechpartner": "Ansprechpartner/in",
-        "merkmale": "Stammblatt-Merkmale"
+        "merkmale": "Stammblatt-Merkmale",
+        "betreuungAufgaben": "Aufgaben"
     },
     "options": {
         "richtung": {

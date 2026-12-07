@@ -14,6 +14,11 @@
             ],
             [
                 {
+                    "name": "vorgangName"
+                }
+            ],
+            [
+                {
                     "name": "rolle"
                 }
             ],

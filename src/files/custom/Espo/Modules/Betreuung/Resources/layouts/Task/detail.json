@@ -55,5 +55,49 @@
                 }
             ]
         ]
+    },
+    {
+        "name": "beteiligte",
+        "label": "Beteiligte",
+        "rows": [
+            [
+                {
+                    "name": "institutionen"
+                },
+                {
+                    "name": "kontakte"
+                }
+            ]
+        ]
+    },
+    {
+        "name": "ergebnis",
+        "label": "Ergebnis und Stammblatt",
+        "rows": [
+            [
+                {
+                    "name": "ergebnis"
+                },
+                {
+                    "name": "ergebnisAb"
+                }
+            ],
+            [
+                {
+                    "name": "ergebnisUebernehmen"
+                },
+                {
+                    "name": "vorlage"
+                }
+            ],
+            [
+                {
+                    "name": "stammblattBereich"
+                },
+                {
+                    "name": "stammblattMerkmal"
+                }
+            ]
+        ]
     }
 ]

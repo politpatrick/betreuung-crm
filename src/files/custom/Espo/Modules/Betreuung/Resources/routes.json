@@ -127,14 +127,19 @@
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\GetMerkmale"
     },
     {
-        "route": "/Betreuung/vorgangsvorlagen",
+        "route": "/Betreuung/aufgabenvorlagen",
         "method": "get",
-        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\VorgangAusVorlage"
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\AufgabenAusVorlage"
     },
     {
-        "route": "/Betreuung/person/:id/vorgang",
+        "route": "/Betreuung/person/:id/aufgaben",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\AufgabenAusVorlage"
+    },
+    {
+        "route": "/Betreuung/person/:id/aufgaben",
         "method": "post",
-        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\VorgangAusVorlage"
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\AufgabenAusVorlage"
     },
     {
         "route": "/Betreuung/person/:id/beteiligte",

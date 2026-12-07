@@ -184,6 +184,7 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
             Espo.Ajax.postRequest('Betreuung/brief', {
                 betreuterId: this.betreuterId,
                 vorgangId: this.options.vorgangId,
+                aufgabeId: this.options.aufgabeId,
                 vorlageId: $box.find('[name="vorlageId"]').val(),
                 absender: $box.find('[name="absender"]').val(),
                 empfaenger: $box.find('[name="empfaenger"]').val(),

@@ -58,48 +58,6 @@
         },
         "contacts": {
             "view": "betreuung:views/fields/link-multiple-with-primary"
-        },
-        "vorlage": {
-            "type": "link",
-            "readOnlyAfterCreate": true
-        },
-        "stammblattBereich": {
-            "type": "enum",
-            "options": [
-                "",
-                "biografie",
-                "sozial",
-                "gesundheit",
-                "wohnen",
-                "behoerden",
-                "vorsorge"
-            ],
-            "maxLength": 20
-        },
-        "stammblattMerkmal": {
-            "type": "varchar",
-            "maxLength": 255,
-            "tooltip": true
-        },
-        "ergebnis": {
-            "type": "text",
-            "rows": 2,
-            "tooltip": true,
-            "audited": true
-        },
-        "ergebnisAb": {
-            "type": "date",
-            "tooltip": true
-        },
-        "ergebnisUebernehmen": {
-            "type": "bool",
-            "default": true,
-            "tooltip": true
-        },
-        "ergebnisUebernommen": {
-            "type": "bool",
-            "readOnly": true,
-            "default": false
         }
     },
     "links": {
@@ -128,11 +86,6 @@
             "type": "hasMany",
             "entity": "BetreuungGenehmigung",
             "foreign": "vorgang"
-        },
-        "vorlage": {
-            "type": "belongsTo",
-            "entity": "BetreuungVorgangsvorlage",
-            "foreign": "vorgaenge"
         }
     }
 }

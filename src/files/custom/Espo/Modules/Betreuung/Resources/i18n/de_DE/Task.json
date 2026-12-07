@@ -4,7 +4,17 @@
         "paperlessDokumentId": "paperless-Dokument (ID)",
         "betreuter": "Betreute Person",
         "genehmigung": "Genehmigung",
-        "zahlung": "Zahlung"
+        "zahlung": "Zahlung",
+        "institutionen": "Beteiligte Institutionen",
+        "kontakte": "Beteiligte Kontaktpersonen",
+        "dokumente": "Dokumente",
+        "stammblattBereich": "Stammblatt-Bereich",
+        "stammblattMerkmal": "Stammblatt-Zeile",
+        "ergebnis": "Ergebnis",
+        "ergebnisAb": "Ergebnis gilt ab",
+        "ergebnisUebernehmen": "Ergebnis ins Stammblatt übernehmen",
+        "ergebnisUebernommen": "Ergebnis übernommen",
+        "vorlage": "Aus Vorlage"
     },
     "options": {
         "fristart": {
@@ -23,14 +33,34 @@
             "Klagefrist": "Klagefrist",
             "Vergütungsantrag": "Vergütungsantrag",
             "Sonstiges": "Sonstiges"
+        },
+        "stammblattBereich": {
+            "": "",
+            "biografie": "B2 Biografie und Lebenssituation",
+            "sozial": "B3 Soziales Netz und Tagesstruktur",
+            "gesundheit": "B4 Gesundheit, Pflege, Teilhabe",
+            "wohnen": "B5 Wohnen",
+            "behoerden": "B10 Behörden und Rechtliches",
+            "vorsorge": "B11 Vorsorge, Digitales, Post"
         }
     },
     "links": {
         "betreuter": "Betreute Person",
         "genehmigung": "Genehmigung",
-        "zahlung": "Zahlung"
+        "zahlung": "Zahlung",
+        "institutionen": "Beteiligte Institutionen",
+        "kontakte": "Beteiligte Kontaktpersonen",
+        "dokumente": "Dokumente",
+        "vorlage": "Aus Vorlage"
     },
     "tooltips": {
-        "betreuter": "Wird automatisch gesetzt: aus dem Vorgang bzw. der Person, auf die sich die Aufgabe bezieht."
+        "betreuter": "Wird automatisch gesetzt: aus dem Vorgang bzw. der Person, auf die sich die Aufgabe bezieht.",
+        "institutionen": "Institutionen, mit denen diese Aufgabe zu tun hat – die Aufgabe erscheint dort unter „Aufgaben“.",
+        "kontakte": "Kontaktpersonen, mit denen diese Aufgabe zu tun hat – die Aufgabe erscheint dort unter „Aufgaben“.",
+        "dokumente": "Dokumente zur Aufgabe (Antrag, Bescheid …); hier öffnen und in ONLYOFFICE bearbeiten.",
+        "stammblattMerkmal": "Zeile im Stammblatt, zu der die Aufgabe gehört; dort erscheint sie.",
+        "ergebnis": "Was ist herausgekommen (z. B. „Pflegegrad 3“)? Beim Erledigen wird es neuer Stand der Stammblatt-Zeile.",
+        "ergebnisAb": "Ab wann gilt das Ergebnis? Leer = Tag des Erledigens.",
+        "ergebnisUebernehmen": "Beim Erledigen das Ergebnis als neuen Stand ins Stammblatt übernehmen, mit den Dokumenten der Aufgabe als Nachweis."
     }
 }

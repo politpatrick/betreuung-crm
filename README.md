@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.15.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.16.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.15.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.16.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 
 **Wer vorher `espocrm-betreuung.php` benutzt hat:** Dieses Skript legt die Entität `CBetreuter` mit `c`-Feldern
@@ -129,18 +129,24 @@ zeigen Merkmale und Rollen zum **Stichtag** des Briefdialogs. Wichtige Einzelfel
 Wohnform, Familienstand, Aufgabenkreise, Einwilligungsvorbehalt, Vorsorge …) erscheinen bei Änderungen mit Datum im
 Panel „Ereignisse“. Platzhalter je Zeile zusätzlich `{{merkmale.<bereich>.seit}}`, `{{merkmale.<bereich>.nachweise}}`.
 
-**Vorgangsvorlagen:** „Vorgang aus Vorlage“ an der Person – oder „+ Vorgang“ in einer Stammblatt-Zeile, dann stehen die
-passenden Vorlagen oben – legt einen Standardvorgang an: Vorgangsart, zuständige Institution aus den Beteiligten (z. B.
-die Pflegekasse), Aufgaben mit Fristen und eine Beschreibung mit den Daten aus Stammdaten und Erstgespräch (fehlende
-Angaben als „–“, damit man sieht, was noch zu erfassen ist). Mitgeliefert sind 19 Vorlagen: Pflegegrad,
+**Aufgaben aus Vorlage:** Vorgänge bleiben die Themen der Akte; aus Vorlagen entstehen **Aufgaben**. „Aufgaben aus
+Vorlage“ (Menü ▾ an der Person) oder „+ Aufgaben“ in einer Stammblatt-Zeile (passende Vorlagen oben): erst die Vorlage
+wählen, dann den **Vorgang**, in den die Aufgaben kommen – vorgeschlagen wird der offene Vorgang zum Thema (z. B.
+„Krankenversicherung“), ein neuer Themen-Vorgang nur auf Wunsch, sonst an der Person. Die Aufgaben bekommen Fristen, die
+Beteiligten der zuständigen Rolle (z. B. die Pflegekasse – die Aufgaben erscheinen dann auch dort) und die erste eine
+Beschreibung aus Stammdaten und Erstgespräch (fehlende Angaben als „–“). Mitgeliefert sind 19 Vorlagen (Pflegegrad,
 Schwerbehindertenausweis, Grundsicherung, Bürgergeld, Wohngeld, Rente, Rundfunkbefreiung, Zuzahlungsbefreiung,
-Eingliederungshilfe, Heimaufnahme, Wohnungsauflösung, Schuldenregulierung, P-Konto, Krankenhaus/Entlassung,
-Unterbringung, Widerspruch, Bestellung mitteilen/Vermögen sichern, Weiterbewilligung, Hilfsmittel. Unter
-**Vorgangsvorlagen** (Navigation) änderst du sie oder legst eigene an: Beschreibung mit denselben Platzhaltern wie
-Briefvorlagen, Aufgaben je Zeile als „Name | Aufgabenart | Tage“. Geänderte Vorlagen bleiben bei Updates erhalten.
-**Rückfluss:** Der Vorgang gehört zu seiner Stammblatt-Zeile und erscheint dort mit Status. Beim Abschließen trägst du
-*Ergebnis* und *Ergebnis gilt ab* ein; mit „Ergebnis ins Stammblatt übernehmen“ (vorbelegt) wird es neuer Stand der
-Zeile, mit den Dokumenten des Vorgangs als Nachweis.
+Eingliederungshilfe, Heimaufnahme, Wohnungsauflösung, Schulden, P-Konto, Krankenhaus, Unterbringung, Widerspruch,
+Bestellung mitteilen/Vermögen sichern, Weiterbewilligung, Hilfsmittel); unter **Aufgabenvorlagen** änderst du sie oder
+legst eigene an (Aufgaben je Zeile „Name | Aufgabenart | Tage“).
+
+**Die Aufgabe als Arbeitsplatz:** In der Aufgabe stehen Vorgang, Person, **Beteiligte** (Institutionen und Kontakte), die
+**Dokumente** der Aufgabe (Panel „Dokumente“: Brief/Dokument mit Briefvorlage erstellen – liegt dann in der Aufgabe –,
+vorhandenes verknüpfen, in ONLYOFFICE bearbeiten) und die **Akte** (Panel „Akte“: heutiger Stand der zugehörigen
+Stammblatt-Zeile, „Neuer Stand“ übernimmt Daten direkt in die Akte). Mit *Ergebnis* und *Ergebnis gilt ab* wird beim
+Erledigen automatisch ein neuer Stand der Stammblatt-Zeile angelegt (Dokumente der Aufgabe als Nachweis). Die
+Stammblatt-Zeile zeigt ihre offenen Aufgaben und erledigte mit Ergebnis. **Fristen aus bis-Daten:** Hat ein
+Stammblatt-Stand oder eine Rolle in der Akte ein „bis“, legt „Frist“ per Klick eine Aufgabe vor dem Ablauf an.
 
 **Beteiligte (Rollen in der Akte):** Im Reiter *Beteiligte* stehen alle Institutionen und Kontaktpersonen der Person mit
 ihrer **Rolle in dieser Akte** (Hausarzt/-ärztin, Krankenkasse, Vermieter/in, Angehörige/r …), einem **Zusatz** als

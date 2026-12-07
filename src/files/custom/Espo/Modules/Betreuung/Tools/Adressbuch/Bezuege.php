@@ -203,6 +203,21 @@ class Bezuege
         $contacts && $or[] = ['parentType' => 'Contact', 'parentId' => $contacts];
         $vorgaenge && $or[] = ['parentType' => 'Case', 'parentId' => $vorgaenge];
 
+        // Aufgaben, an denen die Institution bzw. der Kontakt als Beteiligte eingetragen ist
+        $beteiligt = [];
+
+        foreach (['Account' => [$accounts, 'institutionen'], 'Contact' => [$contacts, 'kontakte']] as $typ => [$ids, $link]) {
+            foreach ($ids as $id) {
+                $e = $this->entityManager->getEntityById($typ, $id);
+
+                foreach ($e ? $this->entityManager->getRDBRepository($typ)->getRelation($e, 'betreuungAufgaben')->select(['id'])->find() : [] as $a) {
+                    $beteiligt[] = $a->getId();
+                }
+            }
+        }
+
+        $beteiligt && $or[] = ['id' => array_values(array_unique($beteiligt))];
+
         if (!$or) {
             return [];
         }

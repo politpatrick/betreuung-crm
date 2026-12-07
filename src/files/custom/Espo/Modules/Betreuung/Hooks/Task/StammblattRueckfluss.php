@@ -5,24 +5,24 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace Espo\Modules\Betreuung\Hooks\Case;
+namespace Espo\Modules\Betreuung\Hooks\Task;
 
 use Espo\Core\Hook\Hook\AfterSave;
-use Espo\Modules\Betreuung\Tools\Vorgaenge\Vorgangsvorlagen;
+use Espo\Modules\Betreuung\Tools\Aufgaben\Aufgabenvorlagen;
 use Espo\ORM\Entity;
 use Espo\ORM\Repository\Option\SaveOptions;
 
 /**
- * Ergebnis eines abgeschlossenen Vorgangs als neuen Stand seiner Stammblatt-Zeile übernehmen.
+ * Ergebnis einer erledigten Aufgabe als neuen Stand ihrer Stammblatt-Zeile übernehmen.
  */
 class StammblattRueckfluss implements AfterSave
 {
     public static int $order = 40;
 
-    public function __construct(private Vorgangsvorlagen $vorgangsvorlagen) {}
+    public function __construct(private Aufgabenvorlagen $aufgabenvorlagen) {}
 
     public function afterSave(Entity $entity, SaveOptions $options): void
     {
-        $this->vorgangsvorlagen->rueckfluss($entity);
+        $this->aufgabenvorlagen->rueckfluss($entity);
     }
 }

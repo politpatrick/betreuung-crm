@@ -40,7 +40,7 @@ define('betreuung:views/betreuter/panels/fristen', ['views/record/panels/bottom'
             this.load();
 
             // Neu laden, wenn an der Person Aufgaben/Vorgänge geändert wurden.
-            this.listenTo(this.model, 'after:relate after:unrelate update-all', () => this.load());
+            this.listenTo(this.model, 'after:relate after:unrelate update-all bt-aufgaben', () => this.load());
         }
 
         actionRefresh() {

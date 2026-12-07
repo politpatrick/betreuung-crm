@@ -172,7 +172,7 @@ Platzhalter-Übersicht im README bzw. als Knopf im Briefdialog.
      **Erledigt in 1.13.0**, dazu auf Wunsch des Nutzers: Stammblatt-Zeilen zeigen die Beteiligten ihrer Rollen mit
      Zusatz als Qualifier („Rolle (Zusatz): Name“) und verknüpfen neue direkt aus der Zeile; Panel „Beteiligte“ ersetzt
      die Panels Institutionen/Kontaktpersonen an der Person.
-2b.3a **Verlauf und Quellen** (M; Wunsch des Nutzers, [ADR 0011](../adr/0011-verlauf-und-vorgangsvorlagen.md)):
+2b.3a **Verlauf und Quellen** (M; Wunsch des Nutzers, [ADR 0011](../adr/0011-verlauf-und-aufgabenvorlagen.md)):
      Stammblatt-Merkmale und Rollen in der Akte mit *gültig ab/bis*; „Neuer Stand“ beendet den bisherigen am Vortag,
      Bearbeiten bleibt für Korrekturen; Panel zeigt den aktuellen Stand und auf Wunsch den Verlauf; Vorlagen zeigen den
      Stand zum Stichtag. Dokumente als Quelle an Merkmalen und Beteiligten. Wichtige Einzelfelder (Pflegegrad, GdB,
@@ -181,17 +181,17 @@ Platzhalter-Übersicht im README bzw. als Knopf im Briefdialog.
      15.02. zeigt 2, zum 15.03. zeigt 3; Hausarztwechsel: alter Arzt erscheint nur noch im Verlauf.
      **Erledigt in 1.14.0** (dabei behoben: Vorgänger ging beim Anlegen über die Oberfläche verloren – betraf auch
      „Folgezahlung“ seit 1.9.7; jetzt `readOnlyAfterCreate`).
-2b.3b **Vorgangsvorlagen** (M–L): bearbeitbares Objekt *Vorgangsvorlage* mit Vorgangsart, Aufgaben (Name, Aufgabenart,
-     Tage), zuständiger Rolle (Institution des Vorgangs aus den Beteiligten), Beschreibung mit Platzhaltern aus
-     Stammdaten und Erstgespräch, Stammblatt-Zeile, passenden Briefvorlagen; rund 18 Standardvorgänge mitgeliefert
-     (Pflegegrad, Schwerbehindertenausweis, Grundsicherung, Bürgergeld, Wohngeld, Rente, Rundfunkbefreiung,
-     Zuzahlungsbefreiung, Eingliederungshilfe, Heimaufnahme, Wohnungsauflösung, Schuldenregulierung, P-Konto,
-     Krankenhaus/Entlassung, Unterbringung, Widerspruch, Kontoübernahme, Weiterbewilligung). „Vorgang aus Vorlage“ an
-     der Person. **Rückfluss:** der Vorgang gehört zur Stammblatt-Zeile und erscheint dort mit Status; beim Abschließen
-     wird das *Ergebnis* als neuer Stand der Zeile vorgeschlagen, Dokumente des Vorgangs als Quelle.
-     *Prüfkriterium:* „Pflegegrad beantragen“ legt Vorgang mit Pflegekasse, Aufgaben und vorbefüllter Beschreibung an;
-     Abschluss mit Ergebnis „Pflegegrad 3 ab 01.03.“ erscheint als neuer Stand in B4. **Erledigt in 1.15.0** (19 Vorlagen;
-     B7c Vermögenssicherung steckt in „Bestellung mitteilen und Vermögen sichern“).
+2b.3b **Aufgabenvorlagen** (M–L; korrigiert in 1.16.0, siehe ADR 0001/0011): bearbeitbares Objekt *Aufgabenvorlage*
+     mit Thema (Vorgangsart, Vorschlag für den Vorgangsnamen), zuständiger Rolle, Aufgaben („Name | Aufgabenart | Tage“),
+     Beschreibung mit Platzhaltern aus Stammdaten und Erstgespräch (in der ersten Aufgabe), Stammblatt-Zeile; 19 mitgeliefert.
+     „Aufgaben aus Vorlage“ (Menü ▾ an der Person bzw. „+ Aufgaben“ in der Stammblatt-Zeile) legt **Aufgaben** in einem
+     bestehenden Vorgang an (vorgeschlagen: offener Vorgang zum Thema; neuer Themen-Vorgang nur auf Wunsch). Die
+     **Aufgabe** trägt Beteiligte (Institutionen, Kontakte – dort unter „Aufgaben“ sichtbar), Dokumente (Brief aus der
+     Aufgabe, ONLYOFFICE), Stammblatt-Zeile und Ergebnis; Panel „Akte“ schreibt den Stand fort. **Fristaufgaben** aus
+     „bis“-Daten (Stammblatt-Stand, Rolle in der Akte) per Klick. Rückfluss beim Erledigen mit Ergebnis.
+     *Prüfkriterium:* Vorlage „Pflegegrad“ legt drei Aufgaben im Vorgang „Krankenversicherung“ an, kein neuer Vorgang;
+     Erledigen mit „Pflegegrad 3 ab 01.03.“ wird neuer Stand in B4. **Erledigt in 1.16.0** (1.15.0 legte fälschlich
+     Vorgänge an).
 2b.4 **Zahlungen, Vermögen, Schulden erweitern** (S–M): Kategorie, Zahlweg, Fälligkeit, Vertragsnummer, Kündigungsfrist,
      Bewertung; Zugriff/Vollmachten, P-Konto; Titel/Pfändung, Rate, nächster Schritt. *Prüfkriterium:* B7a, B8, B9
      vollständig aus den Daten.

@@ -11,7 +11,7 @@
         "BetreuungVermoegen": "Asset",
         "BetreuungVermoegensstand": "Balance",
         "BetreuungMerkmal": "Profile item",
-        "BetreuungVorgangsvorlage": "Case template"
+        "BetreuungAufgabenvorlage": "Task template"
     },
     "scopeNamesPlural": {
         "Betreuter": "Betreute Personen",
@@ -25,7 +25,7 @@
         "BetreuungVermoegen": "Assets",
         "BetreuungVermoegensstand": "Balances",
         "BetreuungMerkmal": "Profile items",
-        "BetreuungVorgangsvorlage": "Case templates"
+        "BetreuungAufgabenvorlage": "Task templates"
     },
     "links": {
         "cases": "Vorgänge"

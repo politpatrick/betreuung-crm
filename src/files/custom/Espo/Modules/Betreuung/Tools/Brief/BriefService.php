@@ -220,6 +220,10 @@ class BriefService
             'teamsIds' => $p->getLinkMultipleIdList('teams'),
         ]);
 
+        // aus einer Aufgabe heraus erstellt: das Dokument liegt auch in der Aufgabe
+        $aufgabe = !empty($data->aufgabeId) ? $this->lesbar('Task', (string) $data->aufgabeId) : null;
+        $aufgabe && $this->entityManager->getRDBRepository('Task')->getRelation($aufgabe, 'dokumente')->relate($doc);
+
         $att->set('relatedId', $doc->getId());
         $this->entityManager->saveEntity($att);
 

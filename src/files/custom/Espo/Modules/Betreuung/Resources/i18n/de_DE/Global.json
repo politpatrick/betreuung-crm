@@ -13,7 +13,7 @@
         "BetreuungVermoegen": "Vermögensposten",
         "BetreuungVermoegensstand": "Stand",
         "BetreuungMerkmal": "Stammblatt-Merkmal",
-        "BetreuungVorgangsvorlage": "Vorgangsvorlage"
+        "BetreuungAufgabenvorlage": "Aufgabenvorlage"
     },
     "scopeNamesPlural": {
         "Account": "Institutionen",
@@ -29,7 +29,7 @@
         "BetreuungVermoegen": "Vermögensposten",
         "BetreuungVermoegensstand": "Stände",
         "BetreuungMerkmal": "Stammblatt-Merkmale",
-        "BetreuungVorgangsvorlage": "Vorgangsvorlagen"
+        "BetreuungAufgabenvorlage": "Aufgabenvorlagen"
     },
     "links": {
         "cases": "Vorgänge"

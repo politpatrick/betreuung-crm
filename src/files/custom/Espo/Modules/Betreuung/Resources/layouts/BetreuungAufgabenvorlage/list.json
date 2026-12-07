@@ -7,10 +7,10 @@
         "name": "vorgangsart"
     },
     {
-        "name": "rolle"
+        "name": "vorgangName"
     },
     {
-        "name": "stammblattMerkmal"
+        "name": "rolle"
     },
     {
         "name": "aktiv"

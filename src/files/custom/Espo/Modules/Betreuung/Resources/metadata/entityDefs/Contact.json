@@ -67,6 +67,13 @@
                     "type": "text"
                 }
             }
+        },
+        "betreuungAufgaben": {
+            "type": "hasMany",
+            "entity": "Task",
+            "relationName": "betreuungAufgabeKontakt",
+            "foreign": "kontakte",
+            "layoutRelationshipsDisabled": true
         }
     }
 }
