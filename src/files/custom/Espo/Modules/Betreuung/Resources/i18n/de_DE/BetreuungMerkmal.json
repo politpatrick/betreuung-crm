@@ -14,13 +14,19 @@
         "gueltigBis": "Gültig bis",
         "nachweise": "Nachweise (Dokumente)",
         "vorgaenger": "Vorheriger Stand",
-        "nachfolger": "Neuere Stände"
+        "nachfolger": "Neuere Stände",
+        "institutionen": "Institutionen",
+        "kontakte": "Kontaktpersonen",
+        "aufgabenvorlage": "Aufgaben aus Vorlage anlegen"
     },
     "links": {
         "betreuter": "Betreute Person",
         "nachweise": "Nachweise",
         "vorgaenger": "Vorheriger Stand",
-        "nachfolger": "Neuere Stände"
+        "nachfolger": "Neuere Stände",
+        "institutionen": "Institutionen",
+        "kontakte": "Kontaktpersonen",
+        "aufgabenvorlage": "Aufgabenvorlage"
     },
     "options": {
         "bereich": {
@@ -48,7 +54,10 @@
         "quelle": "Woher stammt die Angabe: von der Person, aus einem Dokument, von Dritten oder aus eigener Beobachtung.",
         "gueltigAb": "Seit wann gilt dieser Stand? Für Veränderungen „Neuer Stand“ nutzen – der bisherige endet dann am Vortag.",
         "gueltigBis": "Wird bei einem neuen Stand automatisch gesetzt.",
-        "nachweise": "Dokumente aus der Akte, die die Angabe belegen (Quelle D)."
+        "nachweise": "Dokumente aus der Akte, die die Angabe belegen (Quelle D).",
+        "institutionen": "Institutionen zu dieser Zeile; sie werden Beteiligte der Person (ohne Rolle bekommen sie die Rolle der Zeile, z. B. Hausarzt/-ärztin).",
+        "kontakte": "Kontaktpersonen zu dieser Zeile; sie werden Beteiligte der Person (ohne Rolle bekommen sie die Rolle der Zeile).",
+        "aufgabenvorlage": "Beim Speichern legt die gewählte Vorlage ihre Aufgaben zu dieser Zeile an – im Themen-Vorgang der Zeile. Passende Vorlagen sind vorgefiltert."
     },
     "labels": {
         "Create BetreuungMerkmal": "Merkmal erfassen",

@@ -38,6 +38,24 @@ check('leerer Bereich hat Katalogzeilen', [count($w['merkmale.vorsorge']), $w['m
 check('Kurzfassung für Berichte', $w['merkmale.wohnen.text'],
     "Mietvertrag, Miethöhe, Rückstände: 2 Monatsmieten Rückstand (Wunsch: Wohnung behalten; Ziel: Ratenzahlung vereinbaren)\nGartenpflege: Nachbar hilft");
 
+// Merkmal-Formular: Institutionen/Kontakte werden Beteiligte (Rolle aus der Zeile), Aufgabenvorlage legt Aufgaben an
+$hausarzt = $em->createEntity('Contact', ['firstName' => 'Hans', 'lastName' => 'Test-Hausarzt']);
+$praxis = $em->createEntity('Account', ['name' => 'Test-Praxis']);
+$vorlage = $em->getRDBRepository('BetreuungAufgabenvorlage')->where(['kennung' => 'krankenhaus'])->findOne();
+$m2 = $em->createEntity('BetreuungMerkmal', ['betreuterId' => $p->getId(), 'bereich' => 'gesundheit',
+    'merkmal' => 'Hausarzt, Fachärzte, Therapien', 'istStand' => 'regelmäßig', 'kontakteIds' => [$hausarzt->getId()],
+    'institutionenIds' => [$praxis->getId()], 'aufgabenvorlageId' => $vorlage->getId()]);
+$bet = $t->create(Espo\Modules\Betreuung\Tools\Beteiligte\Beteiligte::class)->liste($p->getId());
+$rolle = fn (string $n) => array_values(array_filter($bet, fn ($z) => $z['name'] === $n))[0]['rolle'] ?? 'fehlt';
+check('Merkmal: Kontakt wird Beteiligte/r mit Rolle der Zeile', [$rolle('Hans Test-Hausarzt'), $rolle('Test-Praxis')], ['Hausarzt/-ärztin', 'Hausarzt/-ärztin']);
+$auf = iterator_to_array($em->getRDBRepository('Task')->where(['betreuterId' => $p->getId(), 'vorlageId' => $vorlage->getId()])->find());
+check('Merkmal: Aufgabenvorlage legt Aufgaben zur Zeile an', [count($auf), $auf[0]->get('stammblattMerkmal')], [3, 'Hausarzt, Fachärzte, Therapien']);
+$m2->set('istStand', 'geändert');
+$em->saveEntity($m2);
+check('Merkmal: Vorlage nur einmal angewendet', $em->getRDBRepository('Task')->where(['betreuterId' => $p->getId(), 'vorlageId' => $vorlage->getId()])->count(), 3);
+$z = array_values(array_filter($s->zeilen($p->getId(), 'gesundheit'), fn ($x) => $x['merkmal'] === 'Hausarzt, Fachärzte, Therapien'))[0];
+check('Merkmal: Zeile zeigt verknüpfte Beteiligte', array_column($z['beteiligte'], 'name'), ['Hans Test-Hausarzt', 'Test-Praxis']);
+
 // Vorlage „Stammblatt“ vollständig aus der Akte
 $p->set(['geburtsort' => 'Teststadt', 'richter' => 'Richterin Test']);
 $em->saveEntity($p);

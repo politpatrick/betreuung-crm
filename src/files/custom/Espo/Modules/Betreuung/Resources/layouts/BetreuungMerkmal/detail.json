@@ -44,17 +44,27 @@
             ],
             [
                 {
-                    "name": "nachweise"
+                    "name": "institutionen"
                 },
                 {
-                    "name": "betreuter"
+                    "name": "kontakte"
                 }
             ],
             [
                 {
-                    "name": "vorgaenger"
+                    "name": "nachweise"
                 },
-                false
+                {
+                    "name": "aufgabenvorlage"
+                }
+            ],
+            [
+                {
+                    "name": "betreuter"
+                },
+                {
+                    "name": "vorgaenger"
+                }
             ]
         ]
     }

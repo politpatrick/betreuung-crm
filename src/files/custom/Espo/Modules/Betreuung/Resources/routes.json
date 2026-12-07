@@ -127,6 +127,11 @@
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\GetMerkmale"
     },
     {
+        "route": "/Betreuung/vorgang/:id/stammdaten",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\GetVorgangStammdaten"
+    },
+    {
         "route": "/Betreuung/person/:id/vorgaenge",
         "method": "post",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\VorgaengeAusStammdaten"

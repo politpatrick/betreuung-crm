@@ -58,7 +58,7 @@ class Stammblatt
         }
 
         $rollen = $this->beteiligte->rollen();
-        $alle = $rollenJeMerkmal ? array_filter($this->beteiligte->liste($personId, $stichtag), fn ($z) => $z['aktiv']) : [];
+        $alle = array_filter($this->beteiligte->liste($personId, $stichtag), fn ($z) => $z['aktiv']);
         $eintraege = [];
 
         foreach ($this->entityManager->getRDBRepository('BetreuungMerkmal')
@@ -97,6 +97,11 @@ class Stammblatt
             }
 
             $m?->loadLinkMultipleField('nachweise');
+            $m?->loadLinkMultipleField('institutionen');
+            $m?->loadLinkMultipleField('kontakte');
+            // am Merkmal verknüpfte Institutionen/Kontakte (auch ohne passende Rolle)
+            $verknuepft = $m ? [...array_map(fn ($id) => 'Account:' . $id, $m->getLinkMultipleIdList('institutionen')),
+                ...array_map(fn ($id) => 'Contact:' . $id, $m->getLinkMultipleIdList('kontakte'))] : [];
             $labels = array_values(array_filter(array_map(fn ($r) => $rollen[$r] ?? null, $rollenJeMerkmal[$merkmal] ?? [])));
 
             return [
@@ -122,7 +127,8 @@ class Stammblatt
                     'name' => (string) $sv->get('name')], $themen),
                 'rollen' => $labels,
                 'beteiligte' => array_values(array_map(fn ($z) => ['typ' => $z['typ'], 'id' => $z['id'], 'name' => $z['name'],
-                    'anzeige' => Beteiligte::anzeige($z)], array_filter($alle, fn ($z) => in_array($z['rolle'], $labels, true)))),
+                    'anzeige' => Beteiligte::anzeige($z)], array_filter($alle, fn ($z) => in_array($z['rolle'], $labels, true)
+                        || in_array($z['typ'] . ':' . $z['id'], $verknuepft, true)))),
             ];
         };
 
@@ -133,6 +139,24 @@ class Stammblatt
         }
 
         return $zeilen;
+    }
+
+    /**
+     * Rollen (Bezeichnungen) einer Stammblatt-Zeile laut Katalog.
+     *
+     * @return list<string>
+     */
+    public function rollenDerZeile(string $bereich, string $merkmal): array
+    {
+        $rollen = $this->beteiligte->rollen();
+
+        foreach ($this->bereiche() as $b) {
+            if ($b['name'] === $bereich) {
+                return array_values(array_filter(array_map(fn ($r) => $rollen[$r] ?? null, (array) (($b['rollen'] ?? [])[$merkmal] ?? []))));
+            }
+        }
+
+        return [];
     }
 
     /**

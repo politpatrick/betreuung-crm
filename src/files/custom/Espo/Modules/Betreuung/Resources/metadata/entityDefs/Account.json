@@ -103,6 +103,13 @@
             "relationName": "betreuungAufgabeInstitution",
             "foreign": "institutionen",
             "layoutRelationshipsDisabled": true
+        },
+        "betreuungMerkmale": {
+            "type": "hasMany",
+            "entity": "BetreuungMerkmal",
+            "relationName": "betreuungMerkmalInstitution",
+            "foreign": "institutionen",
+            "layoutRelationshipsDisabled": true
         }
     }
 }

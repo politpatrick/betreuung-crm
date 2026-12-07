@@ -85,10 +85,12 @@ class Aufgabenvorlagen
     /**
      * Aufgaben der Vorlage anlegen – im Vorgang $vorgangId, in einem neuen Themen-Vorgang ($neuerVorgang) oder an der Person.
      *
+     * @param ?array{0: string, 1: string} $zeile
      * @return list<Entity> die Aufgaben in Reihenfolge der Vorlage
      */
-    public function anwenden(Entity $person, Entity $vorlage, ?string $vorgangId, bool $neuerVorgang = false): array
+    public function anwenden(Entity $person, Entity $vorlage, ?string $vorgangId, bool $neuerVorgang = false, ?array $zeile = null): array
     {
+        // $zeile = [Bereich, Merkmal]: Aufgaben gehören zu dieser Stammblatt-Zeile statt zu der aus der Vorlage
         $werte = $this->aktentext->werte($person);
         $rolle = (string) $vorlage->get('rolle');
         $zustaendig = $rolle === '' ? [] : array_filter($this->beteiligte->liste($person->getId()), fn ($z) => $z['aktiv'] && $z['rolle'] === $rolle);
@@ -129,8 +131,8 @@ class Aufgabenvorlagen
                 'description' => $i === 0 ? $this->aktentext->fuellen((string) $vorlage->get('beschreibung'), $werte) : null,
                 'institutionenIds' => $ids('Account'),
                 'kontakteIds' => $ids('Contact'),
-                'stammblattBereich' => $vorlage->get('stammblattBereich'),
-                'stammblattMerkmal' => $vorlage->get('stammblattMerkmal'),
+                'stammblattBereich' => $zeile[0] ?? $vorlage->get('stammblattBereich'),
+                'stammblattMerkmal' => $zeile[1] ?? $vorlage->get('stammblattMerkmal'),
                 'vorlageId' => $vorlage->getId(),
             ] + $zuweisung);
         }

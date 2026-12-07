@@ -11,6 +11,7 @@ use Espo\Core\Utils\Language;
 use Espo\Core\Utils\Metadata;
 use Espo\Modules\Betreuung\Tools\Beteiligte\Beteiligte;
 use Espo\Modules\Betreuung\Tools\Brief\Aktentext;
+use Espo\Modules\Betreuung\Tools\Stammblatt\Stammblatt;
 use Espo\ORM\Entity;
 use Espo\ORM\EntityManager;
 
@@ -18,7 +19,8 @@ use Espo\ORM\EntityManager;
  * Standardvorgänge (ADR 0001, 0012): Katalog der Themen-Vorgänge, die alle Stammdaten abdecken. Aus der Akte werden
  * Vorgänge vorgeschlagen – mit Begründung (Beteiligte in der zuständigen Rolle, erfasste Stammblatt-Zeilen, gefüllte
  * Felder, laufende Zahlungen, Vermögensposten); vorhandene Vorgänge (gleicher Standardvorgang oder Name) werden erkannt.
- * Angelegt wird ein Vorgang mit Institution und Kontakten aus der Rolle und einer Beschreibung aus der Akte.
+ * Angelegt wird ein Vorgang mit Institution und Kontakten aus der Rolle und einer Beschreibung aus der Akte. Im Vorgang
+ * zeigt stammdaten() die Stammblatt-Zeilen, Felder und Beteiligten seines Standardvorgangs (immer aktuell).
  * Mitgeliefert: metadata/app/betreuungStandardvorgaenge.
  */
 class Standardvorgaenge
@@ -30,6 +32,7 @@ class Standardvorgaenge
         private Aktentext $aktentext,
         private Beteiligte $beteiligte,
         private Themen $themen,
+        private Stammblatt $stammblatt,
     ) {}
 
     /**
@@ -105,6 +108,61 @@ class Standardvorgaenge
         }
 
         return $liste;
+    }
+
+    /**
+     * Stammdaten eines Vorgangs aus seinem Standardvorgang: Stammblatt-Zeilen (heutiger Stand), Felder aus den Hinweisen
+     * („feld:…“) und die aktiven Beteiligten in den zuständigen Rollen. Ohne Standardvorgang leer.
+     *
+     * @return array{standardvorgang: ?array{id: string, name: string}, zeilen: list<array<string, mixed>>,
+     *     felder: list<array{feld: string, label: string, wert: string}>, beteiligte: list<array<string, mixed>>}
+     */
+    public function stammdaten(Entity $case): array
+    {
+        $sv = $case->get('standardvorgangId') ? $this->entityManager->getEntityById('BetreuungStandardvorgang', $case->get('standardvorgangId')) : null;
+        $person = $case->get('betreuterId') ? $this->entityManager->getEntityById('Betreuter', $case->get('betreuterId')) : null;
+        $leer = ['standardvorgang' => null, 'zeilen' => [], 'felder' => [], 'beteiligte' => []];
+
+        if (!$sv || !$person) {
+            return $leer;
+        }
+
+        $bereiche = array_column($this->stammblatt->bereiche(), 'label', 'name');
+        $zeilen = [];
+        $jeBereich = [];
+
+        foreach ($this->themen->zeilenListe((string) $sv->get('stammblattZeilen')) as [$b, $m]) {
+            $jeBereich[$b] ??= $this->stammblatt->zeilen($person->getId(), $b);
+
+            foreach ($jeBereich[$b] as $z) {
+                if ($z['merkmal'] === $m) {
+                    $zeilen[] = ['bereich' => $b, 'bereichLabel' => (string) ($bereiche[$b] ?? $b)] + array_intersect_key($z,
+                        array_flip(['id', 'merkmal', 'istStand', 'ressourcen', 'wunsch', 'ziel', 'quelle', 'status', 'seit', 'nachweise', 'beteiligte']));
+                }
+            }
+        }
+
+        $felder = [];
+
+        foreach (array_filter(array_map('trim', preg_split('/\R/', (string) $sv->get('signale')) ?: [])) as $signal) {
+            [$art, $feld] = array_pad(explode(':', $signal, 2), 2, '');
+
+            if ($art === 'feld' && $feld !== '') {
+                $v = $person->get($feld);
+                $felder[] = ['feld' => $feld, 'label' => $this->language->translateLabel($feld, 'fields', 'Betreuter'),
+                    'wert' => is_array($v) ? implode(', ', $v) : (is_bool($v) ? ($v ? 'ja' : 'nein') : trim((string) $v))];
+            }
+        }
+
+        $rollen = array_filter(array_map('trim', preg_split('/\R/', (string) $sv->get('rollen')) ?: []));
+
+        return [
+            'standardvorgang' => ['id' => $sv->getId(), 'name' => (string) $sv->get('name')],
+            'zeilen' => $zeilen,
+            'felder' => $felder,
+            'beteiligte' => array_values(array_filter($this->beteiligte->liste($person->getId()),
+                fn ($z) => $z['aktiv'] && in_array($z['rolle'], $rollen, true))),
+        ];
     }
 
     public function anlegen(Entity $person, Entity $sv): Entity

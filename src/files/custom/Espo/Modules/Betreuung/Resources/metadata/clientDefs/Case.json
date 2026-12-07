@@ -23,6 +23,11 @@
         "detail": [
             "__APPEND__",
             {
+                "name": "vorgangStammdaten",
+                "label": "Stammdaten",
+                "view": "betreuung:views/case/panels/stammdaten"
+            },
+            {
                 "name": "schriftstuecke",
                 "label": "Schriftstücke",
                 "view": "betreuung:views/betreuter/panels/schriftstuecke"

@@ -45,7 +45,20 @@
             ],
             [
                 {
+                    "name": "institutionen"
+                },
+                {
+                    "name": "kontakte"
+                }
+            ],
+            [
+                {
                     "name": "nachweise"
+                }
+            ],
+            [
+                {
+                    "name": "aufgabenvorlage"
                 }
             ]
         ]

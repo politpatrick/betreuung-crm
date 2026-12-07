@@ -48,6 +48,18 @@ $zeile = array_values(array_filter($t->create(Stammblatt::class)->zeilen($p->get
 check('Stammblatt-Zeile kennt ihren Vorgang', array_column($zeile['vorgaenge'], 'name'), ['Krankenversicherung']);
 check('Stammblatt-Zeile kennt passende Standardvorgänge', array_column($zeile['standardvorgaenge'], 'kennung'), ['krankenversicherung']);
 
+// Stammdaten im Vorgang: Zeilen des Standardvorgangs mit Stand, Felder, Beteiligte in den Rollen
+$em->createEntity('BetreuungMerkmal', ['betreuterId' => $p->getId(), 'bereich' => 'gesundheit',
+    'merkmal' => 'Kranken- und Pflegekasse, Zuzahlungsbefreiung', 'istStand' => 'befreit bis 31.12.', 'gueltigAb' => '2026-01-01']);
+$p->set('krankenversichertennummer', 'K777');
+$em->saveEntity($p);
+$sd = $s->stammdaten($case);
+check('Stammdaten: Zeilen mit Stand', array_map(fn ($z) => [$z['merkmal'], $z['istStand'], $z['seit']], $sd['zeilen']),
+    [['Kranken- und Pflegekasse, Zuzahlungsbefreiung', 'befreit bis 31.12.', '2026-01-01'], ['Zusatzversicherungen, Reha-Bedarf', '', null]]);
+check('Stammdaten: Felder aus den Hinweisen', array_map(fn ($f) => [$f['label'], $f['wert']], $sd['felder']), [['Krankenversichertennummer', 'K777']]);
+check('Stammdaten: Beteiligte in den Rollen', array_column($sd['beteiligte'], 'name'), ['Test-AOK']);
+check('Stammdaten ohne Standardvorgang leer', $s->stammdaten($pk)['zeilen'], []);
+
 // Aufgabenvorlage findet den Themen-Vorgang über den Standardvorgang (auch wenn er anders heißt)
 $case->set('name', 'AOK – Krankenversicherung');
 $em->saveEntity($case);

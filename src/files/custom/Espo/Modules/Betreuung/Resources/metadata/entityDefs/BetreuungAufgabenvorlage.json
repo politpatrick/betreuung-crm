@@ -107,6 +107,12 @@
             "type": "belongsTo",
             "entity": "BetreuungStandardvorgang",
             "foreign": "aufgabenvorlagen"
+        },
+        "merkmale": {
+            "type": "hasMany",
+            "entity": "BetreuungMerkmal",
+            "foreign": "aufgabenvorlage",
+            "layoutRelationshipsDisabled": true
         }
     },
     "collection": {

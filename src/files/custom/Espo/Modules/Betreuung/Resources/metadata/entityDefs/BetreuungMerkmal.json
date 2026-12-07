@@ -80,6 +80,19 @@
             "type": "linkMultiple",
             "tooltip": true
         },
+        "institutionen": {
+            "type": "linkMultiple",
+            "tooltip": true
+        },
+        "kontakte": {
+            "type": "linkMultiple",
+            "tooltip": true
+        },
+        "aufgabenvorlage": {
+            "type": "link",
+            "tooltip": true,
+            "view": "betreuung:views/merkmal/fields/aufgabenvorlage"
+        },
         "vorgaenger": {
             "type": "link",
             "readOnlyAfterCreate": true
@@ -151,6 +164,23 @@
             "entity": "BetreuungMerkmal",
             "foreign": "vorgaenger",
             "layoutRelationshipsDisabled": true
+        },
+        "institutionen": {
+            "type": "hasMany",
+            "entity": "Account",
+            "relationName": "betreuungMerkmalInstitution",
+            "foreign": "betreuungMerkmale"
+        },
+        "kontakte": {
+            "type": "hasMany",
+            "entity": "Contact",
+            "relationName": "betreuungMerkmalKontakt",
+            "foreign": "betreuungMerkmale"
+        },
+        "aufgabenvorlage": {
+            "type": "belongsTo",
+            "entity": "BetreuungAufgabenvorlage",
+            "foreign": "merkmale"
         }
     },
     "collection": {

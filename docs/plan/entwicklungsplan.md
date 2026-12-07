@@ -212,6 +212,35 @@ Platzhalter-Übersicht im README bzw. als Knopf im Briefdialog.
      Erstfristen, Vorlagen **Erstgespräch** und **Stammblatt** (vorbefüllt, mit A2-Checkliste). *Prüfkriterium:* das
      Formular des Nutzers lässt sich vollständig aus der Akte erzeugen.
 
+### Phase 2c – Abgleich mit BdB at work (Dezember 2026)
+
+Quelle: Online-Dokumentation von BdB at work (atwork-dokumentation.notion.site; Falldaten, Büroverwaltung, Dokumente,
+Kontakte, mobile, Sonstiges). Vorhanden ist hier bereits: Fallakte mit Reitern, Wiedervorlagen als Aufgaben (an Person,
+Vorgang, Stammblatt-Zeile, Beteiligten), Kontakte unabhängig von der Akte mit Rollen je Akte, Vermögensverzeichnis,
+Vergütung, Posteingang mit OCR und Volltextsuche (paperless), Textverarbeitung (ONLYOFFICE), Bestandslisten.
+Sinnvolle Ergänzungen (nur Open Source bzw. Eigenbau):
+
+| Nr. | Ergänzung | Vorbild in BdB at work | Umfang |
+|---|---|---|---|
+| 2c.1 | **Stammdaten im Vorgang**: Panel „Stammdaten“ zeigt die Stammblatt-Zeilen, Felder und Beteiligten seines Standardvorgangs, Stand fortschreiben direkt dort – **erledigt in 1.18.0** | Falldaten-Übersichtsseiten je Bereich | S–M |
+| 2c.2 | **Merkmal-Formular** mit Beteiligten (Institutionen, Kontakte) und „Aufgaben aus Vorlage“ – **erledigt in 1.18.0** | Kontaktblöcke in den Falldaten, gebundene Wiedervorlagen | S–M |
+| 2c.3 | **Platzhalter sichtbar**: Feld-Tooltip nennt den Platzhalter; Platzhalter-Übersicht im Briefdialog | Schnellhilfe mit Platzhalter je Feld, Gesamtliste der Textplatzhalter | S |
+| 2c.4 | **Bedingte Textausgabe** in Vorlagen: `{{#wenn betreuter.sterbedatum}}…{{/wenn}}`, `{{#wennnicht …}}`, Vergleiche | IFSET/IFNOTSET, Vergleichsoperatoren | M |
+| 2c.5 | **Rückfragen vor dem Brief** (dialoggesteuerte Vorlagen): Vorlage definiert Fragen (Text, Datum, Auswahl, Ja/Nein), Antworten als Platzhalter, je Person gemerkt | Dialoggesteuerte Dokumente (.DLG) | M |
+| 2c.6 | **Rollen nach Institutionsart**: beim Verknüpfen aus einer Zeile zuerst Institutionen der passenden Art (Krankenkasse, Jobcenter …); Löschen von Institutionen/Kontakten mit Rollen in Akten verhindern bzw. warnen | Kontaktkategorien je Kontaktblock, Löschsperre | S–M |
+| 2c.7 | **Absenderprofile/Briefköpfe**: mehrere Profile (Büro, je Betreuer:in, Verein) wählbar im Briefdialog | Briefköpfe & Firmenprofile | M |
+| 2c.8 | **Formularsammlung**: ausfüllbare PDF-Formulare (Anträge, Länderformulare) mit Feldzuordnung zu Platzhaltern, vorbefüllt erzeugen | Formularcenter, ausfüllbare PDF-Formulare | M–L |
+| 2c.9 | **Akte drucken / ausgliedern**: Falldaten-Auszug als PDF (wählbare Bereiche) und Übergabe-/Archivpaket (ZIP: Daten als JSON + Dokumente), Wiedereinspielen; Grundlage für Abgabe und Löschkonzept (14b) | Druckdialog der Falldaten, Ausgliedern von Falldaten | M–L |
+| 2c.10 | **Registrierung nach BtOG** für Betreuer:innen: Nachweise (Sachkunde, Berufshaftpflicht, Führungszeugnis, Schuldnerauskunft) mit Ablaufdaten als Aufgaben; Mitteilungen an die Stammbehörde | Betreuerregistrierung nach BtOG | S–M (Pflichten vorher im BtOG prüfen) |
+| 2c.11 | **Export für die Buchhaltung**: Vergütungen und Zahlungseingänge als CSV (DATEV-ähnlich) | Export nach Excel/CSV/FIBU | S |
+| 2c.12 | **Mobile Hausbesuch-Ansicht**: Person suchen, Kontakt erfassen, Foto/Dokument hochladen, Anruf/E-Mail antippen (EspoCRM-Weboberfläche, eigene schlanke Seite) | BdB at work mobile | M |
+| 2c.13 | **Kalender/Kontakte nach außen**: ICS-Abo (13b) und CardDAV/vCard-Export der Beteiligten | Outlook Interchange | S–M |
+| 2c.14 | **Haushaltsbuch/Buchhaltung** je Person mit Kontenimport (CSV/CAMT) – bereits Punkte 11/11a | Kontenverwaltung, Buchhaltung, Haushaltsbuch | M–L |
+| 2c.15 | **eBO** (elektronisches Bürger- und Organisationenpostfach) – nur prüfen: freie Anbindung möglich? sonst außerhalb (siehe 14) | eBO.connect | prüfen |
+
+Nicht übernommen: eigene Menüstrukturen je Fall (bei uns „Panels anordnen“ und Reiter), Windows-spezifisches
+(Terminalserver, Installation per Active Directory).
+
 ### Phase 3 – rechtliche Lücken schließen
 
 7. **Genehmigungen und Unterbringung** (M): Objekt „Genehmigung“ (Begriff im Glossar; Aufgabenart

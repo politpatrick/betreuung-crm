@@ -5,7 +5,8 @@
         "paperlessKorrespondentId": "paperless-Korrespondent",
         "cases": "Vorgänge",
         "casesPrimary": "Vorgänge (primär)",
-        "betreuungAufgaben": "Aufgaben"
+        "betreuungAufgaben": "Aufgaben",
+        "betreuungMerkmale": "Stammblatt-Merkmale"
     },
     "options": {
         "rolle": {
@@ -23,7 +24,8 @@
         "betreute": "Betreute Personen",
         "cases": "Vorgänge",
         "casesPrimary": "Vorgänge (primär)",
-        "betreuungAufgaben": "Aufgaben"
+        "betreuungAufgaben": "Aufgaben",
+        "betreuungMerkmale": "Stammblatt-Merkmale"
     },
     "presetFilters": {
         "privatpersonen": "Privatpersonen",

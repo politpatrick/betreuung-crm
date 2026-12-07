@@ -19,7 +19,8 @@
         "shippingAddressPostalCode": "Hausanschrift PLZ",
         "shippingAddressState": "Hausanschrift Bundesland",
         "shippingAddressCountry": "Hausanschrift Land",
-        "betreuungAufgaben": "Aufgaben"
+        "betreuungAufgaben": "Aufgaben",
+        "betreuungMerkmale": "Stammblatt-Merkmale"
     },
     "options": {
         "institutionsart": {
@@ -45,7 +46,8 @@
         "uebergeordnet": "Gehört zu",
         "einheiten": "Organisationseinheiten",
         "cases": "Vorgänge",
-        "betreuungAufgaben": "Aufgaben"
+        "betreuungAufgaben": "Aufgaben",
+        "betreuungMerkmale": "Stammblatt-Merkmale"
     },
     "tooltips": {
         "uebergeordnet": "Nur bei Organisationseinheiten (Abteilung, Geschäftsstelle): die übergeordnete Institution, z. B. „Jobcenter Kreis Steinfurt“ für „Geschäftsstelle Rheine“. Beim Anlegen werden Post- und Hausanschrift der Organisation als Vorschlag übernommen, wenn sie noch leer sind.",

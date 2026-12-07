@@ -74,6 +74,13 @@
             "relationName": "betreuungAufgabeKontakt",
             "foreign": "kontakte",
             "layoutRelationshipsDisabled": true
+        },
+        "betreuungMerkmale": {
+            "type": "hasMany",
+            "entity": "BetreuungMerkmal",
+            "relationName": "betreuungMerkmalKontakt",
+            "foreign": "kontakte",
+            "layoutRelationshipsDisabled": true
         }
     }
 }
