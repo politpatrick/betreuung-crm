@@ -1,0 +1,9 @@
+{
+    "fields": {
+        "name": "Name",
+        "vorgangsart": "Case type",
+        "rolle": "Responsible role",
+        "beschreibung": "Description",
+        "aufgaben": "Tasks"
+    }
+}

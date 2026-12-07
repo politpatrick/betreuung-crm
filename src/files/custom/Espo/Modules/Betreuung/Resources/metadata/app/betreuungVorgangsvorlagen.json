@@ -1,0 +1,213 @@
+{
+    "vorlagen": [
+        {
+            "kennung": "pflegegrad",
+            "name": "Pflegegrad beantragen / Höherstufung",
+            "vorgangsart": "Gesundheitssorge",
+            "rolle": "Pflegekasse",
+            "stammblattBereich": "gesundheit",
+            "stammblattMerkmal": "Pflegegrad, Pflegedienst",
+            "beschreibung": "Aktueller Pflegegrad: {{betreuter.pflegegrad}}\nPflegekasse: {{rolle.pflegekasse}} – Versichertennummer {{betreuter.krankenversichertennummer}}\nPflegedienst: {{rolle.pflegedienst}}\nHausarzt: {{rolle.hausarzt}}\nDiagnosen: {{betreuter.diagnosen}}\nWunsch der Person: {{betreuter.sichtUnterstuetzung}}\nKeine Einmischung bei: {{betreuter.sichtKeineEinmischung}}\n\nGesundheit laut Stammblatt:\n{{merkmale.gesundheit.text}}",
+            "aufgaben": "Antrag bei der Pflegekasse stellen | Antrag | 3\nBegutachtung (Medizinischer Dienst) vorbereiten und begleiten | Sonstiges | 21\nBescheid prüfen – Widerspruchsfrist ein Monat | Widerspruchsfrist | 42",
+            "hinweise": "Pflegetagebuch führen lassen; bei der Begutachtung Hilfebedarf aus Sicht der Person schildern."
+        },
+        {
+            "kennung": "schwerbehinderung",
+            "name": "Schwerbehindertenausweis / GdB beantragen",
+            "vorgangsart": "Behörden und Sozialleistungen",
+            "rolle": "Versorgungsamt",
+            "stammblattBereich": "gesundheit",
+            "stammblattMerkmal": "Grad der Behinderung, Merkzeichen",
+            "beschreibung": "GdB bisher: {{betreuter.gdb}}, Merkzeichen: {{betreuter.merkzeichen}}\nDiagnosen: {{betreuter.diagnosen}}\nHausarzt: {{rolle.hausarzt}}\nFachärzte: {{rolle.facharzt}}",
+            "aufgaben": "Antrag beim Versorgungsamt stellen | Antrag | 3\nSchweigepflichtentbindung und Befundberichte | Schriftverkehr | 7\nBescheid prüfen – Widerspruchsfrist | Widerspruchsfrist | 60",
+            "hinweise": ""
+        },
+        {
+            "kennung": "grundsicherung",
+            "name": "Grundsicherung / Sozialhilfe beantragen",
+            "vorgangsart": "Behörden und Sozialleistungen",
+            "rolle": "Sozialamt/Grundsicherung",
+            "stammblattBereich": "behoerden",
+            "stammblattMerkmal": "Zuständige Behörden, Ansprechpersonen",
+            "beschreibung": "Einnahmen monatlich: {{einnahmen.summe}} €, Ausgaben monatlich: {{ausgaben.summe}} €\nVermögen (rein): {{vermoegen.rein}} €\nWohnform: {{betreuter.wohnform}}\nSozialamt: {{rolle.sozialamt}}",
+            "aufgaben": "Antrag stellen (Fristwahrung: formlos genügt) | Antrag | 2\nUnterlagen nachreichen | Schriftverkehr | 14\nBescheid prüfen – Widerspruchsfrist | Widerspruchsfrist | 45\nWeiterbewilligung vormerken | Antrag | 330",
+            "hinweise": ""
+        },
+        {
+            "kennung": "buergergeld",
+            "name": "Bürgergeld / Grundsicherung für Arbeitsuchende",
+            "vorgangsart": "Behörden und Sozialleistungen",
+            "rolle": "Jobcenter",
+            "stammblattBereich": "behoerden",
+            "stammblattMerkmal": "Zuständige Behörden, Ansprechpersonen",
+            "beschreibung": "Einnahmen monatlich: {{einnahmen.summe}} €, Ausgaben monatlich: {{ausgaben.summe}} €\nVermögen (rein): {{vermoegen.rein}} €\nJobcenter: {{rolle.jobcenter}}\nArbeit/Tagesstruktur laut Stammblatt:\n{{merkmale.sozial.text}}",
+            "aufgaben": "Antrag beim Jobcenter stellen | Antrag | 2\nUnterlagen nachreichen | Schriftverkehr | 14\nBescheid prüfen – Widerspruchsfrist | Widerspruchsfrist | 45\nWeiterbewilligung vormerken | Antrag | 150",
+            "hinweise": ""
+        },
+        {
+            "kennung": "wohngeld",
+            "name": "Wohngeld beantragen",
+            "vorgangsart": "Wohnen",
+            "rolle": "Wohngeldstelle",
+            "stammblattBereich": "wohnen",
+            "stammblattMerkmal": "Mietvertrag, Miethöhe, Rückstände",
+            "beschreibung": "Einnahmen monatlich: {{einnahmen.summe}} €, Ausgaben monatlich: {{ausgaben.summe}} €\nVermögen (rein): {{vermoegen.rein}} €\nVermieter: {{rolle.vermieter}}\nWohnen laut Stammblatt:\n{{merkmale.wohnen.text}}",
+            "aufgaben": "Antrag bei der Wohngeldstelle stellen | Antrag | 3\nMietbescheinigung beim Vermieter anfordern | Schriftverkehr | 3\nBescheid prüfen – Widerspruchsfrist | Widerspruchsfrist | 45\nWeiterbewilligung vormerken | Antrag | 330",
+            "hinweise": ""
+        },
+        {
+            "kennung": "rente",
+            "name": "Rentenantrag / Kontenklärung",
+            "vorgangsart": "Behörden und Sozialleistungen",
+            "rolle": "Rentenversicherung",
+            "stammblattBereich": "behoerden",
+            "stammblattMerkmal": "Zuständige Behörden, Ansprechpersonen",
+            "beschreibung": "Rentenversicherungsnummer: {{betreuter.rentenversicherungsnummer}}\nRentenversicherung: {{rolle.rentenversicherung}}\nGeburtsdatum: {{betreuter.geburtsdatum}}",
+            "aufgaben": "Kontenklärung beantragen | Antrag | 7\nRentenantrag stellen | Antrag | 30\nBescheid prüfen – Widerspruchsfrist | Widerspruchsfrist | 90",
+            "hinweise": ""
+        },
+        {
+            "kennung": "rundfunk",
+            "name": "Befreiung vom Rundfunkbeitrag",
+            "vorgangsart": "Behörden und Sozialleistungen",
+            "rolle": "Beitragsservice (Rundfunk)",
+            "stammblattBereich": "wohnen",
+            "stammblattMerkmal": "Energieversorger, Rundfunkbeitrag",
+            "beschreibung": "Beitragsnummer siehe Beteiligte: {{rolle.beitragsservice}}\nLeistungsbescheid als Nachweis beifügen (Grundsicherung, Bürgergeld, Hilfe zur Pflege …).",
+            "aufgaben": "Antrag mit Leistungsbescheid stellen | Antrag | 7\nEnde der Befreiung vormerken | Antrag | 330",
+            "hinweise": ""
+        },
+        {
+            "kennung": "zuzahlung",
+            "name": "Zuzahlungsbefreiung Krankenkasse",
+            "vorgangsart": "Gesundheitssorge",
+            "rolle": "Krankenkasse",
+            "stammblattBereich": "gesundheit",
+            "stammblattMerkmal": "Kranken- und Pflegekasse, Zuzahlungsbefreiung",
+            "beschreibung": "Krankenkasse: {{rolle.krankenkasse}} – Versichertennummer {{betreuter.krankenversichertennummer}}\nEinnahmen monatlich: {{einnahmen.summe}} €, Ausgaben monatlich: {{ausgaben.summe}} €\nVermögen (rein): {{vermoegen.rein}} €",
+            "aufgaben": "Antrag auf Befreiung stellen | Antrag | 7\nAntrag für das Folgejahr vormerken | Antrag | 330",
+            "hinweise": ""
+        },
+        {
+            "kennung": "eingliederungshilfe",
+            "name": "Eingliederungshilfe / Gesamtplanverfahren",
+            "vorgangsart": "Behörden und Sozialleistungen",
+            "rolle": "Eingliederungshilfe",
+            "stammblattBereich": "gesundheit",
+            "stammblattMerkmal": "Eingliederungshilfe, Teilhabe-/Gesamtplan",
+            "beschreibung": "Träger: {{rolle.eingliederungshilfe}}\nWunsch der Person: {{betreuter.sichtUnterstuetzung}}\nKeine Einmischung bei: {{betreuter.sichtKeineEinmischung}}\nTagesstruktur laut Stammblatt:\n{{merkmale.sozial.text}}",
+            "aufgaben": "Antrag stellen | Antrag | 7\nBedarfsermittlung/Gesamtplankonferenz begleiten | Sonstiges | 42\nBescheid prüfen – Widerspruchsfrist | Widerspruchsfrist | 90",
+            "hinweise": ""
+        },
+        {
+            "kennung": "heimaufnahme",
+            "name": "Umzug in eine Einrichtung / Heimaufnahme",
+            "vorgangsart": "Wohnen",
+            "rolle": "Einrichtung/Heim",
+            "stammblattBereich": "wohnen",
+            "stammblattMerkmal": "Wohnform, Vermieter / Einrichtung",
+            "beschreibung": "Wohnform bisher: {{betreuter.wohnform}}\nPflegegrad: {{betreuter.pflegegrad}}\nWunsch der Person: {{betreuter.sichtUnterstuetzung}}\nKeine Einmischung bei: {{betreuter.sichtKeineEinmischung}}\nWichtige Personen: {{betreuter.sichtPersonen}}\nEinnahmen monatlich: {{einnahmen.summe}} €, Ausgaben monatlich: {{ausgaben.summe}} €\nVermögen (rein): {{vermoegen.rein}} €",
+            "aufgaben": "Wunsch und Alternativen mit der Person klären (§ 1821 BGB) | Sonstiges | 3\nHeimvertrag prüfen | Schriftverkehr | 14\nKostenübernahme / Hilfe zur Pflege beantragen | Antrag | 14\nWohnungsaufgabe: Genehmigung prüfen (§ 1833 BGB) | Genehmigung beantragen | 14\nUmmeldung, Post, Verträge umstellen | Sonstiges | 30",
+            "hinweise": "Aufgabe der Wohnung braucht die Genehmigung des Betreuungsgerichts (§ 1833 BGB) – Genehmigung anlegen."
+        },
+        {
+            "kennung": "wohnungsaufloesung",
+            "name": "Wohnungsauflösung",
+            "vorgangsart": "Wohnen",
+            "rolle": "Vermieter/in",
+            "stammblattBereich": "wohnen",
+            "stammblattMerkmal": "Mietvertrag, Miethöhe, Rückstände",
+            "beschreibung": "Vermieter: {{rolle.vermieter}}\nEnergieversorger: {{rolle.energieversorger}}\nInventar laut Stammblatt:\n{{merkmale.wohnen.text}}",
+            "aufgaben": "Genehmigung der Wohnungsaufgabe beantragen (§ 1833 BGB) | Genehmigung beantragen | 3\nMietvertrag nach Genehmigung kündigen | Schriftverkehr | 14\nEnergie, Telefon, Rundfunk kündigen bzw. ummelden | Schriftverkehr | 21\nPersönliche Gegenstände und Unterlagen sichern | Sonstiges | 21\nWohnungsübergabe und Kaution | Sonstiges | 60",
+            "hinweise": ""
+        },
+        {
+            "kennung": "schulden",
+            "name": "Schuldenregulierung",
+            "vorgangsart": "Vermögenssorge",
+            "rolle": "Schuldnerberatung",
+            "stammblattBereich": "",
+            "stammblattMerkmal": "",
+            "beschreibung": "Schuldnerberatung: {{betreuter.schuldnerberatung}} {{betreuter.schuldnerberatungBei}}\nVerbindlichkeiten: {{verbindlichkeiten.summe}} €\nEinnahmen monatlich: {{einnahmen.summe}} €, Ausgaben monatlich: {{ausgaben.summe}} €\nVermögen (rein): {{vermoegen.rein}} €",
+            "aufgaben": "Gläubigerübersicht erstellen | Sonstiges | 14\nSchuldnerberatung anfragen | Schriftverkehr | 7\nPfändungsschutz prüfen (P-Konto) | Sonstiges | 7",
+            "hinweise": ""
+        },
+        {
+            "kennung": "pkonto",
+            "name": "P-Konto einrichten / Pfändungsschutz",
+            "vorgangsart": "Vermögenssorge",
+            "rolle": "Bank",
+            "stammblattBereich": "",
+            "stammblattMerkmal": "",
+            "beschreibung": "Bank: {{rolle.bank}}\nEinnahmen monatlich: {{einnahmen.summe}} €, Ausgaben monatlich: {{ausgaben.summe}} €\nVermögen (rein): {{vermoegen.rein}} €",
+            "aufgaben": "Umwandlung in ein P-Konto beantragen | Antrag | 2\nBescheinigung für erhöhten Freibetrag besorgen | Schriftverkehr | 14",
+            "hinweise": ""
+        },
+        {
+            "kennung": "krankenhaus",
+            "name": "Krankenhausaufenthalt / Entlassmanagement",
+            "vorgangsart": "Gesundheitssorge",
+            "rolle": "Klinik/Krankenhaus",
+            "stammblattBereich": "gesundheit",
+            "stammblattMerkmal": "Hausarzt, Fachärzte, Therapien",
+            "beschreibung": "Hausarzt: {{rolle.hausarzt}}\nMedikamente: {{betreuter.medikamente}}\nAllergien: {{betreuter.allergien}}\nPatientenverfügung: {{betreuter.patientenverfuegung}} ({{betreuter.patientenverfuegungOrt}})\nPflegegrad: {{betreuter.pflegegrad}}, Pflegedienst: {{rolle.pflegedienst}}",
+            "aufgaben": "Sozialdienst der Klinik kontaktieren | Sonstiges | 1\nVersorgung nach der Entlassung klären | Sonstiges | 5\nReha / Anschlussheilbehandlung prüfen | Antrag | 7",
+            "hinweise": ""
+        },
+        {
+            "kennung": "unterbringung",
+            "name": "Unterbringung / freiheitsentziehende Maßnahme (§ 1831 BGB)",
+            "vorgangsart": "Aufenthalt und Unterbringung",
+            "rolle": "Klinik/Krankenhaus",
+            "stammblattBereich": "gesundheit",
+            "stammblattMerkmal": "Suchtverhalten, Krisen, Krisenplan",
+            "beschreibung": "Klinik/Einrichtung: {{rolle.krankenhaus}} {{rolle.einrichtung}}\nPatientenverfügung: {{betreuter.patientenverfuegung}}\nWunsch der Person: {{betreuter.sichtUnterstuetzung}}\nKeine Einmischung bei: {{betreuter.sichtKeineEinmischung}}",
+            "aufgaben": "Genehmigung beim Betreuungsgericht beantragen | Genehmigung beantragen | 0\nÄrztliches Zeugnis anfordern | Schriftverkehr | 1\nErforderlichkeit und mildere Mittel prüfen | Sonstiges | 14",
+            "hinweise": "Genehmigung als eigenes Objekt anlegen (Frist „Verlängerung prüfen“ entsteht automatisch)."
+        },
+        {
+            "kennung": "widerspruch",
+            "name": "Widerspruch gegen einen Bescheid",
+            "vorgangsart": "Behörden und Sozialleistungen",
+            "rolle": "",
+            "stammblattBereich": "",
+            "stammblattMerkmal": "",
+            "beschreibung": "Aktenzeichen der Behörde siehe Beteiligte.\nBescheid als Dokument am Vorgang ablegen.",
+            "aufgaben": "Widerspruch fristwahrend einlegen | Widerspruchsfrist | 7\nAkteneinsicht beantragen | Schriftverkehr | 7\nBegründung nachreichen | Widerspruch | 28",
+            "hinweise": ""
+        },
+        {
+            "kennung": "kontouebernahme",
+            "name": "Bestellung mitteilen und Vermögen sichern",
+            "vorgangsart": "Vermögenssorge",
+            "rolle": "Bank",
+            "stammblattBereich": "",
+            "stammblattMerkmal": "",
+            "beschreibung": "Bestellt am: {{betreuter.bestelltAm}}\nAufgabenkreise: {{betreuter.aufgabenkreise}}\nBank: {{rolle.bank}}",
+            "aufgaben": "Banken informieren, Betreuerausweis vorlegen | Schriftverkehr | 3\nSaldenbestätigungen zum Bestellungsstichtag anfordern | Schriftverkehr | 7\nVollmachten, Verfügungsberechtigte, Daueraufträge und Lastschriften prüfen | Sonstiges | 14\nSperrvereinbarung für Anlagekonten (§ 1845 BGB) – Befreiung prüfen | Sonstiges | 21\nAuffällige größere Überweisungen vor der Bestellung prüfen | Sonstiges | 21",
+            "hinweise": "Grundlage für das Vermögensverzeichnis (§ 1835 BGB)."
+        },
+        {
+            "kennung": "weiterbewilligung",
+            "name": "Weiterbewilligung einer Leistung",
+            "vorgangsart": "Behörden und Sozialleistungen",
+            "rolle": "",
+            "stammblattBereich": "behoerden",
+            "stammblattMerkmal": "Zuständige Behörden, Ansprechpersonen",
+            "beschreibung": "Einnahmen monatlich: {{einnahmen.summe}} €, Ausgaben monatlich: {{ausgaben.summe}} €\nVermögen (rein): {{vermoegen.rein}} €",
+            "aufgaben": "Weiterbewilligungsantrag stellen | Antrag | 0\nBescheid prüfen – Widerspruchsfrist | Widerspruchsfrist | 45",
+            "hinweise": ""
+        },
+        {
+            "kennung": "hilfsmittel",
+            "name": "Hilfsmittel beantragen",
+            "vorgangsart": "Gesundheitssorge",
+            "rolle": "Krankenkasse",
+            "stammblattBereich": "gesundheit",
+            "stammblattMerkmal": "Medikation, Allergien, Hilfsmittel",
+            "beschreibung": "Hilfsmittel bisher: {{betreuter.hilfsmittel}}\nKrankenkasse: {{rolle.krankenkasse}}\nVerordnung durch: {{rolle.hausarzt}}",
+            "aufgaben": "Ärztliche Verordnung besorgen | Sonstiges | 7\nAntrag bei der Krankenkasse stellen | Antrag | 14\nBescheid prüfen – Widerspruchsfrist | Widerspruchsfrist | 42",
+            "hinweise": ""
+        }
+    ]
+}

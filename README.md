@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.14.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.15.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.14.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.15.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 
 **Wer vorher `espocrm-betreuung.php` benutzt hat:** Dieses Skript legt die Entität `CBetreuter` mit `c`-Feldern
@@ -128,6 +128,19 @@ beendete Rollen erscheinen blass im Panel „Beteiligte“ und nicht mehr in Not
 zeigen Merkmale und Rollen zum **Stichtag** des Briefdialogs. Wichtige Einzelfelder (Pflegegrad, GdB, Merkzeichen,
 Wohnform, Familienstand, Aufgabenkreise, Einwilligungsvorbehalt, Vorsorge …) erscheinen bei Änderungen mit Datum im
 Panel „Ereignisse“. Platzhalter je Zeile zusätzlich `{{merkmale.<bereich>.seit}}`, `{{merkmale.<bereich>.nachweise}}`.
+
+**Vorgangsvorlagen:** „Vorgang aus Vorlage“ an der Person – oder „+ Vorgang“ in einer Stammblatt-Zeile, dann stehen die
+passenden Vorlagen oben – legt einen Standardvorgang an: Vorgangsart, zuständige Institution aus den Beteiligten (z. B.
+die Pflegekasse), Aufgaben mit Fristen und eine Beschreibung mit den Daten aus Stammdaten und Erstgespräch (fehlende
+Angaben als „–“, damit man sieht, was noch zu erfassen ist). Mitgeliefert sind 19 Vorlagen: Pflegegrad,
+Schwerbehindertenausweis, Grundsicherung, Bürgergeld, Wohngeld, Rente, Rundfunkbefreiung, Zuzahlungsbefreiung,
+Eingliederungshilfe, Heimaufnahme, Wohnungsauflösung, Schuldenregulierung, P-Konto, Krankenhaus/Entlassung,
+Unterbringung, Widerspruch, Bestellung mitteilen/Vermögen sichern, Weiterbewilligung, Hilfsmittel. Unter
+**Vorgangsvorlagen** (Navigation) änderst du sie oder legst eigene an: Beschreibung mit denselben Platzhaltern wie
+Briefvorlagen, Aufgaben je Zeile als „Name | Aufgabenart | Tage“. Geänderte Vorlagen bleiben bei Updates erhalten.
+**Rückfluss:** Der Vorgang gehört zu seiner Stammblatt-Zeile und erscheint dort mit Status. Beim Abschließen trägst du
+*Ergebnis* und *Ergebnis gilt ab* ein; mit „Ergebnis ins Stammblatt übernehmen“ (vorbelegt) wird es neuer Stand der
+Zeile, mit den Dokumenten des Vorgangs als Nachweis.
 
 **Beteiligte (Rollen in der Akte):** Im Reiter *Beteiligte* stehen alle Institutionen und Kontaktpersonen der Person mit
 ihrer **Rolle in dieser Akte** (Hausarzt/-ärztin, Krankenkasse, Vermieter/in, Angehörige/r …), einem **Zusatz** als

@@ -8,6 +8,7 @@
  * „+ eigenes Merkmal“ legt eine Zeile außerhalb des Katalogs an. Zeilen mit Rollen (z. B. Hausarzt, Vermieter) zeigen die
  * Beteiligten der Person in diesen Rollen („Rolle (Zusatz): Name“); „+“ in der Zeile verknüpft weitere. Je Zeile gilt der
  * heutige Stand („seit …“, Nachweise als Büroklammer); „Neuer Stand“ beendet ihn am Vortag, „Verlauf“ zeigt frühere.
+ * Vorgänge der Zeile stehen unter dem Merkmal; „+ Vorgang“ legt einen aus einer passenden Vorgangsvorlage an.
  */
 define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom', 'helpers/record-modal'],
     function (BottomPanel, RecordModal) {
@@ -51,6 +52,10 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
 
                 if ($ziel.closest('[data-beteiligt]').length) {
                     this.beteiligte(z);
+                } else if ($ziel.closest('[data-vorgang]').length) {
+                    this.createView('vorgangAusVorlage', 'betreuung:views/modals/vorgang-aus-vorlage', {
+                        personId: this.model.id, bereich: this.bereich, merkmal: z.merkmal,
+                    }, v => v.render());
                 } else if ($ziel.closest('[data-neu-stand]').length) {
                     this.neuerStand(z);
                 } else if ($ziel.closest('[data-verlauf]').length) {
@@ -114,16 +119,29 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
         }
 
         laden() {
-            Espo.Ajax.getRequest(`Betreuung/person/${this.model.id}/merkmale`, {bereich: this.bereich})
-                .then(r => this.zeige(r.zeilen))
+            const vorlagen = this.vorlagen ? Promise.resolve(this.vorlagen)
+                : this.getAcl().check('Case', 'create') && this.getAcl().checkScope('BetreuungVorgangsvorlage')
+                    ? Espo.Ajax.getRequest('Betreuung/vorgangsvorlagen').then(r => r.liste).catch(() => []) : Promise.resolve([]);
+
+            Promise.all([Espo.Ajax.getRequest(`Betreuung/person/${this.model.id}/merkmale`, {bereich: this.bereich}), vorlagen])
+                .then(([r, v]) => {
+                    this.vorlagen = v;
+                    this.zeige(r.zeilen);
+                })
                 .catch(() => this.$el.find('.bt-merk').html('<span class="text-danger">Merkmale konnten nicht geladen werden.</span>'));
         }
 
         zeige(zeilen) {
             this.zeilen = zeilen;
             const bearbeiten = this.getAcl().checkModel(this.model, 'edit');
-            const beteiligte = z => (z.beteiligte.length || z.rollen.length) ? `<div class="bt-bet-zeile small" style="margin-top: 4px">
+            const beteiligte = z => (z.beteiligte.length || z.rollen.length || z.vorgaenge.length
+                || (this.vorlagen || []).some(v => v.stammblattBereich === this.bereich && v.stammblattMerkmal === z.merkmal)) ? `<div class="bt-bet-zeile small" style="margin-top: 4px">
                 ${z.beteiligte.map(b => `<div><a href="#${b.typ}/view/${esc(b.id)}">${esc(b.anzeige)}</a></div>`).join('')}
+                ${z.vorgaenge.map(c => `<div><a href="#Case/view/${esc(c.id)}"><span class="fas fa-briefcase fa-sm"></span>
+                    ${esc(c.name)}</a> <span class="text-muted">(${esc(c.status)})</span></div>`).join('')}
+                ${(this.vorlagen || []).some(v => v.stammblattBereich === this.bereich && v.stammblattMerkmal === z.merkmal)
+                    ? `<button type="button" class="btn btn-link btn-xs" data-vorgang style="padding: 0; display: block"
+                        title="Vorgang aus einer passenden Vorlage anlegen"><span class="fas fa-folder-plus fa-sm"></span> Vorgang</button>` : ''}
                 ${z.rollen.length && bearbeiten ? `<button type="button" class="btn btn-link btn-xs" data-beteiligt
                     style="padding: 0" title="${esc(z.rollen.join(', '))} verknüpfen"><span class="fas fa-plus fa-sm"></span>
                     ${esc(z.rollen[0])}${z.rollen.length > 1 ? ' …' : ''}</button>` : ''}</div>` : '';

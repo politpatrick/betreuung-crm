@@ -10,7 +10,8 @@
         "BetreuungZahlung": "Zahlung",
         "BetreuungVermoegen": "Asset",
         "BetreuungVermoegensstand": "Balance",
-        "BetreuungMerkmal": "Profile item"
+        "BetreuungMerkmal": "Profile item",
+        "BetreuungVorgangsvorlage": "Case template"
     },
     "scopeNamesPlural": {
         "Betreuter": "Betreute Personen",
@@ -23,7 +24,8 @@
         "BetreuungZahlung": "Zahlungen",
         "BetreuungVermoegen": "Assets",
         "BetreuungVermoegensstand": "Balances",
-        "BetreuungMerkmal": "Profile items"
+        "BetreuungMerkmal": "Profile items",
+        "BetreuungVorgangsvorlage": "Case templates"
     },
     "links": {
         "cases": "Vorgänge"

@@ -64,7 +64,15 @@ class Stammblatt
             $eintraege[(string) $m->get('merkmal')][] = $m;
         }
 
-        $zeile = function (string $merkmal) use ($eintraege, $stichtag, $rollen, $rollenJeMerkmal, $alle) {
+        $vorgaenge = [];
+
+        foreach ($this->entityManager->getRDBRepository('Case')->select(['id', 'name', 'status', 'stammblattMerkmal'])
+            ->where(['betreuterId' => $personId, 'stammblattBereich' => $bereich])->order('createdAt', 'DESC')->find() as $c) {
+            $vorgaenge[(string) $c->get('stammblattMerkmal')][] = ['id' => $c->getId(), 'name' => (string) $c->get('name'),
+                'status' => (string) $c->get('status')];
+        }
+
+        $zeile = function (string $merkmal) use ($eintraege, $stichtag, $rollen, $rollenJeMerkmal, $alle, $vorgaenge) {
             $liste = $eintraege[$merkmal] ?? [];
             // neuester gültiger Eintrag zum Stichtag (ohne „gültig ab“ = schon immer)
             usort($liste, fn ($x, $y) => [(string) $y->get('gueltigAb'), $y->get('createdAt')] <=> [(string) $x->get('gueltigAb'), $x->get('createdAt')]);
@@ -96,6 +104,7 @@ class Stammblatt
                 'verlauf' => array_values(array_map(fn ($e) => ['id' => $e->getId(), 'istStand' => (string) $e->get('istStand'),
                     'gueltigAb' => $e->get('gueltigAb'), 'gueltigBis' => $e->get('gueltigBis')],
                     array_filter($liste, fn ($e) => $e !== $m))),
+                'vorgaenge' => $vorgaenge[$merkmal] ?? [],
                 'rollen' => $labels,
                 'beteiligte' => array_values(array_map(fn ($z) => ['typ' => $z['typ'], 'id' => $z['id'], 'name' => $z['name'],
                     'anzeige' => Beteiligte::anzeige($z)], array_filter($alle, fn ($z) => in_array($z['rolle'], $labels, true)))),

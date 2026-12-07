@@ -73,6 +73,10 @@
             "label": "Telefon/Internet"
         },
         {
+            "name": "beitragsservice",
+            "label": "Beitragsservice (Rundfunk)"
+        },
+        {
             "name": "rentenversicherung",
             "label": "Rentenversicherung"
         },
@@ -83,6 +87,10 @@
         {
             "name": "sozialamt",
             "label": "Sozialamt/Grundsicherung"
+        },
+        {
+            "name": "wohngeldstelle",
+            "label": "Wohngeldstelle"
         },
         {
             "name": "eingliederungshilfe",

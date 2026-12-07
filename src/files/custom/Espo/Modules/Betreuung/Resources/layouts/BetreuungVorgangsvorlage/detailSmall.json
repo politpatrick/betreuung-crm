@@ -1,0 +1,27 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "name"
+                }
+            ],
+            [
+                {
+                    "name": "vorgangsart"
+                }
+            ],
+            [
+                {
+                    "name": "rolle"
+                }
+            ],
+            [
+                {
+                    "name": "aktiv"
+                }
+            ]
+        ]
+    }
+]

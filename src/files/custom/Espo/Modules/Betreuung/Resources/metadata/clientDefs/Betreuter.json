@@ -161,6 +161,19 @@
                     "actionFunction": "oeffnen"
                 }
             ]
+        },
+        "detail": {
+            "buttons": [
+                {
+                    "label": "Vorgang aus Vorlage",
+                    "name": "vorgangAusVorlage",
+                    "iconHtml": "<span class=\"fas fa-folder-plus fa-sm\"></span>",
+                    "acl": "read",
+                    "aclScope": "Case",
+                    "handler": "betreuung:handlers/vorgang-aus-vorlage",
+                    "actionFunction": "oeffnen"
+                }
+            ]
         }
     },
     "betreuungReiter": [

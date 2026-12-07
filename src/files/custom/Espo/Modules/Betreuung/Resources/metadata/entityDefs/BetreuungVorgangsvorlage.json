@@ -1,0 +1,106 @@
+{
+    "fields": {
+        "name": {
+            "type": "varchar",
+            "required": true,
+            "maxLength": 150
+        },
+        "vorgangsart": {
+            "type": "varchar",
+            "maxLength": 100,
+            "tooltip": true
+        },
+        "aktiv": {
+            "type": "bool",
+            "default": true
+        },
+        "rolle": {
+            "type": "varchar",
+            "maxLength": 100,
+            "tooltip": true
+        },
+        "stammblattBereich": {
+            "type": "enum",
+            "options": [
+                "",
+                "biografie",
+                "sozial",
+                "gesundheit",
+                "wohnen",
+                "behoerden",
+                "vorsorge"
+            ],
+            "maxLength": 20
+        },
+        "stammblattMerkmal": {
+            "type": "varchar",
+            "maxLength": 255,
+            "tooltip": true
+        },
+        "beschreibung": {
+            "type": "text",
+            "rows": 8,
+            "tooltip": true
+        },
+        "aufgaben": {
+            "type": "text",
+            "rows": 6,
+            "tooltip": true
+        },
+        "hinweise": {
+            "type": "text",
+            "rows": 3
+        },
+        "kennung": {
+            "type": "varchar",
+            "maxLength": 50,
+            "readOnly": true
+        },
+        "standardHash": {
+            "type": "varchar",
+            "maxLength": 32,
+            "readOnly": true
+        },
+        "createdAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "modifiedAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "createdBy": {
+            "type": "link",
+            "readOnly": true,
+            "view": "views/fields/user"
+        },
+        "modifiedBy": {
+            "type": "link",
+            "readOnly": true,
+            "view": "views/fields/user"
+        }
+    },
+    "links": {
+        "vorgaenge": {
+            "type": "hasMany",
+            "entity": "Case",
+            "foreign": "vorlage"
+        },
+        "createdBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "modifiedBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        }
+    },
+    "collection": {
+        "orderBy": "name",
+        "order": "asc",
+        "textFilterFields": [
+            "name",
+            "vorgangsart"
+        ]
+    }
+}

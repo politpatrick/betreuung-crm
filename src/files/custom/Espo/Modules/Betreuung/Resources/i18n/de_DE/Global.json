@@ -12,7 +12,8 @@
         "BetreuungZahlung": "Zahlung",
         "BetreuungVermoegen": "Vermögensposten",
         "BetreuungVermoegensstand": "Stand",
-        "BetreuungMerkmal": "Stammblatt-Merkmal"
+        "BetreuungMerkmal": "Stammblatt-Merkmal",
+        "BetreuungVorgangsvorlage": "Vorgangsvorlage"
     },
     "scopeNamesPlural": {
         "Account": "Institutionen",
@@ -27,7 +28,8 @@
         "BetreuungZahlung": "Zahlungen",
         "BetreuungVermoegen": "Vermögensposten",
         "BetreuungVermoegensstand": "Stände",
-        "BetreuungMerkmal": "Stammblatt-Merkmale"
+        "BetreuungMerkmal": "Stammblatt-Merkmale",
+        "BetreuungVorgangsvorlage": "Vorgangsvorlagen"
     },
     "links": {
         "cases": "Vorgänge"

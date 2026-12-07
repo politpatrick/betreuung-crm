@@ -190,7 +190,8 @@ Platzhalter-Übersicht im README bzw. als Knopf im Briefdialog.
      der Person. **Rückfluss:** der Vorgang gehört zur Stammblatt-Zeile und erscheint dort mit Status; beim Abschließen
      wird das *Ergebnis* als neuer Stand der Zeile vorgeschlagen, Dokumente des Vorgangs als Quelle.
      *Prüfkriterium:* „Pflegegrad beantragen“ legt Vorgang mit Pflegekasse, Aufgaben und vorbefüllter Beschreibung an;
-     Abschluss mit Ergebnis „Pflegegrad 3 ab 01.03.“ erscheint als neuer Stand in B4.
+     Abschluss mit Ergebnis „Pflegegrad 3 ab 01.03.“ erscheint als neuer Stand in B4. **Erledigt in 1.15.0** (19 Vorlagen;
+     B7c Vermögenssicherung steckt in „Bestellung mitteilen und Vermögen sichern“).
 2b.4 **Zahlungen, Vermögen, Schulden erweitern** (S–M): Kategorie, Zahlweg, Fälligkeit, Vertragsnummer, Kündigungsfrist,
      Bewertung; Zugriff/Vollmachten, P-Konto; Titel/Pfändung, Rate, nächster Schritt. *Prüfkriterium:* B7a, B8, B9
      vollständig aus den Daten.

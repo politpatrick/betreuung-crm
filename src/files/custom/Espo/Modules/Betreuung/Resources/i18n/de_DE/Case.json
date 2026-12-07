@@ -7,7 +7,14 @@
         "betreuungEnde": "Betreuung/Amt endet am",
         "abrechnungsvorlage": "Abrechnungsvorlage",
         "abrechnungen": "Vergütungsabrechnungen",
-        "dokumente": "Dokumente"
+        "dokumente": "Dokumente",
+        "vorlage": "Aus Vorlage",
+        "stammblattBereich": "Stammblatt-Bereich",
+        "stammblattMerkmal": "Stammblatt-Zeile",
+        "ergebnis": "Ergebnis",
+        "ergebnisAb": "Ergebnis gilt ab",
+        "ergebnisUebernehmen": "Ergebnis ins Stammblatt übernehmen",
+        "ergebnisUebernommen": "Ergebnis übernommen"
     },
     "options": {
         "vorgangsart": {
@@ -27,6 +34,15 @@
             "Offen": "Offen",
             "Ruhend": "Ruhend",
             "Abgeschlossen": "Abgeschlossen"
+        },
+        "stammblattBereich": {
+            "": "",
+            "biografie": "B2 Biografie und Lebenssituation",
+            "sozial": "B3 Soziales Netz und Tagesstruktur",
+            "gesundheit": "B4 Gesundheit, Pflege, Teilhabe",
+            "wohnen": "B5 Wohnen",
+            "behoerden": "B10 Behörden und Rechtliches",
+            "vorsorge": "B11 Vorsorge, Digitales, Post"
         }
     },
     "links": {
@@ -34,13 +50,18 @@
         "abrechnungsvorlage": "Abrechnungsvorlage",
         "abrechnungen": "Vergütungsabrechnungen",
         "dokumente": "Dokumente",
-        "genehmigungen": "Genehmigungen"
+        "genehmigungen": "Genehmigungen",
+        "vorlage": "Aus Vorlage"
     },
     "tooltips": {
         "betreuungBeginn": "Wirksamwerden der ersten Bestellung (§ 287 FamFG). Maßgeblich für die Dauer der Betreuung (§ 9 Abs. 2 VBVG), auch nach einem Betreuerwechsel.",
         "abrechnungAb": "Nur bei Übernahme: ab wann du selbst bestellt bist. Leer = wie „Betreuung wirksam seit“.",
         "betreuungEnde": "Aufhebung, Entlassung oder Tod. Der letzte Monat wird tagesgenau abgerechnet.",
-        "vorgangsart": "Thema des Vorgangs (Aktenregister). Anträge, Widersprüche usw. sind Aufgaben im Vorgang."
+        "vorgangsart": "Thema des Vorgangs (Aktenregister). Anträge, Widersprüche usw. sind Aufgaben im Vorgang.",
+        "stammblattMerkmal": "Zeile im Stammblatt, zu der der Vorgang gehört.",
+        "ergebnis": "Was ist herausgekommen (z. B. „Pflegegrad 3“)? Beim Abschließen wird es neuer Stand der Stammblatt-Zeile.",
+        "ergebnisAb": "Ab wann gilt das Ergebnis (z. B. Bescheid ab)? Leer = Tag des Abschlusses.",
+        "ergebnisUebernehmen": "Beim Abschließen das Ergebnis als neuen Stand ins Stammblatt übernehmen, mit den Dokumenten des Vorgangs als Nachweis."
     },
     "labels": {
         "Create Case": "Vorgang anlegen",

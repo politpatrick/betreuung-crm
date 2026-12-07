@@ -1,0 +1,46 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "name"
+                },
+                {
+                    "name": "vorgangsart"
+                }
+            ],
+            [
+                {
+                    "name": "rolle"
+                },
+                {
+                    "name": "aktiv"
+                }
+            ],
+            [
+                {
+                    "name": "stammblattBereich"
+                },
+                {
+                    "name": "stammblattMerkmal"
+                }
+            ],
+            [
+                {
+                    "name": "beschreibung"
+                }
+            ],
+            [
+                {
+                    "name": "aufgaben"
+                }
+            ],
+            [
+                {
+                    "name": "hinweise"
+                }
+            ]
+        ]
+    }
+]

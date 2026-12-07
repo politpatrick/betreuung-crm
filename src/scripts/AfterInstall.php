@@ -175,6 +175,12 @@ class AfterInstall
             // Erstmals mit Briefvorlagen: Menüeintrag ans Ende (Büro).
             $tabList = $config->get('tabList') ?? [];
 
+            if (!in_array('BetreuungVorgangsvorlage', $tabList, true)) {
+                $tabList[] = 'BetreuungVorgangsvorlage';
+                $configWriter->set('tabList', $tabList);
+                $configWriter->save();
+            }
+
             if (!in_array('BetreuungBriefvorlage', $tabList, true)) {
                 $tabList[] = 'BetreuungBriefvorlage';
                 $configWriter->set('tabList', $tabList);
@@ -183,6 +189,7 @@ class AfterInstall
         }
 
         $this->createBerichtsvorlagen($entityManager);
+        $this->createVorgangsvorlagen($entityManager, $container);
 
         // Seit 1.9 legt PHP die Berichtsfristen an (Tools/Fristen/Berichtsfristen). Eine eigene Formel mit dem alten
         // Block würde Fristen doppelt anlegen – melden statt still ändern.
@@ -374,6 +381,42 @@ class AfterInstall
 
             $anhang->set('relatedId', $vorlage->getId());
             $entityManager->saveEntity($anhang);
+        }
+    }
+
+    /**
+     * Mitgelieferte Vorgangsvorlagen (metadata/app/betreuungVorgangsvorlagen) anlegen bzw. erneuern. Kennung + Prüfsumme:
+     * vom Nutzer geänderte Vorlagen bleiben, gelöschte kommen nicht wieder.
+     */
+    private function createVorgangsvorlagen(EntityManager $entityManager, Container $container): void
+    {
+        $felder = ['name', 'vorgangsart', 'rolle', 'stammblattBereich', 'stammblattMerkmal', 'beschreibung', 'aufgaben', 'hinweise'];
+        $summe = fn (array $w) => md5((string) json_encode(array_map(fn ($f) => (string) ($w[$f] ?? ''), $felder)));
+        $repo = $entityManager->getRDBRepository('BetreuungVorgangsvorlage');
+        $pdo = $entityManager->getPDO();
+
+        foreach ((array) $container->get('metadata')->get(['app', 'betreuungVorgangsvorlagen', 'vorlagen']) as $def) {
+            $neu = array_intersect_key($def, array_flip($felder));
+            $vorhanden = $repo->where(['kennung' => $def['kennung']])->findOne();
+
+            if ($vorhanden) {
+                $jetzt = $summe(array_map(fn ($f) => $vorhanden->get($f), array_combine($felder, $felder)));
+
+                if ($jetzt === $vorhanden->get('standardHash') && $jetzt !== $summe($neu)) {
+                    $vorhanden->set($neu + ['standardHash' => $summe($neu)]);
+                    $entityManager->saveEntity($vorhanden);
+                }
+
+                continue;
+            }
+
+            $geloescht = $pdo->prepare('SELECT COUNT(*) FROM betreuung_vorgangsvorlage WHERE kennung = ? AND deleted = 1');
+            $geloescht->execute([$def['kennung']]);
+
+            if (!$geloescht->fetchColumn()) {
+                $entityManager->createEntity('BetreuungVorgangsvorlage', $neu + ['kennung' => $def['kennung'], 'aktiv' => true,
+                    'standardHash' => $summe($neu)]);
+            }
         }
     }
 
@@ -570,6 +613,7 @@ class AfterInstall
                 'BetreuungVermoegen' => $noStream($full('team')),
                 'BetreuungVermoegensstand' => $noStream($full('team')),
                 'BetreuungMerkmal' => $noStream($full('team')),
+                'BetreuungVorgangsvorlage' => $noStream($read('all')),
                 'BetreuungGenehmigung' => $noStream($full('team')),
                 'BetreuungPosteingang' => true,
                 'BetreuungBriefvorlage' => $noStream($read('all')),
@@ -590,6 +634,7 @@ class AfterInstall
                 'BetreuungVermoegen' => $noStream($full('all')),
                 'BetreuungVermoegensstand' => $noStream($full('all')),
                 'BetreuungMerkmal' => $noStream($full('all')),
+                'BetreuungVorgangsvorlage' => $noStream($full('all', 'no')),
                 'BetreuungGenehmigung' => $noStream($full('all')),
                 'BetreuungPosteingang' => true,
                 'BetreuungBriefvorlage' => $noStream($full('all', 'no')),
@@ -610,6 +655,7 @@ class AfterInstall
                 'BetreuungVermoegen' => $noStream($read('team')),
                 'BetreuungVermoegensstand' => $noStream($read('team')),
                 'BetreuungMerkmal' => $noStream($read('team')),
+                'BetreuungVorgangsvorlage' => $noStream($read('all')),
                 'BetreuungGenehmigung' => $noStream($read('team')),
                 'BetreuungPosteingang' => false,
                 'BetreuungBriefvorlage' => $noStream($read('all')),

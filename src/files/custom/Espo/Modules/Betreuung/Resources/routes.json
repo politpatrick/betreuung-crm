@@ -127,6 +127,16 @@
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\GetMerkmale"
     },
     {
+        "route": "/Betreuung/vorgangsvorlagen",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\VorgangAusVorlage"
+    },
+    {
+        "route": "/Betreuung/person/:id/vorgang",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\VorgangAusVorlage"
+    },
+    {
         "route": "/Betreuung/person/:id/beteiligte",
         "method": "delete",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Beteiligte"

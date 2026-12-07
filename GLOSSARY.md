@@ -93,6 +93,13 @@ Die strukturierte Übersicht über die Lebenslage der betreuten Person (Basisdat
 Vorsorge), die nach dem Erstgespräch über Wochen wächst.
 _Avoid_: Akte (ist die ganze Ablage), Anamnese
 
+**Vorgangsvorlage**:
+Muster für einen wiederkehrenden Vorgang (z. B. Pflegegrad beantragen) mit Vorgangsart, zuständiger Rolle, Aufgaben mit
+Fristen, vorbefüllter Beschreibung und Stammblatt-Zeile.
+
+**Ergebnis** (eines Vorgangs):
+Was beim Abschluss herausgekommen ist (z. B. „Pflegegrad 3 ab 01.03.“); wird neuer Stand der Stammblatt-Zeile.
+
 **Neuer Stand**:
 Eine Veränderung an einem Stammblatt-Merkmal ab einem Datum; der bisherige Stand endet am Vortag und bleibt im Verlauf.
 _Avoid_: Bearbeiten (überschreibt, nur für Korrekturen)
