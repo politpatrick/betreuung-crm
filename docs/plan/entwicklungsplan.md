@@ -164,7 +164,8 @@ Platzhalter-Übersicht im README bzw. als Knopf im Briefdialog.
      sie Hausarzt, Krankenkasse und Notfallkontakte aus den Rollen braucht).
 2b.2 **Stammblatt-Merkmale** (M): Objekt mit Katalog (B2–B5, B10, B11), Panel je Bereich mit allen Katalog-Zeilen
      (fehlende als „offen“), Quelle P/D/Dr/B und Status ✓/?/–; Platzhalter je Bereich. *Prüfkriterium:* Stammblatt-Vorlage
-     zeigt alle Bereiche mit den erfassten Zeilen.
+     zeigt alle Bereiche mit den erfassten Zeilen. **Erledigt in 1.12.0** (Panels in den Reitern, Vorlage „Stammblatt“
+     mit Teil B1, B1a, B2–B5, B10, B11; DocxMerge kennt Listennamen mit Punkt).
 2b.3 **Rollen in der Akte** (= 6b, M): Rolle, Aktenzeichen, Notfallkontakt, informiert am, Rückmeldung am an der
      Verknüpfung Person↔Institution/Kontakt; Panel „Beteiligte“. *Prüfkriterium:* derselbe Arzt hat bei zwei Personen
      unterschiedliche Rollen; Vorlage **Notfallübersicht** nennt Hausarzt und Krankenkasse mit Versichertennummer.

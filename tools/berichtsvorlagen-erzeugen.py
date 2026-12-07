@@ -500,6 +500,89 @@ def vermoegen_dokument():
                    align='center') + '</w:ftr>')
     return doc, k.xml(), kopf, fuss
 
+# Stammblatt (Teil B des Formulars „Erstgespräch und Stammblatt“): Bereiche der Matrix mit Katalogzeilen
+STAMMBLATT_BEREICHE = [('biografie', 'B2 Biografie und Lebenssituation'), ('sozial', 'B3 Soziales Netz und Tagesstruktur'),
+                       ('gesundheit', 'B4 Gesundheit, Pflege, Teilhabe'), ('wohnen', 'B5 Wohnen'),
+                       ('behoerden', 'B10 Behörden und Rechtliches'), ('vorsorge', 'B11 Vorsorge, Digitales, Post')]
+
+def merkmal_tabelle(bereich):
+    """Matrix eines Bereichs: eine Zeile je Merkmal (Katalog und eigene), DocxMerge wiederholt sie."""
+    b = [2350, 1600, 1500, 1400, 1500, 1288]
+    k = lambda t, w: zelle(run(t, bold=True, size=16), w, grau=True)
+    kopf = zeile(k('Merkmal', b[0]), k('Ist-Stand', b[1]), k('Ressourcen / Selbst\u00adständigkeit', b[2]), k('Wunsch der Person', b[3]),
+                 k('Ziel / Maßnahme', b[4]), k('Quelle / Status', b[5]), kopf=True)
+    z = lambda f, w, bold=False: zelle(run('{{merkmale.%s.%s}}' % (bereich, f), size=16, bold=bold), w)
+    return tabelle([kopf, zeile(z('merkmal', b[0], True), z('istStand', b[1]), z('ressourcen', b[2]), z('wunsch', b[3]),
+                                z('ziel', b[4]), z('quelleStatus', b[5]))], b)
+
+def stammblatt_dokument():
+    """Stammblatt zur Person, vorbefüllt aus der Akte (Felder der Person und Stammblatt-Merkmale)."""
+    k = Kommentare()
+    l, r = 3600, 6038
+    z = lambda a, b: zeile(zelle(run(a, bold=True, size=18), l, grau=True), zelle(run(b, size=18), r))
+    h = lambda t, hinweis=None: para(k.an(run(t), hinweis) if hinweis else run(t), style='Heading2')
+    teile = [
+        para(k.an(run('Stammblatt', bold=True, size=36, color=AKZENT),
+                  'Wird aus der Akte gefüllt: Felder der Person (Reiter Allgemein, Person & Wünsche, Gesundheit & Vorsorge, Wohnen) '
+                  'und die Stammblatt-Merkmale der Bereiche. Ergänzungen besser in der Akte erfassen und das Stammblatt neu '
+                  'erzeugen. Quelle: P = Person · D = Dokument · Dr = Dritte · B = eigene Beobachtung; Status: ✓ bestätigt · '
+                  '? offen · – nicht erforderlich.'), after=40),
+        para(run('Rechtliche Betreuung · vertraulich · Stand {{datum}}', color='6B6B6B', size=18), after=200),
+        h('B1 Basisdaten'),
+        tabelle([z('Name', '{{betreuter.name}}'), z('Geburtsname', '{{betreuter.geburtsname}}'),
+                 z('Geburtsdatum', '{{betreuter.geburtsdatum}}'), z('Geburtsort', '{{betreuter.geburtsort}}'),
+                 z('Anschrift', '{{betreuter.anschrift}}'), z('Tatsächlicher Aufenthalt', '{{betreuter.aufenthalt}}'),
+                 z('Telefon', '{{betreuter.phoneNumber}}'), z('E-Mail', '{{betreuter.emailAddress}}'),
+                 z('Familienstand', '{{betreuter.familienstand}}'), z('Kinder', '{{betreuter.kinder}}'),
+                 z('Staatsangehörigkeit', '{{betreuter.staatsangehoerigkeit}}'),
+                 z('Krankenversichertennummer', '{{betreuter.krankenversichertennummer}}'),
+                 z('Rentenversicherungsnummer', '{{betreuter.rentenversicherungsnummer}}'), z('Steuer-ID', '{{betreuter.steuerId}}'),
+                 z('Religionszugehörigkeit', '{{betreuter.religion}}')], [l, r]),
+        h('B1a Betreuungsverfahren'),
+        tabelle([z('Gericht', '{{gericht.name}}'), z('Aktenzeichen', '{{betreuter.aktenzeichen}}'),
+                 z('Bestellt am', '{{betreuter.bestelltAm}}'), z('Betreuungsart', '{{betreuter.betreuungsart}}'),
+                 z('Aufgabenbereiche', '{{betreuter.aufgabenkreise}}'),
+                 z('Einwilligungsvorbehalt', '{{betreuter.einwilligungsvorbehalt}}'),
+                 z('Überprüfung bis', '{{betreuter.ueberpruefungBis}}'),
+                 z('Richter/in', '{{betreuter.richter}}'), z('Rechtspfleger/in', '{{betreuter.rechtspfleger}}'),
+                 z('Verhinderungs- / Vorbetreuung', '{{betreuter.vorbetreuung}}'),
+                 z('Verfahrenspfleger/in', '{{betreuter.verfahrenspfleger}}'),
+                 z('Sachverständigengutachten vom', '{{betreuter.gutachtenAm}}'), z('Sozialbericht vom', '{{betreuter.sozialberichtAm}}'),
+                 z('Betreuerausweis erhalten am', '{{betreuter.betreuerausweisAm}}')], [l, r]),
+    ]
+    for bereich, titel in STAMMBLATT_BEREICHE:
+        teile.append(h(titel))
+        if bereich == 'gesundheit':
+            teile.append(tabelle([z('Pflegegrad', '{{betreuter.pflegegrad}}'), z('Grad der Behinderung', '{{betreuter.gdb}}'),
+                                  z('Merkzeichen', '{{betreuter.merkzeichen}}'),
+                                  z('Medikamente', '{{betreuter.medikamente}}'), z('Allergien', '{{betreuter.allergien}}'),
+                                  z('Hilfsmittel', '{{betreuter.hilfsmittel}}')], [l, r]))
+            teile.append(para(run(''), after=60))
+        if bereich == 'wohnen':
+            teile.append(tabelle([z('Wohnform', '{{betreuter.wohnform}}'), z('Schlüssel, Hausnotruf', '{{betreuter.schluessel}}')], [l, r]))
+            teile.append(para(run(''), after=60))
+        if bereich == 'vorsorge':
+            teile.append(tabelle([z('Vorsorgevollmacht', '{{betreuter.vorsorgevollmacht}}'),
+                                  z('Bevollmächtigte, Aufbewahrung', '{{betreuter.vorsorgevollmachtOrt}}'),
+                                  z('Patientenverfügung', '{{betreuter.patientenverfuegung}}'),
+                                  z('Patientenverfügung: Aufbewahrung', '{{betreuter.patientenverfuegungOrt}}'),
+                                  z('Testament', '{{betreuter.testament}}'), z('Testament: Aufbewahrung', '{{betreuter.testamentOrt}}'),
+                                  z('Organspendeerklärung', '{{betreuter.organspende}}')], [l, r]))
+            teile.append(para(run(''), after=60))
+        teile.append(merkmal_tabelle(bereich))
+    sect = ('<w:sectPr><w:headerReference w:type="default" r:id="rId4"/><w:footerReference w:type="default" r:id="rId5"/>'
+            '<w:pgSz w:w="11906" w:h="16838"/>'
+            '<w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr>')
+    doc = f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document {W}><w:body>{"".join(teile)}{sect}</w:body></w:document>'
+    kopf = (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr {W}>'
+            + para(run('Stammblatt · {{betreuter.name}} · Akte {{betreuter.aktennummer}} · vertraulich', size=16, color='6B6B6B'),
+                   align='right') + '</w:hdr>')
+    seite = lambda c: feld(c, run('1', size=16, color='6B6B6B'))
+    fuss = (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr {W}>'
+            + para(run('Seite ', size=16, color='6B6B6B'), seite('PAGE'), run(' von ', size=16, color='6B6B6B'), seite('NUMPAGES'),
+                   align='center') + '</w:ftr>')
+    return doc, k.xml(), kopf, fuss
+
 STYLES = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     f'<w:styles {W}>'
     '<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>'
@@ -532,7 +615,7 @@ class Fest:
         self.z.writestr(info, daten)
 
 def schreiben(art):
-    doc, kommentare, kopf, fuss = {'zahlungen': zahlungen_dokument, 'vermoegen': vermoegen_dokument}.get(art, lambda: dokument(art))()
+    doc, kommentare, kopf, fuss = {'zahlungen': zahlungen_dokument, 'vermoegen': vermoegen_dokument, 'stammblatt': stammblatt_dokument}.get(art, lambda: dokument(art))()
     ct = 'application/vnd.openxmlformats-officedocument.wordprocessingml'
     rel = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
     with zipfile.ZipFile(ZIEL / f'bericht-{art}.docx', 'w', zipfile.ZIP_DEFLATED) as zz:
@@ -564,5 +647,5 @@ def schreiben(art):
         z.writestr('word/footer1.xml', fuss)
     print(ZIEL / f'bericht-{art}.docx')
 
-for art in [*ARTEN, 'zahlungen', 'vermoegen']:
+for art in [*ARTEN, 'zahlungen', 'vermoegen', 'stammblatt']:
     schreiben(art)

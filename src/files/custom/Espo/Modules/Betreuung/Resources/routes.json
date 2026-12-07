@@ -120,5 +120,10 @@
         "route": "/Betreuung/person/:id/vermoegen",
         "method": "get",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\GetVermoegen"
+    },
+    {
+        "route": "/Betreuung/person/:id/merkmale",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\GetMerkmale"
     }
 ]

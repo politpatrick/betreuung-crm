@@ -1,0 +1,131 @@
+{
+    "fields": {
+        "name": {
+            "type": "varchar",
+            "maxLength": 255,
+            "readOnly": true
+        },
+        "betreuter": {
+            "type": "link",
+            "required": true
+        },
+        "bereich": {
+            "type": "enum",
+            "options": [
+                "biografie",
+                "sozial",
+                "gesundheit",
+                "wohnen",
+                "behoerden",
+                "vorsorge"
+            ],
+            "required": true,
+            "maxLength": 20
+        },
+        "merkmal": {
+            "type": "varchar",
+            "required": true,
+            "maxLength": 255
+        },
+        "istStand": {
+            "type": "text",
+            "rows": 2
+        },
+        "ressourcen": {
+            "type": "text",
+            "rows": 2
+        },
+        "wunsch": {
+            "type": "text",
+            "rows": 2
+        },
+        "ziel": {
+            "type": "text",
+            "rows": 2
+        },
+        "quelle": {
+            "type": "multiEnum",
+            "options": [
+                "P",
+                "D",
+                "Dr",
+                "B"
+            ],
+            "tooltip": true
+        },
+        "status": {
+            "type": "enum",
+            "options": [
+                "",
+                "bestätigt",
+                "offen",
+                "nicht erforderlich"
+            ],
+            "maxLength": 30,
+            "style": {
+                "bestätigt": "success",
+                "offen": "warning",
+                "nicht erforderlich": "default"
+            }
+        },
+        "assignedUser": {
+            "type": "link",
+            "view": "views/fields/assigned-user"
+        },
+        "teams": {
+            "type": "linkMultiple",
+            "view": "views/fields/teams"
+        },
+        "createdAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "modifiedAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "createdBy": {
+            "type": "link",
+            "readOnly": true,
+            "view": "views/fields/user"
+        },
+        "modifiedBy": {
+            "type": "link",
+            "readOnly": true,
+            "view": "views/fields/user"
+        }
+    },
+    "links": {
+        "betreuter": {
+            "type": "belongsTo",
+            "entity": "Betreuter",
+            "foreign": "merkmale"
+        },
+        "assignedUser": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "teams": {
+            "type": "hasMany",
+            "entity": "Team",
+            "relationName": "entityTeam",
+            "layoutRelationshipsDisabled": true
+        },
+        "createdBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "modifiedBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        }
+    },
+    "collection": {
+        "orderBy": "createdAt",
+        "order": "asc",
+        "textFilterFields": [
+            "name",
+            "istStand"
+        ]
+    }
+}

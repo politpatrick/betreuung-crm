@@ -1,0 +1,45 @@
+{
+    "fields": {
+        "name": "Merkmal",
+        "betreuter": "Betreute Person",
+        "bereich": "Bereich",
+        "merkmal": "Merkmal",
+        "istStand": "Ist-Stand",
+        "ressourcen": "Ressourcen / Selbstständigkeit",
+        "wunsch": "Wunsch der Person",
+        "ziel": "Ziel / Maßnahme",
+        "quelle": "Quelle",
+        "status": "Status"
+    },
+    "links": {
+        "betreuter": "Betreute Person"
+    },
+    "options": {
+        "bereich": {
+            "biografie": "B2 Biografie und Lebenssituation",
+            "sozial": "B3 Soziales Netz und Tagesstruktur",
+            "gesundheit": "B4 Gesundheit, Pflege, Teilhabe",
+            "wohnen": "B5 Wohnen",
+            "behoerden": "B10 Behörden und Rechtliches",
+            "vorsorge": "B11 Vorsorge, Digitales, Post"
+        },
+        "quelle": {
+            "P": "P – Person",
+            "D": "D – Dokument",
+            "Dr": "Dr – Dritte",
+            "B": "B – eigene Beobachtung"
+        },
+        "status": {
+            "": "",
+            "bestätigt": "✓ bestätigt",
+            "offen": "? offen",
+            "nicht erforderlich": "– nicht erforderlich"
+        }
+    },
+    "tooltips": {
+        "quelle": "Woher stammt die Angabe: von der Person, aus einem Dokument, von Dritten oder aus eigener Beobachtung."
+    },
+    "labels": {
+        "Create BetreuungMerkmal": "Merkmal erfassen"
+    }
+}

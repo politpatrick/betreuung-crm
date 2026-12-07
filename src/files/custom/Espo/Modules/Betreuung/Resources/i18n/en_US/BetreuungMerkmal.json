@@ -1,0 +1,14 @@
+{
+    "fields": {
+        "name": "Item",
+        "bereich": "Area",
+        "merkmal": "Item",
+        "istStand": "Current state",
+        "ressourcen": "Resources",
+        "wunsch": "Wish",
+        "ziel": "Goal / measure",
+        "quelle": "Source",
+        "status": "Status",
+        "betreuter": "Person"
+    }
+}

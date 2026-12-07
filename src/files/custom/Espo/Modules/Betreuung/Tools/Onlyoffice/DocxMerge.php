@@ -107,8 +107,9 @@ class DocxMerge
 
         if ($listen) {
             $xml = (string) preg_replace_callback('#<w:tr\b[^>]*>.*?</w:tr>#s', function (array $z) use ($listen, $werte) {
-                // Listenzeile: enthält {{liste.feld}}, das kein eigener Wert ist (z. B. {{einnahmen.summe}} in der Summenzeile)
-                preg_match_all('/\{\{\s*(\w+)\.(\w+)\s*\}\}/u', strip_tags($z[0]), $treffer, PREG_SET_ORDER);
+                // Listenzeile: enthält {{liste.feld}}, das kein eigener Wert ist (z. B. {{einnahmen.summe}} in der Summenzeile);
+                // der Listenname reicht bis zum letzten Punkt ({{merkmale.wohnen.istStand}})
+                preg_match_all('/\{\{\s*([\w.]+)\.(\w+)\s*\}\}/u', strip_tags($z[0]), $treffer, PREG_SET_ORDER);
                 $liste = null;
 
                 foreach ($treffer as [$ganz, $name, $feld]) {

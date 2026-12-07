@@ -45,6 +45,10 @@ check('Summe eingesetzt', str_contains($neu, '1.334,56'), true);
 check('Leere Liste: Zeile entfällt', substr_count($m->ersetze($tabelle, ['ein' => [], 'ein.letzteZeile' => 1, 'ein.summe' => '0,00']), '<w:tr>'), 2);
 check('Zeile ohne Listen-Platzhalter bleibt', $m->ersetze('<w:tr><w:tc><w:p><w:r><w:t>{{x}}</w:t></w:r></w:p></w:tc></w:tr>', ['x' => 'a']),
     '<w:tr><w:tc><w:p><w:r><w:t>a</w:t></w:r></w:p></w:tc></w:tr>');
+check('Listenname mit Punkt', substr_count($m->ersetze('<w:tbl><w:tr><w:tc><w:p><w:r><w:t>{{merkmale.wohnen.merkmal}}: {{merkmale.wohnen.istStand}}</w:t></w:r></w:p></w:tc></w:tr></w:tbl>',
+    ['merkmale.wohnen' => [['merkmal' => 'Miete', 'istStand' => 'Rückstand'], ['merkmal' => 'Schlüssel', 'istStand' => '']],
+     'merkmale.wohnen.text' => 'x']), 'Miete: Rückstand') + substr_count($m->ersetze('<w:tbl><w:tr><w:tc><w:p><w:r><w:t>{{merkmale.wohnen.merkmal}}</w:t></w:r></w:p></w:tc></w:tr></w:tbl>',
+    ['merkmale.wohnen' => [['merkmal' => 'Miete'], ['merkmal' => 'Schlüssel']]]), '<w:tr>'), 3);
 
 // Ganze Vorlage
 $docx = file_get_contents(__DIR__ . '/../src/scripts/briefvorlage-standard.docx');

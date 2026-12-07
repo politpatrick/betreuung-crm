@@ -88,6 +88,15 @@ verstorben oder archiviert (abgeschlossen und nur noch aufbewahrt).
 **Betreuungsart**:
 Vorläufig (per einstweiliger Anordnung), endgültig oder als Verhinderungsbetreuung bestellt.
 
+**Stammblatt**:
+Die strukturierte Übersicht über die Lebenslage der betreuten Person (Basisdaten, Verfahren, Lebensbereiche, Finanzen,
+Vorsorge), die nach dem Erstgespräch über Wochen wächst.
+_Avoid_: Akte (ist die ganze Ablage), Anamnese
+
+**Stammblatt-Merkmal**:
+Eine Zeile des Stammblatts in einem Lebensbereich mit Ist-Stand, Ressourcen, Wunsch der Person, Ziel/Maßnahme sowie
+Quelle (Person, Dokument, Dritte, eigene Beobachtung) und Status (bestätigt, offen, nicht erforderlich).
+
 ## Adressbuch
 
 **Adressbuch**:

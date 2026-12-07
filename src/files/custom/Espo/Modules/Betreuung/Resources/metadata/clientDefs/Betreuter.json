@@ -23,6 +23,42 @@
     "bottomPanels": {
         "detail": [
             {
+                "name": "stammblattVorsorge",
+                "label": "B11 Vorsorge, Digitales, Post",
+                "view": "betreuung:views/betreuter/panels/merkmale",
+                "bereich": "vorsorge"
+            },
+            {
+                "name": "stammblattBehoerden",
+                "label": "B10 Behörden und Rechtliches",
+                "view": "betreuung:views/betreuter/panels/merkmale",
+                "bereich": "behoerden"
+            },
+            {
+                "name": "stammblattWohnen",
+                "label": "B5 Wohnen",
+                "view": "betreuung:views/betreuter/panels/merkmale",
+                "bereich": "wohnen"
+            },
+            {
+                "name": "stammblattGesundheit",
+                "label": "B4 Gesundheit, Pflege, Teilhabe",
+                "view": "betreuung:views/betreuter/panels/merkmale",
+                "bereich": "gesundheit"
+            },
+            {
+                "name": "stammblattSozial",
+                "label": "B3 Soziales Netz und Tagesstruktur",
+                "view": "betreuung:views/betreuter/panels/merkmale",
+                "bereich": "sozial"
+            },
+            {
+                "name": "stammblattBiografie",
+                "label": "B2 Biografie und Lebenssituation",
+                "view": "betreuung:views/betreuter/panels/merkmale",
+                "bereich": "biografie"
+            },
+            {
                 "name": "fristen",
                 "label": "Offene Aufgaben",
                 "view": "betreuung:views/betreuter/panels/fristen"
@@ -145,7 +181,10 @@
                 "sicht",
                 "biografie"
             ],
-            "panels": []
+            "panels": [
+                "stammblattBiografie",
+                "stammblattSozial"
+            ]
         },
         {
             "name": "gesundheit",
@@ -154,7 +193,10 @@
                 "gesundheit",
                 "vorsorge"
             ],
-            "panels": []
+            "panels": [
+                "stammblattGesundheit",
+                "stammblattVorsorge"
+            ]
         },
         {
             "name": "wohnen",
@@ -162,7 +204,9 @@
             "felder": [
                 "wohnen"
             ],
-            "panels": []
+            "panels": [
+                "stammblattWohnen"
+            ]
         },
         {
             "name": "finanzen",
@@ -182,7 +226,8 @@
             "felder": [],
             "panels": [
                 "institutionen",
-                "kontakte"
+                "kontakte",
+                "stammblattBehoerden"
             ]
         },
         {

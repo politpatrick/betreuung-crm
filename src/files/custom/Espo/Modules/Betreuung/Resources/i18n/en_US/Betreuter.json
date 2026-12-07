@@ -81,7 +81,8 @@
         "bestattungswuensche": "Bestattungswünsche",
         "organspende": "Organspendeerklärung",
         "onlineKonten": "E-Mail, Online-Banking, Online-Konten",
-        "postregelung": "Umgang mit Post, Ablage"
+        "postregelung": "Umgang mit Post, Ablage",
+        "merkmale": "Profile items"
     },
     "links": {
         "meetings": "Meetings",
@@ -97,7 +98,8 @@
         "genehmigungen": "Genehmigungen",
         "zahlungen": "Zahlungen",
         "vermoegen": "Assets",
-        "vermoegensstaende": "Balances"
+        "vermoegensstaende": "Balances",
+        "merkmale": "Profile items"
     },
     "labels": {
         "Create Betreuter": "Erstellen Betreute Person",

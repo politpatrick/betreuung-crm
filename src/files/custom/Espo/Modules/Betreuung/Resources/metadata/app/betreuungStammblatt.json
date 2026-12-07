@@ -1,0 +1,80 @@
+{
+    "bereiche": [
+        {
+            "name": "biografie",
+            "label": "B2 Biografie und Lebenssituation",
+            "merkmale": [
+                "Herkunft, Familie, prägende Ereignisse",
+                "Schule, Ausbildung, Berufsweg",
+                "Interessen, Stärken, Gewohnheiten",
+                "Überzeugungen und Werte"
+            ]
+        },
+        {
+            "name": "sozial",
+            "label": "B3 Soziales Netz und Tagesstruktur",
+            "merkmale": [
+                "Angehörige, Vertrauenspersonen",
+                "Freundschaften, Nachbarschaft",
+                "Belastende oder riskante Kontakte",
+                "Arbeit, WfbM, Tagesstätte",
+                "Freizeit, Vereine, Mobilität",
+                "Minderjährige Kinder, pflegebedürftige Angehörige (Versorgung, Jugendamt)"
+            ]
+        },
+        {
+            "name": "gesundheit",
+            "label": "B4 Gesundheit, Pflege, Teilhabe",
+            "merkmale": [
+                "Diagnosen (soweit erforderlich)",
+                "Hausarzt, Fachärzte, Therapien",
+                "Medikation, Allergien, Hilfsmittel",
+                "Kranken- und Pflegekasse, Zuzahlungsbefreiung",
+                "Pflegegrad, Pflegedienst",
+                "Grad der Behinderung, Merkzeichen",
+                "Eingliederungshilfe, Teilhabe-/Gesamtplan",
+                "Suchtverhalten, Krisen, Krisenplan",
+                "Einwilligungsfähigkeit (je konkreter Maßnahme)",
+                "Zahnarzt, Impfausweis, Arztberichte, Versichertenkarte",
+                "Zusatzversicherungen, Reha-Bedarf",
+                "Hilfebedarf im Alltag",
+                "Organspendeerklärung"
+            ]
+        },
+        {
+            "name": "wohnen",
+            "label": "B5 Wohnen",
+            "merkmale": [
+                "Wohnform, Vermieter / Einrichtung",
+                "Mietvertrag, Miethöhe, Rückstände",
+                "Zustand der Wohnung, Barrieren",
+                "Haushaltsführung, Versorgung",
+                "Energieversorger, Rundfunkbeitrag",
+                "Miet- oder Heimvertrag mit allen Anlagen, Kaution",
+                "Meldeadresse, Schlüsselinhaber, Hausnotruf",
+                "Inventar, persönliches Eigentum (auch im Heim)"
+            ]
+        },
+        {
+            "name": "behoerden",
+            "label": "B10 Behörden und Rechtliches",
+            "merkmale": [
+                "Zuständige Behörden, Ansprechpersonen",
+                "Gerichtsverfahren (Zivil, Sozial, Familie)",
+                "Strafverfahren, Bewährung, Auflagen",
+                "Verteidigung, Bewährungshilfe"
+            ]
+        },
+        {
+            "name": "vorsorge",
+            "label": "B11 Vorsorge, Digitales, Post",
+            "merkmale": [
+                "Vorsorgevollmacht",
+                "Patientenverfügung, Behandlungswünsche",
+                "Testament, Bestattungswünsche",
+                "E-Mail, Online-Banking, Konten (keine Passwörter notieren)",
+                "Umgang mit Post, Ablage von Unterlagen"
+            ]
+        }
+    ]
+}

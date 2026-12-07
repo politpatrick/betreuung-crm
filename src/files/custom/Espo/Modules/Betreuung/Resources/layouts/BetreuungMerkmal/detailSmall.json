@@ -1,0 +1,40 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "merkmal"
+                }
+            ],
+            [
+                {
+                    "name": "istStand"
+                }
+            ],
+            [
+                {
+                    "name": "ressourcen"
+                }
+            ],
+            [
+                {
+                    "name": "wunsch"
+                }
+            ],
+            [
+                {
+                    "name": "ziel"
+                }
+            ],
+            [
+                {
+                    "name": "quelle"
+                },
+                {
+                    "name": "status"
+                }
+            ]
+        ]
+    }
+]

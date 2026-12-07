@@ -9,7 +9,8 @@
         "BetreuungGenehmigung": "Genehmigung",
         "BetreuungZahlung": "Zahlung",
         "BetreuungVermoegen": "Asset",
-        "BetreuungVermoegensstand": "Balance"
+        "BetreuungVermoegensstand": "Balance",
+        "BetreuungMerkmal": "Profile item"
     },
     "scopeNamesPlural": {
         "Betreuter": "Betreute Personen",
@@ -21,7 +22,8 @@
         "BetreuungGenehmigung": "Genehmigungen",
         "BetreuungZahlung": "Zahlungen",
         "BetreuungVermoegen": "Assets",
-        "BetreuungVermoegensstand": "Balances"
+        "BetreuungVermoegensstand": "Balances",
+        "BetreuungMerkmal": "Profile items"
     },
     "links": {
         "cases": "Vorgänge"

@@ -11,7 +11,8 @@
         "BetreuungGenehmigung": "Genehmigung",
         "BetreuungZahlung": "Zahlung",
         "BetreuungVermoegen": "Vermögensposten",
-        "BetreuungVermoegensstand": "Stand"
+        "BetreuungVermoegensstand": "Stand",
+        "BetreuungMerkmal": "Stammblatt-Merkmal"
     },
     "scopeNamesPlural": {
         "Account": "Institutionen",
@@ -25,7 +26,8 @@
         "BetreuungGenehmigung": "Genehmigungen",
         "BetreuungZahlung": "Zahlungen",
         "BetreuungVermoegen": "Vermögensposten",
-        "BetreuungVermoegensstand": "Stände"
+        "BetreuungVermoegensstand": "Stände",
+        "BetreuungMerkmal": "Stammblatt-Merkmale"
     },
     "links": {
         "cases": "Vorgänge"

@@ -1,0 +1,45 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "merkmal"
+                },
+                {
+                    "name": "bereich"
+                }
+            ],
+            [
+                {
+                    "name": "istStand"
+                },
+                {
+                    "name": "ressourcen"
+                }
+            ],
+            [
+                {
+                    "name": "wunsch"
+                },
+                {
+                    "name": "ziel"
+                }
+            ],
+            [
+                {
+                    "name": "quelle"
+                },
+                {
+                    "name": "status"
+                }
+            ],
+            [
+                {
+                    "name": "betreuter"
+                },
+                false
+            ]
+        ]
+    }
+]

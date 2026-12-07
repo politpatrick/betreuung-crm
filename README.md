@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.11.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.12.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.11.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.12.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 
 **Wer vorher `espocrm-betreuung.php` benutzt hat:** Dieses Skript legt die Entität `CBetreuter` mit `c`-Feldern
@@ -106,6 +106,17 @@ umdatieren. Die Standardzeiträume stehen in `Tools/Fristen/Berichtsfristen.php`
 „Bearbeiten“ zeigt alle Felder untereinander; nach Speichern oder Abbrechen gilt wieder der gewählte Reiter. Der zuletzt
 gewählte Reiter bleibt beim Zurückkehren erhalten. In **Panels anordnen** legst du je Panel selbst fest, in welchem Reiter
 es steht; Feldbereiche, die du im Layout-Manager hinzufügst, erscheinen unter *Allgemein*.
+
+**Stammblatt-Merkmale:** In den Reitern *Person & Wünsche* (B2 Biografie, B3 Soziales Netz), *Gesundheit & Vorsorge*
+(B4, B11), *Wohnen* (B5) und *Beteiligte* (B10) steht je Bereich die Tabelle aus dem Stammblatt: alle Merkmale des
+Formulars mit Ist-Stand, Ressourcen/Selbstständigkeit, Wunsch der Person, Ziel/Maßnahme, Quelle (P Person, D Dokument,
+Dr Dritte, B eigene Beobachtung) und Status (✓ bestätigt, ? offen, – nicht erforderlich). Klick auf eine Zeile erfasst
+bzw. öffnet sie, „+“ im Panelkopf legt ein eigenes Merkmal an. Der Katalog steht in
+`metadata/app/betreuungStammblatt.json` und lässt sich dort erweitern. Die Briefvorlage **Stammblatt** erzeugt Basisdaten,
+Betreuungsverfahren und alle Bereiche aus der Akte. Platzhalter: eine Tabellenzeile mit `{{merkmale.wohnen.merkmal}}`,
+`{{merkmale.wohnen.istStand}}`, `…ressourcen`, `…wunsch`, `…ziel`, `…quelleStatus` wird je Merkmal wiederholt (Bereiche
+`biografie`, `sozial`, `gesundheit`, `wohnen`, `behoerden`, `vorsorge`); `{{merkmale.wohnen.text}}` fasst die erfassten
+Zeilen als Stichpunkte zusammen, z. B. für Berichte.
 
 **Jedes Feld der Person ist ein Platzhalter:** `{{betreuter.<feldname>}}`, z. B. `{{betreuter.geburtsort}}`,
 `{{betreuter.krankenversichertennummer}}`, `{{betreuter.sichtUnterstuetzung}}`, `{{betreuter.patientenverfuegungOrt}}` –

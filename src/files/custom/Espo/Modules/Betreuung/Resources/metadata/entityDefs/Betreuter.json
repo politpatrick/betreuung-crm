@@ -618,6 +618,12 @@
             "entity": "BetreuungVermoegensstand",
             "foreign": "betreuter",
             "layoutRelationshipsDisabled": true
+        },
+        "merkmale": {
+            "type": "hasMany",
+            "entity": "BetreuungMerkmal",
+            "foreign": "betreuter",
+            "layoutRelationshipsDisabled": true
         }
     },
     "collection": {
