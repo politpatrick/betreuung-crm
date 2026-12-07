@@ -1,0 +1,9 @@
+{
+    "fields": {
+        "name": "Name",
+        "art": "Type"
+    },
+    "labels": {
+        "Create BetreuungAngabe": "Create Entry"
+    }
+}

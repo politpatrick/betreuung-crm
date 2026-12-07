@@ -13,6 +13,7 @@ use Espo\Core\Exceptions\Forbidden;
 use Espo\Core\Exceptions\NotFound;
 use Espo\Entities\User;
 use Espo\Modules\Betreuung\Tools\Adressbuch\Anschrift;
+use Espo\Modules\Betreuung\Tools\Angaben\Angaben;
 use Espo\Modules\Betreuung\Tools\Beteiligte\Beteiligte;
 use Espo\Modules\Betreuung\Tools\Onlyoffice\DocxMerge;
 use Espo\Modules\Betreuung\Tools\Stammblatt\Stammblatt;
@@ -40,6 +41,7 @@ class BriefService
         private Feldwerte $feldwerte,
         private Stammblatt $stammblatt,
         private Beteiligte $beteiligte,
+        private Angaben $angaben,
     ) {}
 
     /**
@@ -319,6 +321,7 @@ class BriefService
             + $this->berichtsdaten->werte($p, $stichtag)
             + $this->stammblatt->platzhalter($p, $stichtag)
             + $this->beteiligte->platzhalter($p, $stichtag)
+            + $this->angaben->platzhalter($p, $stichtag)
             // jedes weitere Feld der Person, ohne eigene Formatierung (die gebauten Platzhalter oben haben Vorrang)
             + $this->feldwerte->alle($p, 'betreuter.');
     }

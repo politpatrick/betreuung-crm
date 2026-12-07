@@ -1,0 +1,62 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "art"
+                },
+                {
+                    "name": "name"
+                }
+            ],
+            [
+                {
+                    "name": "code"
+                },
+                {
+                    "name": "notfall"
+                }
+            ],
+            [
+                {
+                    "name": "dosierung"
+                },
+                {
+                    "name": "bedarf"
+                }
+            ],
+            [
+                {
+                    "name": "reaktion"
+                }
+            ],
+            [
+                {
+                    "name": "seit"
+                },
+                {
+                    "name": "bis"
+                }
+            ],
+            [
+                {
+                    "name": "kontakt"
+                },
+                {
+                    "name": "institution"
+                }
+            ],
+            [
+                {
+                    "name": "nachweis"
+                }
+            ],
+            [
+                {
+                    "name": "bemerkung"
+                }
+            ]
+        ]
+    }
+]

@@ -8,6 +8,7 @@
 namespace Espo\Modules\Betreuung\Tools\Stammblatt;
 
 use Espo\Core\Utils\Metadata;
+use Espo\Modules\Betreuung\Tools\Angaben\Angaben;
 use Espo\Modules\Betreuung\Tools\Beteiligte\Beteiligte;
 use Espo\Modules\Betreuung\Tools\Vorgaenge\Themen;
 use Espo\ORM\Entity;
@@ -17,7 +18,9 @@ use Espo\ORM\EntityManager;
  * Stammblatt-Merkmale (ADR 0010, Verlauf ADR 0011): je Bereich (B2–B5, B10, B11) die Katalogzeilen aus metadata/app/betreuungStammblatt
  * mit den erfassten Einträgen der Person (Ist-Stand, Ressourcen, Wunsch, Ziel, Quelle, Status); unerfasste
  * Katalogzeilen bleiben leer, eigene Merkmale kommen dazu. Zeilen mit Rollen (Katalog: rollen) zeigen die Beteiligten
- * der Person in diesen Rollen („Rolle (Zusatz): Name“). Platzhalter je Bereich als Tabellenliste und Kurzfassung.
+ * der Person in diesen Rollen („Rolle (Zusatz): Name“). Bereiche mit „darstellung: karten“ (ADR 0013) zeigen je Zeile
+ * außerdem Felder der Person und Listen von Angaben (Katalog: angaben). Platzhalter je Bereich als Tabellenliste und
+ * Kurzfassung.
  */
 class Stammblatt
 {
@@ -28,10 +31,12 @@ class Stammblatt
         private Metadata $metadata,
         private Beteiligte $beteiligte,
         private Themen $themen,
+        private Angaben $angaben,
     ) {}
 
     /**
-     * @return list<array{name: string, label: string, merkmale: list<string>, rollen?: array<string, list<string>>}>
+     * @return list<array{name: string, label: string, merkmale: list<string>, rollen?: array<string, list<string>>,
+     *     darstellung?: string, angaben?: array<string, array{felder?: list<string>, listen?: list<string>}>}>
      */
     public function bereiche(): array
     {
@@ -49,13 +54,17 @@ class Stammblatt
         $stichtag ??= date('Y-m-d');
         $katalog = [];
         $rollenJeMerkmal = [];
+        $karten = [];
 
         foreach ($this->bereiche() as $b) {
             if ($b['name'] === $bereich) {
                 $katalog = $b['merkmale'];
                 $rollenJeMerkmal = (array) ($b['rollen'] ?? []);
+                $karten = (array) ($b['angaben'] ?? []);
             }
         }
+
+        $angaben = $karten ? $this->angaben->liste($personId, $stichtag) : [];
 
         $rollen = $this->beteiligte->rollen();
         $alle = array_filter($this->beteiligte->liste($personId, $stichtag), fn ($z) => $z['aktiv']);
@@ -81,7 +90,8 @@ class Stammblatt
 
         $vorgaengeJe = $this->themen->vorgaengeDerPerson($personId);
 
-        $zeile = function (string $merkmal) use ($eintraege, $stichtag, $rollen, $rollenJeMerkmal, $alle, $aufgaben, $bereich, $vorgaengeJe) {
+        $zeile = function (string $merkmal) use ($eintraege, $stichtag, $rollen, $rollenJeMerkmal, $alle, $aufgaben, $bereich, $vorgaengeJe,
+            $karten, $angaben) {
             $themen = $this->themen->fuerZeile($bereich, $merkmal);
 
             $liste = $eintraege[$merkmal] ?? [];
@@ -129,6 +139,9 @@ class Stammblatt
                 'beteiligte' => array_values(array_map(fn ($z) => ['typ' => $z['typ'], 'id' => $z['id'], 'name' => $z['name'],
                     'anzeige' => Beteiligte::anzeige($z)], array_filter($alle, fn ($z) => in_array($z['rolle'], $labels, true)
                         || in_array($z['typ'] . ':' . $z['id'], $verknuepft, true)))),
+                // Themenkarte: Felder der Person und Listen von Angaben
+                'felder' => array_values($karten[$merkmal]['felder'] ?? []),
+                'angaben' => array_intersect_key($angaben, array_flip($karten[$merkmal]['listen'] ?? [])),
             ];
         };
 

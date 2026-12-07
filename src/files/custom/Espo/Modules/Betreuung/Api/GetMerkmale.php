@@ -47,6 +47,9 @@ class GetMerkmale implements Action
             throw new BadRequest('Unbekannter Bereich.');
         }
 
-        return ResponseComposer::json(['zeilen' => $this->stammblatt->zeilen($person->getId(), $bereich)]);
+        $defs = array_values(array_filter($this->stammblatt->bereiche(), fn ($b) => $b['name'] === $bereich))[0] ?? [];
+
+        return ResponseComposer::json(['zeilen' => $this->stammblatt->zeilen($person->getId(), $bereich),
+            'darstellung' => (string) ($defs['darstellung'] ?? 'tabelle')]);
     }
 }

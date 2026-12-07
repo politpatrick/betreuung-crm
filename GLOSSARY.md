@@ -110,6 +110,15 @@ Was beim Erledigen herausgekommen ist (z. B. „Pflegegrad 3 ab 01.03.“); wird
 Eine Veränderung an einem Stammblatt-Merkmal ab einem Datum; der bisherige Stand endet am Vortag und bleibt im Verlauf.
 _Avoid_: Bearbeiten (überschreibt, nur für Korrekturen)
 
+**Angabe**:
+Ein Eintrag einer Liste in einer Themenkarte: Diagnose (mit ICD-10-Kode), Medikament (mit Dosierung), Allergie oder
+Hilfsmittel, mit seit/bis und Nachweis.
+_Avoid_: Freitextfeld „Diagnosen“, „Medikamente“
+
+**Themenkarte**:
+Darstellung einer Stammblatt-Zeile mit den zugehörigen Feldern der Person, Listen von Angaben und der Einschätzung
+(Ist-Stand, Ressourcen, Wunsch, Ziel) an einer Stelle; jede Angabe gibt es nur einmal.
+
 **Stammblatt-Merkmal**:
 Eine Zeile des Stammblatts in einem Lebensbereich mit Ist-Stand, Ressourcen, Wunsch der Person, Ziel/Maßnahme sowie
 Quelle (Person, Dokument, Dritte, eigene Beobachtung) und Status (bestätigt, offen, nicht erforderlich).

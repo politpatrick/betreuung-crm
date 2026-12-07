@@ -1,0 +1,25 @@
+[
+    {
+        "name": "name",
+        "link": true
+    },
+    {
+        "name": "code",
+        "width": 10
+    },
+    {
+        "name": "art",
+        "width": 14
+    },
+    {
+        "name": "betreuter"
+    },
+    {
+        "name": "seit",
+        "width": 11
+    },
+    {
+        "name": "bis",
+        "width": 11
+    }
+]

@@ -1,0 +1,153 @@
+{
+    "fields": {
+        "name": {
+            "type": "varchar",
+            "maxLength": 255,
+            "required": true,
+            "view": "betreuung:views/angabe/fields/name"
+        },
+        "art": {
+            "type": "enum",
+            "options": [
+                "diagnose",
+                "medikament",
+                "allergie",
+                "hilfsmittel"
+            ],
+            "default": "diagnose",
+            "required": true,
+            "maxLength": 20
+        },
+        "betreuter": {
+            "type": "link",
+            "required": true
+        },
+        "code": {
+            "type": "varchar",
+            "maxLength": 10,
+            "tooltip": true
+        },
+        "notfall": {
+            "type": "bool",
+            "tooltip": true
+        },
+        "dosierung": {
+            "type": "varchar",
+            "maxLength": 100,
+            "tooltip": true
+        },
+        "bedarf": {
+            "type": "bool"
+        },
+        "reaktion": {
+            "type": "varchar",
+            "maxLength": 255
+        },
+        "seit": {
+            "type": "date"
+        },
+        "bis": {
+            "type": "date",
+            "tooltip": true
+        },
+        "kontakt": {
+            "type": "link"
+        },
+        "institution": {
+            "type": "link"
+        },
+        "nachweis": {
+            "type": "link",
+            "tooltip": true
+        },
+        "bemerkung": {
+            "type": "text",
+            "rows": 2
+        },
+        "nummer": {
+            "type": "autoincrement",
+            "readOnly": true,
+            "index": true
+        },
+        "assignedUser": {
+            "type": "link",
+            "view": "views/fields/assigned-user"
+        },
+        "teams": {
+            "type": "linkMultiple",
+            "view": "views/fields/teams"
+        },
+        "createdAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "modifiedAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "createdBy": {
+            "type": "link",
+            "readOnly": true,
+            "view": "views/fields/user"
+        },
+        "modifiedBy": {
+            "type": "link",
+            "readOnly": true,
+            "view": "views/fields/user"
+        }
+    },
+    "links": {
+        "betreuter": {
+            "type": "belongsTo",
+            "entity": "Betreuter",
+            "foreign": "angaben"
+        },
+        "kontakt": {
+            "type": "belongsTo",
+            "entity": "Contact"
+        },
+        "institution": {
+            "type": "belongsTo",
+            "entity": "Account"
+        },
+        "nachweis": {
+            "type": "belongsTo",
+            "entity": "Document"
+        },
+        "assignedUser": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "teams": {
+            "type": "hasMany",
+            "entity": "Team",
+            "relationName": "entityTeam",
+            "layoutRelationshipsDisabled": true
+        },
+        "createdBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "modifiedBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        }
+    },
+    "collection": {
+        "orderBy": "nummer",
+        "order": "asc",
+        "textFilterFields": [
+            "name",
+            "code"
+        ]
+    },
+    "indexes": {
+        "betreuterArt": {
+            "columns": [
+                "betreuterId",
+                "art",
+                "deleted"
+            ]
+        }
+    }
+}

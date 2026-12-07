@@ -90,6 +90,37 @@
                 "Zusatzversicherungen, Reha-Bedarf": [
                     "versicherung"
                 ]
+            },
+            "darstellung": "karten",
+            "angaben": {
+                "Diagnosen (soweit erforderlich)": {
+                    "listen": [
+                        "diagnose"
+                    ]
+                },
+                "Medikation, Allergien, Hilfsmittel": {
+                    "listen": [
+                        "medikament",
+                        "allergie",
+                        "hilfsmittel"
+                    ]
+                },
+                "Pflegegrad, Pflegedienst": {
+                    "felder": [
+                        "pflegegrad"
+                    ]
+                },
+                "Grad der Behinderung, Merkzeichen": {
+                    "felder": [
+                        "gdb",
+                        "merkzeichen"
+                    ]
+                },
+                "Organspendeerklärung": {
+                    "felder": [
+                        "organspende"
+                    ]
+                }
             }
         },
         {
@@ -164,6 +195,39 @@
                 "Vorsorgevollmacht": [
                     "bevollmaechtigt"
                 ]
+            },
+            "darstellung": "karten",
+            "angaben": {
+                "Vorsorgevollmacht": {
+                    "felder": [
+                        "vorsorgevollmacht",
+                        "vorsorgevollmachtOrt"
+                    ]
+                },
+                "Patientenverfügung, Behandlungswünsche": {
+                    "felder": [
+                        "patientenverfuegung",
+                        "patientenverfuegungOrt",
+                        "behandlungswuensche"
+                    ]
+                },
+                "Testament, Bestattungswünsche": {
+                    "felder": [
+                        "testament",
+                        "testamentOrt",
+                        "bestattungswuensche"
+                    ]
+                },
+                "E-Mail, Online-Banking, Konten (keine Passwörter notieren)": {
+                    "felder": [
+                        "onlineKonten"
+                    ]
+                },
+                "Umgang mit Post, Ablage von Unterlagen": {
+                    "felder": [
+                        "postregelung"
+                    ]
+                }
             }
         }
     ]

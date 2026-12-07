@@ -64,8 +64,9 @@ check('Liste aller Beteiligten', count($p['beteiligte']), 5);
 check('unbesetzte Rolle leer', $p['rolle.pflegedienst'], '');
 
 // Vorlagen Notfallübersicht und Stammblatt aus der Akte
-$a->set(['krankenversichertennummer' => 'A99', 'allergien' => 'Penicillin']);
+$a->set(['krankenversichertennummer' => 'A99']);
 $em->saveEntity($a);
+$em->createEntity('BetreuungAngabe', ['betreuterId' => $a->getId(), 'art' => 'allergie', 'name' => 'Penicillin']);
 $werte = $t->create(BriefService::class)->platzhalter((object) ['betreuterId' => $a->getId(),
     'absender' => 'Betreuter:' . $a->getId(), 'empfaenger' => 'Betreuter:' . $a->getId()]);
 $text = function (string $datei) use ($werte) {

@@ -45,6 +45,11 @@ Jeder Punkt hat schon einmal Zeit gekostet. Neue Erkenntnisse hier ergänzen, ü
 - Logo: Leiste aus `metadata/themes/<Theme>.json` `logo` (helle Fassung, für Dark/Glass `logo-dunkel.png`), Anmeldeseite
   aus Config `logoSrc`; ein Firmenlogo (`companyLogoId`) hat überall Vorrang. Favicon über `app.client.favicon`.
 - Nach Installation Browser-Cache mit Cmd+Shift+R leeren; Favicons hängen länger.
+- Bearbeitbare Felder in einem eigenen Panel (Themenkarten): `createView(…, getFieldManager().getViewName(typ), {model,
+  name, mode: 'detail', inlineEditDisabled, selector})` in ein `<div class="field" data-name>` innerhalb eines
+  `<div class="cell">` – der Stift fürs Inline-Bearbeiten hängt an der Elternzelle. Speichern übernimmt die Feldansicht.
+- Trefferlisten unter Textfeldern: `mousedown` mit `preventDefault()` (Fokus bleibt), gewählt wird per `click` –
+  nur auf `mousedown` zu reagieren, übersieht programmatische Klicks (Browser-Test).
 
 ## Nebendienste
 

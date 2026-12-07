@@ -1,0 +1,49 @@
+{
+    "fields": {
+        "name": "Bezeichnung",
+        "art": "Art",
+        "betreuter": "Betreute Person",
+        "code": "ICD-10-Kode",
+        "notfall": "notfallrelevant",
+        "dosierung": "Dosierung / Einnahme",
+        "bedarf": "Bedarfsmedikation",
+        "reaktion": "Reaktion",
+        "seit": "seit",
+        "bis": "bis",
+        "kontakt": "Ärztin/Arzt",
+        "institution": "Kostenträger / Lieferant",
+        "nachweis": "Nachweis",
+        "bemerkung": "Bemerkung",
+        "nummer": "Nummer",
+        "assignedUser": "Zuständig",
+        "teams": "Teams",
+        "createdAt": "Angelegt am",
+        "modifiedAt": "Geändert am",
+        "createdBy": "Angelegt von",
+        "modifiedBy": "Geändert von"
+    },
+    "links": {
+        "betreuter": "Betreute Person",
+        "kontakt": "Ärztin/Arzt",
+        "institution": "Kostenträger / Lieferant",
+        "nachweis": "Nachweis"
+    },
+    "options": {
+        "art": {
+            "diagnose": "Diagnose",
+            "medikament": "Medikament",
+            "allergie": "Allergie/Unverträglichkeit",
+            "hilfsmittel": "Hilfsmittel"
+        }
+    },
+    "tooltips": {
+        "code": "Kode der ICD-10-GM 2026 (BfArM); wird bei Auswahl aus der Suche eingetragen. Freie Bezeichnungen ohne Kode sind möglich.",
+        "notfall": "Erscheint im Notfallblatt (Platzhalter {{betreuter.notfallDiagnosen}}).",
+        "dosierung": "z. B. 1-0-1, „morgens 5 mg“ oder „bei Unruhe“",
+        "bis": "Abgesetzt bzw. beendet am; danach nicht mehr in den aktuellen Angaben, aber im Verlauf.",
+        "nachweis": "Arztbrief, Medikationsplan, Verordnung …"
+    },
+    "labels": {
+        "Create BetreuungAngabe": "Angabe anlegen"
+    }
+}

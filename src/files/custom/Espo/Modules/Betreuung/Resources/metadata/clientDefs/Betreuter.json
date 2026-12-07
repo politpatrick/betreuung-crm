@@ -238,10 +238,7 @@
         {
             "name": "gesundheit",
             "label": "Gesundheit & Vorsorge",
-            "felder": [
-                "gesundheit",
-                "vorsorge"
-            ],
+            "felder": [],
             "panels": [
                 "stammblattGesundheit",
                 "stammblattVorsorge"

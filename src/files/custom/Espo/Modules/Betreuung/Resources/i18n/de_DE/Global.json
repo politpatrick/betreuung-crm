@@ -15,7 +15,8 @@
         "BetreuungMerkmal": "Stammblatt-Merkmal",
         "BetreuungAufgabenvorlage": "Aufgabenvorlage",
         "BetreuungStandardvorgang": "Standardvorgang",
-        "BetreuungVorlagen": "Vorlagen"
+        "BetreuungVorlagen": "Vorlagen",
+        "BetreuungAngabe": "Angabe"
     },
     "scopeNamesPlural": {
         "Account": "Institutionen",
@@ -33,7 +34,8 @@
         "BetreuungMerkmal": "Stammblatt-Merkmale",
         "BetreuungAufgabenvorlage": "Aufgabenvorlagen",
         "BetreuungStandardvorgang": "Standardvorgänge",
-        "BetreuungVorlagen": "Vorlagen"
+        "BetreuungVorlagen": "Vorlagen",
+        "BetreuungAngabe": "Angaben"
     },
     "links": {
         "cases": "Vorgänge"

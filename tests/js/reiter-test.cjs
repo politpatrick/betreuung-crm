@@ -40,9 +40,10 @@ v = RL.verteilung(PA.reiter(view({Betreuter: {reiter: {zahlungen: 'akte', vorgae
 check('unbekannter gespeicherter Reiter → Standard', [v.find(r => r.name === 'finanzen').haupt, v.find(r => r.name === 'vorgaenge').haupt], [['zahlungen'], ['vorgaenge']]);
 
 // Feldbereiche je Reiter: Namen aus den Metadaten, „*“ nimmt unbekannte Bereiche (z. B. aus dem Layout-Manager)
-const mitte = ['person', 'betreuung', 'verfahren', 'notizen', 'verstaendigung', 'sicht', 'biografie', 'gesundheit', 'vorsorge', 'wohnen', 'finanzen', 'panel-9'];
+// Gesundheit & Vorsorge hat keine Feldbereiche mehr (Themenkarten, ADR 0013)
+const mitte = ['person', 'betreuung', 'verfahren', 'notizen', 'verstaendigung', 'sicht', 'biografie', 'wohnen', 'finanzen', 'panel-9'];
 v = RL.verteilung(PA.reiter(view({})), ['zahlungen', 'beteiligte', 'fristen', 'schriftstuecke'], ['default', 'history'], mitte);
-check('Reiter mit Feldbereichen', v.map(r => r.label), ['Allgemein', 'Vorgänge & Aufgaben', 'Person & Wünsche', 'Gesundheit & Vorsorge',
+check('Reiter mit Feldbereichen', v.map(r => r.label), ['Allgemein', 'Vorgänge & Aufgaben', 'Person & Wünsche',
     'Wohnen', 'Finanzen', 'Beteiligte', 'Dokumente']);
 check('Allgemein: eigene Bereiche und unbekannte', v[0].mitte, ['person', 'betreuung', 'verfahren', 'notizen', 'panel-9']);
 check('Person & Wünsche: nur Felder', [r('wuensche').mitte, r('wuensche').haupt, r('wuensche').seite], [['verstaendigung', 'sicht', 'biografie'], [], []]);

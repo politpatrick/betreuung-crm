@@ -200,6 +200,8 @@ class AfterInstall
             $person && $zeilen->abgleichen($person);
         }
 
+        $this->angabenUebernehmen($entityManager, $container);
+
         // Menü: Aufgabenvorlagen einmalig (erste Installation) ans Ende; den Eintrag aus 1.15.0 (Vorgangsvorlage) entfernen
         $tabList = $config->get('tabList') ?? [];
         $neu = array_values(array_diff($tabList, ['BetreuungVorgangsvorlage']));
@@ -752,6 +754,7 @@ class AfterInstall
                 'BetreuungVermoegen' => $noStream($full('team')),
                 'BetreuungVermoegensstand' => $noStream($full('team')),
                 'BetreuungMerkmal' => $noStream($full('team')),
+                'BetreuungAngabe' => $noStream($full('team')),
                 'BetreuungAufgabenvorlage' => $noStream($read('all')),
                 'BetreuungStandardvorgang' => $noStream($read('all')),
                 'BetreuungGenehmigung' => $noStream($full('team')),
@@ -774,6 +777,7 @@ class AfterInstall
                 'BetreuungVermoegen' => $noStream($full('all')),
                 'BetreuungVermoegensstand' => $noStream($full('all')),
                 'BetreuungMerkmal' => $noStream($full('all')),
+                'BetreuungAngabe' => $noStream($full('all')),
                 'BetreuungAufgabenvorlage' => $noStream($full('all', 'no')),
                 'BetreuungStandardvorgang' => $noStream($full('all', 'no')),
                 'BetreuungGenehmigung' => $noStream($full('all')),
@@ -796,6 +800,7 @@ class AfterInstall
                 'BetreuungVermoegen' => $noStream($read('team')),
                 'BetreuungVermoegensstand' => $noStream($read('team')),
                 'BetreuungMerkmal' => $noStream($read('team')),
+                'BetreuungAngabe' => $noStream($read('team')),
                 'BetreuungAufgabenvorlage' => $noStream($read('all')),
                 'BetreuungStandardvorgang' => $noStream($read('all')),
                 'BetreuungGenehmigung' => $noStream($read('team')),
@@ -854,5 +859,50 @@ class AfterInstall
         ];
 
         return [$layout, $optionen];
+    }
+
+    /**
+     * Bestand mitziehen (ADR 0013): frühere Freitextfelder der Person (Diagnosen, Notfall-Diagnosen, Medikamente,
+     * Allergien, Hilfsmittel) als Angaben übernehmen, eine je Zeile, und das alte Feld danach leeren – so kommen
+     * gelöschte Angaben bei der nächsten Installation nicht wieder. Werte der Aufbewahrungsorte, die nicht in der neuen
+     * Auswahlliste stehen, werden dort ergänzt.
+     */
+    private function angabenUebernehmen(EntityManager $entityManager, Container $container): void
+    {
+        $pdo = $entityManager->getPDO();
+        $spalten = array_column($pdo->query('SHOW COLUMNS FROM betreuter')->fetchAll(\PDO::FETCH_ASSOC), 'Field');
+        $angaben = $container->getByClass(InjectableFactory::class)->create(\Espo\Modules\Betreuung\Tools\Angaben\Angaben::class);
+        // notfall_diagnosen nach diagnosen: gleiche Diagnosen werden dann nur als notfallrelevant markiert
+        $alt = ['diagnosen' => ['diagnose', []], 'notfall_diagnosen' => ['diagnose', ['notfall' => true]],
+            'medikamente' => ['medikament', []], 'allergien' => ['allergie', []], 'hilfsmittel' => ['hilfsmittel', []]];
+
+        foreach ($alt as $spalte => [$art, $werte]) {
+            if (!in_array($spalte, $spalten, true)) {
+                continue;
+            }
+
+            foreach ($pdo->query("SELECT id, $spalte AS t FROM betreuter WHERE deleted = 0 AND $spalte IS NOT NULL AND TRIM($spalte) <> ''")
+                ->fetchAll(\PDO::FETCH_ASSOC) as $z) {
+                $angaben->uebernehmen($z['id'], $art, (string) $z['t'], $werte);
+                $pdo->prepare("UPDATE betreuter SET $spalte = NULL WHERE id = ?")->execute([$z['id']]);
+            }
+        }
+
+        $metadata = $container->get('metadata');
+        $neu = false;
+
+        foreach (['vorsorgevollmachtOrt' => 'vorsorgevollmacht_ort', 'patientenverfuegungOrt' => 'patientenverfuegung_ort',
+            'testamentOrt' => 'testament_ort'] as $feld => $spalte) {
+            $optionen = (array) $metadata->get(['entityDefs', 'Betreuter', 'fields', $feld, 'options']);
+            $fehlend = array_diff(array_map('strval', $pdo->query("SELECT DISTINCT $spalte FROM betreuter WHERE deleted = 0 AND $spalte <> ''")
+                ->fetchAll(\PDO::FETCH_COLUMN)), $optionen);
+
+            if ($fehlend) {
+                $metadata->set('entityDefs', 'Betreuter', ['fields' => [$feld => ['options' => [...$optionen, ...array_values($fehlend)]]]]);
+                $neu = true;
+            }
+        }
+
+        $neu && $metadata->save();
     }
 }

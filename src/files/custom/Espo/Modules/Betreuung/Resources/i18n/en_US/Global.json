@@ -13,7 +13,8 @@
         "BetreuungMerkmal": "Profile item",
         "BetreuungAufgabenvorlage": "Task template",
         "BetreuungStandardvorgang": "Standard case",
-        "BetreuungVorlagen": "Templates"
+        "BetreuungVorlagen": "Templates",
+        "BetreuungAngabe": "Entry"
     },
     "scopeNamesPlural": {
         "Betreuter": "Betreute Personen",
@@ -29,7 +30,8 @@
         "BetreuungMerkmal": "Profile items",
         "BetreuungAufgabenvorlage": "Task templates",
         "BetreuungStandardvorgang": "Standard cases",
-        "BetreuungVorlagen": "Templates"
+        "BetreuungVorlagen": "Templates",
+        "BetreuungAngabe": "Entries"
     },
     "links": {
         "cases": "Vorgänge"

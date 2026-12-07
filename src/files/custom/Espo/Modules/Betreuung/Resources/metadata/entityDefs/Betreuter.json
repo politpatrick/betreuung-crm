@@ -271,13 +271,6 @@
             ],
             "audited": true
         },
-        "hilfsmittel": {
-            "type": "text"
-        },
-        "diagnosen": {
-            "type": "text",
-            "tooltip": true
-        },
         "letzterKontakt": {
             "type": "date",
             "readOnly": true,
@@ -419,19 +412,6 @@
             "type": "text",
             "rows": 3
         },
-        "notfallDiagnosen": {
-            "type": "text",
-            "rows": 3,
-            "tooltip": true
-        },
-        "medikamente": {
-            "type": "text",
-            "rows": 3
-        },
-        "allergien": {
-            "type": "text",
-            "rows": 3
-        },
         "schluessel": {
             "type": "text",
             "rows": 3,
@@ -469,8 +449,19 @@
             "audited": true
         },
         "vorsorgevollmachtOrt": {
-            "type": "varchar",
+            "type": "enum",
+            "options": [
+                "",
+                "Betreuerakte (Kopie)",
+                "bei der betreuten Person",
+                "bei Bevollmächtigten/Angehörigen",
+                "beim Notar",
+                "Zentrales Vorsorgeregister",
+                "Hausarzt/Einrichtung",
+                "unbekannt"
+            ],
             "maxLength": 255,
+            "erweiterbar": true,
             "tooltip": true
         },
         "patientenverfuegung": {
@@ -485,8 +476,19 @@
             "audited": true
         },
         "patientenverfuegungOrt": {
-            "type": "varchar",
+            "type": "enum",
+            "options": [
+                "",
+                "Betreuerakte (Kopie)",
+                "bei der betreuten Person",
+                "bei Bevollmächtigten/Angehörigen",
+                "beim Notar",
+                "Zentrales Vorsorgeregister",
+                "Hausarzt/Einrichtung",
+                "unbekannt"
+            ],
             "maxLength": 255,
+            "erweiterbar": true,
             "tooltip": true
         },
         "behandlungswuensche": {
@@ -505,8 +507,20 @@
             "audited": true
         },
         "testamentOrt": {
-            "type": "varchar",
-            "maxLength": 255
+            "type": "enum",
+            "options": [
+                "",
+                "Betreuerakte (Kopie)",
+                "bei der betreuten Person",
+                "bei Bevollmächtigten/Angehörigen",
+                "beim Notar",
+                "Zentrales Vorsorgeregister",
+                "beim Nachlassgericht",
+                "Hausarzt/Einrichtung",
+                "unbekannt"
+            ],
+            "maxLength": 255,
+            "erweiterbar": true
         },
         "bestattungswuensche": {
             "type": "text",
@@ -702,6 +716,12 @@
         "merkmale": {
             "type": "hasMany",
             "entity": "BetreuungMerkmal",
+            "foreign": "betreuter",
+            "layoutRelationshipsDisabled": true
+        },
+        "angaben": {
+            "type": "hasMany",
+            "entity": "BetreuungAngabe",
             "foreign": "betreuter",
             "layoutRelationshipsDisabled": true
         }

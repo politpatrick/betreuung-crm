@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.18.3.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.19.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.18.3.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.19.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 
 **Wer vorher `espocrm-betreuung.php` benutzt hat:** Dieses Skript legt die Entität `CBetreuter` mit `c`-Feldern
@@ -121,6 +121,20 @@ Betreuungsverfahren und alle Bereiche aus der Akte. Platzhalter: eine Tabellenze
 `{{merkmale.wohnen.istStand}}`, `…ressourcen`, `…wunsch`, `…ziel`, `…quelleStatus` wird je Merkmal wiederholt (Bereiche
 `biografie`, `sozial`, `gesundheit`, `wohnen`, `behoerden`, `vorsorge`); `{{merkmale.wohnen.text}}` fasst die erfassten
 Zeilen als Stichpunkte zusammen, z. B. für Berichte.
+
+**Themenkarten (Gesundheit & Vorsorge):** In diesem Reiter ist jede Stammblatt-Zeile eine Karte, und jede Angabe steht
+nur einmal: oben die Felder zum Thema (Pflegegrad, GdB/Merkzeichen, Vorsorgevollmacht mit Aufbewahrung, Patientenverfügung,
+Testament …) – zum Ändern mit der Maus darüberfahren und den Stift anklicken –, darunter die Listen **Diagnosen**,
+**Medikamente**, **Allergien/Unverträglichkeiten** und **Hilfsmittel** („+“ legt einen Eintrag an, Klick öffnet ihn), dann
+die Einschätzung (Ist-Stand, Ressourcen, Wunsch, Ziel); rechts Beteiligte, Vorgang und Aufgaben. Diagnosen suchst du im
+**ICD-10-GM 2026**: ein paar Buchstaben oder den Kode tippen, Treffer wählen – Kode und amtliche Bezeichnung werden
+eingetragen, eine freie Bezeichnung geht auch. „notfallrelevant“ bringt die Diagnose ins Notfallblatt. Allergien und
+Hilfsmittel schlagen eine Grundliste und im Büro schon benutzte Bezeichnungen vor; Aufbewahrungsorte sind ergänzbare
+Auswahllisten. Abgesetzte Medikamente bekommen ein „bis“ und verschwinden aus den aktuellen Angaben. Platzhalter wie
+bisher: `{{betreuter.diagnosen}}`, `{{betreuter.notfallDiagnosen}}`, `{{betreuter.medikamente}}`, `{{betreuter.allergien}}`,
+`{{betreuter.hilfsmittel}}` (eine Zeile je Eintrag), als Tabelle `{{angaben.diagnose.code}}`, `{{angaben.diagnose.name}}`
+usw. (`angaben.medikament`, `…allergie`, `…hilfsmittel`). Früher als Freitext erfasste Diagnosen, Medikamente usw.
+wurden bei der Installation als Einträge übernommen.
 
 **Verlauf und Quellen:** Jede Stammblatt-Zeile zeigt den heutigen Stand mit „seit …“. Ändert sich etwas (Pflegegrad
 2 → 3, Umzug), nimm **„Neuer Stand“**: Die Angaben werden übernommen, du änderst sie, und der bisherige Stand endet am
@@ -645,3 +659,13 @@ Wenn Sie eine veränderte Fassung über ein Netzwerk für andere bereitstellen, 
 diesen Nutzern den Quellcode Ihrer Fassung zugänglich machen (§ 13 AGPLv3).
 
 SPDX-License-Identifier: AGPL-3.0-or-later
+
+### Quellen mitgelieferter Daten
+
+Die Diagnosesuche nutzt die **ICD-10-GM Version 2026, Systematisches Verzeichnis** (© WHO; deutsche Fassung herausgegeben
+vom Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM) im Auftrag des Bundesministeriums für Gesundheit, erstellt
+unter Verwendung der maschinenlesbaren Fassung des BfArM). Weitergabe nach den
+[Downloadbedingungen des BfArM](https://www.bfarm.de/DE/Kodiersysteme/Services/Downloads/_node.html): Die Texte bleiben
+unverändert (§ 62 UrhG), die Quelle wird genannt (§ 63 UrhG). Die Datei `Daten/icd10gm.json` enthält Kode, Titel (bei
+Unterkodes mit dem Obertitel davor, wie die Klassifikation sie liest) und Einschlüsse; erzeugt mit `tools/icd-erzeugen.py`.
+Die ICD-10-GM-Daten stehen nicht unter der AGPL.

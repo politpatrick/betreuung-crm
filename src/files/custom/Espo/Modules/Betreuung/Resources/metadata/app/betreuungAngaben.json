@@ -1,0 +1,68 @@
+{
+    "arten": {
+        "diagnose": {
+            "label": "Diagnosen",
+            "einzeln": "Diagnose",
+            "katalog": "icd",
+            "platzhalter": "diagnosen"
+        },
+        "medikament": {
+            "label": "Medikamente",
+            "einzeln": "Medikament",
+            "platzhalter": "medikamente"
+        },
+        "allergie": {
+            "label": "Allergien/Unverträglichkeiten",
+            "einzeln": "Allergie",
+            "platzhalter": "allergien",
+            "grundliste": [
+                "Penicillin",
+                "Sulfonamide",
+                "Acetylsalicylsäure (ASS)",
+                "Ibuprofen/NSAR",
+                "Metamizol",
+                "Kontrastmittel (Jod)",
+                "Latex",
+                "Pflaster/Klebstoffe",
+                "Nickel",
+                "Hausstaubmilben",
+                "Pollen",
+                "Tierhaare",
+                "Insektengift (Bienen/Wespen)",
+                "Nüsse",
+                "Erdnüsse",
+                "Laktose",
+                "Gluten",
+                "Fruktose",
+                "Histamin",
+                "Hühnerei",
+                "Fisch/Meeresfrüchte"
+            ]
+        },
+        "hilfsmittel": {
+            "label": "Hilfsmittel",
+            "einzeln": "Hilfsmittel",
+            "platzhalter": "hilfsmittel",
+            "grundliste": [
+                "Rollator",
+                "Rollstuhl",
+                "Elektrorollstuhl",
+                "Gehstock/Unterarmgehstützen",
+                "Pflegebett",
+                "Toilettenstuhl",
+                "Duschhocker/Badewannenlift",
+                "Hausnotruf",
+                "Hörgerät",
+                "Brille",
+                "Zahnprothese",
+                "Inkontinenzmaterial",
+                "Kompressionsstrümpfe",
+                "Blutzuckermessgerät",
+                "Sauerstoffgerät",
+                "Prothese/Orthese",
+                "Antidekubitusmatratze/Lagerungshilfen",
+                "Pflegehilfsmittel zum Verbrauch"
+            ]
+        }
+    }
+}

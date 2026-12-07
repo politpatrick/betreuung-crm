@@ -9,6 +9,7 @@ namespace Espo\Modules\Betreuung\Tools\Vorgaenge;
 
 use Espo\Core\Utils\Language;
 use Espo\Core\Utils\Metadata;
+use Espo\Modules\Betreuung\Tools\Angaben\Angaben;
 use Espo\Modules\Betreuung\Tools\Beteiligte\Beteiligte;
 use Espo\Modules\Betreuung\Tools\Brief\Aktentext;
 use Espo\Modules\Betreuung\Tools\Stammblatt\Stammblatt;
@@ -33,6 +34,7 @@ class Standardvorgaenge
         private Beteiligte $beteiligte,
         private Themen $themen,
         private Stammblatt $stammblatt,
+        private Angaben $angaben,
     ) {}
 
     /**
@@ -145,9 +147,12 @@ class Standardvorgaenge
         $felder = [];
 
         foreach (array_filter(array_map('trim', preg_split('/\R/', (string) $sv->get('signale')) ?: [])) as $signal) {
-            [$art, $feld] = array_pad(explode(':', $signal, 2), 2, '');
+            [$art, $feld] = $this->alsAngabe(...array_pad(explode(':', $signal, 2), 2, ''));
 
-            if ($art === 'feld' && $feld !== '') {
+            if ($art === 'angabe') {
+                $felder[] = ['feld' => 'angabe:' . $feld, 'label' => (string) ($this->angaben->arten()[$feld]['label'] ?? $feld),
+                    'wert' => implode("\n", array_column($this->angaben->liste($person->getId())[$feld] ?? [], 'anzeige'))];
+            } elseif ($art === 'feld' && $feld !== '') {
                 $v = $person->get($feld);
                 $felder[] = ['feld' => $feld, 'label' => $this->language->translateLabel($feld, 'fields', 'Betreuter'),
                     'wert' => is_array($v) ? implode(', ', $v) : (is_bool($v) ? ($v ? 'ja' : 'nein') : trim((string) $v))];
@@ -201,6 +206,14 @@ class Standardvorgaenge
      */
     private function signal(Entity $person, string $art, string $wert, array $zahlungen): array
     {
+        [$art, $wert] = $this->alsAngabe($art, $wert);
+
+        if ($art === 'angabe') {
+            $n = count($this->angaben->liste($person->getId())[$wert] ?? []);
+
+            return $n ? [($this->angaben->arten()[$wert]['label'] ?? $wert) . ': ' . $n] : [];
+        }
+
         if ($art === 'feld' && $wert !== '') {
             $v = $person->get($wert);
             $text = is_array($v) ? implode(', ', $v) : (is_bool($v) ? ($v ? 'ja' : '') : trim((string) $v));
@@ -220,5 +233,17 @@ class Standardvorgaenge
         }
 
         return [];
+    }
+
+    /**
+     * Frühere Freitextfelder (feld:diagnosen …) gelten als Angaben; sonst unverändert.
+     *
+     * @return array{0: string, 1: string}
+     */
+    private function alsAngabe(string $art, string $wert): array
+    {
+        $wert = trim($wert);
+
+        return $art === 'feld' && isset(Angaben::ALTFELDER[$wert]) ? ['angabe', Angaben::ALTFELDER[$wert]] : [$art, $wert];
     }
 }

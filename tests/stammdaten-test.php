@@ -13,7 +13,7 @@ $m = (new ReflectionProperty($t, 'app'))->getValue($t)->getContainer()->get('met
 $werte = [
     'staatsangehoerigkeit' => 'deutsch', 'familienstand' => 'Verwitwet', 'sterbedatum' => '2026-11-30',
     'betreuungsart' => 'Vorläufig', 'biografie' => 'Geboren in Rheine, Tischlerin.',
-    'pflegegrad' => '3', 'gdb' => 80, 'merkzeichen' => ['G', 'B'], 'hilfsmittel' => 'Rollator', 'diagnosen' => 'F01.3 Gemischte Demenz',
+    'pflegegrad' => '3', 'gdb' => 80, 'merkzeichen' => ['G', 'B'], 'vorsorgevollmachtOrt' => 'Zentrales Vorsorgeregister',
 ];
 $a = $t->person($werte);
 $b = $t->person(['lastName' => 'Zweite']);

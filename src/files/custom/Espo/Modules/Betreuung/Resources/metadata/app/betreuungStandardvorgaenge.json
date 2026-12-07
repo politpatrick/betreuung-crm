@@ -29,7 +29,7 @@
             "aufgabenkreis": "Gesundheitssorge",
             "rollen": "Hausarzt/-ärztin\nFacharzt/-ärztin\nZahnarzt/-ärztin\nTherapeut/in",
             "stammblattZeilen": "gesundheit | Diagnosen (soweit erforderlich)\ngesundheit | Hausarzt, Fachärzte, Therapien\ngesundheit | Medikation, Allergien, Hilfsmittel\ngesundheit | Einwilligungsfähigkeit (je konkreter Maßnahme)\ngesundheit | Zahnarzt, Impfausweis, Arztberichte, Versichertenkarte",
-            "signale": "feld:diagnosen\nfeld:medikamente\nfeld:allergien\nfeld:hilfsmittel",
+            "signale": "angabe:diagnose\nangabe:medikament\nangabe:allergie\nangabe:hilfsmittel",
             "beschreibung": "Hausarzt: {{rolle.hausarzt}}\nFachärzte: {{rolle.facharzt}}\nZahnarzt: {{rolle.zahnarzt}}\nTherapien: {{rolle.therapeut}}\nDiagnosen: {{betreuter.diagnosen}}\nMedikamente: {{betreuter.medikamente}}\nAllergien: {{betreuter.allergien}}",
             "hinweise": ""
         },

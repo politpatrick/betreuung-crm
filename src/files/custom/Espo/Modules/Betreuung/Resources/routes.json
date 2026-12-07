@@ -170,5 +170,10 @@
         "route": "/Betreuung/person/:id/beteiligte",
         "method": "get",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Beteiligte"
+    },
+    {
+        "route": "/Betreuung/angaben/vorschlaege",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\GetAngabenVorschlaege"
     }
 ]
