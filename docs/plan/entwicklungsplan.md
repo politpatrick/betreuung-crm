@@ -144,6 +144,9 @@ statt Eigenbau; Kategorien/Kontierung dort, Übergabe als CSV/CAMT. Vorher prüf
 
 10. **Konten und Vermögenswerte** (M): je Person Konten, Depots, Versicherungen, Forderungen/Schulden mit Stand und
     Stichtag; daraus Vermögensverzeichnis (§ 1835) als Brief.
+    **Erledigt in 1.10.0:** Vermögensposten mit Ständen (Nachweis als Dokument), Panel „Vermögen“ zum Stichtag mit
+    Reinvermögen, Briefvorlage „Vermögensverzeichnis“ (mit regelmäßigen Zahlungen und Versicherung), Vermögensentwicklung
+    im Jahres- und Schlussbericht, Stichtag im Briefdialog. Kontoumsätze bleiben extern (Hibiscus, Punkt 11).
 11. **Rechnungslegung vorbereiten** (M, ggf. L): zuerst eine ONLYOFFICE-Tabellenvorlage (Einnahmen/Ausgaben nach
     Kategorien, Anfangs-/Endbestand per Formel, Kontoauszug als CSV einfügen) – erst wenn das nicht reicht: Import (CSV/CAMT), Zuordnung Einnahmen/Ausgaben nach Kategorien,
     Anfangs-/Endbestand, Ausgabe als Anlage zur Rechnungslegung (§ 1865). Vorher klären: welches Format das Gericht

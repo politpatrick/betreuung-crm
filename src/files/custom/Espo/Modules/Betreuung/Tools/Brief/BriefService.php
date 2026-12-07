@@ -299,10 +299,15 @@ class BriefService
     {
         $p = $this->lesbar('Betreuter', (string) ($data->betreuterId ?? ''));
         $vorgang = !empty($data->vorgangId) ? $this->lesbar('Case', (string) $data->vorgangId) : null;
+        $stichtag = (string) ($data->stichtag ?? '') ?: date('Y-m-d');
+
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $stichtag)) {
+            throw new BadRequest('Stichtag im Format JJJJ-MM-TT.');
+        }
 
         return $this->werte($p, $this->beteiligter((string) ($data->absender ?? ''), 'Absender'),
             $this->beteiligter((string) ($data->empfaenger ?? ''), 'Empfänger'), $vorgang, trim((string) ($data->betreff ?? '')))
-            + $this->berichtsdaten->werte($p, (string) ($data->stichtag ?? date('Y-m-d')));
+            + $this->berichtsdaten->werte($p, $stichtag);
     }
 
     /**

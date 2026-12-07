@@ -1,0 +1,34 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "posten"
+                },
+                {
+                    "name": "stichtag"
+                }
+            ],
+            [
+                {
+                    "name": "betrag"
+                },
+                {
+                    "name": "nachweis"
+                }
+            ],
+            [
+                {
+                    "name": "betreuter"
+                },
+                false
+            ],
+            [
+                {
+                    "name": "description"
+                }
+            ]
+        ]
+    }
+]

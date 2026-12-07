@@ -1,0 +1,23 @@
+{
+    "fields": {
+        "name": "Name",
+        "seite": "Asset/liability",
+        "art": "Type",
+        "institut": "Bank / institution",
+        "nummer": "IBAN / contract no.",
+        "eroeffnetAm": "Opened",
+        "aufgeloestAm": "Closed",
+        "betreuter": "Person",
+        "description": "Notes",
+        "staende": "Balances"
+    },
+    "links": {
+        "betreuter": "Person",
+        "institut": "Bank / institution",
+        "staende": "Balances"
+    },
+    "labels": {
+        "Create BetreuungVermoegen": "Create asset",
+        "Stand erfassen": "Record balance"
+    }
+}

@@ -91,6 +91,10 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
                         ${o.vorlagen.map(v => `<option value="${esc(v.id)}">${esc(v.name)}</option>`).join('')}</select></div>
                 <div class="form-group"><label>Titel / Betreff</label>
                     <input class="form-control" name="betreff" maxlength="150" placeholder="z. B. Aktennotiz Hausbesuch, Antrag auf Akteneinsicht"></div>
+                <div class="form-group"><label>Stichtag</label>
+                    <input type="date" class="form-control" name="stichtag" value="${new Date().toISOString().slice(0, 10)}" style="width: auto">
+                    <div class="small text-muted">Für Berichte, Zahlungsübersicht und Vermögensverzeichnis: Stand zu diesem Tag
+                        (Vermögensverzeichnis: Tag der Bestellung).</div></div>
                 <div class="form-group"><label>Absender</label>
                     <select class="form-control" name="absender">${o.absender.map(e =>
                         `<option value="${esc(e.id)}">${esc(e.name)}</option>`).join('')}</select></div>
@@ -184,6 +188,7 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
                 absender: $box.find('[name="absender"]').val(),
                 empfaenger: $box.find('[name="empfaenger"]').val(),
                 betreff: $box.find('[name="betreff"]').val(),
+                stichtag: $box.find('[name="stichtag"]').val() || undefined,
             }).then(r => {
                 Espo.Ui.notify(false);
                 this.close();

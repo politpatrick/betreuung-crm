@@ -115,5 +115,10 @@
         "route": "/Betreuung/person/:id/zahlungen",
         "method": "get",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\GetZahlungen"
+    },
+    {
+        "route": "/Betreuung/person/:id/vermoegen",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\GetVermoegen"
     }
 ]

@@ -1,0 +1,25 @@
+{
+    "controller": "controllers/record",
+    "iconClass": "fas fa-piggy-bank",
+    "relationshipPanels": {
+        "staende": {
+            "layout": "listSmall",
+            "select": false
+        }
+    },
+    "menu": {
+        "detail": {
+            "buttons": [
+                {
+                    "label": "Stand erfassen",
+                    "name": "standErfassen",
+                    "iconHtml": "<span class=\"fas fa-plus fa-sm\"></span>",
+                    "acl": "create",
+                    "aclScope": "BetreuungVermoegensstand",
+                    "handler": "betreuung:handlers/vermoegensstand",
+                    "actionFunction": "erfassen"
+                }
+            ]
+        }
+    }
+}

@@ -38,6 +38,11 @@
                 "view": "betreuung:views/betreuter/panels/zahlungen"
             },
             {
+                "name": "vermoegen",
+                "label": "Vermögen",
+                "view": "betreuung:views/betreuter/panels/vermoegen"
+            },
+            {
                 "name": "activities",
                 "reference": "activities",
                 "disabled": true
@@ -153,6 +158,7 @@
             "label": "Finanzen",
             "panels": [
                 "zahlungen",
+                "vermoegen",
                 "abrechnungen"
             ]
         }

@@ -33,7 +33,9 @@
         "diagnosen": "Diagnosen",
         "letzterKontakt": "Letzter persönlicher Kontakt",
         "einwilligungsvorbehaltBis": "Einwilligungsvorbehalt überprüfen bis",
-        "vorlaeufigBis": "Vorläufige Bestellung bis"
+        "vorlaeufigBis": "Vorläufige Bestellung bis",
+        "vermoegen": "Vermögen",
+        "vermoegensstaende": "Vermögensstände"
     },
     "links": {
         "calls": "Anrufe",
@@ -46,7 +48,9 @@
         "abrechnungen": "Vergütungsabrechnungen",
         "aufgaben": "Aufgaben",
         "genehmigungen": "Genehmigungen",
-        "zahlungen": "Zahlungen"
+        "zahlungen": "Zahlungen",
+        "vermoegen": "Vermögen",
+        "vermoegensstaende": "Vermögensstände"
     },
     "labels": {
         "Create Betreuter": "Erstellen Betreute Person",

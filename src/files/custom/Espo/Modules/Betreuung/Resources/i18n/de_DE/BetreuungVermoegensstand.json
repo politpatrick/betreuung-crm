@@ -1,0 +1,23 @@
+{
+    "fields": {
+        "name": "Bezeichnung",
+        "posten": "Vermögensposten",
+        "stichtag": "Stichtag",
+        "betrag": "Betrag (€)",
+        "nachweis": "Nachweis",
+        "betreuter": "Betreute Person",
+        "description": "Notizen"
+    },
+    "links": {
+        "posten": "Vermögensposten",
+        "betreuter": "Betreute Person",
+        "nachweis": "Nachweis"
+    },
+    "tooltips": {
+        "betrag": "Kontostand bzw. Wert am Stichtag. Bei Verbindlichkeiten die offene Summe (positiv); ein überzogenes Konto negativ.",
+        "nachweis": "Beleg für den Stand, z. B. Kontoauszug oder Jahresmitteilung (§ 1835 Abs. 2 BGB)."
+    },
+    "labels": {
+        "Create BetreuungVermoegensstand": "Stand erfassen"
+    }
+}

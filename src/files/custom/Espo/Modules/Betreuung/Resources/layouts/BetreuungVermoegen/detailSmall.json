@@ -1,0 +1,42 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "name"
+                }
+            ],
+            [
+                {
+                    "name": "seite"
+                }
+            ],
+            [
+                {
+                    "name": "art"
+                }
+            ],
+            [
+                {
+                    "name": "institut"
+                }
+            ],
+            [
+                {
+                    "name": "nummer"
+                }
+            ],
+            [
+                {
+                    "name": "eroeffnetAm"
+                }
+            ],
+            [
+                {
+                    "name": "aufgeloestAm"
+                }
+            ]
+        ]
+    }
+]

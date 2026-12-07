@@ -375,6 +375,17 @@
             "type": "hasMany",
             "entity": "BetreuungZahlung",
             "foreign": "betreuter"
+        },
+        "vermoegen": {
+            "type": "hasMany",
+            "entity": "BetreuungVermoegen",
+            "foreign": "betreuter"
+        },
+        "vermoegensstaende": {
+            "type": "hasMany",
+            "entity": "BetreuungVermoegensstand",
+            "foreign": "betreuter",
+            "layoutRelationshipsDisabled": true
         }
     },
     "collection": {

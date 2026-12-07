@@ -1,0 +1,12 @@
+[
+    {
+        "name": "stichtag",
+        "link": true
+    },
+    {
+        "name": "betrag"
+    },
+    {
+        "name": "nachweis"
+    }
+]

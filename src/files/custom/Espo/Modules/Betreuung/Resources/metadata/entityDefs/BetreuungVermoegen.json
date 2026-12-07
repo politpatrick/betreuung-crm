@@ -1,0 +1,138 @@
+{
+    "fields": {
+        "name": {
+            "type": "varchar",
+            "required": true,
+            "maxLength": 150
+        },
+        "seite": {
+            "type": "enum",
+            "options": [
+                "Vermögen",
+                "Verbindlichkeit"
+            ],
+            "default": "Vermögen",
+            "required": true,
+            "style": {
+                "Vermögen": "success",
+                "Verbindlichkeit": "warning"
+            },
+            "maxLength": 20
+        },
+        "art": {
+            "type": "enum",
+            "options": [
+                "Girokonto",
+                "Sparkonto",
+                "Tagesgeld/Festgeld",
+                "Depot",
+                "Bausparvertrag",
+                "Lebens-/Rentenversicherung",
+                "Bestattungsvorsorge",
+                "Bargeld",
+                "Immobilie",
+                "Fahrzeug",
+                "Forderung",
+                "Darlehen",
+                "Schulden",
+                "Sonstiges"
+            ],
+            "default": "Girokonto",
+            "erweiterbar": true,
+            "maxLength": 100
+        },
+        "institut": {
+            "type": "link",
+            "tooltip": true
+        },
+        "nummer": {
+            "type": "varchar",
+            "maxLength": 100
+        },
+        "eroeffnetAm": {
+            "type": "date"
+        },
+        "aufgeloestAm": {
+            "type": "date",
+            "audited": true,
+            "tooltip": true
+        },
+        "betreuter": {
+            "type": "link",
+            "required": true
+        },
+        "description": {
+            "type": "text"
+        },
+        "assignedUser": {
+            "type": "link",
+            "view": "views/fields/assigned-user"
+        },
+        "teams": {
+            "type": "linkMultiple",
+            "view": "views/fields/teams"
+        },
+        "createdAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "modifiedAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "createdBy": {
+            "type": "link",
+            "readOnly": true,
+            "view": "views/fields/user"
+        },
+        "modifiedBy": {
+            "type": "link",
+            "readOnly": true,
+            "view": "views/fields/user"
+        }
+    },
+    "links": {
+        "betreuter": {
+            "type": "belongsTo",
+            "entity": "Betreuter",
+            "foreign": "vermoegen"
+        },
+        "institut": {
+            "type": "belongsTo",
+            "entity": "Account"
+        },
+        "staende": {
+            "type": "hasMany",
+            "entity": "BetreuungVermoegensstand",
+            "foreign": "posten"
+        },
+        "assignedUser": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "teams": {
+            "type": "hasMany",
+            "entity": "Team",
+            "relationName": "entityTeam",
+            "layoutRelationshipsDisabled": true
+        },
+        "createdBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "modifiedBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        }
+    },
+    "collection": {
+        "orderBy": "name",
+        "order": "asc",
+        "textFilterFields": [
+            "name",
+            "nummer",
+            "betreuter.lastName",
+            "betreuter.firstName"
+        ]
+    }
+}

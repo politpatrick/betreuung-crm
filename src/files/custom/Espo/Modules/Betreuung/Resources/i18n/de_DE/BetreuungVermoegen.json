@@ -1,0 +1,33 @@
+{
+    "fields": {
+        "name": "Bezeichnung",
+        "seite": "Vermögen/Verbindlichkeit",
+        "art": "Art",
+        "institut": "Bank / Institut",
+        "nummer": "IBAN / Vertragsnummer",
+        "eroeffnetAm": "Eröffnet am",
+        "aufgeloestAm": "Aufgelöst am",
+        "betreuter": "Betreute Person",
+        "description": "Notizen",
+        "staende": "Stände"
+    },
+    "links": {
+        "betreuter": "Betreute Person",
+        "institut": "Bank / Institut",
+        "staende": "Stände"
+    },
+    "options": {
+        "seite": {
+            "Vermögen": "Vermögen",
+            "Verbindlichkeit": "Verbindlichkeit"
+        }
+    },
+    "tooltips": {
+        "institut": "Bank, Versicherung oder Gläubiger aus dem Adressbuch.",
+        "aufgeloestAm": "Ab diesem Tag zählt der Posten nicht mehr zum Vermögen (Konto aufgelöst, Gegenstand verkauft, Schuld getilgt)."
+    },
+    "labels": {
+        "Create BetreuungVermoegen": "Vermögensposten anlegen",
+        "Stand erfassen": "Stand erfassen"
+    }
+}

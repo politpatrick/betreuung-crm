@@ -1,0 +1,19 @@
+{
+    "fields": {
+        "name": "Name",
+        "posten": "Asset",
+        "stichtag": "Date",
+        "betrag": "Amount (€)",
+        "nachweis": "Evidence",
+        "betreuter": "Person",
+        "description": "Notes"
+    },
+    "links": {
+        "posten": "Asset",
+        "betreuter": "Person",
+        "nachweis": "Evidence"
+    },
+    "labels": {
+        "Create BetreuungVermoegensstand": "Record balance"
+    }
+}

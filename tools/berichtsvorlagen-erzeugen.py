@@ -137,16 +137,32 @@ def zahlungs_tabelle(titel, liste):
     return tabelle([kopf, eintrag, fuss], b)
 
 def vermoegens_tabelle(beginn, ende):
+    """Reinvermögen zu Beginn und Ende des Berichtszeitraums aus den Vermögensposten (Panel „Vermögen“)."""
     l, r = 6838, 2800
     z = lambda k, v: zeile(zelle(run(k), l), zelle(v, r, rechts=True))
     return tabelle([
         zeile(zelle(run('Vermögensentwicklung', bold=True, size=20), l, grau=True),
               zelle(run('Betrag', bold=True, size=20), r, grau=True, rechts=True), kopf=True),
-        z(beginn, run('0,00')),
-        z(ende, run('0,00')),
+        z(beginn, run('{{vermoegen.beginn}}')),
+        z(ende, run('{{vermoegen.ende}}')),
         zeile(zelle(run('Veränderung', bold=True), l, grau=True),
               zelle(para(feld(f'=B3-B2 {EURO}', run('0,00 €', bold=True)), align='right'), r, grau=True)),
     ], [l, r])
+
+def posten_tabelle(titel, liste):
+    """Vermögensverzeichnis: eine Zeile je Posten (DocxMerge wiederholt sie) mit Stand und Nachweis, Summe als Formel."""
+    b = [2300, 1500, 2050, 1300, 1338, 1150]
+    k = lambda t, w, rechts=False: zelle(run(t, bold=True, size=18), w, grau=True, rechts=rechts)
+    kopf = zeile(k(titel, b[0]), k('Art', b[1]), k('Institut, IBAN/Nr.', b[2]), k('Stand vom', b[3]), k('Betrag', b[4], True),
+                 k('Nachweis', b[5]), kopf=True)
+    z = lambda f, w, rechts=False: zelle(run('{{%s.%s}}' % (liste, f), size=18), w, rechts=rechts)
+    institut = zelle(para(run('{{%s.institut}}' % liste, size=18)) + para(run('{{%s.nummer}}' % liste, size=16, color='6B6B6B')), b[2])
+    eintrag = zeile(z('bezeichnung', b[0]), z('art', b[1]), institut, z('standVom', b[3]), z('betrag', b[4], True), z('nachweis', b[5]))
+    leer = lambda w: zelle(run(''), w, grau=True)
+    fuss = zeile(zelle(run(f'Summe {titel}', bold=True, size=18), b[0], grau=True), leer(b[1]), leer(b[2]), leer(b[3]),
+                 zelle(para(feld('=SUM(E2:E{{%s.letzteZeile}}) %s' % (liste, EURO), run('{{%s.summe}} €' % liste, bold=True, size=18)),
+                            align='right'), b[4], grau=True), leer(b[5]))
+    return tabelle([kopf, eintrag, fuss], b)
 
 def herausgabe_tabelle():
     b = [3400, 3000, 1600, 1638]
@@ -435,6 +451,55 @@ def zahlungen_dokument():
                    align='center') + '</w:ftr>')
     return doc, k.xml(), kopf, fuss
 
+def vermoegen_dokument():
+    """Vermögensverzeichnis nach § 1835 BGB zum Stichtag (Tag der Bestellung): Vermögen, Verbindlichkeiten, regelmäßige
+    Einnahmen und Ausgaben (§ 1835 Abs. 1 Satz 2), Belege (Abs. 2), Versicherung der Richtigkeit und Vollständigkeit."""
+    k = Kommentare()
+    l, r = 3000, 6638
+    z = lambda a, b: zeile(zelle(run(a, bold=True, size=20), l, grau=True), zelle(run(b), r))
+    h = lambda t: para(run(t, bold=True, size=24, color=AKZENT), before=240, after=80, keep=True)
+    teile = [
+        para(k.an(run('Vermögensverzeichnis gemäß § 1835 BGB', bold=True, size=30, color=AKZENT),
+                  'Wird aus dem Panel „Vermögen“ der Person gefüllt – je Posten der letzte Stand bis zum Stichtag. Im Briefdialog '
+                  'als Stichtag den Tag der Bestellung wählen; für später hinzuerworbenes Vermögen (Abs. 1 Satz 3) ein '
+                  'Nachtrags-Verzeichnis zum Tag des Erwerbs. „kein Stand“ heißt: zu diesem Posten fehlt noch ein Stand. '
+                  'Die Summen sind Formeln (nach Änderungen: Feld aktualisieren).'), after=60),
+        para(run('Stichtag: {{stichtag}}', color='6B6B6B'), after=240),
+        tabelle([z('Betreute Person', '{{betreuter.name}}, geb. {{betreuter.geburtsdatum}}'),
+                 z('Anschrift', '{{betreuter.anschrift}}'),
+                 z('Aktenzeichen', '{{betreuter.aktenzeichen}}'),
+                 z('Bestellt am', '{{betreuter.bestelltAm}}'),
+                 z('Betreuer:in', '{{absender.name}}')], [l, r]),
+        h('1. Vermögen'),
+        posten_tabelle('Vermögen', 'vermoegen'),
+        h('2. Verbindlichkeiten'),
+        posten_tabelle('Verbindlichkeiten', 'verbindlichkeiten'),
+        tabelle([zeile(zelle(run('Reinvermögen (Vermögen abzüglich Verbindlichkeiten)', bold=True), 6838, grau=True),
+                       zelle(para(run('{{vermoegen.rein}} €', bold=True), align='right'), 2800, grau=True))], [6838, 2800]),
+        h('3. Regelmäßige Einnahmen und Ausgaben (§ 1835 Abs. 1 Satz 2 BGB)'),
+        zahlungs_tabelle('Einnahmen', 'einnahmen'),
+        para(run(''), after=80),
+        zahlungs_tabelle('Ausgaben', 'ausgaben'),
+        h('4. Versicherung'),
+        para(run('Ich versichere, dass die Angaben in diesem Vermögensverzeichnis richtig und vollständig sind. Die Angaben '
+                 'sind durch die genannten Nachweise belegt (§ 1835 Abs. 2 BGB).'), style='Berichtstext'),
+        para(run('{{absender.ort}}, {{datum}}'), before=480, after=840, keep=True),
+        para(run('______________________________'), keep=True),
+        para(run('{{absender.name}}, rechtliche Betreuung', size=18)),
+    ]
+    sect = ('<w:sectPr><w:headerReference w:type="default" r:id="rId4"/><w:footerReference w:type="default" r:id="rId5"/>'
+            '<w:pgSz w:w="11906" w:h="16838"/>'
+            '<w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr>')
+    doc = f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document {W}><w:body>{"".join(teile)}{sect}</w:body></w:document>'
+    kopf = (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr {W}>'
+            + para(run('Vermögensverzeichnis · {{betreuter.name}} · Az. {{betreuter.aktenzeichen}} · Stichtag {{stichtag}}',
+                       size=16, color='6B6B6B'), align='right') + '</w:hdr>')
+    seite = lambda c: feld(c, run('1', size=16, color='6B6B6B'))
+    fuss = (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr {W}>'
+            + para(run('Seite ', size=16, color='6B6B6B'), seite('PAGE'), run(' von ', size=16, color='6B6B6B'), seite('NUMPAGES'),
+                   align='center') + '</w:ftr>')
+    return doc, k.xml(), kopf, fuss
+
 STYLES = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     f'<w:styles {W}>'
     '<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>'
@@ -467,7 +532,7 @@ class Fest:
         self.z.writestr(info, daten)
 
 def schreiben(art):
-    doc, kommentare, kopf, fuss = zahlungen_dokument() if art == 'zahlungen' else dokument(art)
+    doc, kommentare, kopf, fuss = {'zahlungen': zahlungen_dokument, 'vermoegen': vermoegen_dokument}.get(art, lambda: dokument(art))()
     ct = 'application/vnd.openxmlformats-officedocument.wordprocessingml'
     rel = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
     with zipfile.ZipFile(ZIEL / f'bericht-{art}.docx', 'w', zipfile.ZIP_DEFLATED) as zz:
@@ -499,5 +564,5 @@ def schreiben(art):
         z.writestr('word/footer1.xml', fuss)
     print(ZIEL / f'bericht-{art}.docx')
 
-for art in [*ARTEN, 'zahlungen']:
+for art in [*ARTEN, 'zahlungen', 'vermoegen']:
     schreiben(art)

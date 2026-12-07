@@ -1,0 +1,24 @@
+[
+    {
+        "name": "name",
+        "link": true
+    },
+    {
+        "name": "seite"
+    },
+    {
+        "name": "art"
+    },
+    {
+        "name": "institut"
+    },
+    {
+        "name": "nummer"
+    },
+    {
+        "name": "betreuter"
+    },
+    {
+        "name": "aufgeloestAm"
+    }
+]

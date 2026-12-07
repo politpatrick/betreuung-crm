@@ -1,0 +1,32 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "posten"
+                }
+            ],
+            [
+                {
+                    "name": "stichtag"
+                }
+            ],
+            [
+                {
+                    "name": "betrag"
+                }
+            ],
+            [
+                {
+                    "name": "nachweis"
+                }
+            ],
+            [
+                {
+                    "name": "description"
+                }
+            ]
+        ]
+    }
+]

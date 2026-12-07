@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.9.9.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.10.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.9.9.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.10.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 
 **Wer vorher `espocrm-betreuung.php` benutzt hat:** Dieses Skript legt die Entität `CBetreuter` mit `c`-Feldern
@@ -113,6 +113,26 @@ Zahlungen“ zeigt auch beendete und künftige.
   `{{einnahmen.bezeichnung}}`, `{{einnahmen.partner}}`, `{{einnahmen.betrag}}`, `{{einnahmen.turnus}}`,
   `{{einnahmen.monatlich}}`, `{{einnahmen.beginn}}`, `{{einnahmen.ende}}` wird je Zahlung wiederholt (ebenso
   `ausgaben.…`); dazu `{{einnahmen.summe}}`, `{{ausgaben.summe}}`, `{{zahlungen.saldo}}`, `{{stichtag}}`.
+
+### Konten und Vermögen
+
+Im Panel **Vermögen** an der betreuten Person (Reiter *Finanzen*) legst du **Vermögensposten** an: Konten, Depots,
+Versicherungen, Sachwerte, Forderungen sowie Verbindlichkeiten (Kredite, Schulden), mit Bank bzw. Institut aus dem
+Adressbuch, IBAN oder Vertragsnummer und gegebenenfalls „Eröffnet am“ und „Aufgelöst am“. Je Posten erfasst du **Stände**
+(Stichtag, Betrag, Nachweis als Dokument), am Posten oder mit „+ Stand“ im Panel. Das Panel zeigt zum gewählten
+**Stichtag** je Posten den letzten Stand bis zu diesem Tag, die Summen und das **Reinvermögen**; Posten ohne Stand sind
+markiert. Ein überzogenes Konto trägst du mit negativem Betrag ein.
+
+- **Vermögensverzeichnis (§ 1835 BGB):** Briefvorlage mit Vermögen, Verbindlichkeiten, Reinvermögen, regelmäßigen
+  Einnahmen und Ausgaben und der Versicherung der Richtigkeit. Im Briefdialog als **Stichtag** den Tag der Bestellung
+  wählen; für später erworbenes Vermögen ein weiteres Verzeichnis zum Tag des Erwerbs.
+- **Im Bericht:** Die Tabelle „Vermögensentwicklung“ in Jahres- und Schlussbericht füllt sich mit dem Reinvermögen zu
+  Beginn und Ende des Berichtszeitraums.
+- **Platzhalter für eigene Vorlagen:** eine Tabellenzeile mit `{{vermoegen.bezeichnung}}`, `{{vermoegen.art}}`,
+  `{{vermoegen.institut}}`, `{{vermoegen.nummer}}`, `{{vermoegen.standVom}}`, `{{vermoegen.betrag}}`,
+  `{{vermoegen.nachweis}}` wird je Posten wiederholt (ebenso `verbindlichkeiten.…`); dazu `{{vermoegen.summe}}`,
+  `{{verbindlichkeiten.summe}}`, `{{vermoegen.rein}}`, `{{vermoegen.beginn}}`, `{{vermoegen.ende}}`.
+- Der **Stichtag** im Briefdialog gilt für alle Berichte und Übersichten (Berichtszeitraum, Zahlungen, Vermögen).
 
 ### Betreuungsende
 

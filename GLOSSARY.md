@@ -156,6 +156,19 @@ Die Fortsetzung einer regelmäßigen Zahlung mit geändertem Betrag oder anderen
 bisherige endet am Vortag.
 _Avoid_: Änderung (überschreibt den Verlauf)
 
+**Vermögensposten**:
+Ein Konto, ein Vermögensgegenstand oder eine Verbindlichkeit der betreuten Person (z. B. Girokonto, Depot, Lebensversicherung,
+Fahrzeug, Ratenkredit), mit Institut, Nummer und gegebenenfalls Eröffnungs- und Auflösungsdatum.
+_Avoid_: Konto (ist nur eine Art), Vermögenswert (meint nicht die Verbindlichkeiten)
+
+**Stand**:
+Der Wert eines Vermögenspostens an einem Stichtag, möglichst mit Nachweis (Kontoauszug, Jahresmitteilung). Für einen
+Stichtag zählt der letzte Stand bis zu diesem Tag.
+_Avoid_: Saldo (meint bei Zahlungen den Überschuss oder Fehlbetrag)
+
+**Reinvermögen**:
+Summe der Vermögensposten abzüglich der Verbindlichkeiten zu einem Stichtag.
+
 **Bestandsliste**:
 Liste der vom Büro geführten Betreuungen mit Aktenzeichen, Amtsgericht, Beginn und gegebenenfalls Ende – zu einem
 Stichtag oder für einen Zeitraum; Grundlage der Mitteilungen an die Stammbehörde.

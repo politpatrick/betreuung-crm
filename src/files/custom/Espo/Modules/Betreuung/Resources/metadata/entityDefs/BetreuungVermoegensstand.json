@@ -1,0 +1,103 @@
+{
+    "fields": {
+        "name": {
+            "type": "varchar",
+            "readOnly": true,
+            "maxLength": 200
+        },
+        "posten": {
+            "type": "link",
+            "required": true
+        },
+        "stichtag": {
+            "type": "date",
+            "required": true,
+            "audited": true
+        },
+        "betrag": {
+            "type": "float",
+            "required": true,
+            "decimalPlaces": 2,
+            "audited": true,
+            "tooltip": true
+        },
+        "nachweis": {
+            "type": "link",
+            "tooltip": true
+        },
+        "betreuter": {
+            "type": "link",
+            "readOnly": true
+        },
+        "description": {
+            "type": "text"
+        },
+        "assignedUser": {
+            "type": "link",
+            "view": "views/fields/assigned-user"
+        },
+        "teams": {
+            "type": "linkMultiple",
+            "view": "views/fields/teams"
+        },
+        "createdAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "modifiedAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "createdBy": {
+            "type": "link",
+            "readOnly": true,
+            "view": "views/fields/user"
+        },
+        "modifiedBy": {
+            "type": "link",
+            "readOnly": true,
+            "view": "views/fields/user"
+        }
+    },
+    "links": {
+        "posten": {
+            "type": "belongsTo",
+            "entity": "BetreuungVermoegen",
+            "foreign": "staende"
+        },
+        "betreuter": {
+            "type": "belongsTo",
+            "entity": "Betreuter",
+            "foreign": "vermoegensstaende"
+        },
+        "nachweis": {
+            "type": "belongsTo",
+            "entity": "Document"
+        },
+        "assignedUser": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "teams": {
+            "type": "hasMany",
+            "entity": "Team",
+            "relationName": "entityTeam",
+            "layoutRelationshipsDisabled": true
+        },
+        "createdBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "modifiedBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        }
+    },
+    "collection": {
+        "orderBy": "stichtag",
+        "order": "desc",
+        "textFilterFields": [
+            "name"
+        ]
+    }
+}

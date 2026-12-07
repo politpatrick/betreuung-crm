@@ -9,7 +9,9 @@
         "BetreuungBriefvorlage": "Briefvorlage",
         "BetreuungEditor": "ONLYOFFICE",
         "BetreuungGenehmigung": "Genehmigung",
-        "BetreuungZahlung": "Zahlung"
+        "BetreuungZahlung": "Zahlung",
+        "BetreuungVermoegen": "Vermögensposten",
+        "BetreuungVermoegensstand": "Stand"
     },
     "scopeNamesPlural": {
         "Account": "Institutionen",
@@ -21,7 +23,9 @@
         "BetreuungBriefvorlage": "Briefvorlagen",
         "BetreuungEditor": "ONLYOFFICE",
         "BetreuungGenehmigung": "Genehmigungen",
-        "BetreuungZahlung": "Zahlungen"
+        "BetreuungZahlung": "Zahlungen",
+        "BetreuungVermoegen": "Vermögensposten",
+        "BetreuungVermoegensstand": "Stände"
     },
     "links": {
         "cases": "Vorgänge"

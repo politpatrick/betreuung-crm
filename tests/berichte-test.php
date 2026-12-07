@@ -40,9 +40,9 @@ $em->createEntity('BetreuungZahlung', ['betreuterId' => $p->getId(), 'name' => '
 
 $w = $t->create(BriefService::class)->platzhalter((object) [
     'betreuterId' => $p->getId(), 'absender' => 'User:' . $em->getRDBRepository('User')->where(['type' => 'admin'])->findOne()->getId(),
-    'empfaenger' => 'Betreuter:' . $p->getId(), 'betreff' => 'Jahresbericht', 'stichtag' => '2026-12-02']);
+    'empfaenger' => 'Betreuter:' . $p->getId(), 'betreff' => 'Jahresbericht', 'stichtag' => date('Y-m-d')]);  // heute: abgeschlossene Vorgänge zählen nach Änderungsdatum
 
-check('Berichtszeitraum', $w['berichtszeitraum'] ?? null, '02.03.2026 bis 02.12.2026');
+check('Berichtszeitraum', $w['berichtszeitraum'] ?? null, '02.03.2026 bis ' . date('d.m.Y'));
 check('Bestellt am', $w['betreuter.bestelltAm'] ?? null, '01.03.2025');
 check('Aufgabenkreise', $w['betreuter.aufgabenkreise'] ?? null, 'Vermögenssorge, Gesundheitssorge');
 check('Einwilligungsvorbehalt', $w['betreuter.einwilligungsvorbehalt'] ?? null, 'ja, für: Vermögenssorge');
@@ -59,7 +59,7 @@ check('Monatsbetrag formatiert', ($w['ausgaben'][0] ?? [])['monatlich'] ?? null,
 check('Ende formatiert', ($w['ausgaben'][0] ?? [])['ende'] ?? null, '31.12.2027');
 check('Summen und Saldo', [$w['einnahmen.summe'] ?? null, $w['ausgaben.summe'] ?? null, $w['zahlungen.saldo'] ?? null], ['1.234,50', '5,00', '1.229,50']);
 check('letzte Tabellenzeile für die Formel', [$w['einnahmen.letzteZeile'] ?? null, $w['ausgaben.letzteZeile'] ?? null], ['2', '2']);
-check('Stichtag', $w['stichtag'] ?? null, '02.12.2026');
+check('Stichtag', $w['stichtag'] ?? null, date('d.m.Y'));
 check('erledigte Aufgaben im Zeitraum', $w['aufgaben.erledigt'] ?? null, '20.05.2026 Antrag: Antrag Pflegegrad');
 
 $t->ende();
