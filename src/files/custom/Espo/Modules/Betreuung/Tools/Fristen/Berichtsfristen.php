@@ -24,7 +24,11 @@ class Berichtsfristen
     public const ERSTFRISTEN = ['Vermögensverzeichnis' => 1, 'Anfangsbericht' => 3, 'Jahresbericht' => 12, 'Rechnungslegung' => 12];
     /** Vermögenssicherung als Erstfristen (Aufgabenkreis => [Titel => Tage nach Bestellung]) */
     public const VERMOEGENSSICHERUNG = [
-        'Vermögenssorge' => ['Banken informieren, Konten sichern' => 7, 'Versicherungen und Verträge sichten' => 14],
+        'Vermögenssorge' => ['Banken informieren, Konten sichern' => 7, 'Versicherungen und Verträge sichten' => 14,
+            // Stammblatt B7c „Sicherung des Vermögens“
+            'Saldenbestätigungen zum Bestellungsstichtag anfordern' => 14, 'Vollmachten und Verfügungsberechtigte prüfen' => 14,
+            'Daueraufträge und Lastschriften prüfen' => 21, 'Sperrvereinbarung für Anlagekonten prüfen (§ 1845 BGB)' => 28,
+            'Auffällige größere Überweisungen vor der Bestellung prüfen' => 28],
         'Entgegennahme/Öffnen der Post' => ['Post umleiten (Nachsendeauftrag)' => 7],
     ];
     public const UEBERPRUEFUNG = 'Überprüfung/Verlängerung';

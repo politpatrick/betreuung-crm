@@ -1,0 +1,74 @@
+{
+    "fields": {
+        "code": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "equals",
+                        "attribute": "art",
+                        "value": "diagnose"
+                    }
+                ]
+            }
+        },
+        "notfall": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "in",
+                        "attribute": "art",
+                        "value": [
+                            "diagnose",
+                            "medikament",
+                            "allergie"
+                        ]
+                    }
+                ]
+            }
+        },
+        "dosierung": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "equals",
+                        "attribute": "art",
+                        "value": "medikament"
+                    }
+                ]
+            }
+        },
+        "bedarf": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "equals",
+                        "attribute": "art",
+                        "value": "medikament"
+                    }
+                ]
+            }
+        },
+        "reaktion": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "equals",
+                        "attribute": "art",
+                        "value": "allergie"
+                    }
+                ]
+            }
+        },
+        "institution": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "equals",
+                        "attribute": "art",
+                        "value": "hilfsmittel"
+                    }
+                ]
+            }
+        }
+    }
+}

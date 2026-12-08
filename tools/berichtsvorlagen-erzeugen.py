@@ -547,6 +547,44 @@ def beteiligte_tabelle():
                           k('Informiert / Rückmeldung', b[4]), kopf=True),
                     zeile(z('rolleZusatz', b[0]), z('name', b[1]), kontakt, z('aktenzeichen', b[3]), info)], b)
 
+def finanz_teile(h):
+    """B7–B9 des Stammblatts aus Zahlungen, Vermögen, bis-Feldern und Aufgaben „Vermögenssicherung“ (Tools/Finanzen/Finanzblatt)."""
+    k = lambda t, w: zelle(run(t, bold=True, size=16), w, grau=True)
+    liste = lambda name, felder, breiten: zeile(*[zelle(run('{{%s.%s}}' % (name, f), size=16), w) for f, w in zip(felder, breiten)])
+    tab = lambda name, kopf, felder, breiten: tabelle([zeile(*[k(t, w) for t, w in zip(kopf, breiten)], kopf=True),
+                                                     liste(name, felder, breiten)], breiten)
+    b7 = [2000, 1500, 1700, 1400, 1300, 1738]
+    b7a = [3000, 1300, 1300, 4038]
+    b7b = [2600, 1800, 1400, 3838]
+    b7c = [4400, 1400, 3838]
+    b8 = [1900, 1300, 1600, 1700, 1000, 2138]
+    b9 = [2200, 2300, 1600, 1900, 1638]
+    return [
+        h('B7 Konten und Vermögen (Grundlage für das Vermögensverzeichnis, § 1835 BGB)',
+          'Aus „Konten und Vermögen“ (Reiter Finanzen): Stand zum Stichtag, Zugriff/Vollmachten, P-Konto, Nachweis am Stand.'),
+        tab('b7', ['Vermögenswert', 'Art', 'Institut', 'Nummer', 'Stand / Stichtag', 'Zugriff, Vollmachten'],
+            ['name', 'art', 'institut', 'nummer', 'stand', 'zugriff'], b7),
+        para(run('Mit prüfen: Bargeld, Wertgegenstände, Schließfach, Grundbesitz, Erbschaften, Forderungen, Bausparverträge, '
+                 'Lebensversicherungen.', size=16, color='6B6B6B'), after=60),
+        h('B7a Monatliche Einnahmen und Ausgaben', 'Aus den laufenden Zahlungen, je Position (Feld „Position“ der Zahlung) auf den Monat umgerechnet.'),
+        tabelle([zeile(k('Position', b7a[0]), k('Einnahme €', b7a[1]), k('Ausgabe €', b7a[2]), k('Zahlweg, Fälligkeit', b7a[3]), kopf=True),
+                 liste('b7a', ['position', 'einnahme', 'ausgabe', 'zahlweg'], b7a),
+                 zeile(k('Summe', b7a[0]), zelle(run('{{b7a.einnahmen}}', bold=True, size=16), b7a[1]),
+                       zelle(run('{{b7a.ausgaben}}', bold=True, size=16), b7a[2]), zelle(run('', size=16), b7a[3]))], b7a),
+        h('B7b Befreiungen und Ermäßigungen', 'Aus den Themenkarten (befreit bis, Ausweis gültig bis) und den Ablauf-Aufgaben.'),
+        tab('b7b', ['Art', 'Stand', 'Gültig bis', 'Antrag / nächster Schritt'], ['art', 'stand', 'bis', 'schritt'], b7b),
+        h('B7c Sicherung des Vermögens', 'Aus den Aufgaben „Vermögenssicherung“ (entstehen mit „Bestellt am“ bei Vermögenssorge); Ergebnis aus der Aufgabe.'),
+        tab('b7c', ['Prüfpunkt', 'Erledigt am', 'Ergebnis'], ['pruefpunkt', 'erledigt', 'ergebnis'], b7c),
+        h('B8 Schulden', 'Verbindlichkeiten aus „Konten und Vermögen“ mit Aktenzeichen, Stand, Titel/Pfändung, Rate und nächstem Schritt.'),
+        tab('b8', ['Gläubiger', 'Aktenzeichen', 'Forderung, Stand', 'Titel / Pfändung', 'Rate', 'Nächster Schritt'],
+            ['glaeubiger', 'aktenzeichen', 'forderung', 'titel', 'rate', 'naechsterSchritt'], b8),
+        para(run('Schuldnerberatung: {{betreuter.schuldnerberatung}} {{betreuter.schuldnerberatungBei}}', size=16), after=60),
+        h('B9 Versicherungen und Verträge', 'Ausgaben der Positionen Versicherungen, Mitgliedschaften/Abonnements, Telefon/Internet '
+          'und alle mit Vertragsnummer oder Kündigungsfrist.'),
+        tab('b9', ['Versicherung / Vertrag', 'Anbieter, Nummer', 'Beitrag', 'Kündigungsfrist', 'Behalten / prüfen'],
+            ['vertrag', 'anbieter', 'beitrag', 'kuendigungsfrist', 'bewertung'], b9),
+    ]
+
 def stammblatt_dokument():
     """Stammblatt zur Person, vorbefüllt aus der Akte (Felder der Person und Stammblatt-Merkmale)."""
     k = Kommentare()
@@ -585,6 +623,8 @@ def stammblatt_dokument():
         beteiligte_tabelle(),
     ]
     for bereich, titel in STAMMBLATT_BEREICHE:
+        if bereich == 'behoerden':
+            teile += finanz_teile(h)
         teile.append(h(titel))
         if bereich == 'gesundheit':
             teile.append(tabelle([z('Pflegegrad', '{{betreuter.pflegegrad}}'), z('Grad der Behinderung', '{{betreuter.gdb}}'),
@@ -597,7 +637,7 @@ def stammblatt_dokument():
             teile.append(para(run(''), after=60))
         if bereich == 'vorsorge':
             teile.append(tabelle([z('Vorsorgevollmacht', '{{betreuter.vorsorgevollmacht}}'),
-                                  z('Bevollmächtigte, Aufbewahrung', '{{betreuter.vorsorgevollmachtOrt}}'),
+                                  z('Vorsorgevollmacht: Aufbewahrung', '{{betreuter.vorsorgevollmachtOrt}}'),
                                   z('Patientenverfügung', '{{betreuter.patientenverfuegung}}'),
                                   z('Patientenverfügung: Aufbewahrung', '{{betreuter.patientenverfuegungOrt}}'),
                                   z('Testament', '{{betreuter.testament}}'), z('Testament: Aufbewahrung', '{{betreuter.testamentOrt}}'),

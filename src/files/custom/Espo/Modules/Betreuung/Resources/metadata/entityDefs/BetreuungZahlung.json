@@ -97,6 +97,74 @@
             "type": "link",
             "readOnly": true,
             "view": "views/fields/user"
+        },
+        "kategorie": {
+            "type": "enum",
+            "options": [
+                "",
+                "Lohn, Rente, Sozialleistungen",
+                "Sonstige Einkünfte",
+                "Miete oder Heimkosten",
+                "Energie",
+                "Telefon, Internet, Rundfunkbeitrag",
+                "Versicherungen",
+                "Mitgliedschaften, Abonnements",
+                "Sonstige Ausgaben"
+            ],
+            "maxLength": 60,
+            "tooltip": true
+        },
+        "zahlweg": {
+            "type": "enum",
+            "options": [
+                "",
+                "Dauerauftrag",
+                "Lastschrift",
+                "Überweisung",
+                "Gutschrift aufs Konto",
+                "bar",
+                "Verrechnung (z. B. mit Heimkosten)"
+            ],
+            "maxLength": 60
+        },
+        "faelligkeitstag": {
+            "type": "int",
+            "min": 1,
+            "max": 31,
+            "tooltip": true
+        },
+        "konto": {
+            "type": "link",
+            "tooltip": true
+        },
+        "vertragsnummer": {
+            "type": "varchar",
+            "maxLength": 100
+        },
+        "kuendigungsfrist": {
+            "type": "varchar",
+            "maxLength": 100,
+            "options": [
+                "1 Monat",
+                "3 Monate",
+                "3 Monate zum Jahresende",
+                "3 Monate zum Ende der Vertragslaufzeit",
+                "jederzeit",
+                "Sonderkündigung (Tod, Heimeinzug)"
+            ]
+        },
+        "bewertung": {
+            "type": "enum",
+            "options": [
+                "",
+                "behalten",
+                "prüfen",
+                "kündigen",
+                "gekündigt",
+                "ruhend gestellt"
+            ],
+            "maxLength": 30,
+            "tooltip": true
         }
     },
     "links": {
@@ -148,6 +216,11 @@
         "modifiedBy": {
             "type": "belongsTo",
             "entity": "User"
+        },
+        "konto": {
+            "type": "belongsTo",
+            "entity": "BetreuungVermoegen",
+            "foreign": "zahlungen"
         }
     },
     "collection": {

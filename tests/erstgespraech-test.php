@@ -84,8 +84,10 @@ check('Vorlage: Sicht, Akutcheck, Eindruck', [str_contains($text, 'Die Briefe vo
 $q = $t->person(['lastName' => 'Vermoegen', 'aufgabenkreise' => ['Vermögenssorge', 'Entgegennahme/Öffnen der Post'], 'bestellungsdatum' => $heute]);
 $namen = array_map(fn ($a) => $a->get('name'), iterator_to_array($em->getRDBRepository('Task')->where(['parentId' => $q->getId(), 'fristart' => 'Vermögenssicherung'])->find()));
 sort($namen);
-check('Vermögenssicherung bei Vermögenssorge', $namen, ['Banken informieren, Konten sichern – ' . $q->get('name'),
-    'Post umleiten (Nachsendeauftrag) – ' . $q->get('name'), 'Versicherungen und Verträge sichten – ' . $q->get('name')]);
+check('Vermögenssicherung bei Vermögenssorge (mit Post und B7c-Prüfpunkten)', [count($namen),
+    array_values(array_intersect(['Banken informieren, Konten sichern – ' . $q->get('name'), 'Post umleiten (Nachsendeauftrag) – ' . $q->get('name'),
+    'Versicherungen und Verträge sichten – ' . $q->get('name')], $namen))], [8, ['Banken informieren, Konten sichern – ' . $q->get('name'),
+    'Post umleiten (Nachsendeauftrag) – ' . $q->get('name'), 'Versicherungen und Verträge sichten – ' . $q->get('name')]]);
 $o = $t->person(['lastName' => 'OhneVermoegen', 'aufgabenkreise' => ['Gesundheitssorge'], 'bestellungsdatum' => $heute]);
 check('ohne Vermögenssorge keine', $em->getRDBRepository('Task')->where(['parentId' => $o->getId(), 'fristart' => 'Vermögenssicherung'])->count(), 0);
 

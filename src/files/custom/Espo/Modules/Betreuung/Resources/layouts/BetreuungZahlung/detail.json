@@ -12,10 +12,18 @@
             ],
             [
                 {
-                    "name": "betreuter"
+                    "name": "kategorie"
                 },
                 {
+                    "name": "betreuter"
+                }
+            ],
+            [
+                {
                     "name": "partner"
+                },
+                {
+                    "name": "konto"
                 }
             ],
             [
@@ -28,11 +36,33 @@
             ],
             [
                 {
+                    "name": "zahlweg"
+                },
+                {
+                    "name": "faelligkeitstag"
+                }
+            ],
+            [
+                {
                     "name": "beginn"
                 },
                 {
                     "name": "ende"
                 }
+            ],
+            [
+                {
+                    "name": "vertragsnummer"
+                },
+                {
+                    "name": "kuendigungsfrist"
+                }
+            ],
+            [
+                {
+                    "name": "bewertung"
+                },
+                false
             ],
             [
                 {

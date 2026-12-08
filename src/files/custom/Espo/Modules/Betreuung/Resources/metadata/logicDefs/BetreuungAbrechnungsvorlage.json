@@ -1,0 +1,187 @@
+{
+    "fields": {
+        "pNmStatErste12": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "notEquals",
+                        "attribute": "art",
+                        "value": "Ehrenamt"
+                    }
+                ]
+            }
+        },
+        "pNmStatAb13": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "notEquals",
+                        "attribute": "art",
+                        "value": "Ehrenamt"
+                    }
+                ]
+            }
+        },
+        "pNmAndErste12": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "notEquals",
+                        "attribute": "art",
+                        "value": "Ehrenamt"
+                    }
+                ]
+            }
+        },
+        "pNmAndAb13": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "notEquals",
+                        "attribute": "art",
+                        "value": "Ehrenamt"
+                    }
+                ]
+            }
+        },
+        "pMlStatErste12": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "notEquals",
+                        "attribute": "art",
+                        "value": "Ehrenamt"
+                    }
+                ]
+            }
+        },
+        "pMlStatAb13": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "notEquals",
+                        "attribute": "art",
+                        "value": "Ehrenamt"
+                    }
+                ]
+            }
+        },
+        "pMlAndErste12": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "notEquals",
+                        "attribute": "art",
+                        "value": "Ehrenamt"
+                    }
+                ]
+            }
+        },
+        "pMlAndAb13": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "notEquals",
+                        "attribute": "art",
+                        "value": "Ehrenamt"
+                    }
+                ]
+            }
+        },
+        "verguetungsstufe": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "notEquals",
+                        "attribute": "art",
+                        "value": "Ehrenamt"
+                    }
+                ]
+            },
+            "required": {
+                "conditionGroup": [
+                    {
+                        "type": "notEquals",
+                        "attribute": "art",
+                        "value": "Ehrenamt"
+                    }
+                ]
+            }
+        },
+        "aufwandspauschale": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "equals",
+                        "attribute": "art",
+                        "value": "Ehrenamt"
+                    }
+                ]
+            },
+            "required": {
+                "conditionGroup": [
+                    {
+                        "type": "equals",
+                        "attribute": "art",
+                        "value": "Ehrenamt"
+                    }
+                ]
+            }
+        },
+        "steuernummer": {
+            "required": {
+                "conditionGroup": [
+                    {
+                        "type": "notEquals",
+                        "attribute": "art",
+                        "value": "Ehrenamt"
+                    }
+                ]
+            }
+        },
+        "absenderName": {
+            "required": {
+                "conditionGroup": [
+                    {
+                        "type": "notEquals",
+                        "attribute": "art",
+                        "value": "Ehrenamt"
+                    }
+                ]
+            }
+        },
+        "absenderStrasse": {
+            "required": {
+                "conditionGroup": [
+                    {
+                        "type": "notEquals",
+                        "attribute": "art",
+                        "value": "Ehrenamt"
+                    }
+                ]
+            }
+        },
+        "absenderPlz": {
+            "required": {
+                "conditionGroup": [
+                    {
+                        "type": "notEquals",
+                        "attribute": "art",
+                        "value": "Ehrenamt"
+                    }
+                ]
+            }
+        },
+        "absenderOrt": {
+            "required": {
+                "conditionGroup": [
+                    {
+                        "type": "notEquals",
+                        "attribute": "art",
+                        "value": "Ehrenamt"
+                    }
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,26 @@
+{
+    "fields": {
+        "positionen": {
+            "readOnly": {
+                "conditionGroup": [
+                    {
+                        "type": "notEquals",
+                        "attribute": "status",
+                        "value": "Entwurf"
+                    }
+                ]
+            }
+        },
+        "abrechnungsvorlage": {
+            "readOnly": {
+                "conditionGroup": [
+                    {
+                        "type": "notEquals",
+                        "attribute": "status",
+                        "value": "Entwurf"
+                    }
+                ]
+            }
+        }
+    }
+}

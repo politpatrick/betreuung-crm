@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.23.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.24.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.23.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.24.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 
 **Wer vorher `espocrm-betreuung.php` benutzt hat:** Dieses Skript legt die Entität `CBetreuter` mit `c`-Feldern
@@ -251,6 +251,9 @@ Zahlungen“ zeigt auch beendete und künftige.
 - **Folgezahlung** (Knopf an der Zahlung, z. B. Rentenerhöhung, neue Miete): übernimmt alle Angaben, du änderst Betrag
   und Beginn; die bisherige Zahlung endet am Vortag.
 - **Weiterbewilligung beantragen:** bei befristeten Leistungen ankreuzen – sechs Wochen vor dem Ende entsteht die Aufgabe.
+- **Für das Stammblatt (B7a, B9):** *Position* (Lohn/Rente/Sozialleistungen, Miete oder Heimkosten, Energie,
+  Versicherungen …), *Zahlweg* und *fällig am* (Tag), *Konto*; bei Ausgaben *Vertrags-/Kundennummer*, *Kündigungsfrist*
+  und *Behalten / prüfen*. Versicherungen, Mitgliedschaften/Abonnements und Telefon/Internet erscheinen als Verträge (B9).
 - **In Dokumenten:** Die Monatstabelle in Anfangs-, Jahres- und Schlussbericht füllt sich aus den Zahlungen (Summen als
   Formel). Die Briefvorlage **Übersicht laufende Zahlungen** erzeugt alle laufenden Zahlungen mit Summen als Dokument,
   z. B. als Anlage zu Bericht oder Antrag. Platzhalter für eigene Vorlagen: eine Tabellenzeile mit
@@ -265,7 +268,18 @@ Versicherungen, Sachwerte, Forderungen sowie Verbindlichkeiten (Kredite, Schulde
 Adressbuch, IBAN oder Vertragsnummer und gegebenenfalls „Eröffnet am“ und „Aufgelöst am“. Je Posten erfasst du **Stände**
 (Stichtag, Betrag, Nachweis als Dokument), am Posten oder mit „+ Stand“ im Panel. Das Panel zeigt zum gewählten
 **Stichtag** je Posten den letzten Stand bis zu diesem Tag, die Summen und das **Reinvermögen**; Posten ohne Stand sind
-markiert. Ein überzogenes Konto trägst du mit negativem Betrag ein.
+markiert. Ein überzogenes Konto trägst du mit negativem Betrag ein. Für das Stammblatt: bei Konten *Zugriff /
+Vollmachten*, *P-Konto* und bei Anlagekonten *Sperrvereinbarung* (§ 1845 BGB, Befreiung § 1859 BGB); bei
+Verbindlichkeiten (Schulden, B8) Gläubiger als Institut, *Nummer / Aktenzeichen*, *Titel / Pfändung*, *Rate* und
+*nächster Schritt*.
+
+- **Stammblatt B7–B9:** Die Vorlage **Stammblatt** füllt B7 (Konten und Vermögen), B7a (monatliche Einnahmen und Ausgaben
+  je Position mit Zahlweg und Summen), B7b (Befreiungen aus den Themenkarten), B7c (Sicherung des Vermögens: die Aufgaben
+  *Vermögenssicherung* mit Ergebnis), B8 (Schulden) und B9 (Versicherungen und Verträge) aus der Akte. Bei
+  Vermögenssorge entstehen mit „Bestellt am“ die Prüfpunkte aus B7c als Aufgaben: Saldenbestätigungen zum
+  Bestellungsstichtag, Vollmachten und Verfügungsberechtigte, Daueraufträge und Lastschriften, Sperrvereinbarung für
+  Anlagekonten, auffällige Überweisungen vor der Bestellung. Platzhalter: `b7.*`, `b7a.*` (mit `b7a.einnahmen`,
+  `b7a.ausgaben`), `b7b.*`, `b7c.*`, `b8.*`, `b9.*`.
 
 - **Vermögensverzeichnis (§ 1835 BGB):** Briefvorlage mit Vermögen, Verbindlichkeiten, Reinvermögen, regelmäßigen
   Einnahmen und Ausgaben und der Versicherung der Richtigkeit. Im Briefdialog als **Stichtag** den Tag der Bestellung

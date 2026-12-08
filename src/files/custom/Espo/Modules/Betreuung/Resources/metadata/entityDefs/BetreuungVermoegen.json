@@ -89,6 +89,58 @@
             "type": "link",
             "readOnly": true,
             "view": "views/fields/user"
+        },
+        "zugriff": {
+            "type": "text",
+            "rows": 2,
+            "tooltip": true
+        },
+        "pKonto": {
+            "type": "bool",
+            "tooltip": true
+        },
+        "sperrvereinbarung": {
+            "type": "enum",
+            "options": [
+                "",
+                "zu prüfen",
+                "vereinbart (§ 1845 BGB)",
+                "Befreiung (§ 1859 BGB)",
+                "nicht erforderlich"
+            ],
+            "maxLength": 40,
+            "tooltip": true
+        },
+        "titel": {
+            "type": "enum",
+            "options": [
+                "",
+                "kein Titel",
+                "Mahnbescheid",
+                "Vollstreckungsbescheid",
+                "Urteil / sonstiger Titel",
+                "Kontopfändung",
+                "Lohn-/Rentenpfändung",
+                "Insolvenzverfahren"
+            ],
+            "maxLength": 40
+        },
+        "rate": {
+            "type": "float",
+            "min": 0,
+            "decimalPlaces": 2,
+            "tooltip": true
+        },
+        "naechsterSchritt": {
+            "type": "varchar",
+            "maxLength": 255
+        },
+        "zahlungen": {
+            "type": "linkMultiple",
+            "layoutDetailDisabled": true,
+            "layoutListDisabled": true,
+            "noLoad": true,
+            "importDisabled": true
         }
     },
     "links": {
@@ -123,6 +175,11 @@
         "modifiedBy": {
             "type": "belongsTo",
             "entity": "User"
+        },
+        "zahlungen": {
+            "type": "hasMany",
+            "entity": "BetreuungZahlung",
+            "foreign": "konto"
         }
     },
     "collection": {

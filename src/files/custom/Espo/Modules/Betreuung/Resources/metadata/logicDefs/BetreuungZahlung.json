@@ -1,0 +1,37 @@
+{
+    "fields": {
+        "vertragsnummer": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "equals",
+                        "attribute": "richtung",
+                        "value": "Ausgabe"
+                    }
+                ]
+            }
+        },
+        "kuendigungsfrist": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "equals",
+                        "attribute": "richtung",
+                        "value": "Ausgabe"
+                    }
+                ]
+            }
+        },
+        "bewertung": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "equals",
+                        "attribute": "richtung",
+                        "value": "Ausgabe"
+                    }
+                ]
+            }
+        }
+    }
+}

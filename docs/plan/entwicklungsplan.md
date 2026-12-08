@@ -207,7 +207,10 @@ Platzhalter-Übersicht im README bzw. als Knopf im Briefdialog.
      mit Auswahlfeldern (Versicherung, Pflegeleistungen, EGH, Krisenplan, Einwilligungsfähigkeit, Bestattung, Postweg …). Nächster Schritt:
      Wohnen, Person & Wünsche und Beteiligte/Behörden im selben Aufbau – **erledigt in 1.20.0**. 1.20.1: Reiter
      „Rechtliches“ statt „Beteiligte“; Rollen in der Akte in den Listen unter Allgemein (Spalte Rolle, Zeilenmenü).
-2b.4 **Zahlungen, Vermögen, Schulden erweitern** (S–M): Kategorie, Zahlweg, Fälligkeit, Vertragsnummer, Kündigungsfrist,
+2b.4 **Erledigt in 1.24.0**: Zahlung mit Position, Zahlweg, Fälligkeit, Konto, Vertragsnummer, Kündigungsfrist,
+     Bewertung; Vermögen mit Zugriff, P-Konto, Sperrvereinbarung, Schulden mit Titel/Pfändung, Rate, nächstem Schritt;
+     B7c-Prüfpunkte als Erstfristen; Stammblatt B7–B9 aus der Akte. Ursprünglich:
+     **Zahlungen, Vermögen, Schulden erweitern** (S–M): Kategorie, Zahlweg, Fälligkeit, Vertragsnummer, Kündigungsfrist,
      Bewertung; Zugriff/Vollmachten, P-Konto; Titel/Pfändung, Rate, nächster Schritt. *Prüfkriterium:* B7a, B8, B9
      vollständig aus den Daten.
 2b.5 **Ausweise und Befreiungen** (S–M): Objekt mit Ablauf-Aufgabe. *Prüfkriterium:* Rundfunkbefreiung bis 31.03. →

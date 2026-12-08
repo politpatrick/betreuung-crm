@@ -13,14 +13,22 @@
         "bescheid": "Bescheid",
         "description": "Notizen",
         "aufgaben": "Aufgaben",
-        "nachfolger": "Folgezahlungen"
+        "nachfolger": "Folgezahlungen",
+        "kategorie": "Position (Stammblatt B7a)",
+        "zahlweg": "Zahlweg",
+        "faelligkeitstag": "fällig am (Tag des Monats)",
+        "konto": "Konto",
+        "vertragsnummer": "Vertrags-/Kundennummer",
+        "kuendigungsfrist": "Kündigungsfrist",
+        "bewertung": "Behalten / prüfen"
     },
     "links": {
         "betreuter": "Betreute Person",
         "vorgaenger": "Vorherige Zahlung",
         "nachfolger": "Folgezahlungen",
         "bescheid": "Bescheid",
-        "aufgaben": "Aufgaben"
+        "aufgaben": "Aufgaben",
+        "konto": "Konto"
     },
     "options": {
         "richtung": {
@@ -36,7 +44,11 @@
     },
     "tooltips": {
         "ende": "Letzter Tag der Zahlung (z. B. Ende des Bewilligungszeitraums). Bei einer Folgezahlung wird es automatisch gesetzt.",
-        "weiterbewilligung": "Befristete Leistung: sechs Wochen vor dem Ende entsteht die Aufgabe „Weiterbewilligung beantragen“."
+        "weiterbewilligung": "Befristete Leistung: sechs Wochen vor dem Ende entsteht die Aufgabe „Weiterbewilligung beantragen“.",
+        "kategorie": "Zeile in der Übersicht „Monatliche Einnahmen und Ausgaben“ (Stammblatt B7a). Versicherungen, Mitgliedschaften und Abonnements erscheinen außerdem unter B9 Verträge.",
+        "faelligkeitstag": "An welchem Tag des Monats die Zahlung abgeht bzw. eingeht.",
+        "konto": "Über welches Konto die Zahlung läuft.",
+        "bewertung": "Für Verträge (B9): behalten, prüfen, kündigen …"
     },
     "labels": {
         "Create BetreuungZahlung": "Zahlung anlegen",

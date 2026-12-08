@@ -1,0 +1,75 @@
+{
+    "fields": {
+        "titel": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "equals",
+                        "attribute": "seite",
+                        "value": "Verbindlichkeit"
+                    }
+                ]
+            }
+        },
+        "rate": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "equals",
+                        "attribute": "seite",
+                        "value": "Verbindlichkeit"
+                    }
+                ]
+            }
+        },
+        "naechsterSchritt": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "equals",
+                        "attribute": "seite",
+                        "value": "Verbindlichkeit"
+                    }
+                ]
+            }
+        },
+        "pKonto": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "equals",
+                        "attribute": "art",
+                        "value": "Girokonto"
+                    }
+                ]
+            }
+        },
+        "sperrvereinbarung": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "in",
+                        "attribute": "art",
+                        "value": [
+                            "Sparkonto",
+                            "Tagesgeld/Festgeld",
+                            "Depot",
+                            "Bausparvertrag"
+                        ]
+                    }
+                ]
+            }
+        },
+        "zugriff": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "equals",
+                        "attribute": "seite",
+                        "value": "Vermögen"
+                    }
+                ]
+            }
+        }
+    }
+}

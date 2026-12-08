@@ -1,0 +1,72 @@
+{
+    "fields": {
+        "weitereAnwesende": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "equals",
+                        "attribute": "kontaktart",
+                        "value": "Erstgespräch"
+                    }
+                ]
+            }
+        },
+        "ankommen": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "equals",
+                        "attribute": "kontaktart",
+                        "value": "Erstgespräch"
+                    }
+                ]
+            }
+        },
+        "akutcheck": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "equals",
+                        "attribute": "kontaktart",
+                        "value": "Erstgespräch"
+                    }
+                ]
+            }
+        },
+        "zusagen": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "equals",
+                        "attribute": "kontaktart",
+                        "value": "Erstgespräch"
+                    }
+                ]
+            }
+        },
+        "eindruck": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "equals",
+                        "attribute": "kontaktart",
+                        "value": "Erstgespräch"
+                    }
+                ]
+            }
+        }
+    },
+    "panels": {
+        "erstgespraech": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "equals",
+                        "attribute": "kontaktart",
+                        "value": "Erstgespräch"
+                    }
+                ]
+            }
+        }
+    }
+}

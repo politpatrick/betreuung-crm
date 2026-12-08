@@ -4,17 +4,25 @@
         "seite": "Vermögen/Verbindlichkeit",
         "art": "Art",
         "institut": "Bank / Institut",
-        "nummer": "IBAN / Vertragsnummer",
+        "nummer": "Nummer / Aktenzeichen",
         "eroeffnetAm": "Eröffnet am",
         "aufgeloestAm": "Aufgelöst am",
         "betreuter": "Betreute Person",
         "description": "Notizen",
-        "staende": "Stände"
+        "staende": "Stände",
+        "zugriff": "Zugriff / Vollmachten",
+        "pKonto": "P-Konto",
+        "sperrvereinbarung": "Sperrvereinbarung",
+        "titel": "Titel / Pfändung",
+        "rate": "Rate (monatlich)",
+        "naechsterSchritt": "Nächster Schritt",
+        "zahlungen": "Zahlungen"
     },
     "links": {
         "betreuter": "Betreute Person",
         "institut": "Bank / Institut",
-        "staende": "Stände"
+        "staende": "Stände",
+        "zahlungen": "Zahlungen"
     },
     "options": {
         "seite": {
@@ -24,7 +32,11 @@
     },
     "tooltips": {
         "institut": "Bank, Versicherung oder Gläubiger aus dem Adressbuch.",
-        "aufgeloestAm": "Ab diesem Tag zählt der Posten nicht mehr zum Vermögen (Konto aufgelöst, Gegenstand verkauft, Schuld getilgt)."
+        "aufgeloestAm": "Ab diesem Tag zählt der Posten nicht mehr zum Vermögen (Konto aufgelöst, Gegenstand verkauft, Schuld getilgt).",
+        "zugriff": "Wer kann über das Konto verfügen (Kontovollmacht, gemeinsames Konto, Karte)?",
+        "pKonto": "Pfändungsschutzkonto (§ 850k ZPO).",
+        "sperrvereinbarung": "Anlagekonten: Sperrvereinbarung mit der Bank (§ 1845 BGB) oder Befreiung (§ 1859 BGB).",
+        "rate": "Vereinbarte monatliche Rate an den Gläubiger."
     },
     "labels": {
         "Create BetreuungVermoegen": "Vermögensposten anlegen",

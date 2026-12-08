@@ -36,6 +36,32 @@
             ],
             [
                 {
+                    "name": "pKonto"
+                },
+                {
+                    "name": "sperrvereinbarung"
+                }
+            ],
+            [
+                {
+                    "name": "zugriff"
+                }
+            ],
+            [
+                {
+                    "name": "titel"
+                },
+                {
+                    "name": "rate"
+                }
+            ],
+            [
+                {
+                    "name": "naechsterSchritt"
+                }
+            ],
+            [
+                {
                     "name": "description"
                 }
             ]

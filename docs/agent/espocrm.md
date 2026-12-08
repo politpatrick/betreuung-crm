@@ -76,3 +76,5 @@ Jeder Punkt hat schon einmal Zeit gekostet. Neue Erkenntnisse hier ergänzen, ü
 - `templateContent` nie als Getter in einer Unterklasse: die Basisklasse legt es als Instanzfeld an und verdeckt den
   Getter („Can not get template“). In `setup()` zuweisen. Dialoge, die beim Speichern Felder der Akte schreiben,
   speichern nur, wenn ihr Formular dargestellt ist.
+- Sichtbarkeitsregeln (dynamic logic) gehören nach `metadata/logicDefs/<Entity>.json` (`fields`, `panels`) – EspoCRM 10
+  liest `clientDefs.dynamicLogic` nicht. Panel-Regeln brauchen einen `name` am Layout-Panel. Test `metadaten-test`.
