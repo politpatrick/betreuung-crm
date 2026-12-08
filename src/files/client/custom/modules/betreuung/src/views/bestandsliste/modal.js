@@ -10,7 +10,7 @@ define('betreuung:views/bestandsliste/modal', ['views/modal'], function (ModalVi
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
     const datum = d => d ? d.split('-').reverse().join('.') : '';
-    const heute = () => new Date().toISOString().slice(0, 10);
+    const heute = () => new Date().toLocaleDateString('sv-SE');
 
     return class extends ModalView {
 

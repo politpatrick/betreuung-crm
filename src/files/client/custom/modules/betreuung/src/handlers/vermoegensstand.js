@@ -14,7 +14,7 @@ define('betreuung:handlers/vermoegensstand', ['action-handler', 'helpers/record-
 
             await new RecordModal().showCreate(this.view, {
                 entityType: 'BetreuungVermoegensstand',
-                attributes: {postenId: m.id, postenName: m.get('name'), stichtag: new Date().toISOString().slice(0, 10)},
+                attributes: {postenId: m.id, postenName: m.get('name'), stichtag: new Date().toLocaleDateString('sv-SE')},
                 afterSave: () => m.fetch(),
             });
         }

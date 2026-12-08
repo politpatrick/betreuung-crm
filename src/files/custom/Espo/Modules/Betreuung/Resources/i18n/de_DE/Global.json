@@ -20,7 +20,8 @@
         "BetreuungZiel": "Ziel",
         "BetreuungAbsenderprofil": "Absenderprofil",
         "BetreuungFormular": "Formular",
-        "BetreuungRegistrierung": "Registrierung (BtOG)"
+        "BetreuungRegistrierung": "Registrierung (BtOG)",
+        "BetreuungUnterwegs": "Unterwegs"
     },
     "scopeNamesPlural": {
         "Account": "Institutionen",
@@ -43,7 +44,8 @@
         "BetreuungZiel": "Ziele",
         "BetreuungAbsenderprofil": "Absenderprofile",
         "BetreuungFormular": "Formulare",
-        "BetreuungRegistrierung": "Registrierung"
+        "BetreuungRegistrierung": "Registrierung",
+        "BetreuungUnterwegs": "Unterwegs"
     },
     "links": {
         "cases": "Vorgänge"

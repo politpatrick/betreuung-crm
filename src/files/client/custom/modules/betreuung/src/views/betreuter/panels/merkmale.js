@@ -19,7 +19,7 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
     const zeichen = {'bestätigt': '✓', 'offen': '?', 'nicht erforderlich': '–'};
     const text = s => esc(s).replace(/\n/g, '<br>');
     const datum = d => d ? d.split('-').reverse().join('.') : '';
-    const heute = () => new Date().toISOString().slice(0, 10);
+    const heute = () => new Date().toLocaleDateString('sv-SE');
     const vorher = (iso, tage) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() - tage); return d.toISOString().slice(0, 10); };
 
     return class extends BottomPanel {

@@ -21,7 +21,7 @@ define('betreuung:handlers/folgezahlung', ['action-handler', 'helpers/record-mod
             Object.assign(attribute, {
                 vorgaengerId: m.id,
                 vorgaengerName: m.get('name'),
-                beginn: m.get('ende') ? tag(m.get('ende')) : new Date().toISOString().slice(0, 10),
+                beginn: m.get('ende') ? tag(m.get('ende')) : new Date().toLocaleDateString('sv-SE'),
                 ende: null,
             });
 

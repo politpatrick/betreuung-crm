@@ -190,5 +190,20 @@
         "route": "/Betreuung/person/:id/aktenauszug",
         "method": "post",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\PostAktenauszug"
+    },
+    {
+        "route": "/Betreuung/unterwegs/suche",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Unterwegs"
+    },
+    {
+        "route": "/Betreuung/unterwegs/person/:id",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Unterwegs"
+    },
+    {
+        "route": "/Betreuung/unterwegs/person/:id/kontakt",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Unterwegs"
     }
 ]

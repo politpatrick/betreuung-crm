@@ -18,7 +18,8 @@
         "BetreuungZiel": "Goal",
         "BetreuungAbsenderprofil": "Sender Profile",
         "BetreuungFormular": "Form",
-        "BetreuungRegistrierung": "Registration"
+        "BetreuungRegistrierung": "Registration",
+        "BetreuungUnterwegs": "On the go"
     },
     "scopeNamesPlural": {
         "Betreuter": "Betreute Personen",
@@ -39,7 +40,8 @@
         "BetreuungZiel": "Goals",
         "BetreuungAbsenderprofil": "Sender Profiles",
         "BetreuungFormular": "Forms",
-        "BetreuungRegistrierung": "Registrations"
+        "BetreuungRegistrierung": "Registrations",
+        "BetreuungUnterwegs": "On the go"
     },
     "links": {
         "cases": "Vorgänge"

@@ -1,6 +1,6 @@
 // Browserprüfung echter Masken über das DevTools-Protokoll (ohne Abhängigkeiten): meldet sich mit dem Claude-Konto aus
 // dienste.env in EspoCRM an und arbeitet Schritte ab. Aufruf:
-//   node tools/browser.mjs <Ausgabeordner> 'geh:#Betreuter/view/<id>' 'klick:<css>[|Text]' 'tipp:<css>|Wert' 'warte:<ms>' 'js:<Ausdruck>' 'bild:<name>'
+//   node tools/browser.mjs <Ausgabeordner> 'geh:#Betreuter/view/<id>' 'klick:<css>[|Text]' 'tipp:<css>|Wert' 'warte:<ms>' 'js:<Ausdruck>' 'bild:<name>' 'handy:'
 // Chromium aus dem Playwright-Cache (CHROME= überschreibt), EspoCRM unter ESPO_URL (Standard http://localhost:8090).
 // Nur mit Beispielpersonen (Musterstadt) arbeiten; angelegte Testeinträge danach entfernen.
 // SPDX-License-Identifier: AGPL-3.0-or-later
@@ -43,6 +43,7 @@ for (const s of schritte) {
   if (art === 'tipp') { const [q, v] = wert.split('|'); await bis(`!!document.querySelector(${JSON.stringify(q)})`, 8000);
     console.log('tipp', q, await js(`(() => { const el = document.querySelector(${JSON.stringify(q)}); if (!el) return false; el.value = ${JSON.stringify(v)};
       el.dispatchEvent(new Event('input', {bubbles: true})); el.dispatchEvent(new Event('change', {bubbles: true})); return true; })()`)); }
+  if (art === 'handy') { await cdp('Emulation.setDeviceMetricsOverride', {width: 390, height: 844, deviceScaleFactor: 2, mobile: true}); await warte(800); console.log('handy', true); }
   if (art === 'warte') await warte(+wert);
   if (art === 'js') console.log('js:', JSON.stringify(await js(wert)));
   if (art === 'bild') { const b = await cdp('Page.captureScreenshot', {format: 'png', captureBeyondViewport: false}); fs.writeFileSync(`${out}/${wert}.png`, Buffer.from(b.result.data, 'base64')); console.log('bild', wert); }

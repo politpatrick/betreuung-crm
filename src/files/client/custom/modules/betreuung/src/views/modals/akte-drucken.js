@@ -16,7 +16,7 @@ define('betreuung:views/modals/akte-drucken', ['views/modal'], function (ModalVi
         templateContent = `<p class="text-muted">Nur ausgefüllte Angaben; das PDF wird als internes Dokument bei der Person abgelegt.</p>
             ${BEREICHE.map(([k, l]) => `<div class="checkbox"><label><input type="checkbox" name="bereich" value="${k}" checked> ${l}</label></div>`).join('')}
             <div class="form-group" style="margin-top: 10px"><label>Stand zum</label>
-                <input type="date" class="form-control" name="stichtag" style="width: auto" value="${new Date().toISOString().slice(0, 10)}"></div>`
+                <input type="date" class="form-control" name="stichtag" style="width: auto" value="${new Date().toLocaleDateString('sv-SE')}"></div>`
 
         setup() {
             this.headerText = 'Akte drucken – ' + this.model.get('name');

@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.32.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.33.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.32.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.33.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -362,6 +362,16 @@ An der Person (Menü ▾):
   der Aktenauszug als HTML, auf Wunsch die Dokumentdateien und eine LIESMICH-Datei – für Abgabe, Betreuerwechsel oder
   Archiv. Braucht das Recht, die Akte zu bearbeiten; der Abruf wird im Verlauf der Person vermerkt. Das Paket enthält
   Gesundheitsdaten: nur verschlüsselt weitergeben und nach Gebrauch löschen.
+
+### Unterwegs (Hausbesuch am Handy)
+
+Der Menüpunkt **Unterwegs** ist für das Smartphone gemacht: Person suchen (Name oder Aktenzeichen; ohne Suchbegriff
+deine Akten, die mit dem längsten Abstand zum letzten Kontakt zuerst – ohne eigene Akten alle, die du lesen darfst).
+Zur Person stehen Anschrift mit Kartenlink, Telefon und E-Mail zum Antippen, Notfallkontakte, Hausarzt, Pflegedienst,
+Einrichtung und Krankenkasse mit Telefon, notfallrelevante Diagnosen, Allergien und Medikamente sowie die nächsten
+offenen Aufgaben (zum Abhaken). **Kontakt erfassen** legt einen abgehaltenen Termin an (Art, Datum, Uhrzeit, Dauer,
+Notiz) – er zählt als persönlicher Kontakt. **Foto aufnehmen** öffnet die Kamera, **Dokument hochladen** nimmt Bilder
+oder PDFs; beides wird als Dokument der Person abgelegt. „Ganze Akte öffnen“ führt in die normale Ansicht.
 
 ### Persönliche Kontakte
 

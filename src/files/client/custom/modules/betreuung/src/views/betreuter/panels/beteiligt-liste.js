@@ -37,7 +37,7 @@ define('betreuung:views/betreuter/panels/beteiligt-liste', ['views/record/panels
             await new RecordModal().showCreate(this, {
                 entityType: 'Task',
                 attributes: {name: `Rolle endet: ${x.get('betreuterRolle') || 'Beteiligte/r'} ${x.get('name')} (bis ${datum(bis)})`,
-                    dateEndDate: [d.toISOString().slice(0, 10), new Date().toISOString().slice(0, 10)].sort().pop(),
+                    dateEndDate: [d.toISOString().slice(0, 10), new Date().toLocaleDateString('sv-SE')].sort().pop(),
                     status: 'Not Started', fristart: 'Sonstiges', parentType: 'Betreuter', parentId: this.model.id,
                     parentName: this.model.get('name'), betreuterId: this.model.id, betreuterName: this.model.get('name'),
                     [typ === 'Account' ? 'institutionenIds' : 'kontakteIds']: [x.id],

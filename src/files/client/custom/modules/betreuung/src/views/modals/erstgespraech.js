@@ -11,7 +11,7 @@ define('betreuung:views/modals/erstgespraech', ['views/modal'], function (ModalV
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
     const datum = d => d ? d.split('-').reverse().join('.') : '–';
-    const heute = () => new Date().toISOString().slice(0, 10);
+    const heute = () => new Date().toLocaleDateString('sv-SE');
     const REITER = [['a1', 'A1 Eckdaten'], ['a2', 'A2 Ankommen'], ['a3', 'A3 Sicht'], ['a4', 'A4 Akutcheck'], ['a5', 'A5 Absprachen']];
     const SICHT = ['sichtGut', 'sichtBelastung', 'sichtKoennen', 'sichtBleiben', 'sichtUnterstuetzung', 'sichtKeineEinmischung',
         'sichtPersonen', 'sichtBetreuung'];

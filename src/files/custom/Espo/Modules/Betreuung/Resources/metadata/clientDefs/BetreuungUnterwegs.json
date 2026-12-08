@@ -1,0 +1,4 @@
+{
+    "controller": "betreuung:controllers/unterwegs",
+    "iconClass": "fas fa-person-walking"
+}

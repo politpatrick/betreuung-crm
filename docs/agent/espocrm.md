@@ -84,3 +84,6 @@ Jeder Punkt hat schon einmal Zeit gekostet. Neue Erkenntnisse hier ergänzen, ü
   (`recordDefs.<Entity>.actions.merge`, hier `Tools/Beteiligte/Zusammenfuehren`).
 - Spaltenzuordnung zum Anzeigen: `columnAttributeMap` gehört an den Link der **gelisteten** Entität (Account.betreute
   für die Liste Betreuter → Institutionen), nicht an den Link der Person.
+- Heutiges Datum im Browser nie mit `new Date().toISOString().slice(0, 10)` (UTC – zwischen 0 und 1/2 Uhr der Vortag),
+  sondern `new Date().toLocaleDateString('sv-SE')` (Ortszeit, JJJJ-MM-TT).
+- Browser-Test in Handygröße: Schritt `handy:` in `tools/browser.mjs` (390 × 844, mobil).

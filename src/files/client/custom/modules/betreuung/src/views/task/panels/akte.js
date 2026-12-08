@@ -56,7 +56,7 @@ define('betreuung:views/task/panels/akte', ['views/record/panels/bottom', 'helpe
         async neuerStand() {
             const z = this.zeile;
             const attribute = {betreuterId: this.model.get('betreuterId'), betreuterName: this.model.get('betreuterName'),
-                bereich: this.model.get('stammblattBereich'), merkmal: z.merkmal, gueltigAb: new Date().toISOString().slice(0, 10),
+                bereich: this.model.get('stammblattBereich'), merkmal: z.merkmal, gueltigAb: new Date().toLocaleDateString('sv-SE'),
                 istStand: this.model.get('ergebnis') || z.istStand || ''};
 
             if (z.id) {

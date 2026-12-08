@@ -251,7 +251,16 @@ class AfterInstall
             $configWriter->set('betreuungRegistrierungMenue', true);
         }
 
-        if ($neu !== $tabList || $menueNeu || $registrierungNeu) {
+        // Einmalig: Menüpunkt „Unterwegs“ (Handy-Seite für Hausbesuche) nach „Betreute Personen“
+        $unterwegsNeu = !$config->get('betreuungUnterwegsMenue');
+
+        if ($unterwegsNeu) {
+            in_array('BetreuungUnterwegs', $neu, true) || array_splice($neu,
+                ($i = array_search('Betreuter', $neu, true)) === false ? 0 : $i + 1, 0, ['BetreuungUnterwegs']);
+            $configWriter->set('betreuungUnterwegsMenue', true);
+        }
+
+        if ($neu !== $tabList || $menueNeu || $registrierungNeu || $unterwegsNeu) {
             $configWriter->set('tabList', $neu);
             $configWriter->save();
         }

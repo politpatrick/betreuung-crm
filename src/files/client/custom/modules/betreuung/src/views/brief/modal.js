@@ -95,7 +95,7 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
                 <div class="form-group"><label>Titel / Betreff</label>
                     <input class="form-control" name="betreff" maxlength="150" placeholder="z. B. Aktennotiz Hausbesuch, Antrag auf Akteneinsicht"></div>
                 <div class="form-group"><label>Stichtag</label>
-                    <input type="date" class="form-control" name="stichtag" value="${new Date().toISOString().slice(0, 10)}" style="width: auto">
+                    <input type="date" class="form-control" name="stichtag" value="${new Date().toLocaleDateString('sv-SE')}" style="width: auto">
                     <div class="small text-muted">Für Berichte, Zahlungsübersicht und Vermögensverzeichnis: Stand zu diesem Tag
                         (Vermögensverzeichnis: Tag der Bestellung).</div></div>
                 ${(o.profile || []).length ? `<div class="form-group"><label>Absenderprofil</label>
