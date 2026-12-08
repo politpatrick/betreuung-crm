@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.22.1.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.23.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.22.1.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.23.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 
 **Wer vorher `espocrm-betreuung.php` benutzt hat:** Dieses Skript legt die Entität `CBetreuter` mit `c`-Feldern
@@ -292,6 +292,22 @@ In der Liste der betreuten Personen öffnet **Bestandsliste** die Übersicht der
 Stichtag** (auch inzwischen beendete) oder **für einen Zeitraum** – mit Aktennummer, Aktenzeichen, Amtsgericht, Beginn
 (eigene Bestellung) und Ende, ohne Namen. *CSV speichern* oder *Drucken / PDF*. Die halbjährliche Aufgabe *Meldung an
 die Stammbehörde* erinnert daran und kehrt nach Erledigung ein halbes Jahr später wieder.
+
+### Erstgespräch
+
+An der Person öffnet **▾ → Erstgespräch** einen Dialog nach dem Formular „Erstgespräch und Stammblatt“ (Teil A):
+**A1 Eckdaten** (Datum, Uhrzeit, Dauer, Ort, weitere Anwesende; Gericht, Bestellung, Anfangsbericht, Überprüfung,
+Aufgabenbereiche, Einwilligungsvorbehalt aus der Akte; Verständigung), **A2 Ankommen** (Checkliste), **A3 Sicht der
+Person** (acht Fragen), **A4 Akutcheck** (elf Themen mit Handlungsbedarf ja/nein, nächstem Schritt und Frist) und
+**A5 Absprachen** (Erreichbarkeit, Kontakte, Zusagen, was die Person selbst übernimmt, nächster Termin, persönlicher
+Eindruck). Sicht, Verständigung und Absprachen sind aus der Akte vorbelegt und werden dort gespeichert. Beim Speichern
+entsteht ein **Termin „Erstgespräch“** (abgehalten, zählt als persönlicher Kontakt) mit Ort, Anwesenden, Ankommen,
+Akutcheck, Zusagen und Eindruck; je Akut-Thema mit „ja“ eine **Aufgabe** (Art *Akutcheck*, hohe Priorität, ohne Datum in
+drei Tagen) an der passenden Stammblatt-Zeile bzw. im Themen-Vorgang; ein angegebener nächster Termin wird geplant.
+Die Vorlage **Erstgespräch** druckt Teil A und Teil C (informierte Stellen aus den Beteiligten, Genehmigungen, Fristen)
+aus der Akte. Ist die **Vermögenssorge** angeordnet, entstehen mit „Bestellt am“ zusätzlich die Aufgaben *Banken
+informieren, Konten sichern* und *Versicherungen und Verträge sichten*, mit Postangelegenheiten *Post umleiten
+(Nachsendeauftrag)* (Art *Vermögenssicherung*).
 
 ### Persönliche Kontakte
 

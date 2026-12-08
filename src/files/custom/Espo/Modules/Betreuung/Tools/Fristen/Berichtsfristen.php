@@ -22,6 +22,11 @@ class Berichtsfristen
 {
     /** Aufgabenart => Monate nach Bestellung */
     public const ERSTFRISTEN = ['Vermögensverzeichnis' => 1, 'Anfangsbericht' => 3, 'Jahresbericht' => 12, 'Rechnungslegung' => 12];
+    /** Vermögenssicherung als Erstfristen (Aufgabenkreis => [Titel => Tage nach Bestellung]) */
+    public const VERMOEGENSSICHERUNG = [
+        'Vermögenssorge' => ['Banken informieren, Konten sichern' => 7, 'Versicherungen und Verträge sichten' => 14],
+        'Entgegennahme/Öffnen der Post' => ['Post umleiten (Nachsendeauftrag)' => 7],
+    ];
     public const UEBERPRUEFUNG = 'Überprüfung/Verlängerung';
     /** Monate vor „Überprüfung spätestens bis“ */
     public const UEBERPRUEFUNG_VORLAUF = 3;
@@ -70,7 +75,19 @@ class Berichtsfristen
             $this->anlegen($person, $art, $art, $this->rechner->plusMonate($bestellt, $monate));
         }
 
-        return count(self::ERSTFRISTEN);
+        $n = count(self::ERSTFRISTEN);
+
+        // Vermögenssicherung nur, wenn die Vermögenssorge angeordnet ist (Post nur zusammen mit ihr)
+        if (in_array('Vermögenssorge', (array) $person->get('aufgabenkreise'), true)) {
+            foreach (array_intersect_key(self::VERMOEGENSSICHERUNG, array_flip((array) $person->get('aufgabenkreise'))) as $titel) {
+                foreach ($titel as $name => $tage) {
+                    $this->anlegen($person, 'Vermögenssicherung', $name, date('Y-m-d', strtotime($bestellt . " +$tage days")));
+                    $n++;
+                }
+            }
+        }
+
+        return $n;
     }
 
     /**

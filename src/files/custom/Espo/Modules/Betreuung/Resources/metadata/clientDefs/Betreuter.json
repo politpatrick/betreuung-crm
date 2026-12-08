@@ -145,6 +145,14 @@
     },
     "detailActionList": [
         {
+            "name": "erstgespraech",
+            "label": "Erstgespräch",
+            "handler": "betreuung:handlers/erstgespraech",
+            "actionFunction": "oeffnen",
+            "checkVisibilityFunction": "isVerfuegbar",
+            "iconClass": "fas fa-handshake"
+        },
+        {
             "name": "neuesDokument",
             "label": "Neues Dokument",
             "handler": "betreuung:handlers/brief",

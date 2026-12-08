@@ -1,0 +1,76 @@
+{
+    "ankommen": [
+        "Mich und meine Rolle verständlich vorgestellt",
+        "Aufgabenbereiche und Grenzen erklärt",
+        "Vertraulichkeit und ihre Grenzen erklärt (u. a. Berichte an das Gericht)",
+        "Gesagt: Pausen, Abbruch und „Das möchte ich jetzt nicht beantworten“ sind in Ordnung"
+    ],
+    "akutcheck": [
+        {
+            "thema": "Geld für den Lebensunterhalt"
+        },
+        {
+            "thema": "Wohnung (Kündigung, Räumung, Miete)",
+            "bereich": "wohnen",
+            "merkmal": "Mietvertrag, Miethöhe, Rückstände"
+        },
+        {
+            "thema": "Strom, Gas, Wasser, Telefon",
+            "bereich": "wohnen",
+            "merkmal": "Energieversorger, Rundfunkbeitrag"
+        },
+        {
+            "thema": "Krankenversicherungsschutz",
+            "bereich": "gesundheit",
+            "merkmal": "Kranken- und Pflegekasse, Zuzahlungsbefreiung"
+        },
+        {
+            "thema": "Medikamente und ärztliche Versorgung",
+            "bereich": "gesundheit",
+            "merkmal": "Medikation, Allergien, Hilfsmittel"
+        },
+        {
+            "thema": "Pflege und Versorgung im Alltag",
+            "bereich": "gesundheit",
+            "merkmal": "Hilfebedarf im Alltag"
+        },
+        {
+            "thema": "Gerichts- und Behördenfristen",
+            "bereich": "behoerden",
+            "merkmal": "Gerichtsverfahren (Zivil, Sozial, Familie)"
+        },
+        {
+            "thema": "Pfändung, Kontoschutz (P-Konto)"
+        },
+        {
+            "thema": "Strafverfahren, Haftbefehl, Geldstrafe",
+            "bereich": "behoerden",
+            "merkmal": "Strafverfahren, Bewährung, Auflagen"
+        },
+        {
+            "thema": "Haustiere, Schlüssel, Wohnungssicherung",
+            "bereich": "wohnen",
+            "merkmal": "Meldeadresse, Schlüsselinhaber, Hausnotruf"
+        },
+        {
+            "thema": "Selbst- oder Fremdgefährdung",
+            "bereich": "gesundheit",
+            "merkmal": "Suchtverhalten, Krisen, Krisenplan"
+        }
+    ],
+    "personFelder": [
+        "sichtGut",
+        "sichtBelastung",
+        "sichtKoennen",
+        "sichtBleiben",
+        "sichtUnterstuetzung",
+        "sichtKeineEinmischung",
+        "sichtPersonen",
+        "sichtBetreuung",
+        "verstaendigung",
+        "sprache",
+        "erreichbarkeit",
+        "kontaktvereinbarung",
+        "selbstUebernimmt"
+    ]
+}

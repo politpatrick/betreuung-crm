@@ -660,6 +660,80 @@ def notfall_dokument():
                    align='center') + '</w:ftr>')
     return doc, k.xml(), kopf, fuss
 
+def erstgespraech_dokument():
+    """Erstgespräch (Formular „Erstgespräch und Stammblatt“, Teil A und C), aus der Akte und dem Termin „Erstgespräch“."""
+    k = Kommentare()
+    l, r = 3600, 6038
+    z = lambda a, b: zeile(zelle(run(a, bold=True, size=18), l, grau=True), zelle(run(b, size=18), r))
+    h1 = lambda t, hinweis=None: para(k.an(run(t), hinweis) if hinweis else run(t), style='Heading1')
+    h2 = lambda t, hinweis=None: para(k.an(run(t), hinweis) if hinweis else run(t), style='Heading2')
+    kopfzelle = lambda t, w: zelle(run(t, bold=True, size=16), w, grau=True)
+    listenzeile = lambda liste, felder, breiten: zeile(*[zelle(run('{{%s.%s}}' % (liste, f), size=16), w) for f, w in zip(felder, breiten)])
+    b4 = [3600, 1700, 4338]
+    b5 = [3000, 1500, 1700, 1700, 1738]
+    b3 = [4600, 1600, 2000, 1438]
+    teile = [
+        para(k.an(run('Erstgespräch', bold=True, size=36, color=AKZENT),
+                  'Aus der Akte gefüllt: Eckdaten der Person, Sicht der Person und Absprachen (Person & Wünsche) sowie der Termin '
+                  '„Erstgespräch“ (Menü ▾ an der Person → Erstgespräch) mit Ankommen und Akutcheck; Teil C aus den Beteiligten '
+                  '(informiert/Rückmeldung), Genehmigungen und Fristen. Erfasst wird nur, was für die angeordneten Aufgabenbereiche '
+                  'erforderlich ist.'), after=40),
+        para(run('Rechtliche Betreuung · vertraulich · Stand {{datum}}', color='6B6B6B', size=18), after=200),
+        h1('Teil A – Erstgespräch'),
+        h2('A1 Eckdaten'),
+        tabelle([z('Name der betreuten Person', '{{betreuter.name}}'),
+                 z('Datum, Ort, Dauer', '{{erstgespraech.datum}}, {{erstgespraech.ort}}, {{erstgespraech.dauer}}'),
+                 z('Weitere Anwesende (auf wessen Wunsch?)', '{{erstgespraech.anwesende}}'),
+                 z('Gericht / Aktenzeichen', '{{gericht.name}} / {{betreuter.aktenzeichen}}'),
+                 z('Datum der Bestellung', '{{betreuter.bestelltAm}}'),
+                 z('Anfangsbericht fällig (3 Monate, § 1863 Abs. 1 BGB)', '{{erstgespraech.anfangsberichtFaellig}}'),
+                 z('Überprüfung der Betreuung bis', '{{betreuter.ueberpruefungBis}}'),
+                 z('Aufgabenbereiche (laut Beschluss)', '{{betreuter.aufgabenkreise}}'),
+                 z('Einwilligungsvorbehalt', '{{betreuter.einwilligungsvorbehalt}}'),
+                 z('Verständigung', '{{betreuter.verstaendigung}} {{betreuter.sprache}}')], [l, r]),
+        h2('A2 Ankommen'),
+        para(run('{{erstgespraech.ankommen}}', size=18), after=60),
+        h2('A3 Sicht der Person (§ 1821 Abs. 2 BGB)'),
+        tabelle([zeile(kopfzelle('Frage', l), kopfzelle('Antwort in den Worten der Person', r), kopf=True)]
+                + [z(f, '{{betreuter.%s}}' % p) for f, p in [
+                    ('Was läuft in Ihrem Leben gerade gut?', 'sichtGut'), ('Was belastet Sie im Moment am meisten?', 'sichtBelastung'),
+                    ('Was können Sie gut? Was erledigen Sie selbst?', 'sichtKoennen'), ('Was soll so bleiben, wie es ist?', 'sichtBleiben'),
+                    ('Wobei wünschen Sie sich Unterstützung?', 'sichtUnterstuetzung'), ('Wo möchten Sie keine Einmischung?', 'sichtKeineEinmischung'),
+                    ('Wer ist Ihnen wichtig? Wen soll ich einbeziehen, wen nicht?', 'sichtPersonen'),
+                    ('Wie denken Sie über die Betreuung? Was erwarten Sie von mir?', 'sichtBetreuung')]], [l, r]),
+        h2('A4 Akutcheck', 'Je Thema mit Handlungsbedarf steht in der Akte eine Aufgabe (Aufgabenart „Akutcheck“).'),
+        tabelle([zeile(kopfzelle('Thema', b4[0]), kopfzelle('Handlungsbedarf', b4[1]), kopfzelle('Nächster Schritt / Frist', b4[2]), kopf=True),
+                 listenzeile('akutcheck', ['thema', 'bedarf', 'schritt'], b4)], b4),
+        h2('A5 Absprachen zum Abschluss'),
+        tabelle([z('Erreichbarkeit und bevorzugte Kontaktform', '{{betreuter.erreichbarkeit}}'),
+                 z('Häufigkeit und Ort der Kontakte', '{{betreuter.kontaktvereinbarung}}'),
+                 z('Was erledige ich bis wann?', '{{erstgespraech.zusagen}}'),
+                 z('Was übernimmt die Person selbst?', '{{betreuter.selbstUebernimmt}}'),
+                 z('Mein persönlicher Eindruck (Beobachtung, getrennt von Deutung)', '{{erstgespraech.eindruck}}')], [l, r]),
+        h1('Teil C – Erstmaßnahmen und Fristen'),
+        h2('C1 Informierte Stellen', 'Aus den Beteiligten: Rolle in der Akte mit „informiert am“ und „Rückmeldung am“.'),
+        beteiligte_tabelle(),
+        h2('C2 Genehmigungsbedarf und Anzeigepflichten', 'Aus dem Panel Genehmigungen (Wohnraum § 1833, ärztliche Maßnahmen § 1829, '
+           'Unterbringung und freiheitsentziehende Maßnahmen § 1831, sonstige Rechtsgeschäfte).'),
+        tabelle([zeile(*[kopfzelle(t, w) for t, w in zip(['Genehmigung', 'Stand', 'beantragt am', 'erteilt am', 'gültig bis'], b5)], kopf=True),
+                 listenzeile('genehmigungen', ['art', 'status', 'beantragtAm', 'erteiltAm', 'gueltigBis'], b5)], b5),
+        h2('C3 Fristen'),
+        tabelle([zeile(*[kopfzelle(t, w) for t, w in zip(['Frist', 'Fällig am', 'Zuständig', 'Erledigt am'], b3)], kopf=True),
+                 listenzeile('erstfristen', ['frist', 'faellig', 'zustaendig', 'erledigt'], b3)], b3),
+    ]
+    sect = ('<w:sectPr><w:headerReference w:type="default" r:id="rId4"/><w:footerReference w:type="default" r:id="rId5"/>'
+            '<w:pgSz w:w="11906" w:h="16838"/>'
+            '<w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr>')
+    doc = f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document {W}><w:body>{"".join(teile)}{sect}</w:body></w:document>'
+    kopf = (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr {W}>'
+            + para(run('Erstgespräch · {{betreuter.name}} · Akte {{betreuter.aktennummer}} · vertraulich', size=16, color='6B6B6B'),
+                   align='right') + '</w:hdr>')
+    seite = lambda c: feld(c, run('1', size=16, color='6B6B6B'))
+    fuss = (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr {W}>'
+            + para(run('Seite ', size=16, color='6B6B6B'), seite('PAGE'), run(' von ', size=16, color='6B6B6B'), seite('NUMPAGES'),
+                   align='center') + '</w:ftr>')
+    return doc, k.xml(), kopf, fuss
+
 STYLES = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     f'<w:styles {W}>'
     '<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>'
@@ -693,7 +767,7 @@ class Fest:
 
 def schreiben(art):
     doc, kommentare, kopf, fuss = {'zahlungen': zahlungen_dokument, 'vermoegen': vermoegen_dokument, 'stammblatt': stammblatt_dokument,
-                                     'notfall': notfall_dokument}.get(art, lambda: dokument(art))()
+                                     'notfall': notfall_dokument, 'erstgespraech': erstgespraech_dokument}.get(art, lambda: dokument(art))()
     ct = 'application/vnd.openxmlformats-officedocument.wordprocessingml'
     rel = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
     with zipfile.ZipFile(ZIEL / f'bericht-{art}.docx', 'w', zipfile.ZIP_DEFLATED) as zz:
@@ -725,5 +799,5 @@ def schreiben(art):
         z.writestr('word/footer1.xml', fuss)
     print(ZIEL / f'bericht-{art}.docx')
 
-for art in [*ARTEN, 'zahlungen', 'vermoegen', 'stammblatt', 'notfall']:
+for art in [*ARTEN, 'zahlungen', 'vermoegen', 'stammblatt', 'notfall', 'erstgespraech']:
     schreiben(art)

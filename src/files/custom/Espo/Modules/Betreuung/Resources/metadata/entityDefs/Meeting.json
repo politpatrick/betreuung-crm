@@ -10,6 +10,7 @@
             "type": "enum",
             "options": [
                 "",
+                "Erstgespräch",
                 "Hausbesuch",
                 "Im Büro",
                 "Klinik/Heim",
@@ -19,6 +20,44 @@
             ],
             "maxLength": 50,
             "erweiterbar": true
+        },
+        "ort": {
+            "type": "varchar",
+            "maxLength": 150
+        },
+        "weitereAnwesende": {
+            "type": "text",
+            "rows": 2,
+            "tooltip": true
+        },
+        "ankommen": {
+            "type": "multiEnum",
+            "options": [
+                "Mich und meine Rolle verständlich vorgestellt",
+                "Aufgabenbereiche und Grenzen erklärt",
+                "Vertraulichkeit und ihre Grenzen erklärt (u. a. Berichte an das Gericht)",
+                "Gesagt: Pausen, Abbruch und „Das möchte ich jetzt nicht beantworten“ sind in Ordnung"
+            ],
+            "storeArrayValues": false,
+            "displayAsList": true
+        },
+        "akutcheck": {
+            "type": "jsonArray",
+            "view": "betreuung:views/meeting/fields/akutcheck",
+            "layoutListDisabled": true,
+            "layoutFiltersDisabled": true,
+            "layoutMassUpdateDisabled": true,
+            "readOnly": true
+        },
+        "zusagen": {
+            "type": "text",
+            "rows": 2,
+            "tooltip": true
+        },
+        "eindruck": {
+            "type": "text",
+            "rows": 3,
+            "tooltip": true
         }
     }
 }

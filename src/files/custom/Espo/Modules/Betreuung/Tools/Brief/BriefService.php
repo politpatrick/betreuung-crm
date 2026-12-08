@@ -15,6 +15,7 @@ use Espo\Entities\User;
 use Espo\Modules\Betreuung\Tools\Adressbuch\Anschrift;
 use Espo\Modules\Betreuung\Tools\Angaben\Angaben;
 use Espo\Modules\Betreuung\Tools\Beteiligte\Beteiligte;
+use Espo\Modules\Betreuung\Tools\Erstgespraech\Erstgespraech;
 use Espo\Modules\Betreuung\Tools\Onlyoffice\DocxMerge;
 use Espo\Modules\Betreuung\Tools\Stammblatt\Stammblatt;
 use Espo\Modules\Betreuung\Tools\Verguetung\AbrechnungService;
@@ -42,6 +43,7 @@ class BriefService
         private Stammblatt $stammblatt,
         private Beteiligte $beteiligte,
         private Angaben $angaben,
+        private Erstgespraech $erstgespraech,
     ) {}
 
     /**
@@ -322,6 +324,7 @@ class BriefService
             + $this->stammblatt->platzhalter($p, $stichtag)
             + $this->beteiligte->platzhalter($p, $stichtag)
             + $this->angaben->platzhalter($p, $stichtag)
+            + $this->erstgespraech->platzhalter($p)
             // jedes weitere Feld der Person, ohne eigene Formatierung (die gebauten Platzhalter oben haben Vorrang)
             + $this->feldwerte->alle($p, 'betreuter.');
     }

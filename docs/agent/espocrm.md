@@ -73,3 +73,6 @@ Jeder Punkt hat schon einmal Zeit gekostet. Neue Erkenntnisse hier ergänzen, ü
   `src/scripts/vorlagen-fruehere.json` steht (= unverändert ausgeliefert). Die Liste schreibt `tools/vorlagen-pruefsummen.py`
   aus der Git-Historie; `build.sh` ruft es auf. Eine geänderte Vorlage erst committen, dann bauen – sonst kennt die
   nächste Fassung die vorige nicht (Test `vorlagen-test`).
+- `templateContent` nie als Getter in einer Unterklasse: die Basisklasse legt es als Instanzfeld an und verdeckt den
+  Getter („Can not get template“). In `setup()` zuweisen. Dialoge, die beim Speichern Felder der Akte schreiben,
+  speichern nur, wenn ihr Formular dargestellt ist.

@@ -53,7 +53,8 @@ class EspoTest
         $t = new self($app);
 
         $pdo = $t->em()->getPDO();
-        $pdo->beginTransaction();
+        // über EspoCRMs TransactionManager, damit eigene Transaktionen (z. B. Mehrfachauswahl speichern) zu Savepoints werden
+        $t->em()->getTransactionManager()->start();
         $pdo->exec("UPDATE integration SET enabled = 0 WHERE id = 'Paperless'");
         register_shutdown_function(fn () => $t->ende());
 
@@ -97,7 +98,11 @@ class EspoTest
         if ($this->offen) {
             $this->offen = false;
             $pdo = $this->em()->getPDO();
-            $pdo->rollBack();
+            $tm = $this->em()->getTransactionManager();
+
+            while ($tm->getLevel() > 0) {
+                $tm->rollback();
+            }
 
             // Ein Rollback gibt verbrauchte Zähler (Aktennummer, Vorgangsnummer) nicht zurück: auf höchste Nummer + 1
             $tabellen = $pdo->query("SELECT TABLE_NAME FROM information_schema.COLUMNS

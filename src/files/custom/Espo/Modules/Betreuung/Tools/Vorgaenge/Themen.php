@@ -73,4 +73,24 @@ class Themen
 
         return $je;
     }
+
+    /**
+     * Offener Themen-Vorgang der Person für eine Stammblatt-Zeile (erster passender Standardvorgang), sonst null.
+     *
+     * @return ?array{id: string, name: string, status: string}
+     */
+    public function offenerVorgang(string $personId, string $bereich, string $merkmal): ?array
+    {
+        $je = $this->vorgaengeDerPerson($personId);
+
+        foreach ($this->fuerZeile($bereich, $merkmal) as $sv) {
+            foreach ($je[$sv->getId()] ?? [] as $c) {
+                if ($c['status'] !== 'Abgeschlossen') {
+                    return $c;
+                }
+            }
+        }
+
+        return null;
+    }
 }

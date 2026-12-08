@@ -30,6 +30,8 @@
                 "Betreuungsende",
                 "Meldung an die Stammbehörde",
                 "Ablauf/Verlängerung",
+                "Akutcheck",
+                "Vermögenssicherung",
                 "Sonstiges"
             ],
             "maxLength": 100

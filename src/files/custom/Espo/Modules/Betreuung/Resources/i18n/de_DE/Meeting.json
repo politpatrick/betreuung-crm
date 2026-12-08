@@ -1,6 +1,12 @@
 {
     "fields": {
-        "kontaktart": "Kontaktart"
+        "kontaktart": "Kontaktart",
+        "ort": "Ort",
+        "weitereAnwesende": "Weitere Anwesende",
+        "ankommen": "Ankommen (A2)",
+        "akutcheck": "Akutcheck (A4)",
+        "zusagen": "Was erledige ich bis wann?",
+        "eindruck": "Persönlicher Eindruck"
     },
     "options": {
         "kontaktart": {
@@ -12,5 +18,10 @@
             "Schriftlich": "Schriftlich",
             "Sonstiges": "Sonstiges"
         }
+    },
+    "tooltips": {
+        "weitereAnwesende": "Wer war dabei – und auf wessen Wunsch?",
+        "zusagen": "Zusagen aus dem Gespräch mit Termin.",
+        "eindruck": "Beobachtung, getrennt von Deutung."
     }
 }

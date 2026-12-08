@@ -70,7 +70,7 @@ class Ablauffristen
         }
 
         [$bereich, $merkmal] = $this->zeile($feld);
-        $vorgang = $bereich ? $this->vorgang($person, $bereich, $merkmal) : null;
+        $vorgang = $bereich ? $this->themen->offenerVorgang($person->getId(), $bereich, $merkmal)['id'] ?? null : null;
 
         $this->entityManager->createEntity('Task', [
             'name' => $name,
@@ -100,20 +100,5 @@ class Ablauffristen
         }
 
         return [null, null];
-    }
-
-    private function vorgang(Entity $person, string $bereich, string $merkmal): ?string
-    {
-        $je = $this->themen->vorgaengeDerPerson($person->getId());
-
-        foreach ($this->themen->fuerZeile($bereich, $merkmal) as $sv) {
-            foreach ($je[$sv->getId()] ?? [] as $c) {
-                if ($c['status'] !== 'Abgeschlossen') {
-                    return $c['id'];
-                }
-            }
-        }
-
-        return null;
     }
 }

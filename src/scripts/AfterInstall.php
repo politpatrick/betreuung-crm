@@ -381,6 +381,7 @@ class AfterInstall
             'bericht-zahlungen.docx' => ['Übersicht laufende Zahlungen', 'Alle zum Stichtag laufenden Einnahmen und Ausgaben mit Summen – als Anlage zu Bericht oder Antrag.'],
             'bericht-stammblatt.docx' => ['Stammblatt', 'Basisdaten, Betreuungsverfahren und die Stammblatt-Merkmale aller Bereiche (Ist-Stand, Ressourcen, Wunsch, Ziel, Quelle/Status) – aus der Akte gefüllt.'],
             'bericht-notfall.docx' => ['Notfallübersicht', 'Eine Seite zum getrennten Aufbewahren: Notfallkontakte, Hausarzt, Krankenkasse, Diagnosen, Medikamente, Allergien, Vorsorge, Schlüssel – aus der Akte.'],
+            'bericht-erstgespraech.docx' => ['Erstgespräch', 'Formular Erstgespräch (Teil A: Eckdaten, Ankommen, Sicht der Person, Akutcheck, Absprachen) und Teil C (informierte Stellen, Genehmigungen, Fristen) – aus der Akte und dem Termin „Erstgespräch“.'],
             'bericht-vermoegen.docx' => ['Vermögensverzeichnis (§ 1835 BGB)', 'Vermögen, Verbindlichkeiten und regelmäßige Zahlungen zum Stichtag (Tag der Bestellung) mit Versicherung – Anlage zum Anfangsbericht.'],
         ];
 

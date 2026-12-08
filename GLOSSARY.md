@@ -124,6 +124,10 @@ _Avoid_: Ziel/Maßnahme als Freitext
 Wie eine Aufgabe erledigt wurde: Beratung, unterstützte Entscheidung, gemeinsames Handeln, stellvertretend mit oder
 ohne Rücksprache – macht „Unterstützung vor Vertretung“ (§ 1821 BGB) im Bericht sichtbar.
 
+**Akutcheck**:
+Prüfung im Erstgespräch, wo sofort gehandelt werden muss (Geld, Wohnung, Energie, Krankenversicherung, Medikamente,
+Pflege, Fristen, Pfändung, Strafverfahren, Haustiere/Schlüssel, Gefährdung); je Thema mit Bedarf eine Aufgabe.
+
 **Themenkarte**:
 Darstellung einer Stammblatt-Zeile mit den zugehörigen Feldern der Person, Listen von Angaben und der Einschätzung
 (Ist-Stand, Ressourcen, Wunsch, Ziel) an einer Stelle; jede Angabe gibt es nur einmal.
