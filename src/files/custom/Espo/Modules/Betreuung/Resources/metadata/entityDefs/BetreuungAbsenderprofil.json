@@ -1,0 +1,135 @@
+{
+    "fields": {
+        "name": {
+            "type": "varchar",
+            "maxLength": 100,
+            "required": true,
+            "tooltip": true
+        },
+        "absenderName": {
+            "type": "varchar",
+            "maxLength": 150,
+            "tooltip": true
+        },
+        "zusatz": {
+            "type": "varchar",
+            "maxLength": 150
+        },
+        "organisation": {
+            "type": "varchar",
+            "maxLength": 150
+        },
+        "strasse": {
+            "type": "varchar",
+            "maxLength": 150
+        },
+        "plz": {
+            "type": "varchar",
+            "maxLength": 10
+        },
+        "ort": {
+            "type": "varchar",
+            "maxLength": 100
+        },
+        "telefon": {
+            "type": "varchar",
+            "maxLength": 50
+        },
+        "email": {
+            "type": "varchar",
+            "maxLength": 150
+        },
+        "web": {
+            "type": "varchar",
+            "maxLength": 150
+        },
+        "bankverbindung": {
+            "type": "text",
+            "rows": 2,
+            "tooltip": true
+        },
+        "fusszeile": {
+            "type": "text",
+            "rows": 2,
+            "tooltip": true
+        },
+        "logo": {
+            "type": "image",
+            "previewSize": "small",
+            "tooltip": true
+        },
+        "briefkopf": {
+            "type": "file",
+            "accept": [
+                ".docx",
+                ".dotx"
+            ],
+            "tooltip": true
+        },
+        "benutzer": {
+            "type": "linkMultiple",
+            "tooltip": true
+        },
+        "standard": {
+            "type": "bool",
+            "tooltip": true
+        },
+        "aktiv": {
+            "type": "bool",
+            "default": true
+        },
+        "createdAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "modifiedAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "createdBy": {
+            "type": "link",
+            "readOnly": true,
+            "view": "views/fields/user"
+        },
+        "modifiedBy": {
+            "type": "link",
+            "readOnly": true,
+            "view": "views/fields/user"
+        }
+    },
+    "links": {
+        "logo": {
+            "type": "belongsTo",
+            "entity": "Attachment",
+            "skipOrmDefs": true
+        },
+        "briefkopf": {
+            "type": "belongsTo",
+            "entity": "Attachment",
+            "skipOrmDefs": true
+        },
+        "benutzer": {
+            "type": "hasMany",
+            "entity": "User",
+            "relationName": "betreuungAbsenderprofilBenutzer",
+            "foreign": "absenderprofile"
+        },
+        "createdBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "modifiedBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        }
+    },
+    "collection": {
+        "orderBy": "name",
+        "order": "asc",
+        "textFilterFields": [
+            "name",
+            "absenderName",
+            "organisation"
+        ]
+    }
+}

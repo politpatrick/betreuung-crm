@@ -1,0 +1,31 @@
+[
+    {
+        "label": "",
+        "rows": [
+            [
+                {
+                    "name": "name"
+                },
+                {
+                    "name": "standard"
+                }
+            ],
+            [
+                {
+                    "name": "absenderName"
+                },
+                {
+                    "name": "organisation"
+                }
+            ],
+            [
+                {
+                    "name": "briefkopf"
+                },
+                {
+                    "name": "logo"
+                }
+            ]
+        ]
+    }
+]

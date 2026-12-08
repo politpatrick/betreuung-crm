@@ -98,6 +98,10 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
                     <input type="date" class="form-control" name="stichtag" value="${new Date().toISOString().slice(0, 10)}" style="width: auto">
                     <div class="small text-muted">Für Berichte, Zahlungsübersicht und Vermögensverzeichnis: Stand zu diesem Tag
                         (Vermögensverzeichnis: Tag der Bestellung).</div></div>
+                ${(o.profile || []).length ? `<div class="form-group"><label>Absenderprofil</label>
+                    <select class="form-control" name="profilId"><option value="">ohne Profil (Vorlage wie gespeichert)</option>
+                        ${o.profile.map(pr => `<option value="${esc(pr.id)}" ${pr.standard ? 'selected' : ''}>${esc(pr.name)}</option>`).join('')}</select>
+                    <div class="small text-muted">Briefkopf, Logo und Absenderangaben aus dem Profil (Vorlagen → Absenderprofile).</div></div>` : ''}
                 <div class="form-group"><label>Absender</label>
                     <select class="form-control" name="absender">${o.absender.map(e =>
                         `<option value="${esc(e.id)}">${esc(e.name)}</option>`).join('')}</select></div>
@@ -128,8 +132,8 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
             $box.find('[name="empfaenger"]').val(vorschlag('leer'));
 
             // Auswahlfelder mit Textsuche (nach dem Vorbelegen)
-            ['vorlageId', 'absender', 'empfaenger'].forEach(n =>
-                Suche.init($box.find(`select[name="${n}"]`).get(0)));
+            ['vorlageId', 'profilId', 'absender', 'empfaenger'].forEach(n =>
+                $box.find(`select[name="${n}"]`).length && Suche.init($box.find(`select[name="${n}"]`).get(0)));
 
             $box.find('select[name="empfaenger"]').on('change', () => this.empfaengerGewaehlt = true);
             this.vorlagen = o.vorlagen;
@@ -238,6 +242,7 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
                 betreff: $box.find('[name="betreff"]').val(),
                 stichtag: $box.find('[name="stichtag"]').val() || undefined,
                 antworten: this.antworten() || undefined,
+                profilId: $box.find('[name="profilId"]').val() || undefined,
             }).then(r => {
                 Espo.Ui.notify(false);
                 this.close();
@@ -262,7 +267,7 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
             this.createView('platzhalter', 'betreuung:views/modals/platzhalter', {
                 betreuterId: this.betreuterId, vorgangId: this.options.vorgangId,
                 absender: $box.find('[name="absender"]').val(), empfaenger: $box.find('[name="empfaenger"]').val(),
-                stichtag: $box.find('[name="stichtag"]').val(),
+                stichtag: $box.find('[name="stichtag"]').val(), profilId: $box.find('[name="profilId"]').val(),
             }, v => v.render());
         }
 

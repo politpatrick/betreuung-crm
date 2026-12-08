@@ -47,6 +47,7 @@ class BriefService
         private Erstgespraech $erstgespraech,
         private Finanzblatt $finanzblatt,
         private Rueckfragen $rueckfragen,
+        private Absenderprofile $absenderprofile,
     ) {}
 
     /**
@@ -149,6 +150,7 @@ class BriefService
             ],
             'empfaenger' => array_values($eindeutig),
             'vorlagen' => $vorlagen,
+            'profile' => $this->absenderprofile->fuerBenutzer($this->user),
         ];
     }
 
@@ -185,10 +187,12 @@ class BriefService
                 throw new BadRequest('Die Briefvorlage braucht eine Word-Datei (.docx, .docm, .dotx oder .dotm).');
             }
 
+            $profil = !empty($data->profilId) ? $this->lesbar(Absenderprofile::ENTITY, (string) $data->profilId) : null;
             $docx = $this->merge->merge(
-                $this->entityManager->getRDBRepository('Attachment')->getContents($datei),
+                $this->absenderprofile->briefkopf($this->entityManager->getRDBRepository('Attachment')->getContents($datei), $profil),
                 $this->rueckfragen->werte($vorlage, $p, isset($data->antworten) ? (object) $data->antworten : null) + $this->platzhalter($data)
             );
+            $docx = $this->absenderprofile->logo($docx, $profil);
             $titel = $betreff !== '' ? $betreff : $vorlage->get('name');
         }
 
@@ -322,8 +326,12 @@ class BriefService
             throw new BadRequest('Stichtag im Format JJJJ-MM-TT.');
         }
 
-        return $this->werte($p, $this->beteiligter((string) ($data->absender ?? ''), 'Absender'),
-            $this->beteiligter((string) ($data->empfaenger ?? ''), 'Empfänger'), $vorgang, trim((string) ($data->betreff ?? '')))
+        $absender = $this->beteiligter((string) ($data->absender ?? ''), 'Absender');
+        $profil = !empty($data->profilId) ? $this->lesbar(Absenderprofile::ENTITY, (string) $data->profilId) : null;
+
+        return $this->absenderprofile->werte($profil, $this->werte($p, $absender,
+            $this->beteiligter((string) ($data->empfaenger ?? ''), 'Empfänger'), $vorgang, trim((string) ($data->betreff ?? ''))),
+            $absender->getEntityType() === 'User')
             + $this->berichtsdaten->werte($p, $stichtag)
             + $this->stammblatt->platzhalter($p, $stichtag)
             + $this->beteiligte->platzhalter($p, $stichtag)

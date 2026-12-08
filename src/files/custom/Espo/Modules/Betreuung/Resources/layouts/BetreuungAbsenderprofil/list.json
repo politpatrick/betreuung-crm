@@ -1,0 +1,20 @@
+[
+    {
+        "name": "name",
+        "link": true
+    },
+    {
+        "name": "organisation"
+    },
+    {
+        "name": "benutzer"
+    },
+    {
+        "name": "standard",
+        "width": 10
+    },
+    {
+        "name": "aktiv",
+        "width": 8
+    }
+]

@@ -36,6 +36,7 @@ class PlatzhalterUebersicht
             'empfaenger' => ($d->empfaenger ?? '') ?: 'Betreuter:' . $person,
             'vorgangId' => $d->vorgangId ?? null,
             'stichtag' => $d->stichtag ?? null,
+            'profilId' => $d->profilId ?? null,
         ]));
     }
 

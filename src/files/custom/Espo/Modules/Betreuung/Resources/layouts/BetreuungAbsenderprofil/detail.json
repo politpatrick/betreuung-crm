@@ -1,0 +1,93 @@
+[
+    {
+        "label": "Profil",
+        "rows": [
+            [
+                {
+                    "name": "name"
+                },
+                {
+                    "name": "aktiv"
+                }
+            ],
+            [
+                {
+                    "name": "standard"
+                },
+                {
+                    "name": "benutzer"
+                }
+            ]
+        ]
+    },
+    {
+        "label": "Absender",
+        "rows": [
+            [
+                {
+                    "name": "absenderName"
+                },
+                {
+                    "name": "zusatz"
+                }
+            ],
+            [
+                {
+                    "name": "organisation"
+                },
+                false
+            ],
+            [
+                {
+                    "name": "strasse"
+                },
+                false
+            ],
+            [
+                {
+                    "name": "plz"
+                },
+                {
+                    "name": "ort"
+                }
+            ],
+            [
+                {
+                    "name": "telefon"
+                },
+                {
+                    "name": "email"
+                }
+            ],
+            [
+                {
+                    "name": "web"
+                },
+                false
+            ],
+            [
+                {
+                    "name": "bankverbindung"
+                }
+            ],
+            [
+                {
+                    "name": "fusszeile"
+                }
+            ]
+        ]
+    },
+    {
+        "label": "Briefkopf und Logo",
+        "rows": [
+            [
+                {
+                    "name": "briefkopf"
+                },
+                {
+                    "name": "logo"
+                }
+            ]
+        ]
+    }
+]

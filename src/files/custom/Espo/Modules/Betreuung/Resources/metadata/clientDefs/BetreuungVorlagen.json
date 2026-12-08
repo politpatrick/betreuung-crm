@@ -15,6 +15,10 @@
             "text": "Word-Vorlagen mit Platzhaltern für Briefe, Berichte, Stammblatt, Notfallübersicht und Verzeichnisse."
         },
         {
+            "scope": "BetreuungAbsenderprofil",
+            "text": "Absender, Briefkopf und Logo für Briefe – im Briefdialog wählbar (z. B. Büro, je Betreuer:in, Verein)."
+        },
+        {
             "scope": "BetreuungAbrechnungsvorlage",
             "text": "Vorlagen für Vergütungsanträge nach dem VBVG."
         }

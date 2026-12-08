@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.27.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.28.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.27.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.28.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 
 **Wer vorher `espocrm-betreuung.php` benutzt hat:** Dieses Skript legt die Entität `CBetreuter` mit `c`-Feldern
@@ -562,6 +562,16 @@ Korrespondenten, die es nur in paperless gibt, als Institution.
 **Platzhalter finden:** Im Briefdialog (Menü ▾ → *Platzhalter anzeigen*) und auf der Seite **Vorlagen** (Knopf
 *Platzhalter*, Beispielperson wählen) stehen alle Platzhalter mit dem Wert der Person, nach Gruppen und durchsuchbar
 („rolle haus“, „ziele“, „geburt“); Klick kopiert den Platzhalter. Listen zeigen die Felder einer Tabellenzeile.
+
+**Absenderprofile (Briefkopf und Logo):** Unter *Vorlagen → Absenderprofile* legst du Profile an, z. B. „Büro“, je
+Betreuer:in oder „Betreuungsverein“: Absender (Name, Zusatz, Organisation, Anschrift, Telefon, E-Mail, Internet),
+Bankverbindung, Fußzeilentext, **Logo** (PNG/JPG) und **Briefkopf** (Word-Datei). Im Briefdialog wählst du das
+*Absenderprofil* (vorgewählt: dein Standardprofil; ohne zugeordnete Benutzer gilt ein Profil für alle). Beim Erstellen
+ersetzen die Kopf- und Fußzeilen des Briefkopfs (mit Bildern, auch „Erste Seite anders“) die der Briefvorlage; ihre
+Platzhalter werden gefüllt. `{{absender.logo}}` in Vorlage oder Briefkopf wird zum Logo (höchstens 2 cm hoch).
+Platzhalter aus dem Profil: `{{absender.name}}`, `…zusatz`, `…strasse`, `…plzOrt`, `…telefonZeile`, `…email`,
+`{{absender.organisation}}`, `{{absender.web}}`, `{{absender.bank}}`, `{{absender.fusszeile}}`, `{{absender.profil}}`
+(Name und Anschrift nur, wenn du selbst Absender bist).
 
 **Rückfragen vor dem Brief:** An einer Briefvorlage legst du im Feld *Rückfragen* Fragen fest, je Zeile
 `name | Frage | Typ` mit Typ `text`, `datum`, `janein` oder `auswahl: Erstantrag, Weiterbewilligung`; in der Word-Datei

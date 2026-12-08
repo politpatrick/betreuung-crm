@@ -1,0 +1,8 @@
+{
+    "fields": {
+        "name": "Profile"
+    },
+    "labels": {
+        "Create BetreuungAbsenderprofil": "Create Sender Profile"
+    }
+}

@@ -1,0 +1,41 @@
+{
+    "fields": {
+        "name": "Profilname",
+        "absenderName": "Absender (Name)",
+        "zusatz": "Zusatz",
+        "organisation": "Organisation",
+        "strasse": "Straße",
+        "plz": "PLZ",
+        "ort": "Ort",
+        "telefon": "Telefon",
+        "email": "E-Mail",
+        "web": "Internet",
+        "bankverbindung": "Bankverbindung",
+        "fusszeile": "Fußzeile",
+        "logo": "Logo",
+        "briefkopf": "Briefkopf (Word)",
+        "benutzer": "Für Benutzer",
+        "standard": "Standard",
+        "aktiv": "Aktiv",
+        "createdAt": "Angelegt am",
+        "modifiedAt": "Geändert am",
+        "createdBy": "Angelegt von",
+        "modifiedBy": "Geändert von"
+    },
+    "links": {
+        "benutzer": "Für Benutzer"
+    },
+    "tooltips": {
+        "name": "z. B. „Büro“, „Betreuungsverein“, „Patrick Kunze“ – erscheint im Briefdialog.",
+        "absenderName": "Platzhalter {{absender.name}}; leer: Name aus der Abrechnungsvorlage bzw. des Benutzers.",
+        "bankverbindung": "Platzhalter {{absender.bank}}, z. B. für Fußzeilen.",
+        "fusszeile": "Platzhalter {{absender.fusszeile}}.",
+        "logo": "Bild (PNG/JPG). In Vorlage oder Briefkopf {{absender.logo}} einsetzen – dort erscheint das Logo, höchstens 2 cm hoch.",
+        "briefkopf": "Word-Datei, deren Kopf- und Fußzeilen (mit Bildern, auch „Erste Seite anders“) die der Briefvorlage ersetzen. Platzhalter darin werden gefüllt.",
+        "benutzer": "Leer = für alle. Sonst nur für diese Benutzer im Briefdialog.",
+        "standard": "Im Briefdialog vorgewählt (für die zugeordneten Benutzer bzw. alle)."
+    },
+    "labels": {
+        "Create BetreuungAbsenderprofil": "Absenderprofil anlegen"
+    }
+}

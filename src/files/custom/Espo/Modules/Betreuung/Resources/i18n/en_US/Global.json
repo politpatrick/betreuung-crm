@@ -15,7 +15,8 @@
         "BetreuungStandardvorgang": "Standard case",
         "BetreuungVorlagen": "Templates",
         "BetreuungAngabe": "Entry",
-        "BetreuungZiel": "Goal"
+        "BetreuungZiel": "Goal",
+        "BetreuungAbsenderprofil": "Sender Profile"
     },
     "scopeNamesPlural": {
         "Betreuter": "Betreute Personen",
@@ -33,7 +34,8 @@
         "BetreuungStandardvorgang": "Standard cases",
         "BetreuungVorlagen": "Templates",
         "BetreuungAngabe": "Entries",
-        "BetreuungZiel": "Goals"
+        "BetreuungZiel": "Goals",
+        "BetreuungAbsenderprofil": "Sender Profiles"
     },
     "links": {
         "cases": "Vorgänge"

@@ -38,7 +38,7 @@ define('betreuung:views/modals/platzhalter', ['views/modal'], function (ModalVie
             this.buttonList = [{name: 'cancel', label: 'Schließen'}];
             const q = {betreuterId: this.options.betreuterId};
 
-            ['absender', 'empfaenger', 'vorgangId', 'stichtag'].forEach(k => this.options[k] && (q[k] = this.options[k]));
+            ['absender', 'empfaenger', 'vorgangId', 'stichtag', 'profilId'].forEach(k => this.options[k] && (q[k] = this.options[k]));
             this.wait(Espo.Ajax.getRequest('Betreuung/platzhalter', q).then(r => this.gruppen = r.gruppen));
         }
 

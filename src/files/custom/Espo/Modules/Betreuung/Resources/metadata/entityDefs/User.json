@@ -1,0 +1,12 @@
+{
+    "fields": {},
+    "links": {
+        "absenderprofile": {
+            "type": "hasMany",
+            "entity": "BetreuungAbsenderprofil",
+            "relationName": "betreuungAbsenderprofilBenutzer",
+            "foreign": "benutzer",
+            "layoutRelationshipsDisabled": true
+        }
+    }
+}
