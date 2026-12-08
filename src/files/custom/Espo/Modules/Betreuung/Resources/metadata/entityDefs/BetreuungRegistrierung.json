@@ -1,0 +1,166 @@
+{
+    "fields": {
+        "name": {
+            "type": "varchar",
+            "maxLength": 200,
+            "readOnly": true
+        },
+        "betreuer": {
+            "type": "link",
+            "required": true,
+            "tooltip": true
+        },
+        "stammbehoerde": {
+            "type": "link",
+            "tooltip": true
+        },
+        "aktenzeichen": {
+            "type": "varchar",
+            "maxLength": 100
+        },
+        "registriertAm": {
+            "type": "date",
+            "required": true,
+            "audited": true
+        },
+        "umfang": {
+            "type": "text",
+            "rows": 3,
+            "tooltip": true
+        },
+        "nachweisVorgelegtAm": {
+            "type": "date",
+            "audited": true,
+            "tooltip": true
+        },
+        "naechsteVorlageBis": {
+            "type": "date",
+            "readOnly": true,
+            "tooltip": true
+        },
+        "haftpflichtVersicherer": {
+            "type": "link"
+        },
+        "haftpflichtNummer": {
+            "type": "varchar",
+            "maxLength": 100
+        },
+        "haftpflichtDeckungGeprueft": {
+            "type": "bool",
+            "tooltip": true
+        },
+        "haftpflichtBis": {
+            "type": "date",
+            "audited": true,
+            "tooltip": true
+        },
+        "sachkundeVorlaeufig": {
+            "type": "bool",
+            "tooltip": true
+        },
+        "sachkundeNachgewiesenAm": {
+            "type": "date",
+            "audited": true
+        },
+        "vbvgFeststellungAm": {
+            "type": "date",
+            "tooltip": true
+        },
+        "vbvgMitgeteiltAm": {
+            "type": "date",
+            "audited": true
+        },
+        "vbvgEinstufung": {
+            "type": "varchar",
+            "maxLength": 100,
+            "tooltip": true
+        },
+        "nachweise": {
+            "type": "linkMultiple",
+            "tooltip": true
+        },
+        "description": {
+            "type": "text",
+            "rows": 2
+        },
+        "assignedUser": {
+            "type": "link",
+            "view": "views/fields/assigned-user",
+            "readOnly": true
+        },
+        "teams": {
+            "type": "linkMultiple",
+            "view": "views/fields/teams"
+        },
+        "createdAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "modifiedAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "createdBy": {
+            "type": "link",
+            "readOnly": true,
+            "view": "views/fields/user"
+        },
+        "modifiedBy": {
+            "type": "link",
+            "readOnly": true,
+            "view": "views/fields/user"
+        }
+    },
+    "links": {
+        "betreuer": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "stammbehoerde": {
+            "type": "belongsTo",
+            "entity": "Account"
+        },
+        "haftpflichtVersicherer": {
+            "type": "belongsTo",
+            "entity": "Account"
+        },
+        "nachweise": {
+            "type": "hasMany",
+            "entity": "Document",
+            "relationName": "betreuungRegistrierungNachweis",
+            "foreign": "registrierungen"
+        },
+        "aufgaben": {
+            "type": "hasMany",
+            "entity": "Task",
+            "foreign": "registrierung",
+            "layoutRelationshipsDisabled": true
+        },
+        "assignedUser": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "teams": {
+            "type": "hasMany",
+            "entity": "Team",
+            "relationName": "entityTeam",
+            "layoutRelationshipsDisabled": true
+        },
+        "createdBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "modifiedBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        }
+    },
+    "collection": {
+        "orderBy": "name",
+        "order": "asc",
+        "textFilterFields": [
+            "name",
+            "aktenzeichen"
+        ]
+    }
+}

@@ -1,0 +1,21 @@
+[
+    {
+        "name": "name",
+        "link": true
+    },
+    {
+        "name": "stammbehoerde"
+    },
+    {
+        "name": "registriertAm",
+        "width": 12
+    },
+    {
+        "name": "naechsteVorlageBis",
+        "width": 14
+    },
+    {
+        "name": "haftpflichtBis",
+        "width": 14
+    }
+]

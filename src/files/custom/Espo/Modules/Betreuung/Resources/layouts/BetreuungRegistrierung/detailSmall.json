@@ -1,0 +1,28 @@
+[
+    {
+        "label": "",
+        "rows": [
+            [
+                {
+                    "name": "betreuer"
+                },
+                {
+                    "name": "stammbehoerde"
+                }
+            ],
+            [
+                {
+                    "name": "registriertAm"
+                },
+                {
+                    "name": "nachweisVorgelegtAm"
+                }
+            ],
+            [
+                {
+                    "name": "haftpflichtBis"
+                }
+            ]
+        ]
+    }
+]

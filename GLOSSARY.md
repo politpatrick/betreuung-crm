@@ -128,6 +128,11 @@ ohne Rücksprache – macht „Unterstützung vor Vertretung“ (§ 1821 BGB) im
 Prüfung im Erstgespräch, wo sofort gehandelt werden muss (Geld, Wohnung, Energie, Krankenversicherung, Medikamente,
 Pflege, Fristen, Pfändung, Strafverfahren, Haustiere/Schlüssel, Gefährdung); je Thema mit Bedarf eine Aufgabe.
 
+**Registrierung (BtOG)**:
+Eintragung als beruflicher Betreuer bei der Stammbehörde (§§ 23–25 BtOG) mit Nachweisen: Führungszeugnis und
+Schuldnerauskunft alle drei Jahre, Berufshaftpflicht, Sachkunde, Mitteilung der VBVG-Feststellung, Bestandsmeldung
+alle sechs Monate.
+
 **Themenkarte**:
 Darstellung einer Stammblatt-Zeile mit den zugehörigen Feldern der Person, Listen von Angaben und der Einschätzung
 (Ist-Stand, Ressourcen, Wunsch, Ziel) an einer Stelle; jede Angabe gibt es nur einmal.

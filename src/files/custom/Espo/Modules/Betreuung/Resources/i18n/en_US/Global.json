@@ -17,7 +17,8 @@
         "BetreuungAngabe": "Entry",
         "BetreuungZiel": "Goal",
         "BetreuungAbsenderprofil": "Sender Profile",
-        "BetreuungFormular": "Form"
+        "BetreuungFormular": "Form",
+        "BetreuungRegistrierung": "Registration"
     },
     "scopeNamesPlural": {
         "Betreuter": "Betreute Personen",
@@ -37,7 +38,8 @@
         "BetreuungAngabe": "Entries",
         "BetreuungZiel": "Goals",
         "BetreuungAbsenderprofil": "Sender Profiles",
-        "BetreuungFormular": "Forms"
+        "BetreuungFormular": "Forms",
+        "BetreuungRegistrierung": "Registrations"
     },
     "links": {
         "cases": "Vorgänge"

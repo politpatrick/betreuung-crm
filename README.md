@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.30.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.31.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.30.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.31.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -329,6 +329,26 @@ Die Vorlage **Erstgespräch** druckt Teil A und Teil C (informierte Stellen aus 
 aus der Akte. Ist die **Vermögenssorge** angeordnet, entstehen mit „Bestellt am“ zusätzlich die Aufgaben *Banken
 informieren, Konten sichern* und *Versicherungen und Verträge sichten*, mit Postangelegenheiten *Post umleiten
 (Nachsendeauftrag)* (Art *Vermögenssicherung*).
+
+### Registrierung nach dem BtOG
+
+Im Menü **Registrierung** legt jede Betreuerin und jeder Betreuer die eigene Registrierung als beruflicher Betreuer an
+(die Leitung sieht alle): Stammbehörde, registriert am, Aktenzeichen, zeitlicher Umfang und Organisation; Führungszeugnis
+und Schuldnerauskunft zuletzt vorgelegt am; Berufshaftpflicht (Versicherer, Nummer, Mindestdeckung 250.000 €/1 Mio. €
+geprüft, Verlängerung am); Sachkunde bei vorläufiger Registrierung als Vereinsmitarbeiter:in; Ergebnis der
+VBVG-Feststellung und wann die Stammbehörde informiert wurde; Nachweise als Dokumente. Daraus entstehen Aufgaben
+(Art *Registrierung (BtOG)*, an die Person):
+
+- **Alle drei Jahre** Führungszeugnis, Schuldnerverzeichnis-Auskunft und Erklärung zu Insolvenz-, Ermittlungs- und
+  Strafverfahren vorlegen (§ 25 Abs. 2 BtOG), sechs Wochen vor dem Stichtag – erledigt setzt sie „zuletzt vorgelegt“
+  auf heute, die nächste entsteht drei Jahre später.
+- **Berufshaftpflicht** vier Wochen vor Verlängerung/Ablauf prüfen (§ 23 Abs. 1 Nr. 3).
+- **Sachkunde** vollständig nachweisen binnen eines Jahres ab Registrierung (§ 23 Abs. 4), zwei Monate vorher.
+- **VBVG-Feststellung** der Stammbehörde mitteilen (§ 25 Abs. 3), binnen 14 Tagen – erledigt setzt „informiert am“.
+- Die **halbjährliche Bestandsmeldung** (§ 25 Abs. 1) gibt es je Person; nach Erledigung folgt die nächste.
+
+Änderungen, die sich auf die Registrierung auswirken können (Umfang, Organisation, Sitz, Versicherung), sind der
+Stammbehörde unverzüglich mitzuteilen (§ 25 Abs. 1 BtOG).
 
 ### Akte drucken und Übergabepaket
 

@@ -1,0 +1,104 @@
+[
+    {
+        "label": "Registrierung",
+        "rows": [
+            [
+                {
+                    "name": "betreuer"
+                },
+                {
+                    "name": "stammbehoerde"
+                }
+            ],
+            [
+                {
+                    "name": "registriertAm"
+                },
+                {
+                    "name": "aktenzeichen"
+                }
+            ],
+            [
+                {
+                    "name": "umfang"
+                }
+            ]
+        ]
+    },
+    {
+        "label": "Führungszeugnis und Schuldnerauskunft (§ 25 Abs. 2 BtOG)",
+        "rows": [
+            [
+                {
+                    "name": "nachweisVorgelegtAm"
+                },
+                {
+                    "name": "naechsteVorlageBis"
+                }
+            ]
+        ]
+    },
+    {
+        "label": "Berufshaftpflicht (§ 23 Abs. 1 Nr. 3 BtOG)",
+        "rows": [
+            [
+                {
+                    "name": "haftpflichtVersicherer"
+                },
+                {
+                    "name": "haftpflichtNummer"
+                }
+            ],
+            [
+                {
+                    "name": "haftpflichtDeckungGeprueft"
+                },
+                {
+                    "name": "haftpflichtBis"
+                }
+            ]
+        ]
+    },
+    {
+        "label": "Sachkunde und Vergütung",
+        "rows": [
+            [
+                {
+                    "name": "sachkundeVorlaeufig"
+                },
+                {
+                    "name": "sachkundeNachgewiesenAm"
+                }
+            ],
+            [
+                {
+                    "name": "vbvgFeststellungAm"
+                },
+                {
+                    "name": "vbvgMitgeteiltAm"
+                }
+            ],
+            [
+                {
+                    "name": "vbvgEinstufung"
+                },
+                false
+            ]
+        ]
+    },
+    {
+        "label": "Nachweise",
+        "rows": [
+            [
+                {
+                    "name": "nachweise"
+                }
+            ],
+            [
+                {
+                    "name": "description"
+                }
+            ]
+        ]
+    }
+]

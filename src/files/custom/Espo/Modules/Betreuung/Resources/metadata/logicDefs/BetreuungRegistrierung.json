@@ -1,0 +1,14 @@
+{
+    "fields": {
+        "sachkundeNachgewiesenAm": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "isTrue",
+                        "attribute": "sachkundeVorlaeufig"
+                    }
+                ]
+            }
+        }
+    }
+}

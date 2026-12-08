@@ -17,7 +17,8 @@
         "vorlage": "Aus Vorlage",
         "fristFeld": "Frist aus Feld",
         "ziel": "Ziel",
-        "unterstuetzungsform": "Unterstützungsform"
+        "unterstuetzungsform": "Unterstützungsform",
+        "registrierung": "Registrierung"
     },
     "options": {
         "fristart": {
@@ -55,7 +56,8 @@
         "kontakte": "Beteiligte Kontaktpersonen",
         "dokumente": "Dokumente",
         "vorlage": "Aus Vorlage",
-        "ziel": "Ziel"
+        "ziel": "Ziel",
+        "registrierung": "Registrierung"
     },
     "tooltips": {
         "betreuter": "Wird automatisch gesetzt: aus dem Vorgang bzw. der Person, auf die sich die Aufgabe bezieht.",

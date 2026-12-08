@@ -140,6 +140,13 @@
             "type": "belongsTo",
             "entity": "BetreuungFormular",
             "foreign": "dokumente"
+        },
+        "registrierungen": {
+            "type": "hasMany",
+            "entity": "BetreuungRegistrierung",
+            "relationName": "betreuungRegistrierungNachweis",
+            "foreign": "nachweise",
+            "layoutRelationshipsDisabled": true
         }
     },
     "indexes": {

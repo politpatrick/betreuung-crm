@@ -147,6 +147,8 @@ class Berichtsfristen
                 'fristart' => $aufgabe->get('fristart'),
                 'dateEndDate' => $faellig,
                 'betreuterId' => $aufgabe->get('betreuterId'),
+                // Büro-Aufgaben ohne Person (Meldung an die Stammbehörde) je zuständige Person
+                ...($aufgabe->get('betreuterId') ? [] : ['assignedUserId' => $aufgabe->get('assignedUserId')]),
                 'id!=' => $aufgabe->getId(),
             ])
             ->findOne();
@@ -164,6 +166,7 @@ class Berichtsfristen
             'parentId' => $aufgabe->get('parentId'),
             'assignedUserId' => $aufgabe->get('assignedUserId'),
             'teamsIds' => $aufgabe->getLinkMultipleIdList('teams'),
+            'description' => $aufgabe->get('description'),
         ]);
     }
 

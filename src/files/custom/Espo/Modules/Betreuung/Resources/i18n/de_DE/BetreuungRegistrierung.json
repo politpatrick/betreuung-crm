@@ -1,0 +1,52 @@
+{
+    "fields": {
+        "name": "Name",
+        "betreuer": "Betreuer:in",
+        "stammbehoerde": "Stammbehörde",
+        "aktenzeichen": "Aktenzeichen",
+        "registriertAm": "Registriert am",
+        "umfang": "Zeitlicher Umfang und Organisation",
+        "nachweisVorgelegtAm": "Zuletzt vorgelegt am",
+        "naechsteVorlageBis": "Nächste Vorlage bis",
+        "haftpflichtVersicherer": "Versicherer",
+        "haftpflichtNummer": "Versicherungsnummer",
+        "haftpflichtDeckungGeprueft": "Mindestdeckung geprüft",
+        "haftpflichtBis": "Verlängerung / Ablauf am",
+        "sachkundeVorlaeufig": "Sachkunde noch nicht vollständig (§ 23 Abs. 4)",
+        "sachkundeNachgewiesenAm": "Sachkunde vollständig nachgewiesen am",
+        "vbvgFeststellungAm": "VBVG-Feststellung vom",
+        "vbvgMitgeteiltAm": "Stammbehörde informiert am",
+        "vbvgEinstufung": "Vergütungseinstufung",
+        "nachweise": "Nachweise (Dokumente)",
+        "description": "Notizen",
+        "assignedUser": "Zuständig",
+        "teams": "Teams",
+        "createdAt": "Angelegt am",
+        "modifiedAt": "Geändert am",
+        "createdBy": "Angelegt von",
+        "modifiedBy": "Geändert von"
+    },
+    "links": {
+        "betreuer": "Betreuer:in",
+        "stammbehoerde": "Stammbehörde",
+        "haftpflichtVersicherer": "Versicherer",
+        "nachweise": "Nachweise",
+        "aufgaben": "Aufgaben"
+    },
+    "tooltips": {
+        "betreuer": "Benutzer, dessen Registrierung als beruflicher Betreuer das ist; die Aufgaben gehen an ihn.",
+        "stammbehoerde": "Zuständige Betreuungsbehörde (§ 2 Abs. 4 BtOG) – sie bekommt die Mitteilungen.",
+        "umfang": "Zeitlicher Gesamtumfang und Organisationsstruktur der Betreuertätigkeit (§ 24 Abs. 1 Satz 2 BtOG); Änderungen sind unverzüglich mitzuteilen (§ 25 Abs. 1).",
+        "nachweisVorgelegtAm": "Wann Führungszeugnis (§ 30 Abs. 5 BZRG), Auskunft aus dem Schuldnerverzeichnis und Erklärung zu Insolvenz-, Ermittlungs- und Strafverfahren zuletzt vorgelegt wurden; leer = bei der Registrierung.",
+        "naechsteVorlageBis": "Alle drei Jahre ab Registrierung unaufgefordert vorzulegen (§ 25 Abs. 2 BtOG); die Aufgabe entsteht sechs Wochen vorher, ihr Erledigen setzt „zuletzt vorgelegt“.",
+        "haftpflichtDeckungGeprueft": "Mindestens 250.000 € je Versicherungsfall und 1 Mio. € je Versicherungsjahr für Vermögensschäden (§ 23 Abs. 1 Nr. 3 BtOG).",
+        "haftpflichtBis": "Hauptfälligkeit bzw. Ablauf – vier Wochen vorher entsteht die Aufgabe, den Nachweis zu prüfen. Wegfall der Versicherung unverzüglich mitteilen.",
+        "sachkundeVorlaeufig": "Registrierung als Vereinsmitarbeiter:in mit noch nicht vollständiger Sachkunde: vollständiger Nachweis binnen eines Jahres ab Registrierung (§ 23 Abs. 4 BtOG).",
+        "vbvgFeststellungAm": "Ergebnis des Feststellungsverfahrens nach § 8 Abs. 3 VBVG – unaufgefordert der Stammbehörde mitteilen (§ 25 Abs. 3 BtOG).",
+        "vbvgEinstufung": "z. B. Vergütungstabelle C",
+        "nachweise": "Führungszeugnis, Schuldnerauskunft, Versicherungsbestätigung, Sachkundenachweise, Bescheide."
+    },
+    "labels": {
+        "Create BetreuungRegistrierung": "Registrierung anlegen"
+    }
+}

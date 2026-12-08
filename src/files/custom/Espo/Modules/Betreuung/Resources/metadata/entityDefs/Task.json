@@ -32,6 +32,7 @@
                 "Ablauf/Verlängerung",
                 "Akutcheck",
                 "Vermögenssicherung",
+                "Registrierung (BtOG)",
                 "Sonstiges"
             ],
             "maxLength": 100
@@ -136,6 +137,10 @@
             ],
             "maxLength": 40,
             "tooltip": true
+        },
+        "registrierung": {
+            "type": "link",
+            "readOnly": true
         }
     },
     "links": {
@@ -180,6 +185,11 @@
         "ziel": {
             "type": "belongsTo",
             "entity": "BetreuungZiel",
+            "foreign": "aufgaben"
+        },
+        "registrierung": {
+            "type": "belongsTo",
+            "entity": "BetreuungRegistrierung",
             "foreign": "aufgaben"
         }
     },

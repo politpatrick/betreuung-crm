@@ -242,7 +242,16 @@ class AfterInstall
             $configWriter->set('betreuungVorlagenMenue', true);
         }
 
-        if ($neu !== $tabList || $menueNeu) {
+        // Einmalig: Menüpunkt „Registrierung“ (BtOG) nach „Vorlagen“
+        $registrierungNeu = !$config->get('betreuungRegistrierungMenue');
+
+        if ($registrierungNeu) {
+            in_array('BetreuungRegistrierung', $neu, true) || array_splice($neu,
+                ($i = array_search('BetreuungVorlagen', $neu, true)) === false ? count($neu) : $i + 1, 0, ['BetreuungRegistrierung']);
+            $configWriter->set('betreuungRegistrierungMenue', true);
+        }
+
+        if ($neu !== $tabList || $menueNeu || $registrierungNeu) {
             $configWriter->set('tabList', $neu);
             $configWriter->save();
         }
@@ -773,6 +782,7 @@ class AfterInstall
                 'BetreuungVermoegen' => $noStream($full('team')),
                 'BetreuungVermoegensstand' => $noStream($full('team')),
                 'BetreuungMerkmal' => $noStream($full('team')),
+                'BetreuungRegistrierung' => $noStream($full('own')),
                 'BetreuungAngabe' => $noStream($full('team')),
                 'BetreuungZiel' => $noStream($full('team')),
                 'BetreuungAufgabenvorlage' => $noStream($read('all')),
@@ -799,6 +809,7 @@ class AfterInstall
                 'BetreuungVermoegen' => $noStream($full('all')),
                 'BetreuungVermoegensstand' => $noStream($full('all')),
                 'BetreuungMerkmal' => $noStream($full('all')),
+                'BetreuungRegistrierung' => $noStream($full('all')),
                 'BetreuungAngabe' => $noStream($full('all')),
                 'BetreuungZiel' => $noStream($full('all')),
                 'BetreuungAufgabenvorlage' => $noStream($full('all', 'no')),
@@ -825,6 +836,7 @@ class AfterInstall
                 'BetreuungVermoegen' => $noStream($read('team')),
                 'BetreuungVermoegensstand' => $noStream($read('team')),
                 'BetreuungMerkmal' => $noStream($read('team')),
+                'BetreuungRegistrierung' => $noStream($read('own')),
                 'BetreuungAngabe' => $noStream($read('team')),
                 'BetreuungZiel' => $noStream($read('team')),
                 'BetreuungAufgabenvorlage' => $noStream($read('all')),
