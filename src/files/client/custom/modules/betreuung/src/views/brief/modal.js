@@ -39,6 +39,7 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
                 {name: 'erstellen', label: 'Erstellen und öffnen', style: 'primary', disabled: true},
                 {name: 'cancel', label: 'Abbrechen'},
             ];
+            this.dropdownItemList = [{name: 'platzhalter', label: 'Platzhalter anzeigen'}];
 
             if (!this.betreuterId) {
                 this.wait(Espo.Ajax.getRequest('Betreuter', {
@@ -199,6 +200,23 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
                 this.enableButton('erstellen');
                 this.fehler(xhr);
             });
+        }
+
+        /** Platzhalter-Übersicht mit den Werten der gewählten Person, Absender, Empfänger und Stichtag. */
+        actionPlatzhalter() {
+            const $box = this.$el.find('.bt-brief');
+
+            if (!this.betreuterId) {
+                Espo.Ui.warning('Bitte zuerst die betreute Person wählen.');
+
+                return;
+            }
+
+            this.createView('platzhalter', 'betreuung:views/modals/platzhalter', {
+                betreuterId: this.betreuterId, vorgangId: this.options.vorgangId,
+                absender: $box.find('[name="absender"]').val(), empfaenger: $box.find('[name="empfaenger"]').val(),
+                stichtag: $box.find('[name="stichtag"]').val(),
+            }, v => v.render());
         }
 
         fehler(xhr) {

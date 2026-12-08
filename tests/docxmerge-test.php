@@ -95,5 +95,33 @@ check('JWT: abgelaufen abgelehnt', $jwt->decode($jwt->encode(['exp' => time() - 
 check('JWT: kompatibel zu Standard-HS256', $jwt->decode('eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c', 'your-256-bit-secret'),
     ['sub' => '1234567890', 'name' => 'John Doe', 'iat' => 1516239022]);
 
-echo $fail ? "\n$fail Fehler\n" : "\nAlle Tests bestanden.\n";
-exit($fail ? 1 : 0);
+// Bedingte Textbausteine (2c.4)
+$p = fn (string $t) => '<w:p><w:r><w:t>' . $t . '</w:t></w:r></w:p>';
+check('wenn: wahr behält den Text', $m->ersetze('<w:t>A{{#wenn x}} B{{/wenn}} C</w:t>', ['x' => 'ja']), '<w:t>A B C</w:t>');
+check('wenn: leer entfernt den Text', $m->ersetze('<w:t>A{{#wenn x}} B{{/wenn}} C</w:t>', ['x' => '']), '<w:t>A C</w:t>');
+check('wenn: „nein“ und „0“ gelten als falsch', [$m->ersetze('<w:t>{{#wenn x}}B{{/wenn}}</w:t>', ['x' => 'nein']),
+    $m->ersetze('<w:t>{{#wenn x}}B{{/wenn}}</w:t>', ['x' => '0'])], ['<w:t></w:t>', '<w:t></w:t>']);
+check('wenn: unbekannter Platzhalter ist falsch', $m->ersetze('<w:t>{{#wenn fehlt}}B{{/wenn}}</w:t>', []), '<w:t></w:t>');
+check('wennnicht', $m->ersetze('<w:t>{{#wennnicht x}}keine Angabe{{/wennnicht}}</w:t>', ['x' => '']), '<w:t>keine Angabe</w:t>');
+check('sonst', [$m->ersetze('<w:t>{{#wenn x}}ja{{sonst}}nein{{/wenn}}</w:t>', ['x' => '1']),
+    $m->ersetze('<w:t>{{#wenn x}}ja{{sonst}}nein{{/wenn}}</w:t>', ['x' => ''])], ['<w:t>ja</w:t>', '<w:t>nein</w:t>']);
+check('Vergleich Zahl', [$m->ersetze('<w:t>{{#wenn pg >= 3}}hoch{{/wenn}}</w:t>', ['pg' => '3']),
+    $m->ersetze('<w:t>{{#wenn pg >= 3}}hoch{{/wenn}}</w:t>', ['pg' => '2'])], ['<w:t>hoch</w:t>', '<w:t></w:t>']);
+check('Vergleich deutscher Betrag', $m->ersetze('<w:t>{{#wenn s > 1000}}über{{/wenn}}</w:t>', ['s' => '1.250,00']), '<w:t>über</w:t>');
+check('Vergleich Text', [$m->ersetze('<w:t>{{#wenn v = "Mittellos (Staatskasse)"}}Staatskasse{{/wenn}}</w:t>', ['v' => 'Mittellos (Staatskasse)']),
+    $m->ersetze('<w:t>{{#wenn v != "Mittellos (Staatskasse)"}}selbst{{/wenn}}</w:t>', ['v' => 'Mittellos (Staatskasse)'])], ['<w:t>Staatskasse</w:t>', '<w:t></w:t>']);
+check('Platzhalter im Block', $m->ersetze('<w:t>{{#wenn x}}Hallo {{name}}{{/wenn}}</w:t>', ['x' => 'ja', 'name' => 'Erika']), '<w:t>Hallo Erika</w:t>');
+check('verschachtelt', $m->ersetze('<w:t>{{#wenn a}}A{{#wenn b}}B{{/wenn}}{{/wenn}}</w:t>', ['a' => 'ja', 'b' => '']), '<w:t>A</w:t>');
+check('Liste: nicht leer ist wahr', $m->ersetze('<w:t>{{#wenn l}}da{{/wenn}}</w:t>', ['l' => [['a' => 1]]]), '<w:t>da</w:t>');
+check('Marken von Word in Runs zerlegt', $m->ersetze('<w:r><w:t>{{#we</w:t></w:r><w:r><w:t>nn x}}B{{/wenn}}</w:t></w:r>', ['x' => '']),
+    '<w:r><w:t></w:t></w:r>');
+check('Marken als eigene Absätze: falsch entfernt alle Absätze', $m->ersetze($p('Vor') . $p('{{#wenn x}}') . $p('Satz 1') . $p('Satz 2') . $p('{{/wenn}}') . $p('Nach'), ['x' => '']),
+    $p('Vor') . $p('Nach'));
+check('Marken als eigene Absätze: wahr entfernt nur die Marken', $m->ersetze($p('{{#wenn x}}') . $p('Satz') . $p('{{/wenn}}'), ['x' => 'ja']), $p('Satz'));
+check('Bedingung in Listenzeile mit Listenfeld', $m->ersetze('<w:tr><w:tc><w:p><w:r><w:t>{{l.n}}{{#wenn l.notfall}} (Notfall){{/wenn}}</w:t></w:r></w:p></w:tc></w:tr>',
+    ['l' => [['n' => 'A', 'notfall' => 'ja'], ['n' => 'B', 'notfall' => '']]]),
+    '<w:tr><w:tc><w:p><w:r><w:t>A (Notfall)</w:t></w:r></w:p></w:tc></w:tr><w:tr><w:tc><w:p><w:r><w:t>B</w:t></w:r></w:p></w:tc></w:tr>');
+check('unvollständiger Block bleibt sichtbar', $m->ersetze('<w:t>{{#wenn x}}B</w:t>', ['x' => '']), '<w:t>{{#wenn x}}B</w:t>');
+
+
+echo $fail ? "\n$fail Fehler\n" : "\nAlle Tests bestanden.\n";exit($fail ? 1 : 0);

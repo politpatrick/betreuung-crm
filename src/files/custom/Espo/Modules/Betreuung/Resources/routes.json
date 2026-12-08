@@ -180,5 +180,10 @@
         "route": "/Betreuung/person/:id/erstgespraech",
         "method": "post",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\PostErstgespraech"
+    },
+    {
+        "route": "/Betreuung/platzhalter",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\GetPlatzhalter"
     }
 ]

@@ -22,6 +22,11 @@ use ZipArchive;
  * Tabellenzeile, die {{einnahmen.feld}} enthält, je Eintrag wiederholt; bei leerer Liste entfällt sie. Andere
  * Platzhalter in der Zeile (auch in Feldfunktionen wie =SUM(B2:B{{einnahmen.letzteZeile}})) werden wie üblich ersetzt.
  *
+ * Bedingte Textbausteine: {{#wenn name}}…{{/wenn}}, {{#wennnicht name}}…{{/wennnicht}}, Alternative mit {{sonst}},
+ * Vergleiche {{#wenn name >= 3}}, {{#wenn name = "Text"}} (=, !=, <, >, <=, >=; Zahlen auch im deutschen Format).
+ * Falsch sind leere Werte, „nein“, „0“, unbekannte Platzhalter und leere Listen. Stehen die Marken allein in einem
+ * Absatz, entfallen ganze Absätze; sonst nur der Text dazwischen. Unvollständige Blöcke bleiben sichtbar stehen.
+ *
  * Vorlagen dürfen auch .docm, .dotx oder .dotm sein; das Ergebnis ist immer eine .docx ohne Makros
  * (ONLYOFFICE führt VBA ohnehin nicht aus, und Briefe mit Makros gehören nicht ins Archiv).
  */
@@ -140,6 +145,8 @@ class DocxMerge
             }, $xml);
         }
 
+        $xml = $this->bedingungen($xml, $werte);
+
         return (string) preg_replace_callback(self::PLATZHALTER, function (array $m) use ($werte) {
             $schluessel = trim(strip_tags($m[1]));
 
@@ -151,5 +158,79 @@ class DocxMerge
 
             return str_replace("\n", '</w:t><w:br/><w:t xml:space="preserve">', $text);
         }, $xml);
+    }
+
+    /**
+     * Bedingte Blöcke auswerten (innerste zuerst).
+     *
+     * @param array<string, mixed> $werte
+     */
+    private function bedingungen(string $xml, array $werte): string
+    {
+        if (!str_contains(strip_tags($xml), '{{#') && !preg_match('/\{(?:<[^>]+>)*\{(?:<[^>]+>)*#/', $xml)) {
+            return $xml;
+        }
+
+        // Marken, die Word in Runs zerlegt hat, zusammenführen
+        $xml = (string) preg_replace_callback(self::PLATZHALTER, function (array $m) {
+            $innen = trim(strip_tags($m[1]));
+
+            return preg_match('#^(\#wenn|\#wennnicht|/wenn|/wennnicht|sonst)\b#u', $innen) ? '{{' . $innen . '}}' : $m[0];
+        }, $xml);
+        // Absatz, der nur aus einer Marke besteht: der ganze Absatz wird zur Marke (Blöcke entfernen dann ganze Absätze)
+        $xml = (string) preg_replace_callback('#<w:p\b[^>]*>(?:(?!</w:p>).)*</w:p>#s', function (array $m) {
+            $text = trim(strip_tags($m[0]));
+
+            return preg_match('#^\{\{(\#wenn|\#wennnicht|/wenn|/wennnicht|sonst)\b[^}]*\}\}$#u', $text) ? "\u{E000}" . $text . "\u{E001}" : $m[0];
+        }, $xml);
+
+        $block = '#(\x{E000}?)\{\{\#(wenn|wennnicht)\s+([^}]*)\}\}(\x{E001}?)((?:(?!\{\{\#(?:wenn|wennnicht)\s).)*?)(\x{E000}?)\{\{/\2\}\}(\x{E001}?)#su';
+
+        while (preg_match($block, $xml)) {
+            $xml = (string) preg_replace_callback($block, function (array $m) use ($werte) {
+                $teile = preg_split('#\x{E000}?\{\{sonst\}\}\x{E001}?#u', $m[5], 2);
+                $wahr = $this->wahr(trim(html_entity_decode($m[3], ENT_QUOTES | ENT_XML1, 'UTF-8')), $werte) === ($m[2] === 'wenn');
+
+                return $wahr ? $teile[0] : ($teile[1] ?? '');
+            }, $xml);
+        }
+
+        // übrig gebliebene Absatz-Marken (unvollständige Blöcke) wieder sichtbar machen
+        return (string) preg_replace('#\x{E000}(.*?)\x{E001}#u', '<w:p><w:r><w:t>$1</w:t></w:r></w:p>', $xml);
+    }
+
+    /** @param array<string, mixed> $werte */
+    private function wahr(string $ausdruck, array $werte): bool
+    {
+        if (!preg_match('#^([\w.]+)\s*(?:(=|!=|<=|>=|<|>)\s*(?:"([^"]*)"|(\S+)))?$#u', $ausdruck, $m)) {
+            return false;
+        }
+
+        $wert = $werte[$m[1]] ?? '';
+
+        if (is_array($wert)) {
+            $wert = (string) count($wert);
+        }
+
+        $wert = trim((string) $wert);
+
+        if (($m[2] ?? '') === '') {
+            return !in_array(mb_strtolower($wert), ['', 'nein', '0', '–'], true);
+        }
+
+        $soll = ($m[3] ?? '') !== '' || !isset($m[4]) ? (string) ($m[3] ?? '') : (string) $m[4];
+        $zahl = fn (string $x) => preg_match('/^-?[\d.]*,?\d+$|^-?\d+(\.\d+)?$/', $x)
+            ? (float) (str_contains($x, ',') ? str_replace(['.', ','], ['', '.'], $x) : $x) : null;
+        [$a, $b] = [$zahl($wert), $zahl($soll)];
+        $vergleich = $a !== null && $b !== null ? $a <=> $b : strcmp(mb_strtolower($wert), mb_strtolower($soll));
+
+        return match ($m[2]) {
+            '=' => $vergleich === 0,
+            '!=' => $vergleich !== 0,
+            '<' => $vergleich < 0,
+            '>' => $vergleich > 0,
+            '<=' => $vergleich <= 0,
+            default => $vergleich >= 0,
+        };
     }
 }

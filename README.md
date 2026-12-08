@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.24.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.25.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.24.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.25.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 
 **Wer vorher `espocrm-betreuung.php` benutzt hat:** Dieses Skript legt die Entität `CBetreuter` mit `c`-Feldern
@@ -553,6 +553,17 @@ mit der Zeit treffsicherer werden.
 Korrespondenten, die es nur in paperless gibt, als Institution.
 
 ## Briefe und ONLYOFFICE
+
+**Platzhalter finden:** Im Briefdialog (Menü ▾ → *Platzhalter anzeigen*) und auf der Seite **Vorlagen** (Knopf
+*Platzhalter*, Beispielperson wählen) stehen alle Platzhalter mit dem Wert der Person, nach Gruppen und durchsuchbar
+(„rolle haus“, „ziele“, „geburt“); Klick kopiert den Platzhalter. Listen zeigen die Felder einer Tabellenzeile.
+
+**Bedingte Textbausteine:** `{{#wenn betreuter.einwilligungsvorbehalt}} … {{/wenn}}` druckt den Text nur, wenn der Wert
+nicht leer, nicht „nein“ und nicht „0“ ist; `{{#wennnicht …}} … {{/wennnicht}}` umgekehrt; `{{sonst}}` gibt die
+Alternative. Vergleiche: `{{#wenn betreuter.pflegegrad >= 3}}`, `{{#wenn betreuter.verguetung = "Mittellos
+(Staatskasse)"}}` (=, !=, <, >, <=, >=; Beträge auch im deutschen Format). Stehen die Marken allein in einem Absatz,
+entfallen ganze Absätze ohne Leerzeilen; in Tabellenzeilen einer Liste gilt die Bedingung je Eintrag
+(`{{#wenn angaben.diagnose.notfall}}`). Ein unvollständiger Block bleibt sichtbar stehen, damit er auffällt.
 
 [ONLYOFFICE Docs](https://github.com/ONLYOFFICE/DocumentServer) Community Edition ist kostenlos (AGPL-3.0),
 läuft auf dem eigenen Rechner oder Server und erlaubt bis zu 20 gleichzeitige Verbindungen.
