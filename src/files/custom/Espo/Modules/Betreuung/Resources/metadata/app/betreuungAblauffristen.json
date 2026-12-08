@@ -1,0 +1,28 @@
+{
+    "felder": {
+        "rundfunkbefreitBis": {
+            "titel": "Rundfunkbeitragsbefreiung verlängern",
+            "wochen": 8
+        },
+        "ausweisBis": {
+            "titel": "Ausweis verlängern",
+            "wochen": 12
+        },
+        "schwerbehindertenausweisBis": {
+            "titel": "Schwerbehindertenausweis verlängern",
+            "wochen": 12
+        },
+        "gesamtplanBis": {
+            "titel": "Weiterbewilligung Eingliederungshilfe (Gesamtplan)",
+            "wochen": 12
+        },
+        "zuzahlungsbefreitBis": {
+            "titel": "Zuzahlungsbefreiung für das Folgejahr beantragen",
+            "wochen": 8
+        },
+        "bewaehrungBis": {
+            "titel": "Ende von Bewährung/Führungsaufsicht vorbereiten",
+            "wochen": 4
+        }
+    }
+}

@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.20.1.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.21.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.20.1.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.21.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 
 **Wer vorher `espocrm-betreuung.php` benutzt hat:** Dieses Skript legt die Entität `CBetreuter` mit `c`-Feldern
@@ -84,6 +84,11 @@ Rollen, Team und die Bezeichnungen „Institution“ und „Vorgang“ bleiben d
 
 - **„Einwilligungsvorbehalt überprüfen bis“ / „Vorläufige Bestellung bis“:** je eine offene Aufgabe drei Monate bzw. einen Monat vorher (Aufgabenarten *Überprüfung Einwilligungsvorbehalt*, *Ende vorläufige Bestellung*).
 - **Genehmigungen** (Unterbringung, freiheitsentziehende und ärztliche Maßnahmen, Wohnungsaufgabe, Grundstücks- und Erbschaftsgeschäfte) erfasst du an der Person bzw. am Vorgang im Panel *Genehmigungen*: Art, beantragt/erteilt am, **Gültig bis**, einstweilige Anordnung, Aktenzeichen. Ist sie erteilt, entsteht die Aufgabe *Verlängerung prüfen* sechs Wochen vor Ablauf (bei einstweiliger Anordnung eine Woche); sie wandert mit, wenn sich „Gültig bis“ ändert. „Beendet“ oder „Abgelehnt“ bricht sie ab – endet eine Unterbringung vorzeitig, das Gericht unterrichten (§ 1831 Abs. 3 BGB).
+- **„bis“-Felder der Themenkarten:** Rundfunkbeitrag befreit bis (8 Wochen vorher), Ausweis gültig bis (12),
+  Schwerbehindertenausweis gültig bis (12), Gesamtplan/Bewilligung bis (12), Zuzahlungsbefreiung befreit bis (8),
+  Bewährung/Aufsicht bis (4 Wochen): je eine offene Aufgabe der Art *Ablauf/Verlängerung*, sichtbar in der Karte und im
+  Themen-Vorgang der Zeile (sonst an der Person). Neues Datum verschiebt sie, Datum löschen bricht sie ab. Felder und
+  Vorlauf stehen in `metadata/app/betreuungAblauffristen.json`.
 
 Die Zeiträume sind Vorschläge. Maßgeblich ist, was das Gericht festlegt; die einzelne Aufgabe lässt sich jederzeit
 umdatieren. Die Standardzeiträume stehen in `Tools/Fristen/Berichtsfristen.php` (bis 1.8 als Formel im Entity Manager).

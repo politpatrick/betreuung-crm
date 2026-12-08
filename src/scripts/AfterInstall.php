@@ -202,6 +202,15 @@ class AfterInstall
 
         $this->angabenUebernehmen($entityManager, $container);
 
+        // Bestand mitziehen: schon gesetzte „bis“-Felder der Themenkarten bekommen ihre Ablauf-Aufgabe (idempotent)
+        $ablauf = $container->getByClass(InjectableFactory::class)->create(\Espo\Modules\Betreuung\Tools\Fristen\Ablauffristen::class);
+
+        foreach (array_keys($ablauf->felder()) as $feld) {
+            foreach ($entityManager->getRDBRepository('Betreuter')->where([$feld . '!=' => null])->find() as $person) {
+                $ablauf->fuerFeld($person, $feld);
+            }
+        }
+
         // Menü: Aufgabenvorlagen einmalig (erste Installation) ans Ende; den Eintrag aus 1.15.0 (Vorgangsvorlage) entfernen
         $tabList = $config->get('tabList') ?? [];
         $neu = array_values(array_diff($tabList, ['BetreuungVorgangsvorlage']));

@@ -29,6 +29,7 @@
                 "Zahlungseingang prüfen",
                 "Betreuungsende",
                 "Meldung an die Stammbehörde",
+                "Ablauf/Verlängerung",
                 "Sonstiges"
             ],
             "maxLength": 100
@@ -105,6 +106,17 @@
         "vorlage": {
             "type": "link",
             "readOnlyAfterCreate": true
+        },
+        "fristFeld": {
+            "type": "varchar",
+            "maxLength": 60,
+            "readOnly": true,
+            "utility": true,
+            "layoutDetailDisabled": true,
+            "layoutListDisabled": true,
+            "layoutMassUpdateDisabled": true,
+            "layoutFiltersDisabled": true,
+            "index": true
         }
     },
     "links": {

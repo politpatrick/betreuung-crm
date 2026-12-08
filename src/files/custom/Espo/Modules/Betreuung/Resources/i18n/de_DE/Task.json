@@ -14,7 +14,8 @@
         "ergebnisAb": "Ergebnis gilt ab",
         "ergebnisUebernehmen": "Ergebnis ins Stammblatt übernehmen",
         "ergebnisUebernommen": "Ergebnis übernommen",
-        "vorlage": "Aus Vorlage"
+        "vorlage": "Aus Vorlage",
+        "fristFeld": "Frist aus Feld"
     },
     "options": {
         "fristart": {

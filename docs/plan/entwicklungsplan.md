@@ -211,7 +211,8 @@ Platzhalter-Übersicht im README bzw. als Knopf im Briefdialog.
      Bewertung; Zugriff/Vollmachten, P-Konto; Titel/Pfändung, Rate, nächster Schritt. *Prüfkriterium:* B7a, B8, B9
      vollständig aus den Daten.
 2b.5 **Ausweise und Befreiungen** (S–M): Objekt mit Ablauf-Aufgabe. *Prüfkriterium:* Rundfunkbefreiung bis 31.03. →
-     Aufgabe am 03.02.
+     Aufgabe am 03.02. **Erledigt in 1.21.0** – statt eigenem Objekt über die „bis“-Felder der Themenkarten (Rundfunk,
+     Ausweis, Schwerbehindertenausweis, Gesamtplan, Zuzahlungsbefreiung, Bewährung; `betreuungAblauffristen.json`).
 2b.6 **Ziele** (M): Objekt, Panel, Platzhalter, Bericht 5.1–5.3 vorbefüllt. *Prüfkriterium:* Ziel erscheint im
      Anfangs- und Jahresbericht.
 2b.7 **Erstgespräch und Erstmaßnahmen** (M): Kontaktart Erstgespräch, Akutcheck mit Aufgaben, Vermögenssicherung als
