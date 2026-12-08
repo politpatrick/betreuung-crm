@@ -202,6 +202,20 @@ class AfterInstall
 
         $this->angabenUebernehmen($entityManager, $container);
 
+        // Bestand mitziehen (ADR 0014): Freitext „Ziel/Maßnahme“ der Merkmale als Ziele übernehmen und das alte Feld leeren
+        $spalten = array_column($entityManager->getPDO()->query('SHOW COLUMNS FROM betreuung_merkmal')->fetchAll(\PDO::FETCH_ASSOC), 'Field');
+
+        if (in_array('ziel', $spalten, true)) {
+            $ziele = $container->getByClass(InjectableFactory::class)->create(\Espo\Modules\Betreuung\Tools\Ziele\Ziele::class);
+            $pdo = $entityManager->getPDO();
+
+            foreach ($pdo->query("SELECT id, betreuter_id, bereich, merkmal, ziel FROM betreuung_merkmal WHERE deleted = 0 AND TRIM(COALESCE(ziel, '')) <> ''")
+                ->fetchAll(\PDO::FETCH_ASSOC) as $z) {
+                $ziele->uebernehmen((string) $z['betreuter_id'], (string) $z['bereich'], (string) $z['merkmal'], (string) $z['ziel']);
+                $pdo->prepare('UPDATE betreuung_merkmal SET ziel = NULL WHERE id = ?')->execute([$z['id']]);
+            }
+        }
+
         // Bestand mitziehen: schon gesetzte „bis“-Felder der Themenkarten bekommen ihre Ablauf-Aufgabe (idempotent)
         $ablauf = $container->getByClass(InjectableFactory::class)->create(\Espo\Modules\Betreuung\Tools\Fristen\Ablauffristen::class);
 
@@ -764,6 +778,7 @@ class AfterInstall
                 'BetreuungVermoegensstand' => $noStream($full('team')),
                 'BetreuungMerkmal' => $noStream($full('team')),
                 'BetreuungAngabe' => $noStream($full('team')),
+                'BetreuungZiel' => $noStream($full('team')),
                 'BetreuungAufgabenvorlage' => $noStream($read('all')),
                 'BetreuungStandardvorgang' => $noStream($read('all')),
                 'BetreuungGenehmigung' => $noStream($full('team')),
@@ -787,6 +802,7 @@ class AfterInstall
                 'BetreuungVermoegensstand' => $noStream($full('all')),
                 'BetreuungMerkmal' => $noStream($full('all')),
                 'BetreuungAngabe' => $noStream($full('all')),
+                'BetreuungZiel' => $noStream($full('all')),
                 'BetreuungAufgabenvorlage' => $noStream($full('all', 'no')),
                 'BetreuungStandardvorgang' => $noStream($full('all', 'no')),
                 'BetreuungGenehmigung' => $noStream($full('all')),
@@ -810,6 +826,7 @@ class AfterInstall
                 'BetreuungVermoegensstand' => $noStream($read('team')),
                 'BetreuungMerkmal' => $noStream($read('team')),
                 'BetreuungAngabe' => $noStream($read('team')),
+                'BetreuungZiel' => $noStream($read('team')),
                 'BetreuungAufgabenvorlage' => $noStream($read('all')),
                 'BetreuungStandardvorgang' => $noStream($read('all')),
                 'BetreuungGenehmigung' => $noStream($read('team')),

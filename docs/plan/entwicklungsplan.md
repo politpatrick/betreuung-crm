@@ -214,7 +214,8 @@ Platzhalter-Übersicht im README bzw. als Knopf im Briefdialog.
      Aufgabe am 03.02. **Erledigt in 1.21.0** – statt eigenem Objekt über die „bis“-Felder der Themenkarten (Rundfunk,
      Ausweis, Schwerbehindertenausweis, Gesamtplan, Zuzahlungsbefreiung, Bewährung; `betreuungAblauffristen.json`).
 2b.6 **Ziele** (M): Objekt, Panel, Platzhalter, Bericht 5.1–5.3 vorbefüllt. *Prüfkriterium:* Ziel erscheint im
-     Anfangs- und Jahresbericht.
+     Anfangs- und Jahresbericht. **Erledigt in 1.22.0** (ADR 0014): Ziele in den Karten und im Panel „Ziele“, Aufgaben
+     mit Ziel und Unterstützungsform, Berichte 5.1–5.3 (Anfang, Jahr, Schluss) aus der Akte.
 2b.7 **Erstgespräch und Erstmaßnahmen** (M): Kontaktart Erstgespräch, Akutcheck mit Aufgaben, Vermögenssicherung als
      Erstfristen, Vorlagen **Erstgespräch** und **Stammblatt** (vorbefüllt, mit A2-Checkliste). *Prüfkriterium:* das
      Formular des Nutzers lässt sich vollständig aus der Akte erzeugen.

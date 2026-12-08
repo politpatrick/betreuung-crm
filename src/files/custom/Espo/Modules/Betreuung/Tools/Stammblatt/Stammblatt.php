@@ -11,6 +11,7 @@ use Espo\Core\Utils\Metadata;
 use Espo\Modules\Betreuung\Tools\Angaben\Angaben;
 use Espo\Modules\Betreuung\Tools\Beteiligte\Beteiligte;
 use Espo\Modules\Betreuung\Tools\Vorgaenge\Themen;
+use Espo\Modules\Betreuung\Tools\Ziele\Ziele;
 use Espo\ORM\Entity;
 use Espo\ORM\EntityManager;
 
@@ -32,6 +33,7 @@ class Stammblatt
         private Beteiligte $beteiligte,
         private Themen $themen,
         private Angaben $angaben,
+        private Ziele $ziele,
     ) {}
 
     /**
@@ -65,6 +67,7 @@ class Stammblatt
         }
 
         $angaben = $karten ? $this->angaben->liste($personId, $stichtag) : [];
+        $zieleJe = $this->ziele->jeZeile($personId);
 
         $rollen = $this->beteiligte->rollen();
         $alle = array_filter($this->beteiligte->liste($personId, $stichtag), fn ($z) => $z['aktiv']);
@@ -91,7 +94,8 @@ class Stammblatt
         $vorgaengeJe = $this->themen->vorgaengeDerPerson($personId);
 
         $zeile = function (string $merkmal) use ($eintraege, $stichtag, $rollen, $rollenJeMerkmal, $alle, $aufgaben, $bereich, $vorgaengeJe,
-            $karten, $angaben) {
+            $karten, $angaben, $zieleJe) {
+            $ziele = $zieleJe[$bereich . '|' . $merkmal] ?? [];
             $themen = $this->themen->fuerZeile($bereich, $merkmal);
 
             $liste = $eintraege[$merkmal] ?? [];
@@ -120,7 +124,9 @@ class Stammblatt
                 'istStand' => (string) $m?->get('istStand'),
                 'ressourcen' => (string) $m?->get('ressourcen'),
                 'wunsch' => (string) $m?->get('wunsch'),
-                'ziel' => (string) $m?->get('ziel'),
+                // Ziele der Zeile (ADR 0014); „ziel“ fasst die offenen für Tabelle und Vorlagen zusammen
+                'ziele' => $ziele,
+                'ziel' => implode('; ', array_column(array_filter($ziele, fn ($x) => in_array($x['stand'], Ziele::OFFEN, true)), 'name')),
                 'quelle' => array_values((array) $m?->get('quelle')),
                 'status' => (string) $m?->get('status'),
                 'seit' => $m?->get('gueltigAb'),

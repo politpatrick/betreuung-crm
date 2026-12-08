@@ -39,10 +39,6 @@
             "type": "text",
             "rows": 2
         },
-        "ziel": {
-            "type": "text",
-            "rows": 2
-        },
         "quelle": {
             "type": "multiEnum",
             "options": [

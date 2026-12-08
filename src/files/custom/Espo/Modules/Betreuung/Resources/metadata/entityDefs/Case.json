@@ -101,6 +101,12 @@
             "entity": "BetreuungMerkmal",
             "foreign": "vorgang",
             "layoutRelationshipsDisabled": true
+        },
+        "ziele": {
+            "type": "hasMany",
+            "entity": "BetreuungZiel",
+            "foreign": "vorgang",
+            "layoutRelationshipsDisabled": true
         }
     }
 }

@@ -76,6 +76,14 @@
         "rows": [
             [
                 {
+                    "name": "ziel"
+                },
+                {
+                    "name": "unterstuetzungsform"
+                }
+            ],
+            [
+                {
                     "name": "ergebnis"
                 },
                 {

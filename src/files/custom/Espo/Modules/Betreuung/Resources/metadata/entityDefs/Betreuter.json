@@ -1412,6 +1412,12 @@
             "entity": "BetreuungAngabe",
             "foreign": "betreuter",
             "layoutRelationshipsDisabled": true
+        },
+        "ziele": {
+            "type": "hasMany",
+            "entity": "BetreuungZiel",
+            "foreign": "betreuter",
+            "layoutRelationshipsDisabled": true
         }
     },
     "collection": {

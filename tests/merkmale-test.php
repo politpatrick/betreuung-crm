@@ -21,7 +21,10 @@ check('Merkmale Wohnen (B5)', count($s->bereiche()[3]['merkmale']), 8);
 $p = $t->person(['lastName' => 'Merkmale']);
 $neu = fn (array $w) => $em->createEntity('BetreuungMerkmal', $w + ['betreuterId' => $p->getId()]);
 $m = $neu(['bereich' => 'wohnen', 'merkmal' => 'Mietvertrag, Miethöhe, Rückstände', 'istStand' => '2 Monatsmieten Rückstand',
-    'wunsch' => 'Wohnung behalten', 'ziel' => 'Ratenzahlung vereinbaren', 'quelle' => ['P', 'D'], 'status' => 'bestätigt']);
+    'wunsch' => 'Wohnung behalten', 'quelle' => ['P', 'D'], 'status' => 'bestätigt']);
+// Ziele sind eigene Einträge (ADR 0014); die Zeile fasst die offenen zusammen
+$em->createEntity('BetreuungZiel', ['betreuterId' => $p->getId(), 'bereich' => 'wohnen', 'merkmal' => 'Mietvertrag, Miethöhe, Rückstände',
+    'name' => 'Ratenzahlung vereinbaren']);
 $neu(['bereich' => 'wohnen', 'merkmal' => 'Gartenpflege', 'istStand' => 'Nachbar hilft', 'status' => 'offen']);
 
 $z = $s->zeilen($p->getId(), 'wohnen');

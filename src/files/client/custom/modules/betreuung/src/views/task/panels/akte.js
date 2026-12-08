@@ -60,7 +60,7 @@ define('betreuung:views/task/panels/akte', ['views/record/panels/bottom', 'helpe
                 istStand: this.model.get('ergebnis') || z.istStand || ''};
 
             if (z.id) {
-                ['ressourcen', 'wunsch', 'ziel', 'quelle', 'status'].forEach(f => attribute[f] = z[f]);
+                ['ressourcen', 'wunsch', 'quelle', 'status'].forEach(f => attribute[f] = z[f]);
                 Object.assign(attribute, {vorgaengerId: z.id, vorgaengerName: z.merkmal});
             }
 

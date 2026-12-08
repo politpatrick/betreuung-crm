@@ -1,0 +1,52 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "name"
+                }
+            ],
+            [
+                {
+                    "name": "stand"
+                },
+                {
+                    "name": "standAm"
+                }
+            ],
+            [
+                {
+                    "name": "zielDatum"
+                },
+                {
+                    "name": "vorgang"
+                }
+            ],
+            [
+                {
+                    "name": "wunsch"
+                }
+            ],
+            [
+                {
+                    "name": "begruendung"
+                }
+            ],
+            [
+                {
+                    "name": "bereich"
+                },
+                {
+                    "name": "merkmal"
+                }
+            ],
+            [
+                {
+                    "name": "betreuter"
+                },
+                false
+            ]
+        ]
+    }
+]

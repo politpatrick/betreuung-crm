@@ -280,19 +280,30 @@ def gliederung(art):
 
     if art == 'anfang':
         h1('5. Wünsche, Ziele und Maßnahmen der Betreuung')
-        h2('5.1 Wünsche der betreuten Person hinsichtlich der Betreuung', '5.1'); text()
-        h2('5.2 Ziele der Betreuung', '5.2'); text()
+        h2('5.1 Wünsche der betreuten Person hinsichtlich der Betreuung', '5.1')
+        g.append(('akte', ('Wünsche laut Akte (Ziele und Stammblatt):', '{{ziele.wuensche}}'), None))
+        text()
+        h2('5.2 Ziele der Betreuung', '5.2')
+        g.append(('akte', ('Ziele laut Akte:', '{{ziele.offen}}'), None))
+        text()
         h2('5.3 Bereits durchgeführte und beabsichtigte Maßnahmen', '5.3')
+        g.append(('akte', ('Maßnahmen je Ziel (Unterstützungsform):', '{{ziele.massnahmen}}'), None))
         g.append(('akte', ('Offene Vorgänge laut Akte:', '{{vorgaenge.offen}}'), None))
         g.append(('akte', ('Im Berichtszeitraum abgeschlossen:', '{{vorgaenge.abgeschlossen}}'), None))
         g.append(('akte', ('Erledigte Aufgaben im Berichtszeitraum:', '{{aufgaben.erledigt}}'), None))
         text()
     elif art == 'jahr':
         h1('5. Ziele, Tätigkeiten und Maßnahmen der Betreuung')
-        h2('5.1 Wünsche der betreuten Person', '5.1'); text()
+        h2('5.1 Wünsche der betreuten Person', '5.1')
+        g.append(('akte', ('Wünsche laut Akte (Ziele und Stammblatt):', '{{ziele.wuensche}}'), None))
+        text()
         g.append(('h2', '5.2 Umsetzung der bisherigen Ziele und Ziele für den nächsten Zeitraum',
-                  'Was wurde von den Zielen des letzten Berichts erreicht, was nicht und warum? ' + H['5.2'])); text()
+                  'Was wurde von den Zielen des letzten Berichts erreicht, was nicht und warum? ' + H['5.2']))
+        g.append(('akte', ('Bisherige Ziele und ihr Stand:', '{{ziele.umsetzung}}'), None))
+        g.append(('akte', ('Ziele laut Akte:', '{{ziele.offen}}'), None))
+        text()
         h2('5.3 Durchgeführte und beabsichtigte Maßnahmen', '5.3')
+        g.append(('akte', ('Maßnahmen je Ziel (Unterstützungsform):', '{{ziele.massnahmen}}'), None))
         g.append(('akte', ('Offene Vorgänge laut Akte:', '{{vorgaenge.offen}}'), None))
         g.append(('akte', ('Im Berichtszeitraum abgeschlossen:', '{{vorgaenge.abgeschlossen}}'), None))
         g.append(('akte', ('Erledigte Aufgaben im Berichtszeitraum:', '{{aufgaben.erledigt}}'), None))
@@ -300,9 +311,12 @@ def gliederung(art):
     else:
         h1('5. Umsetzung der Betreuungsziele und Maßnahmen')
         g.append(('h2', '5.1 Umsetzung der bisherigen Ziele',
-                  'Was wurde von den Zielen des letzten Jahresberichts erreicht, was nicht und warum?')); text()
+                  'Was wurde von den Zielen des letzten Jahresberichts erreicht, was nicht und warum?'))
+        g.append(('akte', ('Bisherige Ziele und ihr Stand:', '{{ziele.umsetzung}}'), None))
+        text()
         g.append(('h2', '5.2 Durchgeführte Maßnahmen, insbesondere gegen den Willen der betreuten Person',
                   H['5.3'] + ' Maßnahmen gegen den Willen der Person zwingend begründen.'))
+        g.append(('akte', ('Maßnahmen je Ziel (Unterstützungsform):', '{{ziele.massnahmen}}'), None))
         g.append(('akte', ('Offene Vorgänge laut Akte:', '{{vorgaenge.offen}}'), None))
         g.append(('akte', ('Im Berichtszeitraum abgeschlossen:', '{{vorgaenge.abgeschlossen}}'), None))
         g.append(('akte', ('Erledigte Aufgaben im Berichtszeitraum:', '{{aufgaben.erledigt}}'), None))

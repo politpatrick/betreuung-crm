@@ -169,7 +169,6 @@ class Aufgabenvorlagen
             'istStand' => $ergebnis,
             'ressourcen' => $bisher?->get('ressourcen'),
             'wunsch' => $bisher?->get('wunsch'),
-            'ziel' => $bisher?->get('ziel'),
             'quelle' => array_values(array_unique([...(array) $bisher?->get('quelle'), ...($dokumente ? ['D'] : [])])),
             'status' => 'bestätigt',
             'gueltigAb' => $ab,

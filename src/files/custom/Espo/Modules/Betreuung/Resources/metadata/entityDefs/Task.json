@@ -117,6 +117,23 @@
             "layoutMassUpdateDisabled": true,
             "layoutFiltersDisabled": true,
             "index": true
+        },
+        "ziel": {
+            "type": "link",
+            "tooltip": true
+        },
+        "unterstuetzungsform": {
+            "type": "enum",
+            "options": [
+                "",
+                "Beratung",
+                "unterstützte Entscheidung",
+                "gemeinsames Handeln",
+                "stellvertretend mit Rücksprache",
+                "stellvertretend ohne Rücksprache"
+            ],
+            "maxLength": 40,
+            "tooltip": true
         }
     },
     "links": {
@@ -156,6 +173,11 @@
         "vorlage": {
             "type": "belongsTo",
             "entity": "BetreuungAufgabenvorlage",
+            "foreign": "aufgaben"
+        },
+        "ziel": {
+            "type": "belongsTo",
+            "entity": "BetreuungZiel",
             "foreign": "aufgaben"
         }
     },

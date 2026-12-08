@@ -14,7 +14,8 @@
         "BetreuungAufgabenvorlage": "Task template",
         "BetreuungStandardvorgang": "Standard case",
         "BetreuungVorlagen": "Templates",
-        "BetreuungAngabe": "Entry"
+        "BetreuungAngabe": "Entry",
+        "BetreuungZiel": "Goal"
     },
     "scopeNamesPlural": {
         "Betreuter": "Betreute Personen",
@@ -31,7 +32,8 @@
         "BetreuungAufgabenvorlage": "Task templates",
         "BetreuungStandardvorgang": "Standard cases",
         "BetreuungVorlagen": "Templates",
-        "BetreuungAngabe": "Entries"
+        "BetreuungAngabe": "Entries",
+        "BetreuungZiel": "Goals"
     },
     "links": {
         "cases": "Vorgänge"

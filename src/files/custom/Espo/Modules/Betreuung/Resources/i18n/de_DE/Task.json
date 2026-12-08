@@ -15,7 +15,9 @@
         "ergebnisUebernehmen": "Ergebnis ins Stammblatt übernehmen",
         "ergebnisUebernommen": "Ergebnis übernommen",
         "vorlage": "Aus Vorlage",
-        "fristFeld": "Frist aus Feld"
+        "fristFeld": "Frist aus Feld",
+        "ziel": "Ziel",
+        "unterstuetzungsform": "Unterstützungsform"
     },
     "options": {
         "fristart": {
@@ -52,7 +54,8 @@
         "institutionen": "Beteiligte Institutionen",
         "kontakte": "Beteiligte Kontaktpersonen",
         "dokumente": "Dokumente",
-        "vorlage": "Aus Vorlage"
+        "vorlage": "Aus Vorlage",
+        "ziel": "Ziel"
     },
     "tooltips": {
         "betreuter": "Wird automatisch gesetzt: aus dem Vorgang bzw. der Person, auf die sich die Aufgabe bezieht.",
@@ -62,6 +65,8 @@
         "stammblattMerkmal": "Zeile im Stammblatt, zu der die Aufgabe gehört; dort erscheint sie.",
         "ergebnis": "Was ist herausgekommen (z. B. „Pflegegrad 3“)? Beim Erledigen wird es neuer Stand der Stammblatt-Zeile.",
         "ergebnisAb": "Ab wann gilt das Ergebnis? Leer = Tag des Erledigens.",
-        "ergebnisUebernehmen": "Beim Erledigen das Ergebnis als neuen Stand ins Stammblatt übernehmen, mit den Dokumenten der Aufgabe als Nachweis."
+        "ergebnisUebernehmen": "Beim Erledigen das Ergebnis als neuen Stand ins Stammblatt übernehmen, mit den Dokumenten der Aufgabe als Nachweis.",
+        "ziel": "Ziel der betreuten Person, zu dem diese Aufgabe gehört – erscheint im Bericht unter 5.3 (Maßnahmen).",
+        "unterstuetzungsform": "Wie wurde unterstützt? Beratung und unterstützte Entscheidung gehen vor stellvertretendem Handeln (§ 1821 BGB) – erscheint im Bericht."
     }
 }

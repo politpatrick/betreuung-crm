@@ -43,7 +43,8 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
                 .bt-felder { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 2px 12px; margin-bottom: 6px; }
                 .bt-feld { margin-bottom: 4px; } .bt-feld .control-label { margin-bottom: 0; opacity: .7; } .bt-feld .none-value { opacity: .45; }
                 .bt-liste { margin-bottom: 6px; } .bt-liste ul { list-style: none; padding: 0; margin: 2px 0 0; }
-                .bt-liste li[data-angabe] { cursor: pointer; padding: 1px 0; } .bt-liste li[data-angabe]:hover { text-decoration: underline dotted; }
+                .bt-liste li[data-angabe], .bt-liste li[data-ziel] { cursor: pointer; padding: 1px 0; }
+                .bt-liste li[data-angabe]:hover, .bt-liste li[data-ziel]:hover { text-decoration: underline dotted; }
                 .bt-einsch { cursor: pointer; border-top: 1px dashed rgba(127,127,127,.25); padding-top: 4px; margin-top: 4px; }
                 .bt-karte .bt-alt { padding: 2px 0; cursor: pointer; }
                 @media (max-width: 600px) { .bt-karten { grid-template-columns: 1fr; } .bt-karte-rumpf { flex-direction: column; } }</style>`
@@ -70,7 +71,12 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
                 const z = this.zeilen[e.currentTarget.dataset.zeile];
                 const karte = e.currentTarget.classList.contains('bt-karte');
 
-                if ($ziel.closest('[data-angabe-neu]').length) {
+                if ($ziel.closest('[data-ziel-neu]').length) {
+                    this.zielNeu(z);
+                } else if ($ziel.closest('[data-ziel]').length) {
+                    new RecordModal().showDetail(this, {entityType: 'BetreuungZiel', id: $ziel.closest('[data-ziel]').get(0).dataset.ziel,
+                        afterSave: () => this.laden(), afterDestroy: () => this.laden()});
+                } else if ($ziel.closest('[data-angabe-neu]').length) {
                     this.angabeNeu($ziel.closest('[data-angabe-neu]').get(0).dataset.angabeNeu);
                 } else if ($ziel.closest('[data-angabe]').length) {
                     new RecordModal().showDetail(this, {entityType: 'BetreuungAngabe', id: $ziel.closest('[data-angabe]').get(0).dataset.angabe,
@@ -181,7 +187,7 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
         }
 
         async neuerStand(z) {
-            const felder = ['istStand', 'ressourcen', 'wunsch', 'ziel', 'quelle', 'status'];
+            const felder = ['istStand', 'ressourcen', 'wunsch', 'quelle', 'status'];
             const attribute = {betreuterId: this.model.id, betreuterName: this.model.get('name'), bereich: this.bereich,
                 merkmal: z.merkmal, gueltigAb: heute(), vorgaengerId: z.id, vorgaengerName: z.merkmal, ...this.vorgangVon(z)};
 
@@ -221,8 +227,7 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
         teile() {
             const bearbeiten = this.getAcl().checkModel(this.model, 'edit');
             // Abschnitte je Inhalt (nur gefüllte)
-            const ABSCHNITTE = [['istStand', 'Ist-Stand'], ['ressourcen', 'Ressourcen / Selbstständigkeit'], ['wunsch', 'Wunsch der Person'],
-                ['ziel', 'Ziel / Maßnahme']];
+            const ABSCHNITTE = [['istStand', 'Ist-Stand'], ['ressourcen', 'Ressourcen / Selbstständigkeit'], ['wunsch', 'Wunsch der Person']];
             const inhalt = z => ABSCHNITTE.filter(([f]) => (z[f] || '').trim()).map(([f, titel]) => `<div class="bt-abschnitt">
                     <div class="bt-abschnitt-titel">${titel}</div><div>${text(z[f])}</div></div>`).join('')
                 || `<span class="text-muted small">${z.id ? '–' : 'noch nicht erfasst'}</span>`;
@@ -307,13 +312,27 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
             const felder = (z, i) => z.felder.length ? `<div class="bt-felder">${z.felder.map(f => `<div class="cell bt-feld" data-name="${esc(f)}">
                 <label class="control-label small">${esc(feldLabel(f))}</label>
                 <div class="field" data-zeile="${i}" data-name="${esc(f)}"></div></div>`).join('')}</div>` : '';
+            // Ziele der Zeile (ADR 0014): Stand als Zeichen, bis wann, Wunsch der Person, Aufgaben (erledigt)
+            const STAND = {'offen': 'far fa-circle', 'in Arbeit': 'fas fa-adjust', 'erreicht': 'fas fa-check-circle text-success',
+                'teilweise erreicht': 'fas fa-check-circle text-warning', 'nicht erreicht': 'fas fa-times-circle text-danger', 'aufgegeben': 'fas fa-ban text-muted'};
+            const darfZiel = this.getAcl().check('BetreuungZiel', 'create');
+            const ziele = z => `<div class="bt-liste">
+                <div class="bt-abschnitt-titel">Ziele${darfZiel ? ` <a role="button" data-ziel-neu title="Ziel hinzufügen"
+                    style="margin-left: 4px"><span class="fas fa-plus fa-sm"></span></a>` : ''}</div>
+                ${(z.ziele || []).length ? `<ul>${z.ziele.map(g => `<li data-ziel="${esc(g.id)}" title="${esc(g.stand)} – öffnen">
+                    <span class="${STAND[g.stand] || 'far fa-circle'} fa-sm"></span> ${esc(g.name)}
+                    <span class="small text-muted">${[g.zielDatum ? 'bis ' + datum(g.zielDatum) : '', g.stand,
+                        g.aufgaben ? `${g.aufgaben} Aufgabe${g.aufgaben > 1 ? 'n' : ''}${g.erledigt ? ` (${g.erledigt} erledigt)` : ''}` : '']
+                        .filter(Boolean).map(esc).join(' · ')}</span>
+                    ${g.wunsch ? `<div class="small text-muted" style="margin-left: 18px">Wunsch: „${esc(g.wunsch)}“</div>` : ''}</li>`).join('')}</ul>`
+                    : '<div class="small text-muted">keine</div>'}</div>`;
             const einschaetzung = z => z.id ? `<div class="bt-einsch" data-oeffnen title="Einschätzung öffnen">${inhalt(z)}</div>`
                 : (this.darf ? `<a role="button" class="small" data-oeffnen><span class="fas fa-pen fa-sm"></span> Einschätzung erfassen</a>` : '');
 
             this.$el.find('.bt-merk').html(`<div class="bt-karten">${zeilen.map((z, i) => `<div class="bt-karte${z.id ? '' : ' bt-leer'}" data-zeile="${i}">
                 <div class="bt-karte-kopf">${menue(z)}<a role="button" data-oeffnen class="bt-karte-titel">${esc(z.merkmal)}</a>
                     <span class="small text-muted bt-qs">${z.id ? quelleStatus(z) : ''}</span></div>
-                <div class="bt-karte-rumpf"><div class="bt-karte-haupt">${felder(z, i)}${listen(z)}${einschaetzung(z)}${verlauf(z)}</div>
+                <div class="bt-karte-rumpf"><div class="bt-karte-haupt">${felder(z, i)}${listen(z)}${ziele(z)}${einschaetzung(z)}${verlauf(z)}</div>
                     <div class="bt-karte-seite">${beteiligte(z)}</div></div></div>`).join('')}</div>${legende}`);
 
             // Felder der Person als EspoCRM-Feldansichten: direkt bearbeitbar wie im Formular
@@ -325,6 +344,17 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
                     selector: `.field[data-zeile="${i}"][data-name="${f}"]`,
                 }, v => v.render());
             }));
+        }
+
+        async zielNeu(z) {
+            const v = (z.vorgaenge || []).find(c => c.status !== 'Abgeschlossen');
+
+            await new RecordModal().showCreate(this, {
+                entityType: 'BetreuungZiel',
+                attributes: {betreuterId: this.model.id, betreuterName: this.model.get('name'), bereich: this.bereich,
+                    merkmal: z.merkmal, stand: 'offen', wunsch: z.wunsch || null, ...(v ? {vorgangId: v.id, vorgangName: v.name} : {})},
+                afterSave: () => this.laden(),
+            });
         }
 
         async angabeNeu(art) {

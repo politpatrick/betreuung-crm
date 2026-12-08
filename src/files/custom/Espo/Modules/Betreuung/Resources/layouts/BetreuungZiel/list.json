@@ -1,0 +1,21 @@
+[
+    {
+        "name": "name",
+        "link": true
+    },
+    {
+        "name": "stand",
+        "width": 14
+    },
+    {
+        "name": "zielDatum",
+        "width": 11
+    },
+    {
+        "name": "bereich",
+        "width": 14
+    },
+    {
+        "name": "betreuter"
+    }
+]

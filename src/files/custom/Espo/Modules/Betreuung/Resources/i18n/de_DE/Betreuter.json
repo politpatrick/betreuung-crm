@@ -152,7 +152,8 @@
         "vermoegen": "Vermögen",
         "vermoegensstaende": "Vermögensstände",
         "merkmale": "Stammblatt-Merkmale",
-        "angaben": "Angaben"
+        "angaben": "Angaben",
+        "ziele": "Ziele"
     },
     "labels": {
         "Create Betreuter": "Erstellen Betreute Person",

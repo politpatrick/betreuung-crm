@@ -38,7 +38,8 @@
         "dokumente": "Dokumente",
         "genehmigungen": "Genehmigungen",
         "standardvorgang": "Standardvorgang",
-        "betreuungMerkmale": "Stammblatt-Merkmale"
+        "betreuungMerkmale": "Stammblatt-Merkmale",
+        "ziele": "Ziele"
     },
     "tooltips": {
         "betreuungBeginn": "Wirksamwerden der ersten Bestellung (§ 287 FamFG). Maßgeblich für die Dauer der Betreuung (§ 9 Abs. 2 VBVG), auch nach einem Betreuerwechsel.",

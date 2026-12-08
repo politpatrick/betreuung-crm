@@ -1,0 +1,46 @@
+{
+    "fields": {
+        "name": "Ziel",
+        "betreuter": "Betreute Person",
+        "bereich": "Bereich",
+        "merkmal": "Stammblatt-Zeile",
+        "wunsch": "Wunsch der Person dazu",
+        "zielDatum": "bis wann",
+        "stand": "Stand",
+        "standAm": "Stand seit",
+        "begruendung": "Begründung / Bewertung",
+        "vorgang": "Vorgang",
+        "aufgaben": "Aufgaben (Maßnahmen)",
+        "nummer": "Nummer",
+        "assignedUser": "Zuständig",
+        "teams": "Teams",
+        "createdAt": "Angelegt am",
+        "modifiedAt": "Geändert am",
+        "createdBy": "Angelegt von",
+        "modifiedBy": "Geändert von"
+    },
+    "links": {
+        "betreuter": "Betreute Person",
+        "vorgang": "Vorgang",
+        "aufgaben": "Aufgaben (Maßnahmen)"
+    },
+    "options": {
+        "bereich": {
+            "biografie": "Biografie und Lebenssituation",
+            "sozial": "Soziales Netz und Tagesstruktur",
+            "gesundheit": "Gesundheit, Pflege, Teilhabe",
+            "wohnen": "Wohnen",
+            "behoerden": "Behörden und Rechtliches",
+            "vorsorge": "Vorsorge, Digitales, Post"
+        }
+    },
+    "tooltips": {
+        "merkmal": "Thema im Stammblatt, zu dem das Ziel gehört – dort erscheint es in der Karte.",
+        "wunsch": "Was möchte die Person selbst? Eigene Worte – erscheint im Bericht unter 5.1.",
+        "standAm": "Wird gesetzt, wenn das Ziel erreicht, teilweise erreicht, nicht erreicht oder aufgegeben ist.",
+        "begruendung": "Was wurde erreicht, was nicht und warum? Erscheint im Bericht (Umsetzung der Ziele)."
+    },
+    "labels": {
+        "Create BetreuungZiel": "Ziel anlegen"
+    }
+}

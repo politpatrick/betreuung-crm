@@ -1,0 +1,8 @@
+{
+    "fields": {
+        "name": "Goal"
+    },
+    "labels": {
+        "Create BetreuungZiel": "Create Goal"
+    }
+}

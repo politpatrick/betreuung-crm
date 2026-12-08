@@ -16,7 +16,8 @@
         "BetreuungAufgabenvorlage": "Aufgabenvorlage",
         "BetreuungStandardvorgang": "Standardvorgang",
         "BetreuungVorlagen": "Vorlagen",
-        "BetreuungAngabe": "Angabe"
+        "BetreuungAngabe": "Angabe",
+        "BetreuungZiel": "Ziel"
     },
     "scopeNamesPlural": {
         "Account": "Institutionen",
@@ -35,7 +36,8 @@
         "BetreuungAufgabenvorlage": "Aufgabenvorlagen",
         "BetreuungStandardvorgang": "Standardvorgänge",
         "BetreuungVorlagen": "Vorlagen",
-        "BetreuungAngabe": "Angaben"
+        "BetreuungAngabe": "Angaben",
+        "BetreuungZiel": "Ziele"
     },
     "links": {
         "cases": "Vorgänge"

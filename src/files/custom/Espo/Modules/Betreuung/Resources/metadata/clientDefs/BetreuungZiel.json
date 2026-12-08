@@ -1,0 +1,11 @@
+{
+    "controller": "controllers/record",
+    "iconClass": "fas fa-bullseye",
+    "relationshipPanels": {
+        "aufgaben": {
+            "create": true,
+            "select": true,
+            "layout": "listSmall"
+        }
+    }
+}

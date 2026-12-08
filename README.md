@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.21.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.22.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.21.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.22.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 
 **Wer vorher `espocrm-betreuung.php` benutzt hat:** Dieses Skript legt die Entität `CBetreuter` mit `c`-Feldern
@@ -116,7 +116,7 @@ es steht; Feldbereiche, die du im Layout-Manager hinzufügst, erscheinen unter *
 **Stammblatt-Merkmale:** In den Reitern *Person & Wünsche* (Biografie, Soziales Netz), *Gesundheit & Vorsorge*
 (Gesundheit, Vorsorge), *Wohnen* und *Rechtliches* (Behörden und Rechtliches) steht je Bereich die Tabelle aus dem
 Stammblatt (die Nummern B2–B11 des Formulars nur noch in der Word-Vorlage): alle Merkmale des
-Formulars mit Ist-Stand, Ressourcen/Selbstständigkeit, Wunsch der Person, Ziel/Maßnahme (in einer Spalte untereinander,
+Formulars mit Ist-Stand, Ressourcen/Selbstständigkeit, Wunsch der Person, Zielen (in einer Spalte untereinander,
 nur die ausgefüllten Abschnitte), in einer eigenen Spalte die Beteiligten, Vorgänge und Aufgaben der Zeile, dazu Quelle
 (P Person, D Dokument,
 Dr Dritte, B eigene Beobachtung) und Status (✓ bestätigt, ? offen, – nicht erforderlich). Klick auf eine Zeile erfasst
@@ -149,6 +149,16 @@ bisher: `{{betreuter.diagnosen}}`, `{{betreuter.notfallDiagnosen}}`, `{{betreute
 `{{betreuter.hilfsmittel}}` (eine Zeile je Eintrag), als Tabelle `{{angaben.diagnose.code}}`, `{{angaben.diagnose.name}}`
 usw. (`angaben.medikament`, `…allergie`, `…hilfsmittel`). Früher als Freitext erfasste Diagnosen, Medikamente usw.
 wurden bei der Installation als Einträge übernommen.
+
+**Ziele und Maßnahmen:** In jeder Themenkarte steht die Liste **Ziele** („+“ legt eines an, Klick öffnet es), alle
+Ziele der Person zusätzlich im Panel **Ziele** unter *Person & Wünsche*. Ein Ziel hat den Wunsch der Person dazu, „bis
+wann“, einen **Stand** (offen, in Arbeit, erreicht, teilweise erreicht, nicht erreicht, aufgegeben – das Datum setzt
+sich selbst) und eine Begründung. **Maßnahmen** sind Aufgaben: In der Aufgabe wählst du das **Ziel** und die
+**Unterstützungsform** (Beratung, unterstützte Entscheidung, gemeinsames Handeln, stellvertretend mit/ohne
+Rücksprache). Die Berichte füllen daraus unter 5. vor: Wünsche laut Akte (`{{ziele.wuensche}}`), Ziele
+(`{{ziele.offen}}`), Umsetzung der bisherigen Ziele (`{{ziele.umsetzung}}`) und Maßnahmen je Ziel mit
+Unterstützungsform (`{{ziele.massnahmen}}`); als Tabelle `{{ziele.name}}`, `{{ziele.stand}}`, `{{ziele.begruendung}}` …
+Früher als Text erfasste „Ziel/Maßnahme“ wurde als Ziel übernommen.
 
 **Verlauf und Quellen:** Jede Stammblatt-Zeile zeigt den heutigen Stand mit „seit …“. Ändert sich etwas (Pflegegrad
 2 → 3, Umzug), nimm **„Neuer Stand“**: Die Angaben werden übernommen, du änderst sie, und der bisherige Stand endet am

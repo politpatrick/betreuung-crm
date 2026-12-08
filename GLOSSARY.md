@@ -115,6 +115,15 @@ Ein Eintrag einer Liste in einer Themenkarte: Diagnose (mit ICD-10-Kode), Medika
 Hilfsmittel, mit seit/bis und Nachweis.
 _Avoid_: Freitextfeld „Diagnosen“, „Medikamente“
 
+**Ziel**:
+Was mit der betreuten Person in einem Lebensbereich erreicht werden soll, mit ihrem Wunsch dazu, bis wann und Stand
+(offen, in Arbeit, erreicht, teilweise erreicht, nicht erreicht, aufgegeben). Maßnahmen dazu sind Aufgaben.
+_Avoid_: Ziel/Maßnahme als Freitext
+
+**Unterstützungsform**:
+Wie eine Aufgabe erledigt wurde: Beratung, unterstützte Entscheidung, gemeinsames Handeln, stellvertretend mit oder
+ohne Rücksprache – macht „Unterstützung vor Vertretung“ (§ 1821 BGB) im Bericht sichtbar.
+
 **Themenkarte**:
 Darstellung einer Stammblatt-Zeile mit den zugehörigen Feldern der Person, Listen von Angaben und der Einschätzung
 (Ist-Stand, Ressourcen, Wunsch, Ziel) an einer Stelle; jede Angabe gibt es nur einmal.

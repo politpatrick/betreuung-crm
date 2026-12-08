@@ -45,7 +45,7 @@ define('betreuung:views/case/panels/stammdaten', ['views/record/panels/bottom', 
                 vorgangId: this.model.id, vorgangName: this.model.get('name')};
 
             if (z.id) {
-                ['istStand', 'ressourcen', 'wunsch', 'ziel', 'quelle', 'status'].forEach(f => attribute[f] = z[f]);
+                ['istStand', 'ressourcen', 'wunsch', 'quelle', 'status'].forEach(f => attribute[f] = z[f]);
                 Object.assign(attribute, {vorgaengerId: z.id, vorgaengerName: z.merkmal});
             }
 
@@ -66,7 +66,7 @@ define('betreuung:views/case/panels/stammdaten', ['views/record/panels/bottom', 
 
             const darf = this.getAcl().check('BetreuungMerkmal', 'create');
             const abschnitte = z => [['istStand', 'Ist-Stand'], ['ressourcen', 'Ressourcen / Selbstständigkeit'], ['wunsch', 'Wunsch der Person'],
-                ['ziel', 'Ziel / Maßnahme']].filter(([f]) => (z[f] || '').trim()).map(([f, titel]) => `<div style="margin-bottom: 4px">
+                ['ziel', 'Ziele']].filter(([f]) => (z[f] || '').trim()).map(([f, titel]) => `<div style="margin-bottom: 4px">
                     <div class="bt-sub" style="text-transform: uppercase; font-size: 11px">${titel}</div>${text(z[f])}</div>`).join('') || '–';
             const zeilen = r.zeilen.length ? `<table class="table table-condensed"><thead><tr><th style="width: 30%">Stammblatt</th>
                     <th>Ist-Stand · Ressourcen · Wunsch · Ziel</th><th></th></tr></thead><tbody>${r.zeilen.map((z, i) => `<tr>

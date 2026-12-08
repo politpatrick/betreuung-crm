@@ -136,6 +136,11 @@
         "genehmigungen": {
             "layout": "listSmall",
             "select": false
+        },
+        "ziele": {
+            "layout": "listSmall",
+            "select": false,
+            "selectPrimaryFilterName": null
         }
     },
     "detailActionList": [
@@ -227,6 +232,7 @@
                 "sicht"
             ],
             "panels": [
+                "ziele",
                 "stammblattBiografie",
                 "stammblattSozial"
             ],
