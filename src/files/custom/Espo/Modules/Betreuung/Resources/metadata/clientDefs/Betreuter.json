@@ -182,6 +182,22 @@
             "handler": "betreuung:handlers/panels",
             "actionFunction": "anordnen",
             "iconClass": "fas fa-sort"
+        },
+        {
+            "name": "akteDrucken",
+            "label": "Akte drucken",
+            "handler": "betreuung:handlers/akte",
+            "actionFunction": "drucken",
+            "checkVisibilityFunction": "darfDrucken",
+            "iconClass": "fas fa-print"
+        },
+        {
+            "name": "aktenpaket",
+            "label": "Übergabepaket (ZIP)",
+            "handler": "betreuung:handlers/akte",
+            "actionFunction": "paket",
+            "checkVisibilityFunction": "darfPaket",
+            "iconClass": "fas fa-file-zipper"
         }
     ],
     "recordViews": {

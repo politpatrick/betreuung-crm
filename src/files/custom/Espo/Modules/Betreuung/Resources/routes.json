@@ -185,5 +185,10 @@
         "route": "/Betreuung/platzhalter",
         "method": "get",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\GetPlatzhalter"
+    },
+    {
+        "route": "/Betreuung/person/:id/aktenauszug",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\PostAktenauszug"
     }
 ]

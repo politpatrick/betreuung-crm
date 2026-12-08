@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.29.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.30.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.29.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.30.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -329,6 +329,19 @@ Die Vorlage **Erstgespräch** druckt Teil A und Teil C (informierte Stellen aus 
 aus der Akte. Ist die **Vermögenssorge** angeordnet, entstehen mit „Bestellt am“ zusätzlich die Aufgaben *Banken
 informieren, Konten sichern* und *Versicherungen und Verträge sichten*, mit Postangelegenheiten *Post umleiten
 (Nachsendeauftrag)* (Art *Vermögenssicherung*).
+
+### Akte drucken und Übergabepaket
+
+An der Person (Menü ▾):
+
+- **Akte drucken:** Bereiche wählen (Stammdaten und Betreuung, Stammblatt, Beteiligte, Ziele und Maßnahmen, Finanzen,
+  Vorgänge und Aufgaben, persönliche Kontakte, Dokumentenliste) und den Stand; es entsteht ein PDF mit allen
+  ausgefüllten Angaben (Werte wie in der Oberfläche) als internes Dokument der Person und öffnet sich zum Drucken.
+- **Übergabepaket (ZIP):** alle Daten der Akte als JSON (je Bereich eine Datei: Person, Stammblatt, Angaben, Ziele,
+  Zahlungen, Vermögen mit Ständen, Genehmigungen, Vorgänge, Aufgaben, Kontakte, Beteiligte mit Stammdaten, Dokumente),
+  der Aktenauszug als HTML, auf Wunsch die Dokumentdateien und eine LIESMICH-Datei – für Abgabe, Betreuerwechsel oder
+  Archiv. Braucht das Recht, die Akte zu bearbeiten; der Abruf wird im Verlauf der Person vermerkt. Das Paket enthält
+  Gesundheitsdaten: nur verschlüsselt weitergeben und nach Gebrauch löschen.
 
 ### Persönliche Kontakte
 
