@@ -69,3 +69,7 @@ Jeder Punkt hat schon einmal Zeit gekostet. Neue Erkenntnisse hier ergänzen, ü
   bzw. SQL-DELETE entfernen ihn nicht – danach paperless-Korrespondenten ohne Gegenstück prüfen und löschen.
 - Testseiten außerhalb EspoCRM: jQuery steckt in `client/lib/espo.js`; Headless-Chromium unter
   `~/Library/Caches/ms-playwright/chromium_headless_shell-*`.
+- Mitgelieferte Word-Vorlagen (`src/scripts/*.docx`) ersetzt die Installation nur, wenn die vorhandene Fassung in
+  `src/scripts/vorlagen-fruehere.json` steht (= unverändert ausgeliefert). Die Liste schreibt `tools/vorlagen-pruefsummen.py`
+  aus der Git-Historie; `build.sh` ruft es auf. Eine geänderte Vorlage erst committen, dann bauen – sonst kennt die
+  nächste Fassung die vorige nicht (Test `vorlagen-test`).

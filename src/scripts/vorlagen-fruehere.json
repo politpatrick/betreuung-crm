@@ -1,0 +1,52 @@
+{
+    "bericht-anfang.docx": [
+        "5b3878e66ce817bf73acdefa25f4b764",
+        "9cac64a177b1280754abdd87fef8f3e9",
+        "a94c8b4402a25c500c8929bed8e7b986",
+        "f6c03e66f30700f3ee9ecfef6fc3cb0f",
+        "287d01471f0c7cff0528102f07a0571b",
+        "6f47d998760df131a76b2cca82c61d7f"
+    ],
+    "bericht-jahr.docx": [
+        "b4e9f1aea3e000dab36b06b71ac80ed4",
+        "71b487ae94062741d00547c20757e297",
+        "2b0804f20f5b353d47f50c2aabf4b80a",
+        "277b66c583dcc805f1576e1a41b05a8b",
+        "201b275c81b36e5a37093c6127f578f3",
+        "3c07513e4bbfa63ac50f3b8c79a8086e",
+        "95e1fc43ca056479a1d22b9ffc9e706e"
+    ],
+    "bericht-notfall.docx": [
+        "92a6007d25b20306dd9615e2d8b16c08",
+        "3b51bc1e03fa0221473ca7c87d34588d"
+    ],
+    "bericht-schluss.docx": [
+        "cdae93deaa5ae36fad9da8ccf1defa0c",
+        "28318a03748d7d7b40d5dcb0aaa9df28",
+        "a7c2311b55e438de062bc6fa28081e3f",
+        "a37ccef3a06a61bc8ecdd6179d73e214",
+        "b356bb8f4ee0f3737913f32e1582115b",
+        "08147e0a1aca60a0fe260ee73047b1a6",
+        "9fd112a83cdb2926b0eaae3df529b9b7"
+    ],
+    "bericht-stammblatt.docx": [
+        "52933fab8d64b6b6cb8457b6042df48f",
+        "dd64aee6973c371fec12df4b878464e9",
+        "200e7a024df79e2ae668e66803633a95",
+        "67c1055061067eaa604bfa46c604bfd0",
+        "636da76f0948c0911f3e894f13e992b7",
+        "b0ebd98c8496663832d55e55c05b782e"
+    ],
+    "bericht-vermoegen.docx": [
+        "d4923f374544b37df862863b3722f6da"
+    ],
+    "bericht-zahlungen.docx": [
+        "2483f0aed5e996c32b2dc445ecfb1906",
+        "92cb44c0eb9e500914b6f30cea7af8d8",
+        "b1e25ce3af0457b2208219da55167a0d",
+        "4112fa8dbc8cddccf23c194e1c974391"
+    ],
+    "briefvorlage-standard.docx": [
+        "62406e807de6523fb8041c98f08004e1"
+    ]
+}

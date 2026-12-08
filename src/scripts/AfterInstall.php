@@ -384,14 +384,9 @@ class AfterInstall
             'bericht-vermoegen.docx' => ['Vermögensverzeichnis (§ 1835 BGB)', 'Vermögen, Verbindlichkeiten und regelmäßige Zahlungen zum Stichtag (Tag der Bestellung) mit Versicherung – Anlage zum Anfangsbericht.'],
         ];
 
-        // Unverändert ausgelieferte Fassungen (MD5) werden durch die neue ersetzt; selbst bearbeitete bleiben.
-        $frueher = [
-            'bericht-anfang.docx' => ['f6c03e66f30700f3ee9ecfef6fc3cb0f', '287d01471f0c7cff0528102f07a0571b', 'a94c8b4402a25c500c8929bed8e7b986', '6f47d998760df131a76b2cca82c61d7f'],
-            'bericht-jahr.docx' => ['201b275c81b36e5a37093c6127f578f3', '3c07513e4bbfa63ac50f3b8c79a8086e', '277b66c583dcc805f1576e1a41b05a8b', '95e1fc43ca056479a1d22b9ffc9e706e', '2b0804f20f5b353d47f50c2aabf4b80a'],
-            'bericht-schluss.docx' => ['b356bb8f4ee0f3737913f32e1582115b', '08147e0a1aca60a0fe260ee73047b1a6', 'a37ccef3a06a61bc8ecdd6179d73e214', '9fd112a83cdb2926b0eaae3df529b9b7', 'a7c2311b55e438de062bc6fa28081e3f'],
-            'bericht-stammblatt.docx' => ['636da76f0948c0911f3e894f13e992b7', 'b0ebd98c8496663832d55e55c05b782e', '67c1055061067eaa604bfa46c604bfd0', '200e7a024df79e2ae668e66803633a95'],
-            'bericht-zahlungen.docx' => ['92cb44c0eb9e500914b6f30cea7af8d8', 'b1e25ce3af0457b2208219da55167a0d', '4112fa8dbc8cddccf23c194e1c974391'],
-        ];
+        // Unverändert ausgelieferte Fassungen (MD5, alle früheren aus der Git-Historie – tools/vorlagen-pruefsummen.py,
+        // läuft in build.sh) werden durch die neue ersetzt; selbst bearbeitete bleiben.
+        $frueher = json_decode((string) file_get_contents(__DIR__ . '/vorlagen-fruehere.json'), true) ?: [];
 
         foreach ($berichte as $datei => [$name, $hinweis]) {
             $vorhanden = $entityManager->getRDBRepository('BetreuungBriefvorlage')->where(['name' => $name])->findOne();

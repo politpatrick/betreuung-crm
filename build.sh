@@ -4,6 +4,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 VERSION="$(grep -o '"version": *"[^"]*"' src/manifest.json | sed 's/.*"\([^"]*\)"$/\1/')"
+# frühere Fassungen der Word-Vorlagen (für die Aktualisierung bei der Installation) aus der Git-Historie
+python3 tools/vorlagen-pruefsummen.py
 mkdir -p dist
 OUT="$PWD/dist/betreuung-$VERSION.zip"
 rm -f "$OUT"
