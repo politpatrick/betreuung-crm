@@ -2,43 +2,76 @@
     "rollen": [
         {
             "name": "hausarzt",
-            "label": "Hausarzt/-ärztin"
+            "label": "Hausarzt/-ärztin",
+            "institutionsarten": [
+                "Arztpraxis/Klinik"
+            ]
         },
         {
             "name": "facharzt",
-            "label": "Facharzt/-ärztin"
+            "label": "Facharzt/-ärztin",
+            "institutionsarten": [
+                "Arztpraxis/Klinik"
+            ]
         },
         {
             "name": "zahnarzt",
-            "label": "Zahnarzt/-ärztin"
+            "label": "Zahnarzt/-ärztin",
+            "institutionsarten": [
+                "Arztpraxis/Klinik"
+            ]
         },
         {
             "name": "therapeut",
-            "label": "Therapeut/in"
+            "label": "Therapeut/in",
+            "institutionsarten": [
+                "Therapiepraxis",
+                "Arztpraxis/Klinik"
+            ]
         },
         {
             "name": "krankenhaus",
-            "label": "Klinik/Krankenhaus"
+            "label": "Klinik/Krankenhaus",
+            "institutionsarten": [
+                "Arztpraxis/Klinik"
+            ]
         },
         {
             "name": "krankenkasse",
-            "label": "Krankenkasse"
+            "label": "Krankenkasse",
+            "institutionsarten": [
+                "Krankenkasse"
+            ]
         },
         {
             "name": "pflegekasse",
-            "label": "Pflegekasse"
+            "label": "Pflegekasse",
+            "institutionsarten": [
+                "Pflegekasse",
+                "Krankenkasse"
+            ]
         },
         {
             "name": "pflegedienst",
-            "label": "Pflegedienst"
+            "label": "Pflegedienst",
+            "institutionsarten": [
+                "Pflegedienst"
+            ]
         },
         {
             "name": "einrichtung",
-            "label": "Einrichtung/Heim"
+            "label": "Einrichtung/Heim",
+            "institutionsarten": [
+                "Einrichtung/Heim"
+            ]
         },
         {
             "name": "hausnotruf",
-            "label": "Hausnotruf"
+            "label": "Hausnotruf",
+            "institutionsarten": [
+                "Hausnotruf",
+                "Pflegedienst"
+            ]
         },
         {
             "name": "angehoerige",
@@ -62,15 +95,24 @@
         },
         {
             "name": "vermieter",
-            "label": "Vermieter/in"
+            "label": "Vermieter/in",
+            "institutionsarten": [
+                "Vermieter"
+            ]
         },
         {
             "name": "energieversorger",
-            "label": "Energieversorger"
+            "label": "Energieversorger",
+            "institutionsarten": [
+                "Energieversorger"
+            ]
         },
         {
             "name": "telefonanbieter",
-            "label": "Telefon/Internet"
+            "label": "Telefon/Internet",
+            "institutionsarten": [
+                "Telefon/Internet"
+            ]
         },
         {
             "name": "beitragsservice",
@@ -78,71 +120,124 @@
         },
         {
             "name": "rentenversicherung",
-            "label": "Rentenversicherung"
+            "label": "Rentenversicherung",
+            "institutionsarten": [
+                "Rentenversicherung"
+            ]
         },
         {
             "name": "jobcenter",
-            "label": "Jobcenter"
+            "label": "Jobcenter",
+            "institutionsarten": [
+                "Jobcenter"
+            ]
         },
         {
             "name": "sozialamt",
-            "label": "Sozialamt/Grundsicherung"
+            "label": "Sozialamt/Grundsicherung",
+            "institutionsarten": [
+                "Sozialamt"
+            ]
         },
         {
             "name": "wohngeldstelle",
-            "label": "Wohngeldstelle"
+            "label": "Wohngeldstelle",
+            "institutionsarten": [
+                "Wohngeldstelle"
+            ]
         },
         {
             "name": "finanzamt",
-            "label": "Finanzamt"
+            "label": "Finanzamt",
+            "institutionsarten": [
+                "Finanzamt"
+            ]
         },
         {
             "name": "buergeramt",
-            "label": "Bürgeramt/Ausländerbehörde"
+            "label": "Bürgeramt/Ausländerbehörde",
+            "institutionsarten": [
+                "Bürgeramt/Ausländerbehörde"
+            ]
         },
         {
             "name": "eingliederungshilfe",
-            "label": "Eingliederungshilfe"
+            "label": "Eingliederungshilfe",
+            "institutionsarten": [
+                "Eingliederungshilfe",
+                "Sozialamt"
+            ]
         },
         {
             "name": "versorgungsamt",
-            "label": "Versorgungsamt"
+            "label": "Versorgungsamt",
+            "institutionsarten": [
+                "Versorgungsamt"
+            ]
         },
         {
             "name": "jugendamt",
-            "label": "Jugendamt"
+            "label": "Jugendamt",
+            "institutionsarten": [
+                "Jugendamt"
+            ]
         },
         {
             "name": "arbeitgeber",
-            "label": "Arbeitgeber/WfbM"
+            "label": "Arbeitgeber/WfbM",
+            "institutionsarten": [
+                "Werkstatt/Arbeitgeber"
+            ]
         },
         {
             "name": "tagesstaette",
-            "label": "Tagesstätte"
+            "label": "Tagesstätte",
+            "institutionsarten": [
+                "Tagesstätte"
+            ]
         },
         {
             "name": "bank",
-            "label": "Bank"
+            "label": "Bank",
+            "institutionsarten": [
+                "Bank/Sparkasse"
+            ]
         },
         {
             "name": "versicherung",
-            "label": "Versicherung"
+            "label": "Versicherung",
+            "institutionsarten": [
+                "Versicherung"
+            ]
         },
         {
             "name": "glaeubiger",
-            "label": "Gläubiger"
+            "label": "Gläubiger",
+            "institutionsarten": [
+                "Gläubiger/Inkasso",
+                "Bank/Sparkasse"
+            ]
         },
         {
             "name": "schuldnerberatung",
-            "label": "Schuldnerberatung"
+            "label": "Schuldnerberatung",
+            "institutionsarten": [
+                "Schuldnerberatung"
+            ]
         },
         {
             "name": "betreuungsbehoerde",
-            "label": "Betreuungsbehörde"
+            "label": "Betreuungsbehörde",
+            "institutionsarten": [
+                "Betreuungsbehörde"
+            ]
         },
         {
             "name": "betreuungsverein",
-            "label": "Betreuungsverein"
+            "label": "Betreuungsverein",
+            "institutionsarten": [
+                "Betreuungsverein"
+            ]
         },
         {
             "name": "sachbearbeitung",
@@ -150,15 +245,25 @@
         },
         {
             "name": "gericht",
-            "label": "Gericht (Verfahren)"
+            "label": "Gericht (Verfahren)",
+            "institutionsarten": [
+                "Gericht",
+                "Betreuungsgericht"
+            ]
         },
         {
             "name": "anwalt",
-            "label": "Rechtsanwalt/-anwältin"
+            "label": "Rechtsanwalt/-anwältin",
+            "institutionsarten": [
+                "Anwaltskanzlei"
+            ]
         },
         {
             "name": "strafverfolgung",
-            "label": "Staatsanwaltschaft/Strafgericht"
+            "label": "Staatsanwaltschaft/Strafgericht",
+            "institutionsarten": [
+                "Gericht"
+            ]
         },
         {
             "name": "bewaehrungshilfe",

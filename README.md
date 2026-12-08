@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.25.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.26.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.25.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.26.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 
 **Wer vorher `espocrm-betreuung.php` benutzt hat:** Dieses Skript legt die Entität `CBetreuter` mit `c`-Feldern
@@ -222,7 +222,12 @@ Stammblatt-Stand oder eine Rolle in der Akte ein „bis“, legt „Frist“ per
 **Beteiligte (Rollen in der Akte):** Unter *Allgemein* stehen in den Listen **Institutionen** und **Kontaktpersonen** alle
 Beteiligten der Person mit ihrer **Rolle in dieser Akte**. Im Zeilenmenü öffnet **„Rolle in der Akte“** den Dialog mit
 allen Angaben, **„Frist vor Rollenende“** legt bei einer Rolle mit „bis“ eine Aufgabe vier Wochen vorher an, und „+“
-fügt Beteiligte gleich mit Rolle hinzu. Zu jedem Eintrag gehören die Rolle (Hausarzt/-ärztin, Krankenkasse,
+fügt Beteiligte gleich mit Rolle hinzu. Wählst du dabei eine Institution, ist die Auswahl auf die Arten der Rolle
+vorgefiltert (Krankenkasse → „Krankenkasse“, Hausarzt → „Arztpraxis/Klinik“, Vermieter → „Vermieter“ …; Filter
+entfernbar, Zuordnung im Rollenkatalog `institutionsarten`). **Löschsperre:** Institutionen und Kontaktpersonen mit
+einer Rolle in einer Akte (auch beendet) oder als Betreuungsgericht eingetragen lassen sich nicht löschen – die Meldung
+nennt die Akten. Doppelte Einträge führst du mit **Zusammenführen** zusammen: Rollen mit allen Angaben und das
+Betreuungsgericht wandern zum verbleibenden Eintrag. Zu jedem Eintrag gehören die Rolle (Hausarzt/-ärztin, Krankenkasse,
 Vermieter/in, Angehörige/r …), ein **Zusatz** als
 Qualifier (z. B. „Neurologie“, „Tochter“ – wichtig, wenn mehrere in derselben Rolle stehen), Aktenzeichen bzw.
 Kundennummer, **Notfallkontakt** sowie *informiert am* und *Rückmeldung am*. Dieselbe Institution kann bei zwei Personen

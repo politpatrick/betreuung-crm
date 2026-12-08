@@ -78,3 +78,9 @@ Jeder Punkt hat schon einmal Zeit gekostet. Neue Erkenntnisse hier ergänzen, ü
   speichern nur, wenn ihr Formular dargestellt ist.
 - Sichtbarkeitsregeln (dynamic logic) gehören nach `metadata/logicDefs/<Entity>.json` (`fields`, `panels`) – EspoCRM 10
   liest `clientDefs.dynamicLogic` nicht. Panel-Regeln brauchen einen `name` am Layout-Panel. Test `metadaten-test`.
+- Zusammenführen (Merge) überträgt bei manyMany nur Beziehungsspalten, die in `columnAttributeMap` der Gegenseite
+  stehen (für Account.betreute also an `Betreuter.institutionen`) – alle Spalten zuordnen, sonst gehen sie verloren.
+  Der Merger löscht die Quelle ohne Kennzeichen; eine Löschsperre braucht deshalb eine eigene Merge-Aktion
+  (`recordDefs.<Entity>.actions.merge`, hier `Tools/Beteiligte/Zusammenfuehren`).
+- Spaltenzuordnung zum Anzeigen: `columnAttributeMap` gehört an den Link der **gelisteten** Entität (Account.betreute
+  für die Liste Betreuter → Institutionen), nicht an den Link der Person.

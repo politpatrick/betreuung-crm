@@ -1,0 +1,7 @@
+{
+    "actions": {
+        "merge": {
+            "implementationClassName": "Espo\\Modules\\Betreuung\\Tools\\Beteiligte\\Zusammenfuehren"
+        }
+    }
+}

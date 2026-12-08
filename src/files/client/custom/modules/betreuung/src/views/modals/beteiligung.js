@@ -6,6 +6,7 @@
  * Beteiligte/n einer Person erfassen oder ändern (Rolle in der Akte): Institution oder Kontaktperson wählen bzw. neu
  * anlegen, Rolle (Vorschläge passend zur Stammblatt-Zeile zuerst), Zusatz als Qualifier (z. B. „Neurologie“,
  * „Tochter“), Aktenzeichen, Notfallkontakt, informiert am, Rückmeldung am, seit/bis (Verlauf) und Nachweise (Dokumente).
+ * Bei „Institution“ ist die Auswahl auf die Institutionsarten der Rolle vorgefiltert (Rollenkatalog: institutionsarten).
  * Optionen: personId, eintrag (vorhanden),
  * rollen (Vorschläge), nachSpeichern.
  */
@@ -109,12 +110,26 @@ define('betreuung:views/modals/beteiligung', ['views/modal'], function (ModalVie
             }, v => v.render()));
         }
 
+        /** Institutionsarten zur eingetragenen Rolle (Rollenkatalog), sonst zu den vorgeschlagenen Rollen der Zeile. */
+        artenZurRolle() {
+            const rollen = this.getMetadata().get(['app', 'betreuungRollen', 'rollen']) || [];
+            const eingetragen = (this.$el.find('[name="rolle"]').val() || '').trim();
+            const labels = eingetragen ? [eingetragen] : (this.options.rollen || []);
+
+            return [...new Set(rollen.filter(r => labels.includes(r.label)).flatMap(r => r.institutionsarten || []))];
+        }
+
         waehle(typ) {
+            const arten = typ === 'Account' ? this.artenZurRolle() : [];
+
             this.createView('auswahl', 'views/modals/select-records', {
                 scope: typ,
                 entityType: typ,
                 createButton: true,
                 multiple: false,
+                // passende Institutionsarten zuerst (Filter lässt sich in der Auswahl entfernen)
+                filters: arten.length ? {institutionsart: {type: 'in', value: arten, data: {type: 'anyOf', valueList: arten}}} : undefined,
+                createAttributes: arten.length ? {institutionsart: arten[0]} : undefined,
                 onSelect: modelle => {
                     const m = modelle[0];
 

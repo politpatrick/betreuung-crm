@@ -1234,6 +1234,114 @@
             ],
             "maxLength": 100,
             "audited": true
+        },
+        "beteiligtRolle": {
+            "type": "varchar",
+            "notStorable": true,
+            "readOnly": true,
+            "utility": true,
+            "layoutDetailDisabled": true,
+            "layoutListDisabled": true,
+            "layoutMassUpdateDisabled": true,
+            "layoutFiltersDisabled": true,
+            "importDisabled": true,
+            "exportDisabled": true
+        },
+        "beteiligtZusatz": {
+            "type": "varchar",
+            "notStorable": true,
+            "readOnly": true,
+            "utility": true,
+            "layoutDetailDisabled": true,
+            "layoutListDisabled": true,
+            "layoutMassUpdateDisabled": true,
+            "layoutFiltersDisabled": true,
+            "importDisabled": true,
+            "exportDisabled": true
+        },
+        "beteiligtAktenzeichen": {
+            "type": "varchar",
+            "notStorable": true,
+            "readOnly": true,
+            "utility": true,
+            "layoutDetailDisabled": true,
+            "layoutListDisabled": true,
+            "layoutMassUpdateDisabled": true,
+            "layoutFiltersDisabled": true,
+            "importDisabled": true,
+            "exportDisabled": true
+        },
+        "beteiligtNotfallkontakt": {
+            "type": "bool",
+            "notStorable": true,
+            "readOnly": true,
+            "utility": true,
+            "layoutDetailDisabled": true,
+            "layoutListDisabled": true,
+            "layoutMassUpdateDisabled": true,
+            "layoutFiltersDisabled": true,
+            "importDisabled": true,
+            "exportDisabled": true
+        },
+        "beteiligtInformiertAm": {
+            "type": "date",
+            "notStorable": true,
+            "readOnly": true,
+            "utility": true,
+            "layoutDetailDisabled": true,
+            "layoutListDisabled": true,
+            "layoutMassUpdateDisabled": true,
+            "layoutFiltersDisabled": true,
+            "importDisabled": true,
+            "exportDisabled": true
+        },
+        "beteiligtRueckmeldungAm": {
+            "type": "date",
+            "notStorable": true,
+            "readOnly": true,
+            "utility": true,
+            "layoutDetailDisabled": true,
+            "layoutListDisabled": true,
+            "layoutMassUpdateDisabled": true,
+            "layoutFiltersDisabled": true,
+            "importDisabled": true,
+            "exportDisabled": true
+        },
+        "beteiligtSeit": {
+            "type": "date",
+            "notStorable": true,
+            "readOnly": true,
+            "utility": true,
+            "layoutDetailDisabled": true,
+            "layoutListDisabled": true,
+            "layoutMassUpdateDisabled": true,
+            "layoutFiltersDisabled": true,
+            "importDisabled": true,
+            "exportDisabled": true
+        },
+        "beteiligtBis": {
+            "type": "date",
+            "notStorable": true,
+            "readOnly": true,
+            "utility": true,
+            "layoutDetailDisabled": true,
+            "layoutListDisabled": true,
+            "layoutMassUpdateDisabled": true,
+            "layoutFiltersDisabled": true,
+            "importDisabled": true,
+            "exportDisabled": true
+        },
+        "beteiligtNachweise": {
+            "type": "text",
+            "notStorable": true,
+            "readOnly": true,
+            "utility": true,
+            "layoutDetailDisabled": true,
+            "layoutListDisabled": true,
+            "layoutMassUpdateDisabled": true,
+            "layoutFiltersDisabled": true,
+            "importDisabled": true,
+            "exportDisabled": true
         }
     },
     "links": {
@@ -1314,6 +1422,17 @@
                 "nachweise": {
                     "type": "text"
                 }
+            },
+            "columnAttributeMap": {
+                "rolle": "beteiligtRolle",
+                "zusatz": "beteiligtZusatz",
+                "aktenzeichen": "beteiligtAktenzeichen",
+                "notfallkontakt": "beteiligtNotfallkontakt",
+                "informiertAm": "beteiligtInformiertAm",
+                "rueckmeldungAm": "beteiligtRueckmeldungAm",
+                "seit": "beteiligtSeit",
+                "bis": "beteiligtBis",
+                "nachweise": "beteiligtNachweise"
             }
         },
         "kontakte": {
@@ -1354,6 +1473,17 @@
                 "nachweise": {
                     "type": "text"
                 }
+            },
+            "columnAttributeMap": {
+                "rolle": "beteiligtRolle",
+                "zusatz": "beteiligtZusatz",
+                "aktenzeichen": "beteiligtAktenzeichen",
+                "notfallkontakt": "beteiligtNotfallkontakt",
+                "informiertAm": "beteiligtInformiertAm",
+                "rueckmeldungAm": "beteiligtRueckmeldungAm",
+                "seit": "beteiligtSeit",
+                "bis": "beteiligtBis",
+                "nachweise": "beteiligtNachweise"
             }
         },
         "vorgaenge": {
