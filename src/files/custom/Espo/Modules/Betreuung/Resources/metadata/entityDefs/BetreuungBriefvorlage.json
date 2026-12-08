@@ -40,6 +40,11 @@
             "type": "link",
             "readOnly": true,
             "view": "views/fields/user"
+        },
+        "rueckfragen": {
+            "type": "text",
+            "rows": 4,
+            "tooltip": true
         }
     },
     "links": {

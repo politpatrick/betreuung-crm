@@ -21,6 +21,11 @@
                     "name": "description",
                     "fullWidth": true
                 }
+            ],
+            [
+                {
+                    "name": "rueckfragen"
+                }
             ]
         ]
     }

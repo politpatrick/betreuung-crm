@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.26.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.27.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.26.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.27.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 
 **Wer vorher `espocrm-betreuung.php` benutzt hat:** Dieses Skript legt die Entität `CBetreuter` mit `c`-Feldern
@@ -562,6 +562,12 @@ Korrespondenten, die es nur in paperless gibt, als Institution.
 **Platzhalter finden:** Im Briefdialog (Menü ▾ → *Platzhalter anzeigen*) und auf der Seite **Vorlagen** (Knopf
 *Platzhalter*, Beispielperson wählen) stehen alle Platzhalter mit dem Wert der Person, nach Gruppen und durchsuchbar
 („rolle haus“, „ziele“, „geburt“); Klick kopiert den Platzhalter. Listen zeigen die Felder einer Tabellenzeile.
+
+**Rückfragen vor dem Brief:** An einer Briefvorlage legst du im Feld *Rückfragen* Fragen fest, je Zeile
+`name | Frage | Typ` mit Typ `text`, `datum`, `janein` oder `auswahl: Erstantrag, Weiterbewilligung`; in der Word-Datei
+steht `{{frage.name}}`. Auch ohne Zeile wird jedes `{{frage.…}}` der Vorlage als Textfrage gestellt. Im Briefdialog
+erscheinen die Fragen unter der Vorlage, vorbelegt mit den letzten Antworten für diese Person; Datum kommt deutsch,
+ja/nein als „ja“/„nein“ – zusammen mit `{{#wenn frage.eilig}}` lassen sich ganze Absätze steuern.
 
 **Bedingte Textbausteine:** `{{#wenn betreuter.einwilligungsvorbehalt}} … {{/wenn}}` druckt den Text nur, wenn der Wert
 nicht leer, nicht „nein“ und nicht „0“ ist; `{{#wennnicht …}} … {{/wennnicht}}` umgekehrt; `{{sonst}}` gibt die

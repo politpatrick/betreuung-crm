@@ -7,7 +7,8 @@
  * Dokument entsteht bei der betreuten Person und öffnet sich in ONLYOFFICE. Empfänger-Vorschlag folgt der
  * Vorlage: leer → „Ich (intern)“, Briefvorlage → Gericht (solange der Empfänger nicht selbst gewählt wurde).
  * Ohne betreute Person (Aufruf aus der Dokumentliste) wird sie im Formular gewählt. Empfänger: zuerst die der Person,
- * dann das übrige Adressbuch; „+“ legt eine fehlende Institution oder einen Kontakt an.
+ * dann das übrige Adressbuch; „+“ legt eine fehlende Institution oder einen Kontakt an. Hat die Vorlage Rückfragen
+ * (Plan 2c.5), stehen sie unter der Vorlage, vorbelegt mit den letzten Antworten für diese Person.
  */
 define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', 'helpers/record-modal'],
     function (ModalView, Suche, RecordModal) {
@@ -90,6 +91,7 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
                     <select class="form-control" name="vorlageId">
                         <option value="leer">Leeres Textdokument</option>
                         ${o.vorlagen.map(v => `<option value="${esc(v.id)}">${esc(v.name)}</option>`).join('')}</select></div>
+                <div class="bt-fragen"></div>
                 <div class="form-group"><label>Titel / Betreff</label>
                     <input class="form-control" name="betreff" maxlength="150" placeholder="z. B. Aktennotiz Hausbesuch, Antrag auf Akteneinsicht"></div>
                 <div class="form-group"><label>Stichtag</label>
@@ -130,8 +132,11 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
                 Suche.init($box.find(`select[name="${n}"]`).get(0)));
 
             $box.find('select[name="empfaenger"]').on('change', () => this.empfaengerGewaehlt = true);
+            this.vorlagen = o.vorlagen;
             $box.find('select[name="vorlageId"]').on('change', e => {
                 const id = vorschlag(e.currentTarget.value);
+
+                this.zeigeFragen(e.currentTarget.value);
 
                 if (!this.empfaengerGewaehlt && id) {
                     Suche.setValue($box.find('select[name="empfaenger"]').get(0), id);
@@ -140,6 +145,47 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
 
             this.enableButton('erstellen');
             $box.find('[name="betreff"]').trigger('focus');
+        }
+
+        /** Rückfragen der gewählten Vorlage, vorbelegt mit den gemerkten Antworten. */
+        zeigeFragen(vorlageId) {
+            const v = (this.vorlagen || []).find(x => x.id === vorlageId);
+            const $f = this.$el.find('.bt-fragen');
+            const fragen = v ? v.fragen : [];
+            const a = v ? v.antworten || {} : {};
+
+            $f.html(fragen.length ? `<div class="panel panel-default" style="padding: 8px 12px; margin-bottom: 12px">
+                <div class="small text-muted" style="margin-bottom: 6px">Rückfragen der Vorlage</div>
+                ${fragen.map(f => `<div class="form-group" data-frage="${esc(f.name)}" data-typ="${esc(f.typ)}"><label>${esc(f.label)}</label>
+                    ${f.typ === 'datum' ? `<input type="date" class="form-control" style="width: auto" value="${esc(a[f.name] || '')}">`
+                    : f.typ === 'janein' ? `<div><label class="radio-inline"><input type="radio" name="frage-${esc(f.name)}" value="ja"
+                        ${a[f.name] === true ? 'checked' : ''}> ja</label><label class="radio-inline"><input type="radio"
+                        name="frage-${esc(f.name)}" value="nein" ${a[f.name] === false ? 'checked' : ''}> nein</label></div>`
+                    : f.typ === 'auswahl' ? `<select class="form-control"><option value=""></option>${f.optionen.map(o =>
+                        `<option value="${esc(o)}" ${a[f.name] === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`
+                    : `<input class="form-control" value="${esc(a[f.name] || '')}">`}</div>`).join('')}</div>` : '');
+            $f.find('select').each((i, el) => Suche.init(el));
+        }
+
+        /** Antworten auf die Rückfragen (null ohne Fragen). */
+        antworten() {
+            const $fragen = this.$el.find('.bt-fragen [data-frage]');
+
+            if (!$fragen.length) {
+                return null;
+            }
+
+            const a = {};
+
+            $fragen.each((i, el) => {
+                const typ = el.dataset.typ;
+                const radio = $(el).find('input[type="radio"]:checked').val();
+
+                a[el.dataset.frage] = typ === 'janein' ? (radio === undefined ? null : radio === 'ja')
+                    : ($(el).find('select, input').first().val() || '').trim();
+            });
+
+            return a;
         }
 
         empfaengerHtml(liste) {
@@ -191,6 +237,7 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
                 empfaenger: $box.find('[name="empfaenger"]').val(),
                 betreff: $box.find('[name="betreff"]').val(),
                 stichtag: $box.find('[name="stichtag"]').val() || undefined,
+                antworten: this.antworten() || undefined,
             }).then(r => {
                 Espo.Ui.notify(false);
                 this.close();

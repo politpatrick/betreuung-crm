@@ -1342,6 +1342,17 @@
             "layoutFiltersDisabled": true,
             "importDisabled": true,
             "exportDisabled": true
+        },
+        "briefAntworten": {
+            "type": "jsonObject",
+            "utility": true,
+            "readOnly": true,
+            "layoutDetailDisabled": true,
+            "layoutListDisabled": true,
+            "layoutMassUpdateDisabled": true,
+            "layoutFiltersDisabled": true,
+            "importDisabled": true,
+            "exportDisabled": true
         }
     },
     "links": {

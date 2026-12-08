@@ -46,6 +46,7 @@ class BriefService
         private Angaben $angaben,
         private Erstgespraech $erstgespraech,
         private Finanzblatt $finanzblatt,
+        private Rueckfragen $rueckfragen,
     ) {}
 
     /**
@@ -115,7 +116,8 @@ class BriefService
         $vorlagen = [];
 
         foreach ($this->entityManager->getRDBRepository(self::VORLAGE)->where(['aktiv' => true])->order('name')->find() as $v) {
-            $vorlagen[] = ['id' => $v->getId(), 'name' => $v->get('name')];
+            $vorlagen[] = ['id' => $v->getId(), 'name' => $v->get('name'), 'fragen' => $this->rueckfragen->fragen($v),
+                'antworten' => (object) $this->rueckfragen->gemerkt($p, $v->getId())];
         }
 
         $eindeutig = [];
@@ -185,7 +187,7 @@ class BriefService
 
             $docx = $this->merge->merge(
                 $this->entityManager->getRDBRepository('Attachment')->getContents($datei),
-                $this->platzhalter($data)
+                $this->rueckfragen->werte($vorlage, $p, isset($data->antworten) ? (object) $data->antworten : null) + $this->platzhalter($data)
             );
             $titel = $betreff !== '' ? $betreff : $vorlage->get('name');
         }
