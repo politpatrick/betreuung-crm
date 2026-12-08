@@ -80,6 +80,11 @@
             "layoutDetailDisabled": true,
             "layoutMassUpdateDisabled": true,
             "layoutFiltersDisabled": true
+        },
+        "formular": {
+            "type": "link",
+            "readOnly": true,
+            "tooltip": true
         }
     },
     "links": {
@@ -130,6 +135,11 @@
             "relationName": "betreuungAufgabeDokument",
             "foreign": "dokumente",
             "layoutRelationshipsDisabled": true
+        },
+        "formular": {
+            "type": "belongsTo",
+            "entity": "BetreuungFormular",
+            "foreign": "dokumente"
         }
     },
     "indexes": {

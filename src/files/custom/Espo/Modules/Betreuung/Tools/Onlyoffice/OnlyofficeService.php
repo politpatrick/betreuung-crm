@@ -85,7 +85,9 @@ class OnlyofficeService
             throw new BadRequest("Dateien vom Typ .$ext kann ONLYOFFICE nicht öffnen.");
         }
 
-        $bearbeiten = in_array($ext, self::BEARBEITBAR, true) && $this->acl->checkEntityEdit($doc);
+        // PDFs aus einem Formular (Plan 2c.8) lassen sich ausfüllen, andere PDFs nur ansehen
+        $bearbeiten = (in_array($ext, self::BEARBEITBAR, true) || $ext === 'pdf' && $doc->get('formularId'))
+            && $this->acl->checkEntityEdit($doc);
 
         if (!$doc->get('onlyofficeKey')) {
             $doc->set('onlyofficeKey', $this->neuerKey());
@@ -100,7 +102,7 @@ class OnlyofficeService
                 'title' => $att->get('name'),
                 'url' => $s['espoUrl'] . '/?entryPoint=betreuungOnlyofficeDatei&id=' . $att->getId()
                     . '&t=' . $this->dateiToken($att->getId()),
-                'permissions' => ['edit' => $bearbeiten, 'download' => true, 'print' => true, 'comment' => $bearbeiten],
+                'permissions' => ['edit' => $bearbeiten, 'fillForms' => $bearbeiten, 'download' => true, 'print' => true, 'comment' => $bearbeiten],
             ],
             'editorConfig' => [
                 'mode' => $bearbeiten ? 'edit' : 'view',

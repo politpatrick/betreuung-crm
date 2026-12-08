@@ -1,0 +1,20 @@
+{
+    "fields": {
+        "name": "Name",
+        "datei": "PDF-Formular",
+        "zuordnung": "Feldzuordnung",
+        "aktiv": "Aktiv",
+        "description": "Hinweis",
+        "createdAt": "Angelegt am",
+        "modifiedAt": "Geändert am",
+        "createdBy": "Angelegt von",
+        "modifiedBy": "Geändert von"
+    },
+    "tooltips": {
+        "datei": "Ausfüllbares PDF (Formularfelder). Beim Speichern werden alle Felder unten als Zeilen vorbereitet.",
+        "zuordnung": "Je Zeile „PDF-Feld = Wert“ – der Wert mit Platzhaltern wie in Word-Vorlagen, z. B. „Name = {{betreuter.nachname}}, {{betreuter.vorname}}“. Kästchen: an, wenn der Wert nicht leer/„nein“ ist, z. B. „{{#wenn betreuter.einwilligungsvorbehalt}}ja{{/wenn}}“. Optionsfelder und Auswahllisten: einer der genannten Werte. Zeilen mit # sind Hinweise; leere Werte bleiben zum Ausfüllen in ONLYOFFICE."
+    },
+    "labels": {
+        "Create BetreuungFormular": "Formular anlegen"
+    }
+}

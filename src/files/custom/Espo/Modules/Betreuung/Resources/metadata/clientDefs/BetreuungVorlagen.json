@@ -19,6 +19,10 @@
             "text": "Absender, Briefkopf und Logo für Briefe – im Briefdialog wählbar (z. B. Büro, je Betreuer:in, Verein)."
         },
         {
+            "scope": "BetreuungFormular",
+            "text": "Ausfüllbare PDF-Formulare (Anträge, Länderformulare) mit Feldzuordnung – vorbefüllt aus der Akte, Rest in ONLYOFFICE ausfüllen."
+        },
+        {
             "scope": "BetreuungAbrechnungsvorlage",
             "text": "Vorlagen für Vergütungsanträge nach dem VBVG."
         }

@@ -18,7 +18,8 @@
         "BetreuungVorlagen": "Vorlagen",
         "BetreuungAngabe": "Angabe",
         "BetreuungZiel": "Ziel",
-        "BetreuungAbsenderprofil": "Absenderprofil"
+        "BetreuungAbsenderprofil": "Absenderprofil",
+        "BetreuungFormular": "Formular"
     },
     "scopeNamesPlural": {
         "Account": "Institutionen",
@@ -39,7 +40,8 @@
         "BetreuungVorlagen": "Vorlagen",
         "BetreuungAngabe": "Angaben",
         "BetreuungZiel": "Ziele",
-        "BetreuungAbsenderprofil": "Absenderprofile"
+        "BetreuungAbsenderprofil": "Absenderprofile",
+        "BetreuungFormular": "Formulare"
     },
     "links": {
         "cases": "Vorgänge"

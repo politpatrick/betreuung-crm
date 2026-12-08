@@ -11,7 +11,8 @@
         "ansprechpartner": "Ansprechpartner/in",
         "paperlessDateiId": "In paperless abgelegte Datei",
         "merkmale": "Stammblatt-Merkmale",
-        "betreuungAufgaben": "Aufgaben"
+        "betreuungAufgaben": "Aufgaben",
+        "formular": "Formular"
     },
     "links": {
         "betreute": "Betreute Personen",
@@ -20,7 +21,8 @@
         "empfaenger": "Empfänger",
         "ansprechpartner": "Ansprechpartner/in",
         "merkmale": "Stammblatt-Merkmale",
-        "betreuungAufgaben": "Aufgaben"
+        "betreuungAufgaben": "Aufgaben",
+        "formular": "Formular"
     },
     "options": {
         "richtung": {
@@ -33,6 +35,7 @@
         "betreute": "Jedes Dokument gehört zu mindestens einer betreuten Person.",
         "absender": "Institution bzw. Organisationseinheit, bei Privatleuten der Kontakt; bei eigenen Briefen du (Benutzer).",
         "paperlessId": "Nummer des Dokuments in paperless-ngx. Scans liegen dort; Briefe kommen mit „In paperless ablegen“ dorthin.",
-        "ansprechpartner": "Wer bei der Institution zuständig ist bzw. unterschrieben hat (Kontakt der Institution). Bei Briefen: „z. Hd.“."
+        "ansprechpartner": "Wer bei der Institution zuständig ist bzw. unterschrieben hat (Kontakt der Institution). Bei Briefen: „z. Hd.“.",
+        "formular": "Aus diesem PDF-Formular erzeugt – lässt sich in ONLYOFFICE weiter ausfüllen."
     }
 }

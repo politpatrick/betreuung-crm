@@ -17,6 +17,7 @@ use Espo\Modules\Betreuung\Tools\Angaben\Angaben;
 use Espo\Modules\Betreuung\Tools\Beteiligte\Beteiligte;
 use Espo\Modules\Betreuung\Tools\Erstgespraech\Erstgespraech;
 use Espo\Modules\Betreuung\Tools\Finanzen\Finanzblatt;
+use Espo\Modules\Betreuung\Tools\Formulare\Formulare;
 use Espo\Modules\Betreuung\Tools\Onlyoffice\DocxMerge;
 use Espo\Modules\Betreuung\Tools\Stammblatt\Stammblatt;
 use Espo\Modules\Betreuung\Tools\Verguetung\AbrechnungService;
@@ -48,6 +49,7 @@ class BriefService
         private Finanzblatt $finanzblatt,
         private Rueckfragen $rueckfragen,
         private Absenderprofile $absenderprofile,
+        private Formulare $formulare,
     ) {}
 
     /**
@@ -121,6 +123,12 @@ class BriefService
                 'antworten' => (object) $this->rueckfragen->gemerkt($p, $v->getId())];
         }
 
+        // ausfüllbare PDF-Formulare (Plan 2c.8) neben den Briefvorlagen
+        foreach ($this->entityManager->getRDBRepository(Formulare::ENTITY)->where(['aktiv' => true])->order('name')->find() as $f) {
+            $this->acl->checkEntityRead($f) && $vorlagen[] = ['id' => 'Formular:' . $f->getId(), 'name' => 'Formular: ' . $f->get('name'),
+                'fragen' => [], 'antworten' => (object) []];
+        }
+
         $eindeutig = [];
 
         foreach ($empfaenger as $e) {
@@ -173,8 +181,13 @@ class BriefService
         $vorgang = !empty($data->vorgangId) ? $this->lesbar('Case', (string) $data->vorgangId) : null;
         $betreff = trim((string) ($data->betreff ?? ''));
         $leer = in_array((string) ($data->vorlageId ?? ''), ['', 'leer'], true);
+        $formular = str_starts_with((string) ($data->vorlageId ?? ''), 'Formular:')
+            ? $this->lesbar(Formulare::ENTITY, substr((string) $data->vorlageId, 9)) : null;
 
-        if ($leer) {
+        if ($formular) {
+            $docx = $this->formulare->erzeugen($formular, $this->platzhalter($data));
+            $titel = $betreff !== '' ? $betreff : $formular->get('name');
+        } elseif ($leer) {
             $docx = $this->leeresDocx();
             $titel = $betreff !== '' ? $betreff : 'Neues Dokument';
         } else {
@@ -203,8 +216,8 @@ class BriefService
         $name = mb_substr($titel . ($anMich ? '' : ' – ' . $empfaenger->get('name')) . ' – ' . date('d.m.Y'), 0, 200);
 
         $att = $this->entityManager->createEntity('Attachment', [
-            'name' => preg_replace('/[\/\\\\:*?"<>|]+/', '-', $name) . '.docx',
-            'type' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'name' => preg_replace('/[\/\\\\:*?"<>|]+/', '-', $name) . ($formular ? '.pdf' : '.docx'),
+            'type' => $formular ? 'application/pdf' : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
             'role' => 'Attachment',
             'relatedType' => 'Document',
             'field' => 'file',
@@ -227,6 +240,7 @@ class BriefService
             'empfaengerType' => $empfaengerDok->getEntityType(),
             'empfaengerId' => $empfaengerDok->getId(),
             'ansprechpartnerId' => $ansprechpartner?->getId(),
+            'formularId' => $formular?->getId(),
             'dokumentDatum' => date('Y-m-d'),
             'assignedUserId' => $this->user->getId(),
             'teamsIds' => $p->getLinkMultipleIdList('teams'),

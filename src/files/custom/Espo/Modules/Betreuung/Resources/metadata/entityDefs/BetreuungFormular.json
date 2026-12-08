@@ -1,0 +1,76 @@
+{
+    "fields": {
+        "name": {
+            "type": "varchar",
+            "maxLength": 150,
+            "required": true
+        },
+        "datei": {
+            "type": "file",
+            "required": true,
+            "accept": [
+                ".pdf"
+            ],
+            "tooltip": true
+        },
+        "zuordnung": {
+            "type": "text",
+            "rows": 14,
+            "tooltip": true
+        },
+        "aktiv": {
+            "type": "bool",
+            "default": true
+        },
+        "description": {
+            "type": "text",
+            "rows": 2
+        },
+        "createdAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "modifiedAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "createdBy": {
+            "type": "link",
+            "readOnly": true,
+            "view": "views/fields/user"
+        },
+        "modifiedBy": {
+            "type": "link",
+            "readOnly": true,
+            "view": "views/fields/user"
+        }
+    },
+    "links": {
+        "datei": {
+            "type": "belongsTo",
+            "entity": "Attachment",
+            "skipOrmDefs": true
+        },
+        "dokumente": {
+            "type": "hasMany",
+            "entity": "Document",
+            "foreign": "formular"
+        },
+        "createdBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "modifiedBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        }
+    },
+    "collection": {
+        "orderBy": "name",
+        "order": "asc",
+        "textFilterFields": [
+            "name",
+            "description"
+        ]
+    }
+}

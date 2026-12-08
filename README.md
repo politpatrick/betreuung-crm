@@ -12,10 +12,12 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.28.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.29.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.28.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.29.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
+4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
+   an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
 
 **Wer vorher `espocrm-betreuung.php` benutzt hat:** Dieses Skript legt die Entität `CBetreuter` mit `c`-Feldern
 (`cVorgangsart`, `cFristart`, `cRolle`, `cInstitutionsart`) an, die Erweiterung dagegen `Betreuter`. Die Reste des
@@ -562,6 +564,14 @@ Korrespondenten, die es nur in paperless gibt, als Institution.
 **Platzhalter finden:** Im Briefdialog (Menü ▾ → *Platzhalter anzeigen*) und auf der Seite **Vorlagen** (Knopf
 *Platzhalter*, Beispielperson wählen) stehen alle Platzhalter mit dem Wert der Person, nach Gruppen und durchsuchbar
 („rolle haus“, „ziele“, „geburt“); Klick kopiert den Platzhalter. Listen zeigen die Felder einer Tabellenzeile.
+
+**PDF-Formulare:** Unter *Vorlagen → Formulare* lädst du ein ausfüllbares PDF hoch (Antrag, Länderformular). Beim
+Speichern stehen alle Formularfelder als Zeilen in der **Feldzuordnung** – je Zeile `PDF-Feld = Wert` mit Platzhaltern
+wie in Word-Vorlagen, z. B. `Name = {{betreuter.nachname}}, {{betreuter.vorname}}`; Kästchen sind an, wenn der Wert
+nicht leer oder „nein“ ist (`{{#wenn betreuter.einwilligungsvorbehalt}}ja{{/wenn}}`), Optionsfelder und Auswahllisten
+nehmen einen der genannten Werte; Hinweiszeilen mit `#` nennen Beschreibung und Optionen. Im Briefdialog stehen die
+Formulare neben den Briefvorlagen („Formular: …“): Das PDF wird aus der Akte vorbefüllt, als Dokument der Person
+abgelegt und öffnet sich in ONLYOFFICE zum Weiterausfüllen. Braucht qpdf auf dem Server (siehe Installieren).
 
 **Absenderprofile (Briefkopf und Logo):** Unter *Vorlagen → Absenderprofile* legst du Profile an, z. B. „Büro“, je
 Betreuer:in oder „Betreuungsverein“: Absender (Name, Zusatz, Organisation, Anschrift, Telefon, E-Mail, Internet),
