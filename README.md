@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.31.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.32.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.31.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.32.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -515,6 +515,19 @@ Anspruch erlischt (15 Monate nach Monatsende, § 15 Abs. 3 VBVG; bei Ehrenamtlic
 setzen und am Vorgang die neue Vorlage wählen. Bereits beantragte Abrechnungen bleiben unverändert.
 
 Die Berechnung ersetzt nicht die eigene Prüfung. Maßgeblich ist, was das Betreuungsgericht festsetzt.
+
+### Export für die Buchhaltung
+
+In der Liste **Vergütungsabrechnungen** lädt **Export für die Buchhaltung** eine CSV-Datei (Semikolon, Dezimalkomma,
+UTF-8 – öffnet direkt in Excel oder LibreOffice) für einen Zeitraum:
+
+- **Übersicht der Vergütungsabrechnungen:** je Abrechnung Rechnungsnummer, Antrag, Festsetzung, Zahlung, Status, Person,
+  Aktenzeichen, Abrechnungszeitraum, Art, Kostenträger und Beträge (gesamt, Staatskasse, betreute Person); Zeitraum
+  wahlweise nach Antrag, Festsetzung oder Zahlungseingang.
+- **Zahlungseingänge (Buchungsliste):** bezahlte Abrechnungen nach Zahlungsdatum, je Kostenträger eine Buchung mit
+  Datum, Belegnummer, Buchungstext, Betrag, Konto und Gegenkonto. Die Konten trägst du einmal in `data/config.php` ein,
+  passend zu deinem Kontenrahmen, z. B. `'betreuungBuchhaltung' => ['kontoBank' => '1200', 'kontoErloese' => '8100']`;
+  ohne Eintrag bleiben die Spalten leer.
 
 ## Dokumente, Adressbuch und paperless
 

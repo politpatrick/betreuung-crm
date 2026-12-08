@@ -4,5 +4,18 @@
     "boolFilterList": [
         "onlyMy"
     ],
-    "createDisabled": true
+    "createDisabled": true,
+    "menu": {
+        "list": {
+            "buttons": [
+                {
+                    "label": "Export für die Buchhaltung",
+                    "name": "buchhaltung",
+                    "iconHtml": "<span class=\"fas fa-file-csv fa-sm\"></span>",
+                    "handler": "betreuung:handlers/buchhaltung",
+                    "actionFunction": "oeffnen"
+                }
+            ]
+        }
+    }
 }
