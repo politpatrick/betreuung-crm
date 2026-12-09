@@ -249,7 +249,7 @@ Sinnvolle Ergänzungen (nur Open Source bzw. Eigenbau):
 | 2c.12 | **Mobile Hausbesuch-Ansicht**: Person suchen, Kontakt erfassen, Foto/Dokument hochladen, Anruf/E-Mail antippen (EspoCRM-Weboberfläche, eigene schlanke Seite) – **erledigt in 1.33.0** (Menüpunkt „Unterwegs“) | BdB at work mobile | M |
 | 2c.13 | **Kalender/Kontakte nach außen**: ICS-Abo (13b) und CardDAV/vCard-Export der Beteiligten | Outlook Interchange | S–M – **erledigt in 1.34.0** (ICS-Abo mit Anzeige je Benutzer:in, vCard der Beteiligten; CardDAV nicht) |
 | 2c.14 | **Haushaltsbuch/Buchhaltung** je Person mit Kontenimport (CSV/CAMT) – bereits Punkte 11/11a | Kontenverwaltung, Buchhaltung, Haushaltsbuch | M–L – **erledigt in 1.35.0** (ADR 0016) |
-| 2c.15 | **eBO** (elektronisches Bürger- und Organisationenpostfach) – nur prüfen: freie Anbindung möglich? sonst außerhalb (siehe 14) | eBO.connect | prüfen |
+| 2c.15 | **eBO** (elektronisches Bürger- und Organisationenpostfach) – nur prüfen: freie Anbindung möglich? sonst außerhalb (siehe 14) | eBO.connect | prüfen – **erledigt** (ADR 0017: kein eBO-Client im CRM; zugelassenes eBO-Programm oder Mein Justizpostfach, Dokumente aus dem CRM) |
 
 Nicht übernommen: eigene Menüstrukturen je Fall (bei uns „Panels anordnen“ und Reiter), Windows-spezifisches
 (Terminalserver, Installation per Active Directory).
@@ -336,6 +336,8 @@ statt Eigenbau; Kategorien/Kontierung dort, Übergabe als CSV/CAMT. Vorher prüf
     Voraussetzung für Punkt 12.
 14. **Elektronischer Rechtsverkehr** (prüfen): ob und wie Schreiben an Gerichte elektronisch eingereicht werden (beBPo)
     und ob eine Übergabe aus der Akte sinnvoll ist – erst Bedarf klären, nicht bauen.
+    **Geprüft im Dezember 2026** (ADR 0017): Versand über eBO-Programm oder MJP außerhalb; Ablageordner des
+    eBO-Programms als paperless-Eingang erst, wenn ein Programm im Einsatz ist.
 
 ### Phase 5b – Auswertung und Datenschutz
 

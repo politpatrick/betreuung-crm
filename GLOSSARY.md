@@ -208,6 +208,12 @@ _Avoid_: Version (für Dokumentstände)
 **Briefvorlage**:
 Eine Word-Vorlage mit Platzhaltern, aus der ein Schreiben an einen Empfänger entsteht.
 
+**eBO**:
+Besonderes elektronisches Bürger- und Organisationenpostfach: sicherer Übermittlungsweg zu Gerichten für Betreuer:innen,
+geführt mit einem zugelassenen eBO-Programm außerhalb des CRM. Daneben gibt es **Mein Justizpostfach** (MJP), das
+kostenlos ist, aber nur für einzelne Sendungen taugt.
+_Avoid_: beA (Anwaltspostfach), beBPo (Behördenpostfach), De-Mail
+
 ## Vermögenssorge
 
 **Regelmäßige Zahlung**:
