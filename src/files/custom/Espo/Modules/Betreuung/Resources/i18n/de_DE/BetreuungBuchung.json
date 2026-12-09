@@ -1,0 +1,54 @@
+{
+    "fields": {
+        "name": "Bezeichnung",
+        "posten": "Konto/Kasse",
+        "datum": "Buchungstag",
+        "valuta": "Wertstellung",
+        "betrag": "Betrag (€)",
+        "gegenseite": "Empfänger/Auftraggeber",
+        "iban": "IBAN Gegenseite",
+        "verwendungszweck": "Verwendungszweck",
+        "kategorie": "Kategorie",
+        "zahlung": "Regelmäßige Zahlung",
+        "beleg": "Beleg",
+        "herkunft": "Herkunft",
+        "schluessel": "Schlüssel",
+        "betreuter": "Betreute Person",
+        "description": "Notizen"
+    },
+    "links": {
+        "posten": "Konto/Kasse",
+        "betreuter": "Betreute Person",
+        "zahlung": "Regelmäßige Zahlung",
+        "beleg": "Beleg"
+    },
+    "options": {
+        "kategorie": {
+            "": "– ohne –",
+            "Lohn, Rente, Sozialleistungen": "Lohn, Rente, Sozialleistungen",
+            "Sonstige Einkünfte": "Sonstige Einkünfte",
+            "Miete oder Heimkosten": "Miete oder Heimkosten",
+            "Energie": "Energie",
+            "Telefon, Internet, Rundfunkbeitrag": "Telefon, Internet, Rundfunkbeitrag",
+            "Versicherungen": "Versicherungen",
+            "Mitgliedschaften, Abonnements": "Mitgliedschaften, Abonnements",
+            "Persönlicher Bedarf, Taschengeld": "Persönlicher Bedarf, Taschengeld",
+            "Betreuervergütung": "Betreuervergütung",
+            "Sonstige Ausgaben": "Sonstige Ausgaben",
+            "Umbuchung (eigene Konten, Barkasse)": "Umbuchung (eigene Konten, Barkasse)"
+        },
+        "herkunft": {
+            "Import": "Kontoauszug",
+            "Kasse": "Kassenbuch",
+            "Hand": "von Hand"
+        }
+    },
+    "tooltips": {
+        "betrag": "Eingang positiv, Ausgang negativ.",
+        "kategorie": "Gliederung der Rechnungslegung. Umbuchungen zwischen eigenen Konten und der Barkasse zählen nicht als Einnahme oder Ausgabe.",
+        "zahlung": "Beim Import erkannte regelmäßige Zahlung, aus der die Kategorie stammt."
+    },
+    "labels": {
+        "Create BetreuungBuchung": "Buchung erfassen"
+    }
+}

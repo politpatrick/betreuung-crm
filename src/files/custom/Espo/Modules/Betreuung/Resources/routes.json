@@ -215,5 +215,30 @@
         "route": "/Betreuung/kalenderAbo",
         "method": "post",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\KalenderAbo"
+    },
+    {
+        "route": "/Betreuung/vermoegen/:id/buchungen",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Haushaltsbuch"
+    },
+    {
+        "route": "/Betreuung/vermoegen/:id/import",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Haushaltsbuch"
+    },
+    {
+        "route": "/Betreuung/vermoegen/:id/kasse",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Haushaltsbuch"
+    },
+    {
+        "route": "/Betreuung/person/:id/haushaltsbuch",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Haushaltsbuch"
+    },
+    {
+        "route": "/Betreuung/buchung/:id/quittung",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Haushaltsbuch"
     }
 ]

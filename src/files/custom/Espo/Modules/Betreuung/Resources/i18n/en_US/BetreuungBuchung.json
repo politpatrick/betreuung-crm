@@ -1,0 +1,54 @@
+{
+    "fields": {
+        "name": "Name",
+        "posten": "Account/cash",
+        "datum": "Booking date",
+        "valuta": "Value date",
+        "betrag": "Amount (€)",
+        "gegenseite": "Counterparty",
+        "iban": "Counterparty IBAN",
+        "verwendungszweck": "Purpose",
+        "kategorie": "Category",
+        "zahlung": "Recurring payment",
+        "beleg": "Receipt",
+        "herkunft": "Source",
+        "schluessel": "Key",
+        "betreuter": "Client",
+        "description": "Notes"
+    },
+    "links": {
+        "posten": "Account/cash",
+        "betreuter": "Client",
+        "zahlung": "Recurring payment",
+        "beleg": "Receipt"
+    },
+    "options": {
+        "kategorie": {
+            "": "– none –",
+            "Lohn, Rente, Sozialleistungen": "Lohn, Rente, Sozialleistungen",
+            "Sonstige Einkünfte": "Sonstige Einkünfte",
+            "Miete oder Heimkosten": "Miete oder Heimkosten",
+            "Energie": "Energie",
+            "Telefon, Internet, Rundfunkbeitrag": "Telefon, Internet, Rundfunkbeitrag",
+            "Versicherungen": "Versicherungen",
+            "Mitgliedschaften, Abonnements": "Mitgliedschaften, Abonnements",
+            "Persönlicher Bedarf, Taschengeld": "Persönlicher Bedarf, Taschengeld",
+            "Betreuervergütung": "Betreuervergütung",
+            "Sonstige Ausgaben": "Sonstige Ausgaben",
+            "Umbuchung (eigene Konten, Barkasse)": "Umbuchung (eigene Konten, Barkasse)"
+        },
+        "herkunft": {
+            "Import": "Statement",
+            "Kasse": "Cash book",
+            "Hand": "Manual"
+        }
+    },
+    "tooltips": {
+        "betrag": "Incoming positive, outgoing negative.",
+        "kategorie": "Grouping for the annual account; transfers between own accounts are neutral.",
+        "zahlung": "Recurring payment matched on import."
+    },
+    "labels": {
+        "Create BetreuungBuchung": "Create booking"
+    }
+}

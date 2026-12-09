@@ -1,0 +1,63 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "posten"
+                },
+                {
+                    "name": "datum"
+                }
+            ],
+            [
+                {
+                    "name": "betrag"
+                },
+                {
+                    "name": "kategorie"
+                }
+            ],
+            [
+                {
+                    "name": "gegenseite"
+                },
+                {
+                    "name": "iban"
+                }
+            ],
+            [
+                {
+                    "name": "verwendungszweck"
+                }
+            ],
+            [
+                {
+                    "name": "zahlung"
+                },
+                {
+                    "name": "beleg"
+                }
+            ],
+            [
+                {
+                    "name": "valuta"
+                },
+                {
+                    "name": "herkunft"
+                }
+            ],
+            [
+                {
+                    "name": "betreuter"
+                },
+                false
+            ],
+            [
+                {
+                    "name": "description"
+                }
+            ]
+        ]
+    }
+]

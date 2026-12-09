@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.34.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.35.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.34.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.35.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -372,6 +372,22 @@ Einrichtung und Krankenkasse mit Telefon, notfallrelevante Diagnosen, Allergien 
 offenen Aufgaben (zum Abhaken). **Kontakt erfassen** legt einen abgehaltenen Termin an (Art, Datum, Uhrzeit, Dauer,
 Notiz) – er zählt als persönlicher Kontakt. **Foto aufnehmen** öffnet die Kamera, **Dokument hochladen** nimmt Bilder
 oder PDFs; beides wird als Dokument der Person abgelegt. „Ganze Akte öffnen“ führt in die normale Ansicht.
+
+### Haushaltsbuch, Kassenbuch und Rechnungslegung
+
+Am Vermögensposten (z. B. Girokonto) zeigt das Panel **Kontobewegungen** alle Ein- und Ausgänge im Zeitraum mit Bestand.
+**Kontoauszug importieren** liest CAMT.053 (XML), die CSV der Sparkassen (CSV-CAMT) und der Volks-/Raiffeisenbanken; andere
+CSV-Dateien ordnest du beim ersten Mal Spalte für Spalte zu (wird je Konto gemerkt). Schon vorhandene Umsätze werden
+erkannt, die IBAN der Datei muss zum Konto passen, ein Endsaldo wird als Stand übernommen. Die Kategorie kommt aus der
+passenden regelmäßigen Zahlung, aus früheren Zuordnungen (gleiche IBAN oder Gegenseite) oder aus Stichwörtern; Bewegungen
+zu eigenen Konten sind Umbuchungen. Ohne Treffer klickst du auf „zuordnen“.
+
+Die **Barkasse** ist ein Vermögensposten der Art „Bargeld“: dort **Kassenbuchung** mit Beleg (Foto/PDF) und je Ausgabe
+eine **Quittung** als PDF zum Unterschreiben.
+
+Das Panel **Haushaltsbuch** an der Person (Reiter Finanzen) fasst Konten und Kasse für einen Zeitraum zusammen: Anfang,
+Einnahmen, Ausgaben, Umbuchungen, Ende und Abgleich mit dem letzten Kontostand. Die Briefvorlage **Rechnungslegung
+(§ 1865 BGB)** erzeugt daraus die Anlage ans Gericht (Stichtag = letzter Tag des Rechnungsjahres) mit Prüfhinweisen.
 
 ### Kalender-Abo und Kontakte fürs Handy
 

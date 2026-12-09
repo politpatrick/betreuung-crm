@@ -141,6 +141,10 @@
             "layoutListDisabled": true,
             "noLoad": true,
             "importDisabled": true
+        },
+        "importZuordnung": {
+            "type": "jsonObject",
+            "layoutAvailabilityList": []
         }
     },
     "links": {
@@ -180,6 +184,11 @@
             "type": "hasMany",
             "entity": "BetreuungZahlung",
             "foreign": "konto"
+        },
+        "buchungen": {
+            "type": "hasMany",
+            "entity": "BetreuungBuchung",
+            "foreign": "posten"
         }
     },
     "collection": {

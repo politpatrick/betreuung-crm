@@ -514,6 +514,83 @@ def vermoegen_dokument():
                    align='center') + '</w:ftr>')
     return doc, k.xml(), kopf, fuss
 
+def rechnung_dokument():
+    """Rechnungslegung nach § 1865 BGB aus dem Haushaltsbuch: je Konto/Kasse Anfang, Einnahmen, Ausgaben, Umbuchungen, Ende und
+    Kontostand; Einnahmen und Ausgaben nach Kategorien; Einzelaufstellung; Versicherung."""
+    k = Kommentare()
+    l, r = 3000, 6638
+    z = lambda a, b: zeile(zelle(run(a, bold=True, size=20), l, grau=True), zelle(run(b), r))
+    h = lambda t: para(run(t, bold=True, size=24, color=AKZENT), before=240, after=80, keep=True)
+    kz = lambda t, w, rechts=False: zelle(run(t, bold=True, size=16), w, grau=True, rechts=rechts)
+    ez = lambda t, w, rechts=False: zelle(run(t, size=16), w, rechts=rechts)
+    fz = lambda t, w, rechts=False: zelle(run(t, bold=True, size=16), w, grau=True, rechts=rechts)
+    kb = [2338, 1200, 1200, 1200, 1200, 1250, 1250]
+    konten = tabelle([
+        zeile(kz('Konto / Kasse', kb[0]), kz('Anfangsbestand', kb[1], True), kz('Einnahmen', kb[2], True), kz('Ausgaben', kb[3], True),
+              kz('Umbuchungen', kb[4], True), kz('Endbestand', kb[5], True), kz('Kontostand lt. Nachweis', kb[6], True), kopf=True),
+        zeile(zelle(para(run('{{rechnung.konten.bezeichnung}}', size=16)) + para(run('{{rechnung.konten.nummer}}', size=14, color='6B6B6B')), kb[0]),
+              ez('{{rechnung.konten.anfang}}', kb[1], True), ez('{{rechnung.konten.einnahmen}}', kb[2], True),
+              ez('{{rechnung.konten.ausgaben}}', kb[3], True), ez('{{rechnung.konten.umbuchungen}}', kb[4], True),
+              ez('{{rechnung.konten.ende}}', kb[5], True), ez('{{rechnung.konten.kontostand}}', kb[6], True)),
+        zeile(fz('Gesamt', kb[0]), fz('{{rechnung.anfang}}', kb[1], True), fz('{{rechnung.einnahmen.summe}}', kb[2], True),
+              fz('{{rechnung.ausgaben.summe}}', kb[3], True), fz('{{rechnung.umbuchungen}}', kb[4], True), fz('{{rechnung.ende}}', kb[5], True),
+              fz('', kb[6])),
+    ], kb)
+    gruppe = lambda titel, liste: tabelle([
+        zeile(kz(titel, 7638), kz('Betrag (€)', 2000, True), kopf=True),
+        zeile(ez('{{rechnung.%s.kategorie}}' % liste, 7638), ez('{{rechnung.%s.betrag}}' % liste, 2000, True)),
+        zeile(fz(f'Summe {titel}', 7638), fz('{{rechnung.%s.summe}}' % liste, 2000, True)),
+    ], [7638, 2000])
+    eb = [1000, 1300, 1900, 2238, 1400, 900, 900]
+    einzeln = tabelle([
+        zeile(kz('Datum', eb[0]), kz('Konto', eb[1]), kz('Empfänger/Auftraggeber', eb[2]), kz('Verwendungszweck', eb[3]), kz('Kategorie', eb[4]),
+              kz('Einnahme', eb[5], True), kz('Ausgabe', eb[6], True), kopf=True),
+        zeile(*[ez('{{rechnung.buchungen.%s}}' % f, w, f in ('einnahme', 'ausgabe'))
+                for f, w in zip(['datum', 'konto', 'gegenseite', 'zweck', 'kategorie', 'einnahme', 'ausgabe'], eb)]),
+    ], eb)
+    teile = [
+        para(k.an(run('Rechnungslegung gemäß § 1865 BGB', bold=True, size=30, color=AKZENT),
+                  'Wird aus dem Haushaltsbuch der Person gefüllt: Kontobewegungen der Girokonten und der Barkasse (und anderer Konten mit '
+                  'Buchungen) im Zeitraum ein Jahr bis zum Stichtag (frühestens ab Bestellung). Anfangsbestand aus dem letzten Stand vor '
+                  'Beginn; „Kontostand lt. Nachweis“ ist der Stand am Stichtag – bei einer Abweichung zum Endbestand fehlen Buchungen. '
+                  'Umbuchungen zwischen eigenen Konten und der Barkasse sind weder Einnahme noch Ausgabe. Belege beifügen (§ 1865 Abs. 2 BGB).'),
+             after=60),
+        para(run('Rechnungszeitraum: {{rechnung.zeitraum}}', color='6B6B6B'), after=240),
+        tabelle([z('Betreute Person', '{{betreuter.name}}, geb. {{betreuter.geburtsdatum}}'),
+                 z('Aktenzeichen', '{{betreuter.aktenzeichen}}'),
+                 z('Betreuer:in', '{{absender.name}}')], [l, r]),
+        para(k.an(run('Prüfhinweise (vor dem Versand löschen):', bold=True, size=18, color='B00020'),
+                  'Automatische Hinweise aus dem Haushaltsbuch – fehlende Kontostände, Abweichungen, Buchungen ohne Kategorie. Absatz vor dem '
+                  'Versand löschen; ist er leer, ist alles stimmig.'), before=160),
+        para(run('{{rechnung.hinweise}}', size=18, color='B00020'), after=120),
+        h('1. Konten und Barkasse'),
+        konten,
+        h('2. Einnahmen'),
+        gruppe('Einnahmen', 'einnahmen'),
+        h('3. Ausgaben'),
+        gruppe('Ausgaben', 'ausgaben'),
+        h('4. Einzelaufstellung'),
+        einzeln,
+        h('5. Versicherung'),
+        para(run('Ich versichere, dass die Angaben in dieser Rechnungslegung richtig und vollständig sind. Die Belege sind beigefügt '
+                 'bzw. werden auf Anforderung vorgelegt.'), style='Berichtstext'),
+        para(run('{{absender.ort}}, {{datum}}'), before=480, after=840, keep=True),
+        para(run('______________________________'), keep=True),
+        para(run('{{absender.name}}, rechtliche Betreuung', size=18)),
+    ]
+    sect = ('<w:sectPr><w:headerReference w:type="default" r:id="rId4"/><w:footerReference w:type="default" r:id="rId5"/>'
+            '<w:pgSz w:w="11906" w:h="16838"/>'
+            '<w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr>')
+    doc = f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document {W}><w:body>{"".join(teile)}{sect}</w:body></w:document>'
+    kopf = (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr {W}>'
+            + para(run('Rechnungslegung · {{betreuter.name}} · Az. {{betreuter.aktenzeichen}} · {{rechnung.zeitraum}}',
+                       size=16, color='6B6B6B'), align='right') + '</w:hdr>')
+    seite = lambda c: feld(c, run('1', size=16, color='6B6B6B'))
+    fuss = (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr {W}>'
+            + para(run('Seite ', size=16, color='6B6B6B'), seite('PAGE'), run(' von ', size=16, color='6B6B6B'), seite('NUMPAGES'),
+                   align='center') + '</w:ftr>')
+    return doc, k.xml(), kopf, fuss
+
 # Stammblatt (Teil B des Formulars „Erstgespräch und Stammblatt“): Bereiche der Matrix mit Katalogzeilen
 STAMMBLATT_BEREICHE = [('biografie', 'B2 Biografie und Lebenssituation'), ('sozial', 'B3 Soziales Netz und Tagesstruktur'),
                        ('gesundheit', 'B4 Gesundheit, Pflege, Teilhabe'), ('wohnen', 'B5 Wohnen'),
@@ -806,7 +883,7 @@ class Fest:
         self.z.writestr(info, daten)
 
 def schreiben(art):
-    doc, kommentare, kopf, fuss = {'zahlungen': zahlungen_dokument, 'vermoegen': vermoegen_dokument, 'stammblatt': stammblatt_dokument,
+    doc, kommentare, kopf, fuss = {'zahlungen': zahlungen_dokument, 'vermoegen': vermoegen_dokument, 'rechnung': rechnung_dokument, 'stammblatt': stammblatt_dokument,
                                      'notfall': notfall_dokument, 'erstgespraech': erstgespraech_dokument}.get(art, lambda: dokument(art))()
     ct = 'application/vnd.openxmlformats-officedocument.wordprocessingml'
     rel = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
@@ -839,5 +916,5 @@ def schreiben(art):
         z.writestr('word/footer1.xml', fuss)
     print(ZIEL / f'bericht-{art}.docx')
 
-for art in [*ARTEN, 'zahlungen', 'vermoegen', 'stammblatt', 'notfall', 'erstgespraech']:
+for art in [*ARTEN, 'zahlungen', 'vermoegen', 'rechnung', 'stammblatt', 'notfall', 'erstgespraech']:
     schreiben(art)

@@ -99,7 +99,8 @@
         "zahlungen": "Zahlungen",
         "vermoegen": "Assets",
         "vermoegensstaende": "Balances",
-        "merkmale": "Profile items"
+        "merkmale": "Profile items",
+        "buchungen": "Bookings"
     },
     "labels": {
         "Create Betreuter": "Erstellen Betreute Person",

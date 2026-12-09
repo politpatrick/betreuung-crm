@@ -45,6 +45,8 @@ check('Vorgänge, Aufgaben, Kontakte, Dokumente', [str_contains($text, 'Rentenve
 check('nur gewählte Bereiche', substr_count($a->html($p, ['ziele']), '<h2>'), 1);
 check('HTML-sicher', str_contains($a->html($p, ['stammdaten']), '<script'), false);
 
+$konto = $em->createEntity('BetreuungVermoegen', ['name' => 'Girokonto Akte', 'art' => 'Girokonto', 'seite' => 'Vermögen', 'betreuterId' => $p->getId()]);
+$em->createEntity('BetreuungBuchung', ['postenId' => $konto->getId(), 'datum' => '2026-03-02', 'betrag' => -45.5, 'gegenseite' => 'Apotheke Akte']);
 $zip = $t->create(Aktenpaket::class)->zip($p, true);
 $z = new ZipArchive();
 $z->open($zip);
@@ -61,6 +63,9 @@ check('Person als JSON', [$person['lastName'] ?? null, $person['geburtsort'] ?? 
 $bet = json_decode($z->getFromName('daten/beteiligte.json'), true);
 check('Beteiligte mit Rolle und Stammdaten', [$bet[0]['rolle'] ?? null, $bet[0]['aktenzeichen'] ?? null, $bet[0]['stammdaten']['phoneNumber'] ?? null], ['Krankenkasse', 'KV-1', '0123 999']);
 $doks = json_decode($z->getFromName('daten/dokumente.json'), true);
+$verm = json_decode($z->getFromName('daten/vermoegen.json'), true);
+check('Kontobewegungen im Paket', array_column(array_values(array_filter($verm, fn ($v) => $v['name'] === 'Girokonto Akte'))[0]['buchungen'] ?? [], 'gegenseite'),
+    ['Apotheke Akte']);
 check('Dokument mit Datei im Paket', [$doks[0]['name'] ?? null, $z->getFromName($doks[0]['datei'] ?? 'x')], ['Rentenbescheid 2026', '%PDF-1.4 Test']);
 $z->close();
 unlink($zip);

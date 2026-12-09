@@ -153,7 +153,8 @@
         "vermoegensstaende": "Vermögensstände",
         "merkmale": "Stammblatt-Merkmale",
         "angaben": "Angaben",
-        "ziele": "Ziele"
+        "ziele": "Ziele",
+        "buchungen": "Kontobewegungen"
     },
     "labels": {
         "Create Betreuter": "Erstellen Betreute Person",

@@ -1,0 +1,42 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "posten"
+                }
+            ],
+            [
+                {
+                    "name": "datum"
+                }
+            ],
+            [
+                {
+                    "name": "betrag"
+                }
+            ],
+            [
+                {
+                    "name": "kategorie"
+                }
+            ],
+            [
+                {
+                    "name": "gegenseite"
+                }
+            ],
+            [
+                {
+                    "name": "verwendungszweck"
+                }
+            ],
+            [
+                {
+                    "name": "beleg"
+                }
+            ]
+        ]
+    }
+]

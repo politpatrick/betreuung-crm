@@ -230,6 +230,28 @@ Der Wert eines Vermögenspostens an einem Stichtag, möglichst mit Nachweis (Kon
 Stichtag zählt der letzte Stand bis zu diesem Tag.
 _Avoid_: Saldo (meint bei Zahlungen den Überschuss oder Fehlbetrag)
 
+**Kontobewegung**:
+Ein einzelner Geldein- oder -ausgang auf einem Konto oder in der Barkasse der betreuten Person, mit Buchungstag, Betrag
+(Eingang positiv, Ausgang negativ), Gegenseite, Verwendungszweck und Kategorie; meist aus dem Kontoauszug übernommen.
+_Avoid_: Zahlung (ist die regelmäßige Zahlung), Umsatz, Transaktion
+
+**Kassenbuch**:
+Die Kontobewegungen der Barkasse (Vermögensposten der Art „Bargeld“), von Hand erfasst, mit Beleg oder Quittung.
+_Avoid_: Taschengeldkonto
+
+**Umbuchung**:
+Eine Kontobewegung zwischen eigenen Konten oder der Barkasse der betreuten Person (z. B. Bargeldabhebung für die Kasse);
+weder Einnahme noch Ausgabe.
+
+**Haushaltsbuch**:
+Die Kontobewegungen aller Konten und der Barkasse einer Person in einem Zeitraum, nach Kategorien zusammengefasst, mit
+Anfangs- und Endbestand.
+
+**Rechnungslegung**:
+Die jährliche Abrechnung gegenüber dem Betreuungsgericht über die Verwaltung des Vermögens (§ 1865 BGB): Anfangsbestand,
+Einnahmen und Ausgaben, Endbestand, mit Belegen.
+_Avoid_: Abrechnung (meint die Vergütungsabrechnung)
+
 **Reinvermögen**:
 Summe der Vermögensposten abzüglich der Verbindlichkeiten zu einem Stichtag.
 

@@ -21,5 +21,14 @@
                 }
             ]
         }
+    },
+    "bottomPanels": {
+        "detail": [
+            {
+                "name": "buchungen",
+                "label": "Kontobewegungen",
+                "view": "betreuung:views/vermoegen/panels/buchungen"
+            }
+        ]
     }
 }

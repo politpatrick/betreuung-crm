@@ -57,7 +57,8 @@ class Aktenpaket
         $json('angaben', $liste('BetreuungAngabe', ['betreuterId' => $id]));
         $json('ziele', $liste('BetreuungZiel', ['betreuterId' => $id]));
         $json('zahlungen', $liste('BetreuungZahlung', ['betreuterId' => $id]));
-        $json('vermoegen', array_map(fn ($po) => $po + ['staende' => $liste('BetreuungVermoegensstand', ['postenId' => $po['id']])],
+        $json('vermoegen', array_map(fn ($po) => $po + ['staende' => $liste('BetreuungVermoegensstand', ['postenId' => $po['id']]),
+            'buchungen' => $liste('BetreuungBuchung', ['postenId' => $po['id']])],
             $liste('BetreuungVermoegen', ['betreuterId' => $id])));
         $json('genehmigungen', $liste('BetreuungGenehmigung', ['betreuterId' => $id]));
         $json('vorgaenge', $vorgaenge);

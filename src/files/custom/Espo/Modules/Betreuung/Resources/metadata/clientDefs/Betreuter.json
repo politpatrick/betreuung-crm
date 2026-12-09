@@ -93,6 +93,11 @@
                 "view": "betreuung:views/betreuter/panels/vermoegen"
             },
             {
+                "name": "haushaltsbuch",
+                "label": "Haushaltsbuch",
+                "view": "betreuung:views/betreuter/panels/haushaltsbuch"
+            },
+            {
                 "name": "activities",
                 "reference": "activities",
                 "disabled": true
@@ -297,6 +302,7 @@
             "panels": [
                 "zahlungen",
                 "vermoegen",
+                "haushaltsbuch",
                 "abrechnungen"
             ]
         },

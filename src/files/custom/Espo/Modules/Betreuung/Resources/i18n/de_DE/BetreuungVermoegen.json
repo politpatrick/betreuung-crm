@@ -22,7 +22,8 @@
         "betreuter": "Betreute Person",
         "institut": "Bank / Institut",
         "staende": "Stände",
-        "zahlungen": "Zahlungen"
+        "zahlungen": "Zahlungen",
+        "buchungen": "Kontobewegungen"
     },
     "options": {
         "seite": {

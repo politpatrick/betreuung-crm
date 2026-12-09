@@ -1,0 +1,26 @@
+[
+    {
+        "name": "datum",
+        "width": 11
+    },
+    {
+        "name": "name",
+        "link": true
+    },
+    {
+        "name": "verwendungszweck"
+    },
+    {
+        "name": "betrag",
+        "width": 12,
+        "align": "right"
+    },
+    {
+        "name": "kategorie",
+        "width": 20
+    },
+    {
+        "name": "posten",
+        "width": 15
+    }
+]

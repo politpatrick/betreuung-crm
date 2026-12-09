@@ -400,6 +400,7 @@ class AfterInstall
             'bericht-stammblatt.docx' => ['Stammblatt', 'Basisdaten, Betreuungsverfahren und die Stammblatt-Merkmale aller Bereiche (Ist-Stand, Ressourcen, Wunsch, Ziel, Quelle/Status) – aus der Akte gefüllt.'],
             'bericht-notfall.docx' => ['Notfallübersicht', 'Eine Seite zum getrennten Aufbewahren: Notfallkontakte, Hausarzt, Krankenkasse, Diagnosen, Medikamente, Allergien, Vorsorge, Schlüssel – aus der Akte.'],
             'bericht-erstgespraech.docx' => ['Erstgespräch', 'Formular Erstgespräch (Teil A: Eckdaten, Ankommen, Sicht der Person, Akutcheck, Absprachen) und Teil C (informierte Stellen, Genehmigungen, Fristen) – aus der Akte und dem Termin „Erstgespräch“.'],
+            'bericht-rechnung.docx' => ['Rechnungslegung (§ 1865 BGB)', 'Aus dem Haushaltsbuch: Konten und Barkasse mit Anfangs- und Endbestand, Einnahmen und Ausgaben nach Kategorien, Einzelaufstellung – Zeitraum ein Jahr bis zum Stichtag; Stichtag = letzter Tag des Rechnungsjahres.'],
             'bericht-vermoegen.docx' => ['Vermögensverzeichnis (§ 1835 BGB)', 'Vermögen, Verbindlichkeiten und regelmäßige Zahlungen zum Stichtag (Tag der Bestellung) mit Versicherung – Anlage zum Anfangsbericht.'],
         ];
 
@@ -790,6 +791,7 @@ class AfterInstall
                 'BetreuungZahlung' => $noStream($full('team')),
                 'BetreuungVermoegen' => $noStream($full('team')),
                 'BetreuungVermoegensstand' => $noStream($full('team')),
+                'BetreuungBuchung' => $noStream($full('team')),
                 'BetreuungMerkmal' => $noStream($full('team')),
                 'BetreuungRegistrierung' => $noStream($full('own')),
                 'BetreuungAngabe' => $noStream($full('team')),
@@ -817,6 +819,7 @@ class AfterInstall
                 'BetreuungZahlung' => $noStream($full('all')),
                 'BetreuungVermoegen' => $noStream($full('all')),
                 'BetreuungVermoegensstand' => $noStream($full('all')),
+                'BetreuungBuchung' => $noStream($full('all')),
                 'BetreuungMerkmal' => $noStream($full('all')),
                 'BetreuungRegistrierung' => $noStream($full('all')),
                 'BetreuungAngabe' => $noStream($full('all')),
@@ -844,6 +847,7 @@ class AfterInstall
                 'BetreuungZahlung' => $noStream($read('team')),
                 'BetreuungVermoegen' => $noStream($read('team')),
                 'BetreuungVermoegensstand' => $noStream($read('team')),
+                'BetreuungBuchung' => $noStream($read('team')),
                 'BetreuungMerkmal' => $noStream($read('team')),
                 'BetreuungRegistrierung' => $noStream($read('own')),
                 'BetreuungAngabe' => $noStream($read('team')),

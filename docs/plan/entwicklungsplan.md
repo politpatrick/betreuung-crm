@@ -248,7 +248,7 @@ Sinnvolle Ergänzungen (nur Open Source bzw. Eigenbau):
 | 2c.11 | **Export für die Buchhaltung**: Vergütungen und Zahlungseingänge als CSV (DATEV-ähnlich) – **erledigt in 1.32.0** (Übersicht und Buchungsliste, Konten aus der Config) | Export nach Excel/CSV/FIBU | S |
 | 2c.12 | **Mobile Hausbesuch-Ansicht**: Person suchen, Kontakt erfassen, Foto/Dokument hochladen, Anruf/E-Mail antippen (EspoCRM-Weboberfläche, eigene schlanke Seite) – **erledigt in 1.33.0** (Menüpunkt „Unterwegs“) | BdB at work mobile | M |
 | 2c.13 | **Kalender/Kontakte nach außen**: ICS-Abo (13b) und CardDAV/vCard-Export der Beteiligten | Outlook Interchange | S–M – **erledigt in 1.34.0** (ICS-Abo mit Anzeige je Benutzer:in, vCard der Beteiligten; CardDAV nicht) |
-| 2c.14 | **Haushaltsbuch/Buchhaltung** je Person mit Kontenimport (CSV/CAMT) – bereits Punkte 11/11a | Kontenverwaltung, Buchhaltung, Haushaltsbuch | M–L |
+| 2c.14 | **Haushaltsbuch/Buchhaltung** je Person mit Kontenimport (CSV/CAMT) – bereits Punkte 11/11a | Kontenverwaltung, Buchhaltung, Haushaltsbuch | M–L – **erledigt in 1.35.0** (ADR 0016) |
 | 2c.15 | **eBO** (elektronisches Bürger- und Organisationenpostfach) – nur prüfen: freie Anbindung möglich? sonst außerhalb (siehe 14) | eBO.connect | prüfen |
 
 Nicht übernommen: eigene Menüstrukturen je Fall (bei uns „Panels anordnen“ und Reiter), Windows-spezifisches
@@ -312,8 +312,11 @@ statt Eigenbau; Kategorien/Kontierung dort, Übergabe als CSV/CAMT. Vorher prüf
     Anfangs-/Endbestand, Ausgabe als Anlage zur Rechnungslegung (§ 1865). Vorher klären: welches Format das Gericht
     erwartet und ob die Bank CAMT liefert.
     *Prüfkriterium:* Rechnungslegung eines Testjahrs ergibt Endbestand = Kontostand.
+    **Erledigt in 1.35.0** (Plan 2c.14, ADR 0016): Kontobewegungen mit Import (CAMT.053, CSV), Kategorien, Haushaltsbuch,
+    Briefvorlage „Rechnungslegung“ mit Abgleich; statt Hibiscus.
 11a. **Kassenbuch** (M): Barkasse/Taschengeld je Person mit Buchungen, Bestand und Quittung als PDF; fließt in die
     Rechnungslegung. Nur wenn Barkassen geführt werden (bei Heimbewohnern oft das Heim).
+    **Erledigt in 1.35.0:** Vermögensposten „Bargeld“ mit Kassenbuchungen, Beleg und Quittung als PDF.
 
 ### Phase 5 – Kommunikation
 

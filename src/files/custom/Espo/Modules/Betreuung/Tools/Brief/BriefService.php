@@ -7,6 +7,7 @@
 
 namespace Espo\Modules\Betreuung\Tools\Brief;
 
+use Espo\Modules\Betreuung\Tools\Haushaltsbuch\Rechnungslegung;
 use Espo\Core\Acl;
 use Espo\Core\Exceptions\BadRequest;
 use Espo\Core\Exceptions\Forbidden;
@@ -50,6 +51,7 @@ class BriefService
         private Rueckfragen $rueckfragen,
         private Absenderprofile $absenderprofile,
         private Formulare $formulare,
+        private Rechnungslegung $rechnungslegung,
     ) {}
 
     /**
@@ -352,6 +354,7 @@ class BriefService
             + $this->angaben->platzhalter($p, $stichtag)
             + $this->erstgespraech->platzhalter($p)
             + $this->finanzblatt->platzhalter($p, $stichtag)
+            + $this->rechnungslegung->platzhalter($p, $stichtag)
             // jedes weitere Feld der Person, ohne eigene Formatierung (die gebauten Platzhalter oben haben Vorrang)
             + $this->feldwerte->alle($p, 'betreuter.');
     }

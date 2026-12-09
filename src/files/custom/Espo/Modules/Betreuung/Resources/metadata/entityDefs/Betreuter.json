@@ -1559,6 +1559,12 @@
             "entity": "BetreuungZiel",
             "foreign": "betreuter",
             "layoutRelationshipsDisabled": true
+        },
+        "buchungen": {
+            "type": "hasMany",
+            "entity": "BetreuungBuchung",
+            "foreign": "betreuter",
+            "layoutRelationshipsDisabled": true
         }
     },
     "collection": {

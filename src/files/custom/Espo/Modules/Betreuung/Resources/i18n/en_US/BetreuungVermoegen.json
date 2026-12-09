@@ -14,7 +14,8 @@
     "links": {
         "betreuter": "Person",
         "institut": "Bank / institution",
-        "staende": "Balances"
+        "staende": "Balances",
+        "buchungen": "Bookings"
     },
     "labels": {
         "Create BetreuungVermoegen": "Create asset",

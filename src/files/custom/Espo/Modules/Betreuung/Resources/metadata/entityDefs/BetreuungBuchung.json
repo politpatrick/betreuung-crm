@@ -1,0 +1,170 @@
+{
+    "fields": {
+        "name": {
+            "type": "varchar",
+            "readOnly": true,
+            "maxLength": 200
+        },
+        "posten": {
+            "type": "link",
+            "required": true
+        },
+        "datum": {
+            "type": "date",
+            "required": true
+        },
+        "valuta": {
+            "type": "date"
+        },
+        "betrag": {
+            "type": "float",
+            "required": true,
+            "decimalPlaces": 2,
+            "tooltip": true
+        },
+        "gegenseite": {
+            "type": "varchar",
+            "maxLength": 200
+        },
+        "iban": {
+            "type": "varchar",
+            "maxLength": 40
+        },
+        "verwendungszweck": {
+            "type": "text",
+            "rows": 3
+        },
+        "kategorie": {
+            "type": "enum",
+            "options": [
+                "",
+                "Lohn, Rente, Sozialleistungen",
+                "Sonstige Einkünfte",
+                "Miete oder Heimkosten",
+                "Energie",
+                "Telefon, Internet, Rundfunkbeitrag",
+                "Versicherungen",
+                "Mitgliedschaften, Abonnements",
+                "Persönlicher Bedarf, Taschengeld",
+                "Betreuervergütung",
+                "Sonstige Ausgaben",
+                "Umbuchung (eigene Konten, Barkasse)"
+            ],
+            "default": "",
+            "audited": true,
+            "tooltip": true
+        },
+        "zahlung": {
+            "type": "link",
+            "tooltip": true
+        },
+        "beleg": {
+            "type": "link"
+        },
+        "herkunft": {
+            "type": "enum",
+            "options": [
+                "Import",
+                "Kasse",
+                "Hand"
+            ],
+            "default": "Hand",
+            "readOnly": true
+        },
+        "schluessel": {
+            "type": "varchar",
+            "maxLength": 80,
+            "readOnly": true,
+            "index": true,
+            "layoutAvailabilityList": []
+        },
+        "betreuter": {
+            "type": "link",
+            "readOnly": true
+        },
+        "description": {
+            "type": "text"
+        },
+        "assignedUser": {
+            "type": "link",
+            "view": "views/fields/assigned-user"
+        },
+        "teams": {
+            "type": "linkMultiple",
+            "view": "views/fields/teams"
+        },
+        "createdAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "modifiedAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "createdBy": {
+            "type": "link",
+            "readOnly": true,
+            "view": "views/fields/user"
+        },
+        "modifiedBy": {
+            "type": "link",
+            "readOnly": true,
+            "view": "views/fields/user"
+        }
+    },
+    "links": {
+        "posten": {
+            "type": "belongsTo",
+            "entity": "BetreuungVermoegen",
+            "foreign": "buchungen"
+        },
+        "betreuter": {
+            "type": "belongsTo",
+            "entity": "Betreuter",
+            "foreign": "buchungen"
+        },
+        "zahlung": {
+            "type": "belongsTo",
+            "entity": "BetreuungZahlung"
+        },
+        "beleg": {
+            "type": "belongsTo",
+            "entity": "Document"
+        },
+        "assignedUser": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "teams": {
+            "type": "hasMany",
+            "entity": "Team",
+            "relationName": "entityTeam",
+            "layoutRelationshipsDisabled": true
+        },
+        "createdBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "modifiedBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        }
+    },
+    "collection": {
+        "orderBy": "datum",
+        "order": "desc",
+        "textFilterFields": [
+            "name",
+            "gegenseite",
+            "verwendungszweck"
+        ]
+    },
+    "indexes": {
+        "postenDatum": {
+            "columns": [
+                "postenId",
+                "datum"
+            ]
+        }
+    }
+}
