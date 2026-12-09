@@ -1,0 +1,21 @@
+[
+    {
+        "name": "name",
+        "link": true
+    },
+    {
+        "name": "aktenzeichen"
+    },
+    {
+        "name": "betreuungEnde"
+    },
+    {
+        "name": "aufbewahrungBis"
+    },
+    {
+        "name": "createdAt"
+    },
+    {
+        "name": "createdBy"
+    }
+]

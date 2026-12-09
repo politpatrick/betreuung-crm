@@ -81,6 +81,14 @@ Das gerichtliche Aktenzeichen des Betreuungsverfahrens; unterscheidet gleichnami
 Die fortlaufende Nummer, unter der das Büro die Akte einer betreuten Person führt.
 _Avoid_: Aktenzeichen (das ist das des Gerichts)
 
+**Aufbewahrung bis**:
+Bis wann die Akte einer beendeten Betreuung aufbewahrt wird; danach wird sie nach Freigabe endgültig gelöscht.
+_Avoid_: Löschfrist, Archivierungsdatum
+
+**Löschprotokoll**:
+Nachweis, dass und wann eine Akte gelöscht wurde, ohne Namen und Inhalte.
+_Avoid_: Papierkorb (dort ist nichts endgültig gelöscht)
+
 **Übergabepaket**:
 Die ganze Akte einer betreuten Person als eine Datei, zum Abgeben, Archivieren oder Wiedereinspielen; eingespielt
 entsteht daraus immer eine neue Akte.

@@ -1,0 +1,16 @@
+{
+    "fields": {
+        "name": "File",
+        "aktennummer": "File number",
+        "aktenzeichen": "Court reference",
+        "betreuungsgericht": "Guardianship court",
+        "status": "File status",
+        "betreuungBeginn": "Guardianship from",
+        "betreuungEnde": "Guardianship until",
+        "aufbewahrungBis": "Retain until",
+        "umfang": "Deleted",
+        "paperless": "paperless",
+        "createdAt": "Deleted at",
+        "createdBy": "Deleted by"
+    }
+}

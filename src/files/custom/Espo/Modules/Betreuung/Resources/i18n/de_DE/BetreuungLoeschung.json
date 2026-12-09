@@ -1,0 +1,19 @@
+{
+    "fields": {
+        "name": "Akte",
+        "aktennummer": "Aktennummer",
+        "aktenzeichen": "Aktenzeichen (Gericht)",
+        "betreuungsgericht": "Betreuungsgericht",
+        "status": "Aktenstatus",
+        "betreuungBeginn": "Betreuung seit",
+        "betreuungEnde": "Betreuung bis",
+        "aufbewahrungBis": "Aufbewahrung bis",
+        "umfang": "Gelöscht",
+        "paperless": "paperless",
+        "createdAt": "Gelöscht am",
+        "createdBy": "Gelöscht von"
+    },
+    "tooltips": {
+        "name": "Nachweis der Löschung (Art. 5 Abs. 2 DSGVO) – ohne Namen und Inhalte der Akte."
+    }
+}

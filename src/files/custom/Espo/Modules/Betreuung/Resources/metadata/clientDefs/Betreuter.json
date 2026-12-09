@@ -210,6 +210,14 @@
             "handler": "betreuung:handlers/akte",
             "actionFunction": "vcard",
             "iconClass": "fas fa-address-card"
+        },
+        {
+            "name": "loeschung",
+            "label": "Zur Löschung freigeben",
+            "handler": "betreuung:handlers/loeschung",
+            "actionFunction": "freigeben",
+            "checkVisibilityFunction": "isFaellig",
+            "iconClass": "fas fa-trash-alt"
         }
     ],
     "recordViews": {

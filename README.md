@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.36.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.37.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.36.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.37.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -369,6 +369,27 @@ An der Person (Menü ▾):
   werden dir zugewiesen; automatische Fristen und Standardvorgänge entstehen nicht zusätzlich. Dokumente kommen mit
   Datei in die Akte und lassen sich danach in paperless ablegen. Nicht im Paket und damit nicht dabei: Vergütungen,
   E-Mails, Verlauf. Pakete bis 500 MB.
+
+### Aufbewahrung und Löschung
+
+Wird eine Akte beendet (Aufgehoben, Abgegeben, Verstorben, Archiviert), bekommt sie das Feld **Aufbewahrung bis**:
+- Grundlage ist das Ende des Jahres, in dem die Betreuung endete. Dazu kommen 10 Jahre, oder 30 Jahre, wenn die Akte
+  Genehmigungen zu Unterbringung, freiheitsentziehenden oder ärztlichen Maßnahmen enthält (§ 199 BGB, Empfehlung des
+  BdB).
+- Die Frist endet nie vor der Steuerfrist der letzten Vergütungsabrechnung (8 Jahre).
+- Du kannst den Wert ändern. Ein geänderter Wert bleibt, bis die Akte wieder aktiv wird.
+
+Ist die Frist abgelaufen, bekommt die zuständige Person die Aufgabe **Akte zur Löschung freigeben**. Freigeben können nur
+Administrator:innen, an der Person über Menü ▾ **Zur Löschung freigeben**:
+- Der Dialog zeigt, was gelöscht wird, und bietet vorher das Übergabepaket an.
+- Gelöscht wird endgültig: die Akte mit allen Einträgen, Vorgängen, Aufgaben, Kontakten, Verlauf, Vergütungsabrechnungen
+  und Dokumenten, dazu Kontaktpersonen, die nur in dieser Akte vorkommen.
+- In paperless werden die Dokumente der Person gelöscht, auch aus dem Papierkorb, und danach ihr Tag. Gehört ein
+  Dokument auch zu einer anderen Person, wird nur der Tag dieser Person entfernt.
+- Institutionen bleiben.
+- Als Nachweis bleibt ein **Löschprotokoll** ohne Namen (`#BetreuungLoeschung`, nur für Admins).
+
+In Datensicherungen bleiben die Daten, bis die jeweilige Sicherung abläuft.
 
 ### Unterwegs (Hausbesuch am Handy)
 

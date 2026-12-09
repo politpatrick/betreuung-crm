@@ -6,5 +6,9 @@
     "BetreuungVerguetungFristen": {
         "name": "Betreuung: Vergütungsanträge fällig",
         "jobClassName": "Espo\\Modules\\Betreuung\\Jobs\\VerguetungFristen"
+    },
+    "BetreuungLoeschfristen": {
+        "name": "Betreuung: Aufbewahrungsfristen",
+        "jobClassName": "Espo\\Modules\\Betreuung\\Jobs\\Loeschfristen"
     }
 }

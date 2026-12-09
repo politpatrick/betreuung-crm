@@ -135,7 +135,9 @@
         "strafverfahren": "Stand",
         "bewaehrungBis": "Bewährung / Aufsicht bis",
         "auflagen": "Auflagen",
-        "verteidigung": "Verteidigung"
+        "verteidigung": "Verteidigung",
+        "aufbewahrungBis": "Aufbewahrung bis",
+        "aufbewahrungVonHand": "Aufbewahrung von Hand festgelegt"
     },
     "links": {
         "calls": "Anrufe",
@@ -275,6 +277,7 @@
         "schluessel": "Wer hat Schlüssel? Hausnotruf vorhanden (Anbieter)?",
         "zuVersorgen": "Minderjährige Kinder, pflegebedürftige Angehörige, Haustiere – erscheint in der Notfallübersicht.",
         "patientenverfuegungOrt": "Wo liegt das Original, wer hat eine Kopie?",
-        "onlineKonten": "Welche Konten gibt es (E-Mail, Online-Banking, Portale)? Keine Passwörter notieren."
+        "onlineKonten": "Welche Konten gibt es (E-Mail, Online-Banking, Portale)? Keine Passwörter notieren.",
+        "aufbewahrungBis": "Bis wann die Akte nach dem Ende der Betreuung aufbewahrt wird: 10 Jahre ab Ende des Jahres, in dem die Betreuung endete; 30 Jahre bei Genehmigungen zu Unterbringung, freiheitsentziehenden oder ärztlichen Maßnahmen; nie vor der Steuerfrist der letzten Vergütungsabrechnung. Wird berechnet und lässt sich ändern. Danach gibt ein Administrator die Akte zur Löschung frei."
     }
 }

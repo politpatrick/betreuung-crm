@@ -1,0 +1,66 @@
+{
+    "fields": {
+        "name": {
+            "type": "varchar",
+            "required": true,
+            "maxLength": 150
+        },
+        "aktennummer": {
+            "type": "int",
+            "readOnly": true
+        },
+        "aktenzeichen": {
+            "type": "varchar",
+            "maxLength": 100,
+            "readOnly": true
+        },
+        "betreuungsgericht": {
+            "type": "varchar",
+            "maxLength": 255,
+            "readOnly": true
+        },
+        "status": {
+            "type": "varchar",
+            "maxLength": 50,
+            "readOnly": true
+        },
+        "betreuungBeginn": {
+            "type": "date",
+            "readOnly": true
+        },
+        "betreuungEnde": {
+            "type": "date",
+            "readOnly": true
+        },
+        "aufbewahrungBis": {
+            "type": "date",
+            "readOnly": true
+        },
+        "umfang": {
+            "type": "text",
+            "readOnly": true
+        },
+        "paperless": {
+            "type": "text",
+            "readOnly": true
+        },
+        "createdAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "createdBy": {
+            "type": "link",
+            "readOnly": true
+        }
+    },
+    "links": {
+        "createdBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        }
+    },
+    "collection": {
+        "orderBy": "createdAt",
+        "order": "desc"
+    }
+}

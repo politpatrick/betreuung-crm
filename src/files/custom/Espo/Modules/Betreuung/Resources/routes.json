@@ -255,5 +255,15 @@
         "route": "/Betreuung/aktenpaket/einspielen",
         "method": "post",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Paketimport"
+    },
+    {
+        "route": "/Betreuung/person/:id/loeschung",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Loeschung"
+    },
+    {
+        "route": "/Betreuung/person/:id/loeschung",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Loeschung"
     }
 ]

@@ -20,7 +20,8 @@
         "BetreuungFormular": "Form",
         "BetreuungRegistrierung": "Registration",
         "BetreuungUnterwegs": "On the go",
-        "BetreuungBuchung": "Booking"
+        "BetreuungBuchung": "Booking",
+        "BetreuungLoeschung": "Deletion log"
     },
     "scopeNamesPlural": {
         "Betreuter": "Betreute Personen",
@@ -43,7 +44,8 @@
         "BetreuungFormular": "Forms",
         "BetreuungRegistrierung": "Registrations",
         "BetreuungUnterwegs": "On the go",
-        "BetreuungBuchung": "Bookings"
+        "BetreuungBuchung": "Bookings",
+        "BetreuungLoeschung": "Deletion log"
     },
     "links": {
         "cases": "Vorgänge"

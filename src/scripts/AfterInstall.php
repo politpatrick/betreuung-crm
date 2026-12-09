@@ -151,10 +151,11 @@ class AfterInstall
         }
 
         // Sicherheitsnetz für den Fristen-Webhook (holt Fristen nach, wenn EspoCRM nicht erreichbar war);
-        // täglich fällige Vergütungsanträge.
+        // täglich fällige Vergütungsanträge und abgelaufene Aufbewahrungsfristen.
         $jobs = [
             'BetreuungFristenNachholen' => ['Betreuung: Widerspruchsfristen nachholen', '*/15 * * * *'],
             'BetreuungVerguetungFristen' => ['Betreuung: Vergütungsanträge fällig', '30 6 * * *'],
+            'BetreuungLoeschfristen' => ['Betreuung: Aufbewahrungsfristen', '45 6 * * *'],
         ];
 
         foreach ($jobs as $job => [$name, $scheduling]) {
@@ -223,6 +224,14 @@ class AfterInstall
             foreach ($entityManager->getRDBRepository('Betreuter')->where([$feld . '!=' => null])->find() as $person) {
                 $ablauf->fuerFeld($person, $feld);
             }
+        }
+
+        // Bestand mitziehen: „Aufbewahrung bis“ für schon beendete Akten (Plan 14b; von Hand festgelegte bleiben)
+        $aufbewahrung = $container->getByClass(InjectableFactory::class)->create(\Espo\Modules\Betreuung\Tools\Loeschung\Aufbewahrung::class);
+
+        foreach ($entityManager->getRDBRepository('Betreuter')
+            ->where(['status' => [...\Espo\Modules\Betreuung\Tools\Fristen\Betreuungsende::STATUS, 'Archiviert']])->find() as $person) {
+            $aufbewahrung->aktualisieren($person);
         }
 
         // Menü: Aufgabenvorlagen einmalig (erste Installation) ans Ende; den Eintrag aus 1.15.0 (Vorgangsvorlage) entfernen

@@ -1,0 +1,59 @@
+[
+    {
+        "label": "",
+        "rows": [
+            [
+                {
+                    "name": "name"
+                },
+                {
+                    "name": "aktennummer"
+                }
+            ],
+            [
+                {
+                    "name": "aktenzeichen"
+                },
+                {
+                    "name": "betreuungsgericht"
+                }
+            ],
+            [
+                {
+                    "name": "betreuungBeginn"
+                },
+                {
+                    "name": "betreuungEnde"
+                }
+            ],
+            [
+                {
+                    "name": "status"
+                },
+                {
+                    "name": "aufbewahrungBis"
+                }
+            ],
+            [
+                {
+                    "name": "createdAt"
+                },
+                {
+                    "name": "createdBy"
+                }
+            ],
+            [
+                {
+                    "name": "umfang",
+                    "fullWidth": true
+                }
+            ],
+            [
+                {
+                    "name": "paperless",
+                    "fullWidth": true
+                }
+            ]
+        ]
+    }
+]

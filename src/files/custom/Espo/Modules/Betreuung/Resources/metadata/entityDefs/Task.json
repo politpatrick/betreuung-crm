@@ -33,6 +33,7 @@
                 "Akutcheck",
                 "Vermögenssicherung",
                 "Registrierung (BtOG)",
+                "Löschung",
                 "Sonstiges"
             ],
             "maxLength": 100

@@ -31,6 +31,11 @@ Jeder Punkt hat schon einmal Zeit gekostet. Neue Erkenntnisse hier ergänzen, ü
 - Hook-Reihenfolge über `public static int $order` (kleiner = früher).
 - `SaveOption` liegt unter `Espo\Core\ORM\Repository\Option\SaveOption` (`SKIP_HOOKS`, `SILENT`), nicht unter `Espo\ORM\…`.
   Mit `SKIP_HOOKS` schreibt das Speichern **keine** `…Ids` von Mehrfachverknüpfungen mit – danach `relateById()`.
+- In `afterSave` nie **dieselbe** Instanz erneut speichern: Danach gelten ihre Änderungen als gespeichert, und spätere
+  Hooks (auch der Verlauf) sehen `isAttributeChanged()` nicht mehr. Stattdessen eine frisch geladene Kopie speichern und
+  den Hook mit `public static int $order = 100` zuletzt laufen lassen.
+- paperless: `bulk_edit` mit `delete` läuft im Hintergrund. Für das sofortige Leeren des Papierkorbs (`trash/`) einzeln
+  `DELETE documents/{id}/` verwenden. Leere `parameters` als Objekt senden (`new \stdClass()`), nicht als `[]`.
 - Eigene Kennung beim Anlegen: `getNewEntity()`, `set('id', Util::generateId())`, speichern – so lassen sich Verweise
   vorab vergeben (Paketimport).
 - Ein Rollback löscht keine Anhangdateien; das Testgerüst entfernt nach dem Lauf Dateien in `data/upload` ohne Datensatz,

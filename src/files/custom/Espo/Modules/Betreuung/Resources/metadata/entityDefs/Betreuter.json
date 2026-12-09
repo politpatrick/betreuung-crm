@@ -1353,6 +1353,16 @@
             "layoutFiltersDisabled": true,
             "importDisabled": true,
             "exportDisabled": true
+        },
+        "aufbewahrungBis": {
+            "type": "date",
+            "tooltip": true,
+            "audited": true
+        },
+        "aufbewahrungVonHand": {
+            "type": "bool",
+            "readOnly": true,
+            "layoutAvailabilityList": []
         }
     },
     "links": {

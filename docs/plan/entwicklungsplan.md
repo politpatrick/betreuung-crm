@@ -271,7 +271,7 @@ Nicht übernommen: eigene Menüstrukturen je Fall (bei uns „Panels anordnen“
    Herausgabe (§ 1872), letzte Vergütung, Mitteilungen (Bank, Sozialleistungsträger, Vermieter); offene Fristen anderer
    Art werden gemeldet statt still gelöscht; Aufbewahrungsfrist der Akte als Datum.
    *Prüfkriterium:* Beenden einer Testperson erzeugt die vollständige Abschlussliste.
-   **Erledigt in 1.9.6.** Aufbewahrungsfrist folgt mit dem Löschkonzept (14b).
+   **Erledigt in 1.9.6.** Aufbewahrungsfrist mit dem Löschkonzept in 1.37.0 (14b).
 9. **Mitwirkungspflichten: Bestandslisten** (M, zusammen mit 8 – braucht das Ende-Datum je Betreuung):
    - **Stichtagsliste:** alle an einem Stichtag geführten Betreuungen (auch inzwischen beendete) mit Aktenzeichen,
      Amtsgericht und Beginn.
@@ -344,7 +344,8 @@ statt Eigenbau; Kategorien/Kontierung dort, Übergabe als CSV/CAMT. Vorher prüf
 14a. **Auswertungen** (M oder extern): Fallbelastung je Mitarbeitende:r, Fristeneinhaltung, Vergütungen, mittellos/
     nicht mittellos – als Dashlets oder mit **Metabase** (Open Source, nur Lesezugriff auf die Datenbank).
 14b. **Löschkonzept** (M): Aufbewahrungsende je Akte, Job mit Freigabe, der abgelaufene Akten samt paperless-Dokumenten
-    löscht; Fristen rechtlich klären.
+    löscht; Fristen rechtlich klären. **Erledigt in 1.37.0** (ADR 0018): „Aufbewahrung bis“ (10 Jahre, 30 bei Freiheit/
+    Gesundheit, nicht vor der Steuerfrist), Aufgabe zur Freigabe, Löschen nur durch Admins, Löschprotokoll ohne Namen.
 14c. **Änderungsprotokoll** (S, Einstellen): weitere Felder auf „protokolliert“ (Gesundheitsdaten, Vermögen, Rollen).
 14d. **Vertretung** (S): befristete Teamzugehörigkeit für Urlaub/Krankheit.
 
