@@ -29,6 +29,12 @@ Jeder Punkt hat schon einmal Zeit gekostet. Neue Erkenntnisse hier ergänzen, ü
 - In `afterSave` liefert `getFetched()` noch die alten Werte (erst danach `updateFetchedValues`).
 - Namen von `linkParent`-Feldern lädt `find()` nicht: `loadParentNameField('parent')`.
 - Hook-Reihenfolge über `public static int $order` (kleiner = früher).
+- `SaveOption` liegt unter `Espo\Core\ORM\Repository\Option\SaveOption` (`SKIP_HOOKS`, `SILENT`), nicht unter `Espo\ORM\…`.
+  Mit `SKIP_HOOKS` schreibt das Speichern **keine** `…Ids` von Mehrfachverknüpfungen mit – danach `relateById()`.
+- Eigene Kennung beim Anlegen: `getNewEntity()`, `set('id', Util::generateId())`, speichern – so lassen sich Verweise
+  vorab vergeben (Paketimport).
+- Ein Rollback löscht keine Anhangdateien; das Testgerüst entfernt nach dem Lauf Dateien in `data/upload` ohne Datensatz,
+  die während des Tests entstanden sind.
 - Fristen/Aufgaben nie in Formeln (ADR 0009): Regeln in `Tools/Fristen`, Hooks rufen sie auf; Tests mit
   `tests/lib/espo-test.php` (Transaktion, zurückgerollt, paperless aus). Entfernte Dateien eines Pakets löscht die
   Installation der neuen Version selbst.

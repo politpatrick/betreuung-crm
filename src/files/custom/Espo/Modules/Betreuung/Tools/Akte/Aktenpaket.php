@@ -64,7 +64,8 @@ class Aktenpaket
         $json('vorgaenge', $vorgaenge);
         $json('aufgaben', $liste('Task', ['OR' => [['betreuterId' => $id], ['parentType' => 'Betreuter', 'parentId' => $id],
             ...($vorgangIds ? [['parentType' => 'Case', 'parentId' => $vorgangIds]] : [])]]));
-        $json('kontakte', [...$liste('Meeting', ['parentType' => 'Betreuter', 'parentId' => $id]), ...$liste('Call', ['parentType' => 'Betreuter', 'parentId' => $id])]);
+        $json('kontakte', [...array_map(fn ($k) => $k + ['typ' => 'Meeting'], $liste('Meeting', ['parentType' => 'Betreuter', 'parentId' => $id])),
+            ...array_map(fn ($k) => $k + ['typ' => 'Call'], $liste('Call', ['parentType' => 'Betreuter', 'parentId' => $id]))]);
         $json('beteiligte', array_map(function ($z) {
             $e = $this->entityManager->getEntityById($z['typ'], $z['id']);
 
@@ -100,6 +101,7 @@ class Aktenpaket
         }
 
         $json('dokumente', $doks);
+        $zip->addFromString('paket.json', (string) json_encode(['format' => Paketimport::FORMAT, 'erstellt' => date('c')]));
         $zip->addFromString('aktenauszug.html', $this->auszug->html($p, array_keys(Aktenauszug::BEREICHE)));
         $zip->addFromString('LIESMICH.txt', implode("\r\n", [
             'Übergabepaket der Akte ' . $p->get('name') . ' (Akte ' . $p->get('aktennummer') . ')',
@@ -109,6 +111,7 @@ class Aktenpaket
             'daten/*.json      – alle Daten je Bereich (UTF-8, maschinenlesbar): person, merkmale (Stammblatt), angaben,',
             '                    ziele, zahlungen, vermoegen (mit Ständen), genehmigungen, vorgaenge, aufgaben, kontakte,',
             '                    beteiligte (Rolle in der Akte mit Stammdaten), dokumente (mit Pfad der Datei im Paket)',
+            'paket.json        – Formatkennung für das Wiedereinspielen (Personenliste → „Paket einspielen“)',
             'dokumente/        – ' . ($mitDokumenten ? 'die Dokumentdateien (Datum_Name)' : 'nicht enthalten (ohne Dokumentdateien erstellt)'),
             '',
             'Enthält personenbezogene und Gesundheitsdaten: nur verschlüsselt weitergeben und nach Gebrauch löschen.',

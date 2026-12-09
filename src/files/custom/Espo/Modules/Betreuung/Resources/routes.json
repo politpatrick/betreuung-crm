@@ -240,5 +240,20 @@
         "route": "/Betreuung/buchung/:id/quittung",
         "method": "post",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Haushaltsbuch"
+    },
+    {
+        "route": "/Betreuung/aktenpaket/teil",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Paketimport"
+    },
+    {
+        "route": "/Betreuung/aktenpaket/vorschau",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Paketimport"
+    },
+    {
+        "route": "/Betreuung/aktenpaket/einspielen",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Paketimport"
     }
 ]

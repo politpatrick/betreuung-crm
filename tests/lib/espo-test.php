@@ -33,6 +33,7 @@ function fertig(): void
 class EspoTest
 {
     private bool $offen = true;
+    private int $beginn;
 
     private function __construct(private Application $app) {}
 
@@ -51,6 +52,7 @@ class EspoTest
             exit(1);
         });
         $t = new self($app);
+        $t->beginn = time() - 1;
 
         $pdo = $t->em()->getPDO();
         // über EspoCRMs TransactionManager, damit eigene Transaktionen (z. B. Mehrfachauswahl speichern) zu Savepoints werden
@@ -110,6 +112,15 @@ class EspoTest
 
             foreach ($tabellen as $tabelle) {
                 $pdo->exec("ALTER TABLE `$tabelle` AUTO_INCREMENT = 1");
+            }
+
+            // Ein Rollback löscht keine Dateien: Anhänge aus dem Testlauf, zu denen es keinen Datensatz mehr gibt
+            $vorhanden = array_flip($pdo->query('SELECT id FROM attachment')->fetchAll(PDO::FETCH_COLUMN));
+
+            foreach (glob('data/upload/*') ?: [] as $datei) {
+                if (is_file($datei) && filemtime($datei) >= $this->beginn && !isset($vorhanden[basename($datei)])) {
+                    unlink($datei);
+                }
             }
         }
     }

@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.35.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.36.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.35.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.36.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -362,6 +362,13 @@ An der Person (Menü ▾):
   der Aktenauszug als HTML, auf Wunsch die Dokumentdateien und eine LIESMICH-Datei – für Abgabe, Betreuerwechsel oder
   Archiv. Braucht das Recht, die Akte zu bearbeiten; der Abruf wird im Verlauf der Person vermerkt. Das Paket enthält
   Gesundheitsdaten: nur verschlüsselt weitergeben und nach Gebrauch löschen.
+- **Paket einspielen** (Knopf in der Liste der betreuten Personen): ZIP wählen, dann zeigt eine Vorschau Person,
+  Umfang, mögliche Doppelte (gleicher Name und Geburtsdatum oder gleiches Aktenzeichen – dann ausdrücklich bestätigen)
+  und je Beteiligtem einen passenden Eintrag im Adressbuch (gleicher Name und Ort bzw. E-Mail) oder „neu anlegen“.
+  Es entsteht immer eine **neue Akte** mit neuer Aktennummer; vorhandene Akten bleiben unverändert. Offene Aufgaben
+  werden dir zugewiesen; automatische Fristen und Standardvorgänge entstehen nicht zusätzlich. Dokumente kommen mit
+  Datei in die Akte und lassen sich danach in paperless ablegen. Nicht im Paket und damit nicht dabei: Vergütungen,
+  E-Mails, Verlauf. Pakete bis 500 MB.
 
 ### Unterwegs (Hausbesuch am Handy)
 

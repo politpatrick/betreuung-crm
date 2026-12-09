@@ -81,6 +81,11 @@ Das gerichtliche Aktenzeichen des Betreuungsverfahrens; unterscheidet gleichnami
 Die fortlaufende Nummer, unter der das Büro die Akte einer betreuten Person führt.
 _Avoid_: Aktenzeichen (das ist das des Gerichts)
 
+**Übergabepaket**:
+Die ganze Akte einer betreuten Person als eine Datei, zum Abgeben, Archivieren oder Wiedereinspielen; eingespielt
+entsteht daraus immer eine neue Akte.
+_Avoid_: Export, Backup (das ist die Sicherung der ganzen Datenbank)
+
 **Aktenstatus**:
 Stand der Akte einer betreuten Person: aktiv, ruhend (vorübergehend nichts zu tun), aufgehoben, abgegeben,
 verstorben oder archiviert (abgeschlossen und nur noch aufbewahrt).

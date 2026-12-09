@@ -225,6 +225,14 @@
                     "acl": "read",
                     "handler": "betreuung:handlers/bestandsliste",
                     "actionFunction": "oeffnen"
+                },
+                {
+                    "label": "Paket einspielen",
+                    "name": "paketEinspielen",
+                    "iconHtml": "<span class=\"fas fa-file-import fa-sm\"></span>",
+                    "acl": "create",
+                    "handler": "betreuung:handlers/paket-einspielen",
+                    "actionFunction": "oeffnen"
                 }
             ]
         }
