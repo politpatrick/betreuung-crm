@@ -23,7 +23,7 @@ services:
   paperless:
     image: docker.io/paperlessngx/paperless-ngx:${PAPERLESS_VERSION:-3.5.1}
     restart: unless-stopped
-    depends_on: [paperless-db, paperless-redis]
+    depends_on: [paperless-db, paperless-redis, gotenberg, tika]
     ports:
       - "127.0.0.1:${PAPERLESS_PORT:-8000}:8000"
     extra_hosts:
@@ -48,6 +48,24 @@ services:
       PAPERLESS_CONSUMER_RECURSIVE: "true"
       PAPERLESS_CONSUMER_ENABLE_BARCODES: "true"   # Trennblatt mit Barcode PATCHT trennt Massenscans
       PAPERLESS_CONSUMER_POLLING_INTERVAL: "10"    # Eingangsordner vom Mac: Änderungen alle 10 s abfragen (keine Dateisystem-Ereignisse über die VM)
+      # Office-Dateien und E-Mails (DOCX, XLSX, ODT, EML …): Text über Tika, Archiv-PDF über Gotenberg (Plan 13d)
+      PAPERLESS_TIKA_ENABLED: "1"
+      PAPERLESS_TIKA_ENDPOINT: http://tika:9998
+      PAPERLESS_TIKA_GOTENBERG_ENDPOINT: http://gotenberg:3000
+
+  # Versionen wie in der Beispielkonfiguration von paperless-ngx 3.5.1 (docker-compose.postgres-tika.yml)
+  gotenberg:
+    image: docker.io/gotenberg/gotenberg:${GOTENBERG_VERSION:-8.38}
+    restart: unless-stopped
+    # E-Mails werden über Chromium umgewandelt: keine externen Inhalte (Zählpixel) und kein JavaScript
+    command:
+      - "gotenberg"
+      - "--chromium-disable-javascript=true"
+      - "--chromium-allow-list=^file:///tmp/.*"
+
+  tika:
+    image: docker.io/apache/tika:${TIKA_VERSION:-3.3.1.0}
+    restart: unless-stopped
 
   onlyoffice:
     image: docker.io/onlyoffice/documentserver:${ONLYOFFICE_VERSION:-10.0.0}

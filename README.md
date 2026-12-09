@@ -830,7 +830,8 @@ in EspoCRM zeigt alle Dokumente, die in paperless das Posteingangs-Tag tragen, u
 
 1. **paperless-ngx und ONLYOFFICE starten** auf dem Mac mit `bash tools/install-dienste-macos.sh`. Das Skript installiert
    über Homebrew [Colima](https://github.com/abiosoft/colima) (Docker ohne Docker Desktop) und startet paperless-ngx mit
-   PostgreSQL und Redis sowie ONLYOFFICE als Docker Compose (`tools/dienste/compose.yaml`). Admin-Konto, API-Token und
+   PostgreSQL und Redis, Tika und Gotenberg (für Office-Dateien und E-Mails) sowie ONLYOFFICE als Docker Compose
+   (`tools/dienste/compose.yaml`). Admin-Konto, API-Token und
    alle Einstellungen gibt es am Ende aus; die Zugangsdaten liegen in `~/Library/Application Support/Betreuung/dienste.env`.
    Weitere Aufrufe: `--status`, `--stop`, `--start`, `--uninstall`.
 2. **Verbindung herstellen:** In EspoCRM unter **Administration → Integrationen → paperless-ngx** auf *Aktiv* setzen und die
@@ -839,6 +840,12 @@ in EspoCRM zeigt alle Dokumente, die in paperless das Posteingangs-Tag tragen, u
 3. **Fristen-Webhook:** Im **Posteingang** als Admin **Fristen-Webhook einrichten** klicken.
 4. **Personen-Tags anlegen:** Im **Posteingang** als Admin einmal auf **Personen-Tags abgleichen** klicken. Neue oder geänderte Personen werden danach automatisch abgeglichen.
 5. **Rechte:** Die Rollen *Betreuer/in* und *Büro/Verwaltung* sehen den Posteingang, *Nur lesen* nicht. Gesteuert wird das über den Schalter *Posteingang* in der Rolle.
+
+**Office-Dateien und E-Mails** (seit Dezember 2026): paperless nimmt neben PDFs und Bildern auch DOCX, XLSX, ODT, PPTX und
+E-Mails (EML) an, im Eingangsordner wie im Posteingang. Tika liest den Text für die Suche, Gotenberg erzeugt die
+PDF-Fassung fürs Archiv und für die Vorschau; die Originaldatei bleibt erhalten. E-Mails wandelt Gotenberg ohne externe
+Inhalte und ohne JavaScript um, also ohne Zählpixel. Bestehende Installationen übernehmen die zwei zusätzlichen
+Container mit `bash tools/install-dienste-macos.sh --start`. Das startet paperless einmal neu.
 
 ### Widerspruchsfristen automatisch beim Einlesen
 

@@ -333,7 +333,9 @@ statt Eigenbau; Kategorien/Kontierung dort, Übergabe als CSV/CAMT. Vorher prüf
 13b. **Kalender-Abo** (S–M): ICS-Link je Benutzer (nur lesen) für Handy/Outlook; Zwei-Wege-Abgleich bleibt außerhalb.
 13c. **Serienbrief** (M): eine Vorlage an viele Empfänger bzw. für viele Personen (z. B. Rundschreiben, Jahresanfragen).
 13d. **Office-Formate im Archiv** (S, Einstellen): paperless mit **Tika** und **Gotenberg** (Docker) für DOCX/XLSX/E-Mail –
-    Voraussetzung für Punkt 12.
+    Voraussetzung für Punkt 12. **Erledigt im Dezember 2026** (nur Dienste, kein neues Paket): Tika 3.3.1.0 und Gotenberg 8.38 (wie in der Beispielkonfiguration
+    von paperless 3.5.1), E-Mails ohne externe Inhalte. Mit einem DOCX und einer EML geprüft: Text erkannt, Archiv-PDF
+    erzeugt. „In paperless ablegen“ wandelt Office-Dateien weiterhin über ONLYOFFICE in PDF um.
 14. **Elektronischer Rechtsverkehr** (prüfen): ob und wie Schreiben an Gerichte elektronisch eingereicht werden (beBPo)
     und ob eine Übergabe aus der Akte sinnvoll ist – erst Bedarf klären, nicht bauen.
     **Geprüft im Dezember 2026** (ADR 0017): Versand über eBO-Programm oder MJP außerhalb; Ablageordner des
