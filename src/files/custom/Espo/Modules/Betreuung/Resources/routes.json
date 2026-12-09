@@ -280,5 +280,30 @@
         "route": "/Betreuung/auswertung",
         "method": "get",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Auswertung"
+    },
+    {
+        "route": "/Betreuung/email/offen",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Email"
+    },
+    {
+        "route": "/Betreuung/email/:id/vorschlaege",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Email"
+    },
+    {
+        "route": "/Betreuung/email/:id/zuordnen",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Email"
+    },
+    {
+        "route": "/Betreuung/person/:id/versand",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Email"
+    },
+    {
+        "route": "/Betreuung/dokument/:id/mailanhang",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Email"
     }
 ]

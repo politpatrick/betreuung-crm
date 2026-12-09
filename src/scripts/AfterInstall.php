@@ -164,6 +164,7 @@ class AfterInstall
             'BetreuungVerguetungFristen' => ['Betreuung: Vergütungsanträge fällig', '30 6 * * *'],
             'BetreuungLoeschfristen' => ['Betreuung: Aufbewahrungsfristen', '45 6 * * *'],
             'BetreuungVertretungen' => ['Betreuung: Vertretungen beginnen und beenden', '5 0 * * *'],
+            'BetreuungEmailArchiv' => ['Betreuung: E-Mails in paperless ablegen', '*/5 * * * *'],
         ];
 
         foreach ($jobs as $job => [$name, $scheduling]) {

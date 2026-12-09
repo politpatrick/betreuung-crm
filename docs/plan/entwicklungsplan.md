@@ -328,6 +328,13 @@ statt Eigenbau; Kategorien/Kontierung dort, Übergabe als CSV/CAMT. Vorher prüf
       Absender, Empfänger, Vorgang; dafür Tika/Gotenberg (13d).
     - Gescannte Anhänge alternativ über eine paperless-Mailregel in den Posteingang.
     *Prüfkriterium:* Eine Mail vom Jobcenter landet mit Anhang als Dokument bei der richtigen Person und im Vorgang.
+    **Erledigt in 1.41.0:**
+    - Zuordnung eingehender Mails: Aktenzeichen bzw. Aktennummer im Betreff, eigene Adresse der Person, Beteiligte:r
+      genau einer Akte. Sonst „E-Mails zuordnen“ in der E-Mail-Liste mit Vorschlägen bzw. „Akte zuordnen“ an der Mail.
+    - Ablage: Ein Job legt ein- und ausgehende Mails der Akte als EML in paperless ab. Anhänge eingehender Mails kommen
+      in den Posteingang, dort erkennt die Fristerkennung Bescheide.
+    - Versand: „E-Mail schreiben“ an der Person (Empfänger aus den Beteiligten, Betreff mit Aktenzeichen), „Per E-Mail
+      senden“ am Dokument (Office-Dateien wahlweise als PDF), „Als E-Mail senden“ im Briefdialog.
 13. **Termine und Hausbesuche** (S, Bordmittel): EspoCRM-Kalender und Termine mit Ort, mobil im Browser; nur Tagesliste
     prüfen. Fällt mit Punkt 4 zusammen.
 13b. **Kalender-Abo** (S–M): ICS-Link je Benutzer (nur lesen) für Handy/Outlook; Zwei-Wege-Abgleich bleibt außerhalb.

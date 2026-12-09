@@ -5,6 +5,36 @@
                 "__APPEND__",
                 "Betreuter"
             ]
+        },
+        "betreuter": {
+            "type": "link",
+            "tooltip": true
+        },
+        "vorgang": {
+            "type": "link"
+        },
+        "paperlessId": {
+            "type": "int",
+            "readOnly": true
+        },
+        "paperlessArchiviertAm": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "anhaengeImPosteingang": {
+            "type": "bool",
+            "readOnly": true,
+            "layoutAvailabilityList": []
+        }
+    },
+    "links": {
+        "betreuter": {
+            "type": "belongsTo",
+            "entity": "Betreuter"
+        },
+        "vorgang": {
+            "type": "belongsTo",
+            "entity": "Case"
         }
     }
 }

@@ -14,5 +14,9 @@
     "BetreuungVertretungen": {
         "name": "Betreuung: Vertretungen",
         "jobClassName": "Espo\\Modules\\Betreuung\\Jobs\\Vertretungen"
+    },
+    "BetreuungEmailArchiv": {
+        "name": "Betreuung: E-Mails in paperless ablegen",
+        "jobClassName": "Espo\\Modules\\Betreuung\\Jobs\\EmailArchiv"
     }
 }

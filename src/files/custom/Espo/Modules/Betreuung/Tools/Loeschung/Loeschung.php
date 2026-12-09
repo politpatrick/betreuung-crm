@@ -192,9 +192,11 @@ class Loeschung
             $ids[$typ] = array_values(array_unique([...$ids[$typ], ...$finde($typ, $wo)]));
         }
 
-        foreach (['Meeting', 'Call', 'Email'] as $typ) {
+        foreach (['Meeting', 'Call'] as $typ) {
             $ids[$typ] = $finde($typ, $eltern);
         }
+
+        $ids['Email'] = $finde('Email', ['OR' => [$eltern, ['betreuterId' => $id]]]);
 
         // Dokumente: nur dieser Person → löschen, sonst nur die Verknüpfung lösen
         $dokumenteBleiben = [];

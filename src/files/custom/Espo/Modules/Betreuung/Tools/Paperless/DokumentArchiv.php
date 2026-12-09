@@ -92,30 +92,42 @@ class DokumentArchiv
             $felder['correspondent'] = $korrespondent;
         }
 
-        $taskId = $this->client->upload('documents/post_document/', $name, $inhalt, $felder);
-        $paperlessId = $this->warteAufDokument($taskId);
-
-        // Posteingangs-Tags wieder ab, Vorgang setzen
-        $neu = $this->client->json('GET', "documents/$paperlessId/", ['fields' => 'id,tags,custom_fields']);
-        $patch = ['tags' => array_values(array_unique(array_merge(
-            array_diff($neu['tags'] ?? [], $this->inboxTagIds()),
-            $felder['tags']
-        )))];
-
-        if ($doc->get('vorgangId')) {
-            $feld = $this->posteingang->vorgangFeldId();
-            $patch['custom_fields'] = array_values(array_merge(
-                array_filter($neu['custom_fields'] ?? [], fn ($cf) => (int) $cf['field'] !== $feld),
-                [['field' => $feld, 'value' => $doc->get('vorgangId')]]
-            ));
-        }
-
-        $this->client->json('PATCH', "documents/$paperlessId/", [], $patch);
+        $paperlessId = $this->hochladen($name, $inhalt, $felder, $doc->get('vorgangId'));
 
         $doc->set(['paperlessId' => $paperlessId, 'paperlessDateiId' => $att->getId()]);
         $this->entityManager->saveEntity($doc, ['skipHooks' => true]);
 
         return ['paperlessId' => $paperlessId];
+    }
+
+    /**
+     * Datei als abgelegtes Dokument nach paperless: hochladen, auf die Verarbeitung warten, Posteingangs-Tags wieder ab
+     * (die Tags aus $felder bleiben), Vorgang setzen. Auch für E-Mails der Akte (Plan 12).
+     *
+     * @param array<string, scalar|list<scalar>> $felder title, created, tags, correspondent
+     * @return int paperless-Nummer
+     * @throws Error
+     */
+    public function hochladen(string $name, string $inhalt, array $felder, ?string $vorgangId = null): int
+    {
+        $paperlessId = $this->warteAufDokument($this->client->upload('documents/post_document/', $name, $inhalt, $felder));
+        $neu = $this->client->json('GET', "documents/$paperlessId/", ['fields' => 'id,tags,custom_fields']);
+        $patch = ['tags' => array_values(array_unique(array_merge(
+            array_diff($neu['tags'] ?? [], $this->inboxTagIds()),
+            (array) ($felder['tags'] ?? [])
+        )))];
+
+        if ($vorgangId) {
+            $feld = $this->posteingang->vorgangFeldId();
+            $patch['custom_fields'] = array_values(array_merge(
+                array_filter($neu['custom_fields'] ?? [], fn ($cf) => (int) $cf['field'] !== $feld),
+                [['field' => $feld, 'value' => $vorgangId]]
+            ));
+        }
+
+        $this->client->json('PATCH', "documents/$paperlessId/", [], $patch);
+
+        return $paperlessId;
     }
 
     /**

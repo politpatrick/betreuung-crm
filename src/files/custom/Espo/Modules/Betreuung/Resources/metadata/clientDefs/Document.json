@@ -50,5 +50,16 @@
                 }
             ]
         }
-    }
+    },
+    "detailActionList": [
+        "__APPEND__",
+        {
+            "name": "perEmail",
+            "label": "Per E-Mail senden",
+            "handler": "betreuung:handlers/email",
+            "actionFunction": "dokumentSenden",
+            "checkVisibilityFunction": "darfDokumentSenden",
+            "iconClass": "fas fa-envelope"
+        }
+    ]
 }

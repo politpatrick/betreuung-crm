@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.40.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.41.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.40.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.41.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -369,6 +369,36 @@ An der Person (Menü ▾):
   werden dir zugewiesen; automatische Fristen und Standardvorgänge entstehen nicht zusätzlich. Dokumente kommen mit
   Datei in die Akte und lassen sich danach in paperless ablegen. Nicht im Paket und damit nicht dabei: Vergütungen,
   E-Mails, Verlauf. Pakete bis 500 MB.
+
+### E-Mail in der Akte
+
+E-Mails kommen über die Postfächer von EspoCRM herein (Administration → Persönliche bzw. Gruppen-E-Mail-Konten) und
+werden einer Akte zugeordnet:
+
+**Automatisch,** wenn es eindeutig ist, in dieser Reihenfolge:
+1. das gerichtliche Aktenzeichen oder „Akte 12“ steht im Betreff;
+2. die Mail kommt von der Adresse der betreuten Person;
+3. die Mail kommt von einer Institution oder Kontaktperson, die nur in einer Akte beteiligt ist.
+
+Antworten auf Mails aus dem CRM finden über das Aktenzeichen im Betreff zurück. Passt mehreres oder nichts, bleibt die
+Mail offen.
+
+**Von Hand:** In der E-Mail-Liste öffnet **E-Mails zuordnen** die offenen Mails der letzten 90 Tage. Mit einem Klick
+auf einen Vorschlag ordnest du sie zu, oder über „Andere …“ mit Personensuche und optional einem Vorgang. An einer
+einzelnen Mail geht das auch über Menü ▾ **Akte zuordnen**.
+
+**Ablage in paperless:** Zugeordnete Mails, eingehend wie gesendet, legt ein Job alle 5 Minuten als EML in paperless ab,
+mit Personen-Tag, Absender bzw. Empfänger als Korrespondent und Vorgang. Tika und Gotenberg machen sie durchsuchbar.
+Anhänge eingehender Mails (PDF, Office, Bilder ab 100 KB) kommen zusätzlich einzeln in den **Posteingang**, mit der
+Person vorbelegt. Dort werden Bescheide wie Scans auf Widerspruchsfristen geprüft.
+
+**Senden aus der Akte:**
+- an der Person Menü ▾ **E-Mail schreiben**: Empfänger aus den Beteiligten mit Rolle, Betreff „Betreuung Name, Az. …“;
+- am Dokument Menü ▾ **Per E-Mail senden**: die Datei als Anhang, Office-Dateien wahlweise als PDF;
+- im Briefdialog **Als E-Mail senden**: der fertige Brief als PDF, der Empfänger des Briefs ist vorgewählt.
+
+Gesendet wird über dein Postfach. Die Mail hängt danach an der Akte und wird ebenfalls abgelegt. Beim Löschen einer
+Akte werden ihre E-Mails mitgelöscht.
 
 ### Auswertungen
 

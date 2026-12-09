@@ -1,0 +1,28 @@
+{
+    "detailActionList": [
+        "__APPEND__",
+        {
+            "name": "aktenZuordnung",
+            "label": "Akte zuordnen",
+            "handler": "betreuung:handlers/email",
+            "actionFunction": "zuordnen",
+            "checkVisibilityFunction": "darfZuordnen",
+            "iconClass": "fas fa-folder-open"
+        }
+    ],
+    "menu": {
+        "list": {
+            "buttons": [
+                "__APPEND__",
+                {
+                    "label": "E-Mails zuordnen",
+                    "name": "emailsZuordnen",
+                    "iconHtml": "<span class=\"fas fa-folder-open fa-sm\"></span>",
+                    "acl": "read",
+                    "handler": "betreuung:handlers/email",
+                    "actionFunction": "offene"
+                }
+            ]
+        }
+    }
+}

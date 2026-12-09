@@ -1,5 +1,14 @@
 {
     "labels": {
         "Create Case": "Vorgang anlegen"
+    },
+    "fields": {
+        "betreuter": "File",
+        "vorgang": "Case",
+        "paperlessId": "paperless no.",
+        "paperlessArchiviertAm": "Archived in paperless"
+    },
+    "tooltips": {
+        "betreuter": "Ward the email belongs to."
     }
 }

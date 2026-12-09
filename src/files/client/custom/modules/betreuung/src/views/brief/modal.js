@@ -10,8 +10,8 @@
  * dann das übrige Adressbuch; „+“ legt eine fehlende Institution oder einen Kontakt an. Hat die Vorlage Rückfragen
  * (Plan 2c.5), stehen sie unter der Vorlage, vorbelegt mit den letzten Antworten für diese Person.
  */
-define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', 'helpers/record-modal'],
-    function (ModalView, Suche, RecordModal) {
+define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', 'helpers/record-modal', 'betreuung:email-versand'],
+    function (ModalView, Suche, RecordModal, Versand) {
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
         ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -38,6 +38,7 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
             this.betreuterId = this.options.betreuterId || null;
             this.buttonList = [
                 {name: 'erstellen', label: 'Erstellen und öffnen', style: 'primary', disabled: true},
+                {name: 'alsEmail', label: 'Als E-Mail senden', disabled: true, hidden: !this.getAcl().check('Email', 'create')},
                 {name: 'cancel', label: 'Abbrechen'},
             ];
             this.dropdownItemList = [{name: 'platzhalter', label: 'Platzhalter anzeigen'}];
@@ -69,6 +70,7 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
         ladeOptionen() {
             const $box = this.$el.find('.bt-brief');
             this.disableButton('erstellen');
+            this.disableButton('alsEmail');
 
             if (!this.betreuterId) {
                 $box.html('');
@@ -148,6 +150,7 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
             });
 
             this.enableButton('erstellen');
+            this.enableButton('alsEmail');
             $box.find('[name="betreff"]').trigger('focus');
         }
 
@@ -227,9 +230,24 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
         }
 
         actionErstellen() {
+            this.erstellen(r => this.getRouter().navigate(`#BetreuungEditor/edit/${r.id}`, {trigger: true}));
+        }
+
+        /** Brief erzeugen und gleich per E-Mail senden (Plan 12): Anhang als PDF, Empfänger des Briefs vorgewählt. */
+        actionAlsEmail() {
+            const empfaenger = this.$el.find('[name="empfaenger"]').val();
+            const ansicht = this.getParentView();
+            const personId = this.betreuterId;
+
+            this.erstellen(r => Versand.oeffnen(ansicht, {personId, dokument: {id: r.id, name: (r.name || 'Brief') + '.docx'},
+                vorgewaehlt: empfaenger ? [empfaenger] : []}));
+        }
+
+        erstellen(danach) {
             const $box = this.$el.find('.bt-brief');
 
             this.disableButton('erstellen');
+            this.disableButton('alsEmail');
             Espo.Ui.notify('Erstelle Dokument …');
 
             Espo.Ajax.postRequest('Betreuung/brief', {
@@ -246,10 +264,11 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
             }).then(r => {
                 Espo.Ui.notify(false);
                 this.close();
-                this.getRouter().navigate(`#BetreuungEditor/edit/${r.id}`, {trigger: true});
+                danach(r);
             }).catch(xhr => {
                 Espo.Ui.notify(false);
                 this.enableButton('erstellen');
+            this.enableButton('alsEmail');
                 this.fehler(xhr);
             });
         }

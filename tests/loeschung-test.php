@@ -92,6 +92,8 @@ $em->createEntity('Task', ['name' => 'Aufgabe am Vorgang', 'status' => 'Complete
 $em->createEntity('Meeting', ['name' => 'Hausbesuch Löschtest', 'status' => 'Held', 'parentType' => 'Betreuter', 'parentId' => $pid,
     'dateStart' => '2012-01-03 09:00:00', 'dateEnd' => '2012-01-03 10:00:00']);
 $em->createEntity('Note', ['type' => 'Post', 'parentType' => 'Betreuter', 'parentId' => $pid, 'post' => 'Notiz Löschtest']);
+$mail = $em->createEntity('Email', ['name' => 'Mail Löschtest', 'from' => 'amt@example.org', 'status' => 'Archived', 'body' => 'x',
+    'parentType' => 'Account', 'parentId' => $inst->getId(), 'betreuterId' => $pid]);
 $att = $em->createEntity('Attachment', ['name' => 'nur.pdf', 'type' => 'application/pdf', 'role' => 'Attachment', 'contents' => '%PDF Löschtest']);
 $nur = $em->createEntity('Document', ['name' => 'Nur Lotte', 'fileId' => $att->getId(), 'status' => 'Active', 'betreuteIds' => [$pid]]);
 $beide = $em->createEntity('Document', ['name' => 'Lotte und andere', 'status' => 'Active', 'betreuteIds' => [$pid, $andere->getId()]]);
@@ -127,10 +129,11 @@ check('Daten der Akte gelöscht', [
     $zahl('SELECT COUNT(*) FROM `case` WHERE id = ?', [$vg->getId()]),
     $zahl("SELECT COUNT(*) FROM task WHERE parent_id = ? OR betreuter_id = ?", [$vg->getId(), $pid]),
     $zahl("SELECT COUNT(*) FROM meeting WHERE parent_id = ?", [$pid]),
+    $zahl('SELECT COUNT(*) FROM email WHERE id = ?', [$mail->getId()]),
     $zahl("SELECT COUNT(*) FROM note WHERE parent_id = ? OR post = 'Notiz Löschtest'", [$pid]),
     $zahl('SELECT COUNT(*) FROM betreuung_abrechnung WHERE betreuter_id = ?', [$pid]),
     $zahl('SELECT COUNT(*) FROM betreuter_kontakt WHERE betreuter_id = ?', [$pid]),
-], [0, 0, 0, 0, 0, 0, 0, 0]);
+], [0, 0, 0, 0, 0, 0, 0, 0, 0]);
 check('Dokument nur dieser Person samt Datei gelöscht', [$zahl('SELECT COUNT(*) FROM document WHERE id = ?', [$nur->getId()]),
     $zahl('SELECT COUNT(*) FROM attachment WHERE id = ?', [$att->getId()]), file_exists($datei)], [0, 0, false]);
 check('Dokument einer anderen Person bleibt, ohne Verknüpfung', [$zahl('SELECT COUNT(*) FROM document WHERE id = ? AND deleted = 0', [$beide->getId()]),
