@@ -1,5 +1,25 @@
 {
-    "fields": {},
+    "fields": {
+        "betreuungKalenderHash": {
+            "type": "varchar",
+            "maxLength": 64,
+            "readOnly": true,
+            "index": true,
+            "layoutAvailabilityList": [],
+            "customizationDisabled": true
+        },
+        "betreuungKalenderAnzeige": {
+            "type": "enum",
+            "options": [
+                "aktenzeichen",
+                "initialen",
+                "name"
+            ],
+            "default": "aktenzeichen",
+            "layoutAvailabilityList": [],
+            "customizationDisabled": true
+        }
+    },
     "links": {
         "absenderprofile": {
             "type": "hasMany",

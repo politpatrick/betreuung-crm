@@ -1,0 +1,13 @@
+{
+    "fields": {
+        "betreuungKalenderHash": "Calendar feed (key)",
+        "betreuungKalenderAnzeige": "Calendar feed: show person as"
+    },
+    "options": {
+        "betreuungKalenderAnzeige": {
+            "aktenzeichen": "File number",
+            "initialen": "Initials and file number",
+            "name": "Name"
+        }
+    }
+}

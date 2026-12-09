@@ -13,5 +13,18 @@
                 "view": "betreuung:views/task/panels/akte"
             }
         ]
+    },
+    "menu": {
+        "list": {
+            "buttons": [
+                {
+                    "label": "Kalender-Abo",
+                    "name": "kalenderAbo",
+                    "iconHtml": "<span class=\"fas fa-calendar-plus fa-sm\"></span>",
+                    "handler": "betreuung:handlers/kalender-abo",
+                    "actionFunction": "oeffnen"
+                }
+            ]
+        }
     }
 }

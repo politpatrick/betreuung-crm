@@ -87,3 +87,6 @@ Jeder Punkt hat schon einmal Zeit gekostet. Neue Erkenntnisse hier ergänzen, ü
 - Heutiges Datum im Browser nie mit `new Date().toISOString().slice(0, 10)` (UTC – zwischen 0 und 1/2 Uhr der Vortag),
   sondern `new Date().toLocaleDateString('sv-SE')` (Ortszeit, JJJJ-MM-TT).
 - Browser-Test in Handygröße: Schritt `handy:` in `tools/browser.mjs` (390 × 844, mobil).
+- API-Aktionen (`Espo\Core\Api\Action`): `process(Request $request): Response` – mit zweitem Parameter antwortet die
+  Route mit 200 und leerem Körper, ohne Fehler im Log.
+- Entry Point ohne Anmeldung: `use Espo\Core\EntryPoint\Traits\NoAuth;` (z. B. Kalender-Abo über geheimen Schlüssel).

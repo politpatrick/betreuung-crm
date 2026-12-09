@@ -3,7 +3,7 @@
  * Copyright (c) 2026 Patrick
  * SPDX-License-Identifier: AGPL-3.0-or-later
  *
- * Aktionen „Akte drucken“ und „Übergabepaket (ZIP)“ an der betreuten Person (Menü ▾, Plan 2c.9).
+ * Aktionen „Akte drucken“, „Übergabepaket (ZIP)“ (Plan 2c.9) und „Kontakte als vCard“ (Plan 2c.13) an der betreuten Person (Menü ▾).
  */
 define('betreuung:handlers/akte', ['action-handler'], function (ActionHandler) {
 
@@ -19,6 +19,10 @@ define('betreuung:handlers/akte', ['action-handler'], function (ActionHandler) {
 
         drucken() {
             this.view.createView('akteDrucken', 'betreuung:views/modals/akte-drucken', {model: this.view.model}, v => v.render());
+        }
+
+        vcard() {
+            window.location.href = '?entryPoint=betreuungVcard&id=' + encodeURIComponent(this.view.model.id);
         }
 
         paket() {

@@ -88,6 +88,8 @@ define('betreuung:views/unterwegs', ['view', 'betreuung:suchauswahl'], function 
                 <div class="bt-uw-formular"></div>
                 ${liste('Notfallkontakte', p.notfall.map(n => `<div>${esc(n.name)} <span class="text-muted small">${esc(n.rolle)}</span><br>${tel(n.telefon)}</div>`))}
                 ${liste('Wichtige Beteiligte', p.rollen.map(r => `<div>${esc(r.rolle)}: ${esc(r.name)}<br>${tel(r.telefon)}</div>`))}
+                ${p.notfall.length || p.rollen.length ? `<a class="btn btn-default btn-sm" href="?entryPoint=betreuungVcard&id=${esc(p.id)}">
+                    <span class="fas fa-address-card"></span> Kontakte ins Adressbuch (vCard)</a>` : ''}
                 ${liste('Gesundheit', [
                     ...g.notfallDiagnosen.map(d => `<div><span class="label label-danger">Notfall</span> ${esc(d)}</div>`),
                     ...(g.allergien.length ? [`<div><strong>Allergien:</strong> ${esc(g.allergien.join(', '))}</div>`] : []),

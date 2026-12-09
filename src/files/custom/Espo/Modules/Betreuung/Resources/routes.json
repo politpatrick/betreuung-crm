@@ -205,5 +205,15 @@
         "route": "/Betreuung/unterwegs/person/:id/kontakt",
         "method": "post",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Unterwegs"
+    },
+    {
+        "route": "/Betreuung/kalenderAbo",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\KalenderAbo"
+    },
+    {
+        "route": "/Betreuung/kalenderAbo",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\KalenderAbo"
     }
 ]

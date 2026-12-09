@@ -198,6 +198,13 @@
             "actionFunction": "paket",
             "checkVisibilityFunction": "darfPaket",
             "iconClass": "fas fa-file-zipper"
+        },
+        {
+            "name": "vcard",
+            "label": "Kontakte als vCard",
+            "handler": "betreuung:handlers/akte",
+            "actionFunction": "vcard",
+            "iconClass": "fas fa-address-card"
         }
     ],
     "recordViews": {
