@@ -275,5 +275,10 @@
         "route": "/Betreuung/vertretung/:id/aufgaben",
         "method": "get",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Vertretung"
+    },
+    {
+        "route": "/Betreuung/auswertung",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Auswertung"
     }
 ]

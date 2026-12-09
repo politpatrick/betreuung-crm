@@ -343,6 +343,9 @@ statt Eigenbau; Kategorien/Kontierung dort, Übergabe als CSV/CAMT. Vorher prüf
 
 14a. **Auswertungen** (M oder extern): Fallbelastung je Mitarbeitende:r, Fristeneinhaltung, Vergütungen, mittellos/
     nicht mittellos – als Dashlets oder mit **Metabase** (Open Source, nur Lesezugriff auf die Datenbank).
+    **Erledigt in 1.40.0** als Seite „Auswertungen“ im CRM, ohne Metabase. Sie zeigt für einen Zeitraum Fallbelastung,
+    Fristeneinhaltung, Vergütungen und persönliche Kontakte, jeweils mit CSV-Export. Admins und Büro sehen alle
+    Mitarbeiter:innen, Betreuer:innen nur sich selbst.
 14b. **Löschkonzept** (M): Aufbewahrungsende je Akte, Job mit Freigabe, der abgelaufene Akten samt paperless-Dokumenten
     löscht; Fristen rechtlich klären. **Erledigt in 1.37.0** (ADR 0018): „Aufbewahrung bis“ (10 Jahre, 30 bei Freiheit/
     Gesundheit, nicht vor der Steuerfrist), Aufgabe zur Freigabe, Löschen nur durch Admins, Löschprotokoll ohne Namen.

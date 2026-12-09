@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.39.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.40.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.39.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.40.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -369,6 +369,26 @@ An der Person (Menü ▾):
   werden dir zugewiesen; automatische Fristen und Standardvorgänge entstehen nicht zusätzlich. Dokumente kommen mit
   Datei in die Akte und lassen sich danach in paperless ablegen. Nicht im Paket und damit nicht dabei: Vergütungen,
   E-Mails, Verlauf. Pakete bis 500 MB.
+
+### Auswertungen
+
+Der Menüpunkt **Auswertungen** zeigt Kennzahlen für einen Zeitraum. Schnellwahl: laufendes Jahr, Vorjahr, letztes
+Quartal oder 12 Monate; frei wählbar über die Datumsfelder. Stichtag ist das Ende des Zeitraums.
+
+- **Fallbelastung:** zum Stichtag geführte Akten je zuständiger Person. Aufgeteilt nach mittellos und nicht mittellos
+  und nach Wohnform (stationär oder andere), dazu die im Zeitraum neuen und beendeten Betreuungen. Beginn und Ende
+  werden wie in der Bestandsliste ermittelt.
+- **Fristeneinhaltung:** Aufgaben mit Fälligkeit im Zeitraum, aufgeteilt in rechtzeitig erledigt, verspätet erledigt,
+  überfällig und noch offen. Die Quote ist der Anteil rechtzeitig erledigter Aufgaben unter den bis heute fälligen. Das
+  gibt es je Mitarbeiter:in und je Fristart.
+- **Vergütungen:** beantragt, festgesetzt und bezahlt im Zeitraum. Beim Bezahlten getrennt nach Staatskasse und
+  betreuter Person. Dazu die zum Stichtag offenen Forderungen und die durchschnittliche Dauer vom Antrag bis zur
+  Zahlung.
+- **Persönliche Kontakte:** je geführter Akte die Termine und Telefonate im Zeitraum und der letzte Kontakt. Akten ohne
+  Kontakt seit mehr als drei Monaten stehen oben, in Rot.
+
+Jeder Abschnitt lässt sich als CSV herunterladen (Semikolon, für Excel). Admins und Büro/Verwaltung sehen alle
+Mitarbeiter:innen, Betreuer:innen nur ihre eigenen Akten, Aufgaben und Abrechnungen.
 
 ### Vertretung
 

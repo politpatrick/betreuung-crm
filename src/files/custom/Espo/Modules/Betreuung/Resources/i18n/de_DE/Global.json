@@ -24,7 +24,8 @@
         "BetreuungUnterwegs": "Unterwegs",
         "BetreuungBuchung": "Kontobewegung",
         "BetreuungLoeschung": "Löschprotokoll",
-        "BetreuungVertretung": "Vertretung"
+        "BetreuungVertretung": "Vertretung",
+        "BetreuungAuswertung": "Auswertungen"
     },
     "scopeNamesPlural": {
         "Account": "Institutionen",
@@ -51,7 +52,8 @@
         "BetreuungUnterwegs": "Unterwegs",
         "BetreuungBuchung": "Kontobewegungen",
         "BetreuungLoeschung": "Löschprotokoll",
-        "BetreuungVertretung": "Vertretungen"
+        "BetreuungVertretung": "Vertretungen",
+        "BetreuungAuswertung": "Auswertungen"
     },
     "links": {
         "cases": "Vorgänge"

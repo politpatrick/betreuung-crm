@@ -1,0 +1,4 @@
+{
+    "controller": "betreuung:controllers/auswertung",
+    "iconClass": "fas fa-chart-bar"
+}

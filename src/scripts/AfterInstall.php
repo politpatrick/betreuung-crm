@@ -275,6 +275,13 @@ class AfterInstall
             $configWriter->set('betreuungVertretungMenue', true);
         }
 
+        // Einmalig: Menüpunkt „Auswertungen“ nach „Vertretungen“
+        if (!$config->get('betreuungAuswertungMenue')) {
+            in_array('BetreuungAuswertung', $neu, true) || array_splice($neu,
+                ($i = array_search('BetreuungVertretung', $neu, true)) === false ? count($neu) : $i + 1, 0, ['BetreuungAuswertung']);
+            $configWriter->set('betreuungAuswertungMenue', true);
+        }
+
         // Einmalig: Menüpunkt „Unterwegs“ (Handy-Seite für Hausbesuche) nach „Betreute Personen“
         $unterwegsNeu = !$config->get('betreuungUnterwegsMenue');
 

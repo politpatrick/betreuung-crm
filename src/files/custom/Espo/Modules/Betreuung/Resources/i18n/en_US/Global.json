@@ -22,7 +22,8 @@
         "BetreuungUnterwegs": "On the go",
         "BetreuungBuchung": "Booking",
         "BetreuungLoeschung": "Deletion log",
-        "BetreuungVertretung": "Substitution"
+        "BetreuungVertretung": "Substitution",
+        "BetreuungAuswertung": "Reports"
     },
     "scopeNamesPlural": {
         "Betreuter": "Betreute Personen",
@@ -47,7 +48,8 @@
         "BetreuungUnterwegs": "On the go",
         "BetreuungBuchung": "Bookings",
         "BetreuungLoeschung": "Deletion log",
-        "BetreuungVertretung": "Substitutions"
+        "BetreuungVertretung": "Substitutions",
+        "BetreuungAuswertung": "Reports"
     },
     "links": {
         "cases": "Vorgänge"
