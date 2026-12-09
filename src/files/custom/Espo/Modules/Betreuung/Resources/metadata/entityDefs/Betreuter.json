@@ -2,7 +2,8 @@
     "fields": {
         "name": {
             "type": "personName",
-            "isPersonalData": true
+            "isPersonalData": true,
+            "audited": true
         },
         "salutationName": {
             "type": "enum",
@@ -28,7 +29,8 @@
         },
         "emailAddress": {
             "type": "email",
-            "isPersonalData": true
+            "isPersonalData": true,
+            "audited": true
         },
         "phoneNumber": {
             "type": "phone",
@@ -40,11 +42,13 @@
                 "Other"
             ],
             "defaultType": "Mobile",
-            "isPersonalData": true
+            "isPersonalData": true,
+            "audited": true
         },
         "address": {
             "type": "address",
-            "isPersonalData": true
+            "isPersonalData": true,
+            "audited": true
         },
         "addressStreet": {
             "type": "text",
@@ -92,7 +96,8 @@
         },
         "geburtsdatum": {
             "notNull": false,
-            "type": "date"
+            "type": "date",
+            "audited": true
         },
         "aktenzeichen": {
             "type": "varchar",
@@ -178,7 +183,8 @@
                 "Mittellos (Staatskasse)",
                 "Nicht mittellos (Betreute Person)"
             ],
-            "maxLength": 100
+            "maxLength": 100,
+            "audited": true
         },
         "fristenAngelegt": {
             "notNull": true,
@@ -201,7 +207,8 @@
         },
         "staatsangehoerigkeit": {
             "type": "varchar",
-            "maxLength": 100
+            "maxLength": 100,
+            "audited": true
         },
         "familienstand": {
             "type": "enum",
@@ -289,11 +296,13 @@
         },
         "geburtsname": {
             "type": "varchar",
-            "maxLength": 150
+            "maxLength": 150,
+            "audited": true
         },
         "geburtsort": {
             "type": "varchar",
-            "maxLength": 150
+            "maxLength": 150,
+            "audited": true
         },
         "aufenthalt": {
             "type": "text",
@@ -323,33 +332,41 @@
         "religion": {
             "type": "varchar",
             "maxLength": 60,
-            "tooltip": true
+            "tooltip": true,
+            "audited": true
         },
         "richter": {
             "type": "varchar",
-            "maxLength": 150
+            "maxLength": 150,
+            "audited": true
         },
         "rechtspfleger": {
             "type": "varchar",
-            "maxLength": 150
+            "maxLength": 150,
+            "audited": true
         },
         "verfahrenspfleger": {
             "type": "varchar",
-            "maxLength": 150
+            "maxLength": 150,
+            "audited": true
         },
         "vorbetreuung": {
             "type": "varchar",
             "maxLength": 150,
-            "tooltip": true
+            "tooltip": true,
+            "audited": true
         },
         "gutachtenAm": {
-            "type": "date"
+            "type": "date",
+            "audited": true
         },
         "sozialberichtAm": {
-            "type": "date"
+            "type": "date",
+            "audited": true
         },
         "betreuerausweisAm": {
-            "type": "date"
+            "type": "date",
+            "audited": true
         },
         "verstaendigung": {
             "type": "multiEnum",
@@ -415,7 +432,8 @@
         "schluessel": {
             "type": "text",
             "rows": 3,
-            "tooltip": true
+            "tooltip": true,
+            "audited": true
         },
         "zuVersorgen": {
             "type": "text",
@@ -435,7 +453,8 @@
         },
         "schuldnerberatungBei": {
             "type": "varchar",
-            "maxLength": 150
+            "maxLength": 150,
+            "audited": true
         },
         "vorsorgevollmacht": {
             "type": "enum",
@@ -462,7 +481,8 @@
             ],
             "maxLength": 255,
             "erweiterbar": true,
-            "tooltip": true
+            "tooltip": true,
+            "audited": true
         },
         "patientenverfuegung": {
             "type": "enum",
@@ -489,11 +509,13 @@
             ],
             "maxLength": 255,
             "erweiterbar": true,
-            "tooltip": true
+            "tooltip": true,
+            "audited": true
         },
         "behandlungswuensche": {
             "type": "text",
-            "rows": 3
+            "rows": 3,
+            "audited": true
         },
         "testament": {
             "type": "enum",
@@ -520,11 +542,13 @@
                 "unbekannt"
             ],
             "maxLength": 255,
-            "erweiterbar": true
+            "erweiterbar": true,
+            "audited": true
         },
         "bestattungswuensche": {
             "type": "text",
-            "rows": 3
+            "rows": 3,
+            "audited": true
         },
         "organspende": {
             "type": "enum",
@@ -541,7 +565,8 @@
         "onlineKonten": {
             "type": "text",
             "rows": 3,
-            "tooltip": true
+            "tooltip": true,
+            "audited": true
         },
         "postregelung": {
             "type": "text",
@@ -562,7 +587,8 @@
                 "Schmerztherapie"
             ],
             "storeArrayValues": true,
-            "allowCustomOptions": true
+            "allowCustomOptions": true,
+            "audited": true
         },
         "krankenversicherungArt": {
             "type": "enum",
@@ -591,7 +617,8 @@
             "audited": true
         },
         "zuzahlungsbefreitBis": {
-            "type": "date"
+            "type": "date",
+            "audited": true
         },
         "pflegegradSeit": {
             "type": "date",
@@ -611,10 +638,12 @@
                 "Pflegehilfsmittel",
                 "Wohnumfeldverbesserung"
             ],
-            "storeArrayValues": true
+            "storeArrayValues": true,
+            "audited": true
         },
         "schwerbehindertenausweisBis": {
-            "type": "date"
+            "type": "date",
+            "audited": true
         },
         "eghLeistungen": {
             "type": "multiEnum",
@@ -630,10 +659,12 @@
                 "Hilfen zur Schulbildung"
             ],
             "storeArrayValues": true,
-            "allowCustomOptions": true
+            "allowCustomOptions": true,
+            "audited": true
         },
         "gesamtplanBis": {
-            "type": "date"
+            "type": "date",
+            "audited": true
         },
         "sucht": {
             "type": "multiEnum",
@@ -648,7 +679,8 @@
                 "Medien/Internet"
             ],
             "storeArrayValues": true,
-            "allowCustomOptions": true
+            "allowCustomOptions": true,
+            "audited": true
         },
         "krisenplan": {
             "type": "enum",
@@ -734,10 +766,12 @@
                 "Nachtversorgung"
             ],
             "storeArrayValues": true,
-            "allowCustomOptions": true
+            "allowCustomOptions": true,
+            "audited": true
         },
         "vorsorgevollmachtDatum": {
-            "type": "date"
+            "type": "date",
+            "audited": true
         },
         "vorsorgevollmachtUmfang": {
             "type": "multiEnum",
@@ -750,10 +784,12 @@
                 "Post",
                 "umfassend (Generalvollmacht)"
             ],
-            "storeArrayValues": true
+            "storeArrayValues": true,
+            "audited": true
         },
         "patientenverfuegungDatum": {
-            "type": "date"
+            "type": "date",
+            "audited": true
         },
         "bestattungsart": {
             "type": "enum",
@@ -778,7 +814,8 @@
                 "Grabstelle vorhanden",
                 "keine Vorsorge"
             ],
-            "storeArrayValues": true
+            "storeArrayValues": true,
+            "audited": true
         },
         "digitaleKonten": {
             "type": "multiEnum",
@@ -1074,7 +1111,8 @@
             "audited": true
         },
         "rundfunkbefreitBis": {
-            "type": "date"
+            "type": "date",
+            "audited": true
         },
         "energieSperre": {
             "type": "enum",
@@ -1163,7 +1201,8 @@
             "audited": true
         },
         "ausweisBis": {
-            "type": "date"
+            "type": "date",
+            "audited": true
         },
         "gerichtsverfahren": {
             "type": "multiEnum",
@@ -1177,7 +1216,8 @@
                 "Zwangsvollstreckung"
             ],
             "storeArrayValues": true,
-            "allowCustomOptions": true
+            "allowCustomOptions": true,
+            "audited": true
         },
         "prozesskostenhilfe": {
             "type": "enum",
@@ -1208,7 +1248,8 @@
             "audited": true
         },
         "bewaehrungBis": {
-            "type": "date"
+            "type": "date",
+            "audited": true
         },
         "auflagen": {
             "type": "multiEnum",
@@ -1221,7 +1262,8 @@
                 "Kontaktverbot"
             ],
             "storeArrayValues": true,
-            "allowCustomOptions": true
+            "allowCustomOptions": true,
+            "audited": true
         },
         "verteidigung": {
             "type": "enum",

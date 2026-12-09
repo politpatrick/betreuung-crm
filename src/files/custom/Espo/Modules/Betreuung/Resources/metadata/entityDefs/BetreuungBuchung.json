@@ -11,7 +11,8 @@
         },
         "datum": {
             "type": "date",
-            "required": true
+            "required": true,
+            "audited": true
         },
         "valuta": {
             "type": "date"
@@ -20,19 +21,23 @@
             "type": "float",
             "required": true,
             "decimalPlaces": 2,
-            "tooltip": true
+            "tooltip": true,
+            "audited": true
         },
         "gegenseite": {
             "type": "varchar",
-            "maxLength": 200
+            "maxLength": 200,
+            "audited": true
         },
         "iban": {
             "type": "varchar",
-            "maxLength": 40
+            "maxLength": 40,
+            "audited": true
         },
         "verwendungszweck": {
             "type": "text",
-            "rows": 3
+            "rows": 3,
+            "audited": true
         },
         "kategorie": {
             "type": "enum",
@@ -59,7 +64,8 @@
             "tooltip": true
         },
         "beleg": {
-            "type": "link"
+            "type": "link",
+            "audited": true
         },
         "herkunft": {
             "type": "enum",

@@ -23,7 +23,8 @@
         },
         "nachweis": {
             "type": "link",
-            "tooltip": true
+            "tooltip": true,
+            "audited": true
         },
         "betreuter": {
             "type": "link",

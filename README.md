@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.37.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.38.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.37.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.38.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -369,6 +369,28 @@ An der Person (Menü ▾):
   werden dir zugewiesen; automatische Fristen und Standardvorgänge entstehen nicht zusätzlich. Dokumente kommen mit
   Datei in die Akte und lassen sich danach in paperless ablegen. Nicht im Paket und damit nicht dabei: Vergütungen,
   E-Mails, Verlauf. Pakete bis 500 MB.
+
+### Änderungsprotokoll
+
+Was sich an einer Akte ändert, bleibt nachvollziehbar.
+
+**Felder:** Bei diesen Feldern speichert EspoCRM jede Änderung mit altem und neuem Wert, wer sie gemacht hat und wann:
+- an der Person: Name, Geburtsdaten, Anschrift, E-Mail, Telefon, Angaben zum Verfahren, Vorsorge und Wünsche, Sucht,
+  Therapien und Leistungen;
+- Angaben wie Diagnosen und Medikamente;
+- Vermögensposten, Stände und Kontobewegungen;
+- Genehmigungen und Zahlungen.
+
+Zu sehen ist das über Menü ▾ „Audit-Protokoll anzeigen“, für die Rolle Betreuer/in und für Admins. Die freien Texte der
+persönlichen Sicht, Biografie und Interessen werden nicht protokolliert. Das Protokoll würde sonst jede alte Fassung
+dieser Texte aufheben.
+
+**Verlauf der Person:** Hier steht, was das Feldprotokoll nicht erfasst:
+- Angaben, Vermögensposten, Stände, Genehmigungen, Zahlungen und Stammblatt-Zeilen, die angelegt oder gelöscht wurden;
+- Beteiligte, die hinzugefügt, entfernt oder geändert wurden, mit Rolle, Zeitraum und Notfallkontakt jeweils alt → neu;
+- je eingelesenem Kontoauszug ein Eintrag; Kontobewegungen von Hand und aus der Kasse einzeln.
+
+Mit der Löschung einer Akte wird auch ihr Protokoll gelöscht.
 
 ### Aufbewahrung und Löschung
 

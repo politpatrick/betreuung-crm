@@ -8,6 +8,7 @@
 namespace Espo\Modules\Betreuung\Tools\Beteiligte;
 
 use Espo\Core\Utils\Metadata;
+use Espo\Modules\Betreuung\Tools\Protokoll\Verlauf;
 use Espo\ORM\Entity;
 use Espo\ORM\EntityManager;
 
@@ -22,10 +23,14 @@ class Beteiligte
 {
     public const LINKS = ['Account' => 'institutionen', 'Contact' => 'kontakte'];
     private const SPALTEN = ['rolle', 'zusatz', 'aktenzeichen', 'notfallkontakt', 'informiertAm', 'rueckmeldungAm', 'seit', 'bis'];
+    /** Bezeichnungen im Verlauf (Änderungsprotokoll, Plan 14c) */
+    private const BEZEICHNUNG = ['rolle' => 'Rolle', 'zusatz' => 'Zusatz', 'aktenzeichen' => 'Aktenzeichen', 'notfallkontakt' => 'Notfallkontakt',
+        'informiertAm' => 'informiert am', 'rueckmeldungAm' => 'Rückmeldung am', 'seit' => 'seit', 'bis' => 'bis'];
 
     public function __construct(
         private EntityManager $entityManager,
         private Metadata $metadata,
+        private Verlauf $verlauf,
     ) {}
 
     /**
@@ -98,11 +103,29 @@ class Beteiligte
         }
 
         $beziehung = $this->entityManager->getRDBRepository('Betreuter')->getRelation($person, self::LINKS[$typ]);
+        $wert = fn (string $k, mixed $v) => match ($k) {
+            'notfallkontakt' => $v ? 'ja' : 'nein',
+            'informiertAm', 'rueckmeldungAm', 'seit', 'bis' => Verlauf::datum($v),
+            default => (string) $v !== '' ? (string) $v : '–',
+        };
 
         if (!$beziehung->isRelated($ziel)) {
             $beziehung->relate($ziel, $spalten);
+            $angaben = array_filter(array_intersect_key($spalten, self::BEZEICHNUNG), fn ($v) => $v !== null && $v !== '' && $v !== false);
+            $this->verlauf->eintrag($person->getId(), 'Beteiligte hinzugefügt: ' . $ziel->get('name') . ($angaben ? ' – ' . implode(', ',
+                array_map(fn ($k) => $k === 'notfallkontakt' ? 'Notfallkontakt' : self::BEZEICHNUNG[$k] . ' ' . $wert($k, $spalten[$k]),
+                    array_keys($angaben))) : ''));
         } elseif ($spalten) {
+            $aenderungen = [];
+
+            foreach (array_intersect_key(self::BEZEICHNUNG, $spalten) as $k => $label) {
+                $alt = $wert($k, $beziehung->getColumn($ziel, $k));
+                $neu = $wert($k, $spalten[$k]);
+                $alt !== $neu && $aenderungen[] = "$label $alt → $neu";
+            }
+
             $beziehung->updateColumns($ziel, $spalten);
+            $aenderungen && $this->verlauf->eintrag($person->getId(), 'Beteiligte geändert: ' . $ziel->get('name') . ' – ' . implode('; ', $aenderungen));
         }
     }
 
@@ -110,7 +133,15 @@ class Beteiligte
     {
         $ziel = isset(self::LINKS[$typ]) ? $this->entityManager->getEntityById($typ, $id) : null;
 
-        $ziel && $this->entityManager->getRDBRepository('Betreuter')->getRelation($person, self::LINKS[$typ])->unrelate($ziel);
+        $beziehung = $this->entityManager->getRDBRepository('Betreuter')->getRelation($person, self::LINKS[$typ]);
+
+        if (!$ziel || !$beziehung->isRelated($ziel)) {
+            return;
+        }
+
+        $rolle = (string) $beziehung->getColumn($ziel, 'rolle');
+        $beziehung->unrelate($ziel);
+        $this->verlauf->eintrag($person->getId(), 'Beteiligte entfernt: ' . $ziel->get('name') . ($rolle !== '' ? " – Rolle $rolle" : ''));
     }
 
     /**

@@ -3,7 +3,8 @@
         "name": {
             "type": "varchar",
             "required": true,
-            "maxLength": 150
+            "maxLength": 150,
+            "audited": true
         },
         "seite": {
             "type": "enum",
@@ -17,7 +18,8 @@
                 "Vermögen": "success",
                 "Verbindlichkeit": "warning"
             },
-            "maxLength": 20
+            "maxLength": 20,
+            "audited": true
         },
         "art": {
             "type": "enum",
@@ -39,18 +41,22 @@
             ],
             "default": "Girokonto",
             "erweiterbar": true,
-            "maxLength": 100
+            "maxLength": 100,
+            "audited": true
         },
         "institut": {
             "type": "link",
-            "tooltip": true
+            "tooltip": true,
+            "audited": true
         },
         "nummer": {
             "type": "varchar",
-            "maxLength": 100
+            "maxLength": 100,
+            "audited": true
         },
         "eroeffnetAm": {
-            "type": "date"
+            "type": "date",
+            "audited": true
         },
         "aufgeloestAm": {
             "type": "date",
@@ -93,11 +99,13 @@
         "zugriff": {
             "type": "text",
             "rows": 2,
-            "tooltip": true
+            "tooltip": true,
+            "audited": true
         },
         "pKonto": {
             "type": "bool",
-            "tooltip": true
+            "tooltip": true,
+            "audited": true
         },
         "sperrvereinbarung": {
             "type": "enum",
@@ -109,7 +117,8 @@
                 "nicht erforderlich"
             ],
             "maxLength": 40,
-            "tooltip": true
+            "tooltip": true,
+            "audited": true
         },
         "titel": {
             "type": "enum",
@@ -123,13 +132,15 @@
                 "Lohn-/Rentenpfändung",
                 "Insolvenzverfahren"
             ],
-            "maxLength": 40
+            "maxLength": 40,
+            "audited": true
         },
         "rate": {
             "type": "float",
             "min": 0,
             "decimalPlaces": 2,
-            "tooltip": true
+            "tooltip": true,
+            "audited": true
         },
         "naechsterSchritt": {
             "type": "varchar",

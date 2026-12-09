@@ -129,6 +129,12 @@ class AfterInstall
                     $entityManager->saveEntity($exists);
                 }
 
+                // Änderungsprotokoll (14c): Betreuer:innen sehen alte Werte – nur wenn noch nichts eingestellt ist
+                if ($name === 'Betreuer/in' && $exists->get('auditPermission') === 'not-set') {
+                    $exists->set('auditPermission', 'yes');
+                    $entityManager->saveEntity($exists);
+                }
+
                 continue;
             }
 
@@ -143,6 +149,7 @@ class AfterInstall
                 'portalPermission' => 'no',
                 'groupEmailAccountPermission' => 'no',
                 'dataPrivacyPermission' => 'no',
+                'auditPermission' => $name === 'Betreuer/in' ? 'yes' : 'no',
             ]);
         }
 

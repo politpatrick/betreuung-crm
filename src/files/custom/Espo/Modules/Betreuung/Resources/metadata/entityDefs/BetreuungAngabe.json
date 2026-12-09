@@ -4,7 +4,8 @@
             "type": "varchar",
             "maxLength": 255,
             "required": true,
-            "view": "betreuung:views/angabe/fields/name"
+            "view": "betreuung:views/angabe/fields/name",
+            "audited": true
         },
         "art": {
             "type": "enum",
@@ -16,7 +17,8 @@
             ],
             "default": "diagnose",
             "required": true,
-            "maxLength": 20
+            "maxLength": 20,
+            "audited": true
         },
         "betreuter": {
             "type": "link",
@@ -25,44 +27,55 @@
         "code": {
             "type": "varchar",
             "maxLength": 10,
-            "tooltip": true
+            "tooltip": true,
+            "audited": true
         },
         "notfall": {
             "type": "bool",
-            "tooltip": true
+            "tooltip": true,
+            "audited": true
         },
         "dosierung": {
             "type": "varchar",
             "maxLength": 100,
-            "tooltip": true
+            "tooltip": true,
+            "audited": true
         },
         "bedarf": {
-            "type": "bool"
+            "type": "bool",
+            "audited": true
         },
         "reaktion": {
             "type": "varchar",
-            "maxLength": 255
+            "maxLength": 255,
+            "audited": true
         },
         "seit": {
-            "type": "date"
+            "type": "date",
+            "audited": true
         },
         "bis": {
             "type": "date",
-            "tooltip": true
+            "tooltip": true,
+            "audited": true
         },
         "kontakt": {
-            "type": "link"
+            "type": "link",
+            "audited": true
         },
         "institution": {
-            "type": "link"
+            "type": "link",
+            "audited": true
         },
         "nachweis": {
             "type": "link",
-            "tooltip": true
+            "tooltip": true,
+            "audited": true
         },
         "bemerkung": {
             "type": "text",
-            "rows": 2
+            "rows": 2,
+            "audited": true
         },
         "nummer": {
             "type": "autoincrement",

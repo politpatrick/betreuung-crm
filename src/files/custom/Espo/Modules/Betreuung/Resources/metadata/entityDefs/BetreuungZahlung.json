@@ -3,7 +3,8 @@
         "name": {
             "type": "varchar",
             "required": true,
-            "maxLength": 150
+            "maxLength": 150,
+            "audited": true
         },
         "richtung": {
             "type": "enum",
@@ -17,14 +18,16 @@
                 "Einnahme": "success",
                 "Ausgabe": "warning"
             },
-            "maxLength": 20
+            "maxLength": 20,
+            "audited": true
         },
         "partner": {
             "type": "linkParent",
             "entityList": [
                 "Account",
                 "Contact"
-            ]
+            ],
+            "audited": true
         },
         "betrag": {
             "type": "float",
@@ -42,7 +45,8 @@
                 "jährlich"
             ],
             "default": "monatlich",
-            "maxLength": 20
+            "maxLength": 20,
+            "audited": true
         },
         "beginn": {
             "type": "date",
@@ -67,7 +71,8 @@
             "readOnlyAfterCreate": true
         },
         "bescheid": {
-            "type": "link"
+            "type": "link",
+            "audited": true
         },
         "description": {
             "type": "text"
@@ -112,7 +117,8 @@
                 "Sonstige Ausgaben"
             ],
             "maxLength": 60,
-            "tooltip": true
+            "tooltip": true,
+            "audited": true
         },
         "zahlweg": {
             "type": "enum",
@@ -125,7 +131,8 @@
                 "bar",
                 "Verrechnung (z. B. mit Heimkosten)"
             ],
-            "maxLength": 60
+            "maxLength": 60,
+            "audited": true
         },
         "faelligkeitstag": {
             "type": "int",
@@ -135,7 +142,8 @@
         },
         "konto": {
             "type": "link",
-            "tooltip": true
+            "tooltip": true,
+            "audited": true
         },
         "vertragsnummer": {
             "type": "varchar",

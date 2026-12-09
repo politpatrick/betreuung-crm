@@ -347,6 +347,10 @@ statt Eigenbau; Kategorien/Kontierung dort, Übergabe als CSV/CAMT. Vorher prüf
     löscht; Fristen rechtlich klären. **Erledigt in 1.37.0** (ADR 0018): „Aufbewahrung bis“ (10 Jahre, 30 bei Freiheit/
     Gesundheit, nicht vor der Steuerfrist), Aufgabe zur Freigabe, Löschen nur durch Admins, Löschprotokoll ohne Namen.
 14c. **Änderungsprotokoll** (S, Einstellen): weitere Felder auf „protokolliert“ (Gesundheitsdaten, Vermögen, Rollen).
+    **Erledigt in 1.38.0:** Felder zu Identität, Anschrift, Verfahren, Vorsorge, Gesundheit, Vermögen, Genehmigungen und
+    Zahlungen protokolliert, die freien Texte der persönlichen Sicht bewusst nicht (Datensparsamkeit). Im Verlauf der
+    Person stehen Anlegen und Löschen von Einträgen, Rollen in der Akte (alt → neu) und eingelesene Kontoauszüge. Das
+    Audit-Protokoll ist für die Rolle Betreuer/in freigegeben.
 14d. **Vertretung** (S): befristete Teamzugehörigkeit für Urlaub/Krankheit.
 
 ### Phase 6 – Technik (begleitend, jeweils vor dem Umbau eines Bereichs)

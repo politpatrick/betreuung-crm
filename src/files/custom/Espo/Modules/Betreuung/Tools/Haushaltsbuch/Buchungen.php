@@ -11,6 +11,7 @@ use Espo\Core\Acl;
 use Espo\Core\Exceptions\BadRequest;
 use Espo\Core\Exceptions\Forbidden;
 use Espo\Core\Exceptions\NotFound;
+use Espo\Modules\Betreuung\Tools\Protokoll\Verlauf;
 use Espo\ORM\Entity;
 use Espo\ORM\EntityManager;
 use InvalidArgumentException;
@@ -41,6 +42,7 @@ class Buchungen
         private EntityManager $entityManager,
         private Acl $acl,
         private Kontoauszug $kontoauszug,
+        private Verlauf $verlauf,
     ) {}
 
     /** Vor dem Speichern: Name aus Gegenseite bzw. Zweck; Person und Zuständigkeit vom Konto bzw. der Kasse. */
@@ -143,6 +145,9 @@ class Buchungen
                 'stichtag' => $a['saldo']['datum'], 'betrag' => $a['saldo']['betrag'], 'description' => 'Aus dem Kontoauszug übernommen.']);
             $saldo = date('d.m.Y', strtotime($a['saldo']['datum'])) . ': ' . number_format($a['saldo']['betrag'], 2, ',', '.') . ' €';
         }
+
+        $neu && $this->verlauf->eintrag($po->get('betreuterId'), 'Kontoauszug eingelesen: ' . $po->get('name') . ', ' . $neu
+            . ($neu === 1 ? ' neue Kontobewegung' : ' neue Kontobewegungen'));
 
         return ['format' => $a['format'], 'neu' => $neu, 'doppelt' => count($zeilen) - $neu, 'ohneKategorie' => $ohne, 'saldo' => $saldo];
     }

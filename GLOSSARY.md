@@ -85,6 +85,11 @@ _Avoid_: Aktenzeichen (das ist das des Gerichts)
 Bis wann die Akte einer beendeten Betreuung aufbewahrt wird; danach wird sie nach Freigabe endgültig gelöscht.
 _Avoid_: Löschfrist, Archivierungsdatum
 
+**Änderungsprotokoll**:
+Wer wann was an einer Akte geändert hat, mit altem und neuem Wert, dazu angelegte und gelöschte Einträge und
+Änderungen an Rollen.
+_Avoid_: Verlauf (das ist die Zeitleiste der Akte mit Notizen und Ereignissen), Löschprotokoll
+
 **Löschprotokoll**:
 Nachweis, dass und wann eine Akte gelöscht wurde, ohne Namen und Inhalte.
 _Avoid_: Papierkorb (dort ist nichts endgültig gelöscht)
