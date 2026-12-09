@@ -21,7 +21,8 @@
         "BetreuungRegistrierung": "Registration",
         "BetreuungUnterwegs": "On the go",
         "BetreuungBuchung": "Booking",
-        "BetreuungLoeschung": "Deletion log"
+        "BetreuungLoeschung": "Deletion log",
+        "BetreuungVertretung": "Substitution"
     },
     "scopeNamesPlural": {
         "Betreuter": "Betreute Personen",
@@ -45,12 +46,14 @@
         "BetreuungRegistrierung": "Registrations",
         "BetreuungUnterwegs": "On the go",
         "BetreuungBuchung": "Bookings",
-        "BetreuungLoeschung": "Deletion log"
+        "BetreuungLoeschung": "Deletion log",
+        "BetreuungVertretung": "Substitutions"
     },
     "links": {
         "cases": "Vorgänge"
     },
     "dashlets": {
-        "Cases": "Meine Vorgänge"
+        "Cases": "Meine Vorgänge",
+        "BetreuungVertretung": "Substitution"
     }
 }

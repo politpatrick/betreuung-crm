@@ -1,0 +1,35 @@
+{
+    "fields": {
+        "name": "Vertretung",
+        "vertretener": "Vertretene Person",
+        "vertreter": "Vertreten durch",
+        "von": "von",
+        "bis": "bis",
+        "anlass": "Anlass",
+        "status": "Status",
+        "description": "Hinweise",
+        "assignedUser": "Zuständig",
+        "createdAt": "Angelegt am",
+        "createdBy": "Angelegt von"
+    },
+    "options": {
+        "anlass": {
+            "Urlaub": "Urlaub",
+            "Krankheit": "Krankheit",
+            "Fortbildung": "Fortbildung",
+            "Sonstiges": "Sonstiges"
+        },
+        "status": {
+            "Geplant": "Geplant",
+            "Aktiv": "Aktiv",
+            "Beendet": "Beendet"
+        }
+    },
+    "tooltips": {
+        "vertretener": "Wer abwesend ist. Ohne Admin-Recht kannst du nur deine eigene Vertretung eintragen.",
+        "vertreter": "Bekommt von–bis Zugang zu den Teams der vertretenen Person – mit den Rechten der eigenen Rolle; danach wird er wieder entzogen."
+    },
+    "labels": {
+        "Create BetreuungVertretung": "Vertretung eintragen"
+    }
+}

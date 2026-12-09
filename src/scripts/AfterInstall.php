@@ -163,6 +163,7 @@ class AfterInstall
             'BetreuungFristenNachholen' => ['Betreuung: Widerspruchsfristen nachholen', '*/15 * * * *'],
             'BetreuungVerguetungFristen' => ['Betreuung: Vergütungsanträge fällig', '30 6 * * *'],
             'BetreuungLoeschfristen' => ['Betreuung: Aufbewahrungsfristen', '45 6 * * *'],
+            'BetreuungVertretungen' => ['Betreuung: Vertretungen beginnen und beenden', '5 0 * * *'],
         ];
 
         foreach ($jobs as $job => [$name, $scheduling]) {
@@ -265,6 +266,13 @@ class AfterInstall
             in_array('BetreuungRegistrierung', $neu, true) || array_splice($neu,
                 ($i = array_search('BetreuungVorlagen', $neu, true)) === false ? count($neu) : $i + 1, 0, ['BetreuungRegistrierung']);
             $configWriter->set('betreuungRegistrierungMenue', true);
+        }
+
+        // Einmalig: Menüpunkt „Vertretungen“ nach „Registrierung“
+        if (!$config->get('betreuungVertretungMenue')) {
+            in_array('BetreuungVertretung', $neu, true) || array_splice($neu,
+                ($i = array_search('BetreuungRegistrierung', $neu, true)) === false ? count($neu) : $i + 1, 0, ['BetreuungVertretung']);
+            $configWriter->set('betreuungVertretungMenue', true);
         }
 
         // Einmalig: Menüpunkt „Unterwegs“ (Handy-Seite für Hausbesuche) nach „Betreute Personen“
@@ -810,6 +818,7 @@ class AfterInstall
                 'BetreuungBuchung' => $noStream($full('team')),
                 'BetreuungMerkmal' => $noStream($full('team')),
                 'BetreuungRegistrierung' => $noStream($full('own')),
+                'BetreuungVertretung' => $noStream(['create' => 'yes', 'read' => 'all', 'edit' => 'own', 'delete' => 'own']),
                 'BetreuungAngabe' => $noStream($full('team')),
                 'BetreuungZiel' => $noStream($full('team')),
                 'BetreuungAufgabenvorlage' => $noStream($read('all')),
@@ -838,6 +847,7 @@ class AfterInstall
                 'BetreuungBuchung' => $noStream($full('all')),
                 'BetreuungMerkmal' => $noStream($full('all')),
                 'BetreuungRegistrierung' => $noStream($full('all')),
+                'BetreuungVertretung' => $noStream($full('all', 'all')),
                 'BetreuungAngabe' => $noStream($full('all')),
                 'BetreuungZiel' => $noStream($full('all')),
                 'BetreuungAufgabenvorlage' => $noStream($full('all', 'no')),
@@ -866,6 +876,7 @@ class AfterInstall
                 'BetreuungBuchung' => $noStream($read('team')),
                 'BetreuungMerkmal' => $noStream($read('team')),
                 'BetreuungRegistrierung' => $noStream($read('own')),
+                'BetreuungVertretung' => $noStream($read('all')),
                 'BetreuungAngabe' => $noStream($read('team')),
                 'BetreuungZiel' => $noStream($read('team')),
                 'BetreuungAufgabenvorlage' => $noStream($read('all')),

@@ -1,0 +1,26 @@
+{
+    "view": "betreuung:views/dashlets/vertretung",
+    "aclScope": "BetreuungVertretung",
+    "options": {
+        "fields": {
+            "title": {
+                "type": "varchar",
+                "required": true
+            }
+        },
+        "defaults": {
+            "title": "Vertretung"
+        },
+        "layout": [
+            {
+                "rows": [
+                    [
+                        {
+                            "name": "title"
+                        }
+                    ]
+                ]
+            }
+        ]
+    }
+}

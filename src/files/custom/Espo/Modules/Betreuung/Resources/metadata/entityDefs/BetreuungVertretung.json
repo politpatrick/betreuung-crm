@@ -1,0 +1,110 @@
+{
+    "fields": {
+        "name": {
+            "type": "varchar",
+            "maxLength": 200,
+            "readOnly": true
+        },
+        "vertretener": {
+            "type": "link",
+            "required": true,
+            "tooltip": true,
+            "audited": true
+        },
+        "vertreter": {
+            "type": "link",
+            "required": true,
+            "tooltip": true,
+            "audited": true
+        },
+        "von": {
+            "type": "date",
+            "required": true,
+            "audited": true
+        },
+        "bis": {
+            "type": "date",
+            "required": true,
+            "audited": true
+        },
+        "anlass": {
+            "type": "enum",
+            "options": [
+                "Urlaub",
+                "Krankheit",
+                "Fortbildung",
+                "Sonstiges"
+            ],
+            "default": "Urlaub"
+        },
+        "status": {
+            "type": "enum",
+            "options": [
+                "Geplant",
+                "Aktiv",
+                "Beendet"
+            ],
+            "default": "Geplant",
+            "readOnly": true,
+            "style": {
+                "Aktiv": "success",
+                "Beendet": "default",
+                "Geplant": "info"
+            }
+        },
+        "hinzugefuegteTeams": {
+            "type": "jsonArray",
+            "readOnly": true,
+            "layoutAvailabilityList": []
+        },
+        "description": {
+            "type": "text"
+        },
+        "assignedUser": {
+            "type": "link",
+            "readOnly": true
+        },
+        "createdAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "modifiedAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "createdBy": {
+            "type": "link",
+            "readOnly": true
+        },
+        "modifiedBy": {
+            "type": "link",
+            "readOnly": true
+        }
+    },
+    "links": {
+        "vertretener": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "vertreter": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "assignedUser": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "createdBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "modifiedBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        }
+    },
+    "collection": {
+        "orderBy": "von",
+        "order": "desc"
+    }
+}

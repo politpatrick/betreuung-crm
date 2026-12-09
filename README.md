@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.38.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.39.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.38.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.39.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -369,6 +369,25 @@ An der Person (Menü ▾):
   werden dir zugewiesen; automatische Fristen und Standardvorgänge entstehen nicht zusätzlich. Dokumente kommen mit
   Datei in die Akte und lassen sich danach in paperless ablegen. Nicht im Paket und damit nicht dabei: Vergütungen,
   E-Mails, Verlauf. Pakete bis 500 MB.
+
+### Vertretung
+
+Unter **Vertretungen** trägst du ein, wer dich von wann bis wann vertritt, und den Anlass (Urlaub, Krankheit,
+Fortbildung, Sonstiges). Ohne Admin-Recht geht das nur für die eigene Abwesenheit, Admins können es für alle.
+
+So läuft eine Vertretung ab:
+- **Am ersten Tag** wird die Vertreter:in Mitglied in deinen Teams. Sie sieht damit deine Akten mit den Rechten ihrer
+  eigenen Rolle; eine Praktikant:in mit „Nur lesen“ kann also nur lesen. Liegt der Beginn heute oder früher, gilt das
+  sofort.
+- **Nach dem letzten Tag** werden ihr die Teams wieder entzogen. Teams, in denen sie schon vorher war, bleiben.
+  Überschneiden sich zwei Vertretungen, bleibt ein Team so lange, wie eine davon es braucht.
+- Die Vertreter:in bekommt eine **Benachrichtigung**.
+- **Deine Aufgaben** bleiben bei dir. Die Vertretung sieht die offenen, bis zum Ende fälligen Aufgaben an der
+  Vertretung (Panel „Offene Aufgaben bis zum Ende“) und im Dashlet **Vertretung**, das sich jede:r auf die Startseite
+  legen kann.
+
+Wenn jede:r Betreuer:in ein eigenes Team hat, sieht die Vertretung genau deren Akten. Bei einem gemeinsamen Büro-Team
+sieht sie das ganze Team.
 
 ### Änderungsprotokoll
 

@@ -23,7 +23,8 @@
         "BetreuungRegistrierung": "Registrierung (BtOG)",
         "BetreuungUnterwegs": "Unterwegs",
         "BetreuungBuchung": "Kontobewegung",
-        "BetreuungLoeschung": "Löschprotokoll"
+        "BetreuungLoeschung": "Löschprotokoll",
+        "BetreuungVertretung": "Vertretung"
     },
     "scopeNamesPlural": {
         "Account": "Institutionen",
@@ -49,12 +50,14 @@
         "BetreuungRegistrierung": "Registrierung",
         "BetreuungUnterwegs": "Unterwegs",
         "BetreuungBuchung": "Kontobewegungen",
-        "BetreuungLoeschung": "Löschprotokoll"
+        "BetreuungLoeschung": "Löschprotokoll",
+        "BetreuungVertretung": "Vertretungen"
     },
     "links": {
         "cases": "Vorgänge"
     },
     "dashlets": {
-        "Cases": "Meine Vorgänge"
+        "Cases": "Meine Vorgänge",
+        "BetreuungVertretung": "Vertretung"
     }
 }

@@ -10,5 +10,9 @@
     "BetreuungLoeschfristen": {
         "name": "Betreuung: Aufbewahrungsfristen",
         "jobClassName": "Espo\\Modules\\Betreuung\\Jobs\\Loeschfristen"
+    },
+    "BetreuungVertretungen": {
+        "name": "Betreuung: Vertretungen",
+        "jobClassName": "Espo\\Modules\\Betreuung\\Jobs\\Vertretungen"
     }
 }

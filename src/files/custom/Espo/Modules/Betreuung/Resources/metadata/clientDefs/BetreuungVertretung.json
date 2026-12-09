@@ -1,0 +1,13 @@
+{
+    "controller": "controllers/record",
+    "iconClass": "fas fa-user-friends",
+    "bottomPanels": {
+        "detail": [
+            {
+                "name": "aufgaben",
+                "label": "Offene Aufgaben bis zum Ende",
+                "view": "betreuung:views/vertretung/panels/aufgaben"
+            }
+        ]
+    }
+}

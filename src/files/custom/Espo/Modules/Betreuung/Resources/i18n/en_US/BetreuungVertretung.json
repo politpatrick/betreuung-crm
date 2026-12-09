@@ -1,0 +1,31 @@
+{
+    "fields": {
+        "name": "Substitution",
+        "vertretener": "Absent user",
+        "vertreter": "Substitute",
+        "von": "From",
+        "bis": "Until",
+        "anlass": "Reason",
+        "status": "Status",
+        "description": "Notes",
+        "assignedUser": "Assigned",
+        "createdAt": "Created at",
+        "createdBy": "Created by"
+    },
+    "options": {
+        "anlass": {
+            "Urlaub": "Vacation",
+            "Krankheit": "Sickness",
+            "Fortbildung": "Training",
+            "Sonstiges": "Other"
+        },
+        "status": {
+            "Geplant": "Planned",
+            "Aktiv": "Active",
+            "Beendet": "Ended"
+        }
+    },
+    "labels": {
+        "Create BetreuungVertretung": "Add substitution"
+    }
+}

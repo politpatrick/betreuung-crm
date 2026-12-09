@@ -1,0 +1,29 @@
+[
+    {
+        "label": "",
+        "rows": [
+            [
+                {
+                    "name": "vertretener"
+                },
+                {
+                    "name": "vertreter"
+                }
+            ],
+            [
+                {
+                    "name": "von"
+                },
+                {
+                    "name": "bis"
+                }
+            ],
+            [
+                {
+                    "name": "anlass"
+                },
+                false
+            ]
+        ]
+    }
+]

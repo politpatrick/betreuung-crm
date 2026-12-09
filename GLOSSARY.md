@@ -85,6 +85,12 @@ _Avoid_: Aktenzeichen (das ist das des Gerichts)
 Bis wann die Akte einer beendeten Betreuung aufbewahrt wird; danach wird sie nach Freigabe endgültig gelöscht.
 _Avoid_: Löschfrist, Archivierungsdatum
 
+**Vertretung**:
+Wer eine abwesende Betreuerin oder einen abwesenden Betreuer für einen festen Zeitraum vertritt und dafür Zugang zu
+deren Akten bekommt.
+_Avoid_: Verhinderungsbetreuung (vom Gericht bestellt, Feld an der Person), Stellvertretung (rechtliche Vertretung der
+betreuten Person)
+
 **Änderungsprotokoll**:
 Wer wann was an einer Akte geändert hat, mit altem und neuem Wert, dazu angelegte und gelöschte Einträge und
 Änderungen an Rollen.

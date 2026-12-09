@@ -351,7 +351,11 @@ statt Eigenbau; Kategorien/Kontierung dort, Übergabe als CSV/CAMT. Vorher prüf
     Zahlungen protokolliert, die freien Texte der persönlichen Sicht bewusst nicht (Datensparsamkeit). Im Verlauf der
     Person stehen Anlegen und Löschen von Einträgen, Rollen in der Akte (alt → neu) und eingelesene Kontoauszüge. Das
     Audit-Protokoll ist für die Rolle Betreuer/in freigegeben.
-14d. **Vertretung** (S): befristete Teamzugehörigkeit für Urlaub/Krankheit.
+14d. **Vertretung** (S): befristete Teamzugehörigkeit für Urlaub/Krankheit. **Erledigt in 1.39.0:** Menüpunkt
+    „Vertretungen“ (vertretene Person, Vertretung, von–bis, Anlass). Die Vertreter:in ist in diesem Zeitraum Mitglied
+    in den Teams der vertretenen Person und hat die Rechte ihrer eigenen Rolle. Danach werden nur die so hinzugefügten
+    Teams wieder entzogen. Dazu kommen eine Benachrichtigung, ein Panel und ein Dashlet mit den offenen Aufgaben bis zum
+    Ende. Anlegen dürfen die vertretene Person selbst und Admins.
 
 ### Phase 6 – Technik (begleitend, jeweils vor dem Umbau eines Bereichs)
 
