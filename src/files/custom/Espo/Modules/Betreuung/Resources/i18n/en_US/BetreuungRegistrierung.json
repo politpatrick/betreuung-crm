@@ -1,8 +1,24 @@
 {
     "fields": {
-        "name": "Name"
+        "name": "Name",
+        "vbvgEinstufung": "Remuneration level (§ 8 VBVG)",
+        "vbvgBescheid": "Determination notice"
     },
     "labels": {
         "Create BetreuungRegistrierung": "Create Registration"
+    },
+    "links": {
+        "vbvgBescheid": "Determination notice"
+    },
+    "options": {
+        "vbvgEinstufung": {
+            "": "",
+            "1": "Level 1",
+            "2": "Level 2 (university degree)"
+        }
+    },
+    "tooltips": {
+        "vbvgEinstufung": "Level as determined by the court (§ 8 (3) VBVG). New guardianship cases get the matching billing template suggested.",
+        "vbvgBescheid": "Decision from the determination procedure (document)."
     }
 }

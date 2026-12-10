@@ -16,7 +16,7 @@
         "sachkundeNachgewiesenAm": "Sachkunde vollständig nachgewiesen am",
         "vbvgFeststellungAm": "VBVG-Feststellung vom",
         "vbvgMitgeteiltAm": "Stammbehörde informiert am",
-        "vbvgEinstufung": "Vergütungseinstufung",
+        "vbvgEinstufung": "Vergütungsstufe (§ 8 VBVG)",
         "nachweise": "Nachweise (Dokumente)",
         "description": "Notizen",
         "assignedUser": "Zuständig",
@@ -24,14 +24,16 @@
         "createdAt": "Angelegt am",
         "modifiedAt": "Geändert am",
         "createdBy": "Angelegt von",
-        "modifiedBy": "Geändert von"
+        "modifiedBy": "Geändert von",
+        "vbvgBescheid": "Feststellungsbescheid"
     },
     "links": {
         "betreuer": "Betreuer:in",
         "stammbehoerde": "Stammbehörde",
         "haftpflichtVersicherer": "Versicherer",
         "nachweise": "Nachweise",
-        "aufgaben": "Aufgaben"
+        "aufgaben": "Aufgaben",
+        "vbvgBescheid": "Feststellungsbescheid"
     },
     "tooltips": {
         "betreuer": "Benutzer, dessen Registrierung als beruflicher Betreuer das ist; die Aufgaben gehen an ihn.",
@@ -43,10 +45,18 @@
         "haftpflichtBis": "Hauptfälligkeit bzw. Ablauf – vier Wochen vorher entsteht die Aufgabe, den Nachweis zu prüfen. Wegfall der Versicherung unverzüglich mitteilen.",
         "sachkundeVorlaeufig": "Registrierung als Vereinsmitarbeiter:in mit noch nicht vollständiger Sachkunde: vollständiger Nachweis binnen eines Jahres ab Registrierung (§ 23 Abs. 4 BtOG).",
         "vbvgFeststellungAm": "Ergebnis des Feststellungsverfahrens nach § 8 Abs. 3 VBVG – unaufgefordert der Stammbehörde mitteilen (§ 25 Abs. 3 BtOG).",
-        "vbvgEinstufung": "z. B. Vergütungstabelle C",
-        "nachweise": "Führungszeugnis, Schuldnerauskunft, Versicherungsbestätigung, Sachkundenachweise, Bescheide."
+        "vbvgEinstufung": "Stufe nach Feststellung des Amtsgerichts (§ 8 Abs. 3 VBVG, seit 2026 zwei Stufen). Neue Vorgänge „Rechtliche Betreuung“ bekommen die Abrechnungsvorlage dieser Stufe vorgeschlagen.",
+        "nachweise": "Führungszeugnis, Schuldnerauskunft, Versicherungsbestätigung, Sachkundenachweise, Bescheide.",
+        "vbvgBescheid": "Beschluss bzw. Bescheid aus dem Feststellungsverfahren (Dokument)."
     },
     "labels": {
         "Create BetreuungRegistrierung": "Registrierung anlegen"
+    },
+    "options": {
+        "vbvgEinstufung": {
+            "": "",
+            "1": "Stufe 1",
+            "2": "Stufe 2 (Hochschulabschluss)"
+        }
     }
 }

@@ -592,6 +592,14 @@ Reihenfolge:
     *Rechte:* Jeder Reiter folgt den bisherigen Rechten; wer einen Bereich nicht sehen darf, sieht den Reiter nicht.
     *Prüfkriterium:* Menü hat einen Punkt „Organisation“; alle bisherigen Funktionen sind von dort erreichbar
     (Browser); die Lesen-Rolle sieht nur ihre Reiter.
+    *Entscheidungen 10.12.2026:* Mitteilungen als eigenes Objekt; Eingruppierung als Vergütungsstufe 1/2 (seit dem
+    VBVG 2026 nur zwei Stufen) mit Vorschlag der Abrechnungsvorlage. Umsetzung in drei Schritten (a–c).
+    **33a erledigt in 1.47.0:**
+    - „Vergütungsstufe (§ 8 VBVG)“ an der Registrierung ist eine Auswahl Stufe 1/2 statt Text, dazu das Feld
+      „Feststellungsbescheid“ (Dokument).
+    - Neuer Vorgang „Rechtliche Betreuung“ ohne Vorlage: Vorlage für Berufsbetreuer dieser Stufe, die neueste aktive
+      (`Verguetung\Vorlagenvorschlag`, Hook am Vorgang). Gewählte Vorlagen und bestehende Vorgänge bleiben.
+    - Bestand: keine Registrierung vorhanden. Test `tests/eingruppierung-test.php` (zuerst rot).
 34. **Fax und eBO über das E-Mail-Programm, Brücke zu Outlook** (M, Prüfung zuerst).
     *Ist:* Mails holt EspoCRM selbst ab (Postfach in EspoCRM), paperless hat keine Mailkonten. Fax gibt es nicht.
     Das eBO bleibt außerhalb, weil Programme registriert sein müssen (ADR 0017).

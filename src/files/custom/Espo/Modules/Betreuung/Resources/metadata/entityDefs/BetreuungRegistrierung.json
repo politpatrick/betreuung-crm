@@ -71,8 +71,18 @@
             "audited": true
         },
         "vbvgEinstufung": {
-            "type": "varchar",
-            "maxLength": 100,
+            "type": "enum",
+            "options": [
+                "",
+                "1",
+                "2"
+            ],
+            "tooltip": true,
+            "audited": true,
+            "maxLength": 20
+        },
+        "vbvgBescheid": {
+            "type": "link",
             "tooltip": true
         },
         "nachweise": {
@@ -153,6 +163,10 @@
         "modifiedBy": {
             "type": "belongsTo",
             "entity": "User"
+        },
+        "vbvgBescheid": {
+            "type": "belongsTo",
+            "entity": "Document"
         }
     },
     "collection": {
