@@ -599,6 +599,15 @@ Reihenfolge:
     Darstellung je Akte als Panel an der Vertretung und als PDF in jeder Akte. Bei Ende der Vertretung bekommt die
     vertretene Person eine Benachrichtigung mit Link.
     *Prüfkriterium:* Test mit Vertretung über drei Tage, Aktionen davor, darin und danach: nur die mittleren erscheinen.
+    **Erledigt in 1.52.0:**
+    - `Vertretung\Uebergabe` liest je Akte der vertretenen Person (zuständig), was die Vertreter:in im Zeitraum getan
+      hat: Aufgaben angelegt und erledigt, Kontaktnachweise (auch an Vorgängen), Dokumente, gesendete E-Mails,
+      Einschätzungen und Änderungsprotokoll. Er wird gelesen, nicht mitgeschrieben, gilt also rückwirkend.
+    - Panel „Übergabebericht“ an der Vertretung; „Als PDF ablegen“ erzeugt **ein** Dokument der vertretenen Person,
+      verknüpft mit allen Akten des Berichts (statt eines PDF je Akte).
+    - Beim Ende der Vertretung bekommt die vertretene Person eine Benachrichtigung mit der Zahl der Einträge.
+    - Geprüft: `tests/uebergabe-test.php` (zuerst rot: davor/danach, andere Personen, fremde Akten ausgeschlossen);
+      im Browser mit einer Test-Vertretung (Panel, PDF-Inhalt, Verknüpfung), danach entfernt.
 30. **E-Mail, Fax und eBO als Dokumenttyp in paperless** (S–M; die Eingangswege selbst in 34).
     *Ist:* paperless hat die Dokumenttypen Bericht, Bescheid, E-Mail, Rechnung. Die Mail-Ablage
     (`Email/Archiv.php`) setzt **keinen** Dokumenttyp, auch nicht für die EML.

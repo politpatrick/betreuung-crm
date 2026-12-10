@@ -19,7 +19,8 @@ use Espo\ORM\EntityManager;
  * Vertretung (Plan 14d): Von „von“ bis „bis“ ist die Vertreter:in Mitglied in den Teams der vertretenen Person und sieht
  * deren Akten mit den Rechten der eigenen Rolle. Entzogen werden danach nur Teams, die die Vertretung selbst hinzugefügt
  * hat (hinzugefuegteTeams) – braucht eine andere laufende Vertretung derselben Vertreter:in das Team, geht es auf diese
- * über. Zuständigkeit für Aufgaben bleibt; die offenen Aufgaben bis zum Ende zeigt aufgaben().
+ * über. Zuständigkeit für Aufgaben bleibt; die offenen Aufgaben bis zum Ende zeigt aufgaben(). Beim Ende bekommt die
+ * vertretene Person den Hinweis auf den Übergabebericht (Uebergabe).
  */
 class Vertretungen
 {
@@ -27,7 +28,10 @@ class Vertretungen
     public const AKTIV = 'Aktiv';
     public const BEENDET = 'Beendet';
 
-    public function __construct(private EntityManager $entityManager) {}
+    public function __construct(
+        private EntityManager $entityManager,
+        private Uebergabe $uebergabe,
+    ) {}
 
     /** Ohne Admin-Recht nur die eigene Vertretung eintragen bzw. ändern. */
     public static function darfAnlegen(User $user, Entity $v): void
@@ -88,6 +92,17 @@ class Vertretungen
 
         $this->entityManager->getEntityById('BetreuungVertretung', $v->getId())
             && $this->speichern($v, ['status' => $status, 'hinzugefuegteTeams' => []]);
+
+        // Übergabe (Plan 29): die vertretene Person erfährt, was in ihren Akten geschehen ist
+        if ($status === self::BEENDET && $v->get('vertretenerId')) {
+            $n = $this->uebergabe->bericht($v)['anzahl'];
+            $this->entityManager->createEntity('Notification', [
+                'type' => 'Message',
+                'userId' => $v->get('vertretenerId'),
+                'message' => 'Die Vertretung durch ' . $v->get('vertreterName') . ' bis ' . Verlauf::datum($v->get('bis')) . ' ist beendet. '
+                    . 'Übergabebericht mit ' . $n . ' Eintr' . ($n === 1 ? 'ag' : 'ägen') . ': Vertretungen › ' . $v->get('name') . '.',
+            ]);
+        }
     }
 
     /** Laufende Vertretung mit anderen Personen: der bisherigen Vertreter:in den Zugang entziehen, neu beginnen. */

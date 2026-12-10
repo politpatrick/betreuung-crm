@@ -350,5 +350,15 @@
         "route": "/Betreuung/serienbrief/senden",
         "method": "post",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Serienbrief"
+    },
+    {
+        "route": "/Betreuung/vertretung/:id/uebergabe",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Uebergabe"
+    },
+    {
+        "route": "/Betreuung/vertretung/:id/uebergabe",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Uebergabe"
     }
 ]

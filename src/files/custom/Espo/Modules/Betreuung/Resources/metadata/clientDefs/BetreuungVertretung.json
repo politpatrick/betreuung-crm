@@ -4,6 +4,11 @@
     "bottomPanels": {
         "detail": [
             {
+                "name": "uebergabe",
+                "label": "Übergabebericht",
+                "view": "betreuung:views/vertretung/panels/uebergabe"
+            },
+            {
                 "name": "aufgaben",
                 "label": "Offene Aufgaben bis zum Ende",
                 "view": "betreuung:views/vertretung/panels/aufgaben"

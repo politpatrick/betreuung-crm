@@ -37,7 +37,7 @@ class Aktenauszug
         'kontakte' => 'Persönliche Kontakte',
         'dokumente' => 'Dokumente',
     ];
-    private const STIL = 'body{font-family:Arial,sans-serif;font-size:10pt;color:#222} h1{font-size:16pt;color:#1F4E79;margin:0 0 2pt}
+    public const STIL = 'body{font-family:Arial,sans-serif;font-size:10pt;color:#222} h1{font-size:16pt;color:#1F4E79;margin:0 0 2pt}
         h2{font-size:12.5pt;color:#1F4E79;border-bottom:1px solid #1F4E79;margin:16pt 0 6pt} h3{font-size:10.5pt;margin:10pt 0 3pt}
         .klein{font-size:8.5pt;color:#555} table{border-collapse:collapse;width:100%;margin-bottom:6pt}
         td,th{border:1px solid #bbb;padding:2pt 4pt;vertical-align:top;font-size:9pt;text-align:left} th{background:#eee;width:32%}
