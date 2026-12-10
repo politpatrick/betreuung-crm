@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  *
  * Unterwegs (Plan 2c.12): fürs Handy beim Hausbesuch. Person suchen (ohne Suchbegriff: eigene Akten, längster Abstand
- * zum letzten Kontakt zuerst); zur Person Anschrift mit Google Maps/Apple Karten, Telefon zum Antippen, Notfallkontakte, Hausarzt und
+ * zum letzten Kontakt zuerst); zur Person Anschrift mit Google Maps/Apple Karten, Dokument scannen (Plan 27), Telefon zum Antippen, Notfallkontakte, Hausarzt und
  * Pflegedienst, Gesundheit, offene Aufgaben (abhaken); Kontakt erfassen (abgehaltener Termin) und Foto/Dokument mit der
  * Kamera als Dokument der Person ablegen.
  */
@@ -83,6 +83,7 @@ define('betreuung:views/unterwegs', ['view', 'betreuung:suchauswahl', 'betreuung
                     ${Karten.html(p.anschrift, true)}
                     ${tel(p.telefon)} ${p.email ? `<a class="btn btn-default" href="mailto:${esc(p.email)}"><span class="fas fa-envelope"></span> E-Mail</a>` : ''}</div>
                 <button type="button" class="btn btn-primary btn-lg" data-kontakt><span class="fas fa-handshake"></span> Kontakt erfassen</button>
+                <button type="button" class="btn btn-default btn-lg" data-scan><span class="fas fa-file-image"></span> Dokument scannen</button>
                 <label class="btn btn-default btn-lg" style="font-weight: normal"><span class="fas fa-camera"></span> Foto aufnehmen
                     <input type="file" accept="image/*" capture="environment" data-datei style="display: none"></label>
                 <label class="btn btn-default btn-lg" style="font-weight: normal"><span class="fas fa-file-arrow-up"></span> Dokument hochladen
@@ -107,6 +108,7 @@ define('betreuung:views/unterwegs', ['view', 'betreuung:suchauswahl', 'betreuung
             });
             $b.find('[data-kontakt]').on('click', () => this.kontaktFormular(p));
             $b.find('[data-datei]').on('change', e => e.currentTarget.files[0] && this.hochladen(p, e.currentTarget.files[0]));
+            $b.find('[data-scan]').on('click', () => this.createView('scan', 'betreuung:views/unterwegs/scan', {person: p}, v => v.render()));
             $b.find('[data-erledigt]').on('change', e => {
                 const el = e.currentTarget;
 

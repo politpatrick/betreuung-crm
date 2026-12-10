@@ -576,6 +576,18 @@ Reihenfolge:
     *Zu prüfen:* Ladezeit auf dem Handy (OpenCV.js ca. 8 MB, nur beim ersten Scan laden); Kamera über
     Dateiauswahl braucht kein HTTPS.
     *Prüfkriterium:* schräg fotografierter Brief wird gerade, lesbar und in paperless durchsuchbar.
+    **Erledigt in 1.56.0:**
+    - Knopf **Dokument scannen** in Unterwegs (`views/unterwegs/scan`, `betreuung:scanner`).
+    - OpenCV.js 4.10 unverändert unter `lib/opencv` (mit Lizenz und Herkunft); geladen erst beim ersten Scan.
+    - Ecken über Kanten und größtes Viereck, Griffe zum Nachziehen; Entzerren, dann Schwarzweiß (adaptiver
+      Schwellwert), Graustufen oder Farbe.
+    - Der Server baut das PDF ohne Bibliothek (`Unterwegs\ScanPdf`, eine A4-Seite je Bild) und legt es mit dem
+      Personen-Tag in den paperless-Posteingang (`Unterwegs\Scan`), ohne paperless als Dokument in die Akte.
+    - Geprüft:
+      - `tests/scan-test.php`: PDF gültig laut qpdf, Ablehnung kaputter Seiten, Weg ohne paperless.
+      - Im Browser in Handygröße an Erika mit einem künstlichen, schrägen Foto: Ecken auf 2 px genau, entzerrte Seite.
+        In paperless kam ein durchsuchbarer Text mit Tag Erika und Posteingang an; danach entfernt.
+      - Nicht geprüft: echte Handykamera und Ladezeit im Mobilfunk.
 28. **IBAN an Personen, Institutionen und Kontaktpersonen; Zuordnung im Kontoimport** (M).
     *Ist:* IBAN gibt es nur an der Abrechnungsvorlage und an der Buchung (aus dem Kontoauszug). Konten der Person
     (Vermögen) haben „Nummer“, keine geprüfte IBAN.

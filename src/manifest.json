@@ -1,6 +1,6 @@
 {
     "name": "Betreuung",
-    "version": "1.55.0",
+    "version": "1.56.0",
     "acceptableVersions": [">=9.0.0"],
     "php": [">=8.3.0"],
     "releaseDate": "2026-12-01",

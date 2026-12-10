@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.55.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.56.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.55.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.56.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -543,7 +543,13 @@ Zur Person stehen Anschrift mit Kartenlink, Telefon und E-Mail zum Antippen, Not
 Einrichtung und Krankenkasse mit Telefon, notfallrelevante Diagnosen, Allergien und Medikamente sowie die nächsten
 offenen Aufgaben (zum Abhaken). **Kontakt erfassen** legt einen abgehaltenen Termin an (Art, Datum, Uhrzeit, Dauer,
 Notiz) – er zählt als persönlicher Kontakt. **Foto aufnehmen** öffnet die Kamera, **Dokument hochladen** nimmt Bilder
-oder PDFs; beides wird als Dokument der Person abgelegt. „Ganze Akte öffnen“ führt in die normale Ansicht.
+oder PDFs; beides wird als Dokument der Person abgelegt.
+
+**Dokument scannen** macht aus Fotos ein sauberes PDF: Seite fotografieren (Blatt auf dunklem Untergrund, von oben),
+die erkannten Ecken bei Bedarf mit dem Finger nachziehen, Schwarzweiß, Graustufen oder Farbe wählen und „Seite
+übernehmen“. Mehrere Seiten werden ein PDF, das mit der Person als Tag in den paperless-Posteingang geht; paperless
+erkennt den Text. Ohne paperless-Verbindung landet es als Dokument in der Akte. Das Bild wird nur auf dem Handy
+bearbeitet (OpenCV.js, mit der Erweiterung ausgeliefert, Apache-2.0, beim ersten Scan einmal geladen, ca. 10 MB). „Ganze Akte öffnen“ führt in die normale Ansicht.
 
 ### Haushaltsbuch, Kassenbuch und Rechnungslegung
 

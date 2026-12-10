@@ -111,3 +111,7 @@ Jeder Punkt hat schon einmal Zeit gekostet. Neue Erkenntnisse hier ergänzen, ü
 - **Startskripte** (beim Laden der App, z. B. um feste EspoCRM-Ansichten zu ergänzen): Datei unter
   `client/custom/modules/betreuung/lib/`, eingetragen in `metadata/app/client.json` → `scriptList` (`__APPEND__`);
   Module darin mit `Espo.loader.require([...], fn)`.
+- **Fremde Bibliotheken mit UMD-Kopf** (z. B. OpenCV.js) melden sich bei EspoCRMs `define` als anonymes AMD-Modul an
+  und kommen dann nie als `window.cv` an: beim Laden per `<script>` kurz `define.amd` ausblenden (`betreuung:scanner`).
+  Emscripten-Module haben ein eigenes `then()` – nie direkt damit ein Promise auflösen (Endlosschleife, Seite friert
+  ein); vorher `delete modul.then`.

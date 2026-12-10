@@ -227,6 +227,11 @@
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Unterwegs"
     },
     {
+        "route": "/Betreuung/unterwegs/person/:id/scan",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\PostUnterwegsScan"
+    },
+    {
         "route": "/Betreuung/kalenderAbo",
         "method": "get",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\KalenderAbo"
