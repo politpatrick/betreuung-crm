@@ -4,7 +4,8 @@
  * Werten; Speichern ändert nur erlaubte Personenfelder (Änderungsprotokoll), legt für geänderte Einschätzungen einen
  * neuen Stand „gültig ab heute“ an (der alte endet gestern), lässt unveränderte stehen und hält das Gespräch als
  * Kontaktnachweis mit einer Zusammenfassung fest. Plan 26b: Jahresbericht-Gespräch nach der Berichtsgliederung 1–7
- * mit drei Perspektiven, Vorjahresantworten, Antworten am Kontaktnachweis und Platzhaltern für den Bericht.
+ * mit drei Perspektiven, Vorjahresantworten, Antworten am Kontaktnachweis und Platzhaltern für den Bericht. Plan 26c:
+ * Stammdaten aus dem Erstgespräch hängen am Kontaktnachweis des Erstgesprächs (kein zweiter), fremde werden abgelehnt.
  * Gegen EspoCRM, alles wird zurückgerollt.
  * Aufruf: php tests/gespraeche-test.php
  * SPDX-License-Identifier: AGPL-3.0-or-later
@@ -103,6 +104,26 @@ $alt = $t->create(Berichtsgespraech::class)->platzhalter($j, '2025-01-01', '2025
 check('nur das Gespräch im Berichtszeitraum', $alt['gespraech.1.1'], 'Sicht der betreuten Person: Vorjahr: fühlt sich wohl');
 $ohne = $t->create(Berichtsgespraech::class)->platzhalter($t->person(['lastName' => 'Ohne Gespräch']), null, $heute);
 check('ohne Gespräch: leer, Kästchen offen', [$ohne['gespraech.1.1'], $ohne['gespraech.kasten.0']], ['', '□']);
+
+// Plan 26c: Stammdaten im Anschluss an das Erstgespräch
+$e = $t->person(['lastName' => 'Erstgespräch-Stammdaten']);
+$eg = $em->createEntity('Meeting', ['name' => 'Erstgespräch', 'kontaktart' => 'Erstgespräch', 'leitfaden' => 'Erstgespräch', 'status' => 'Held',
+    'dateStart' => $heute . ' 08:00:00', 'dateEnd' => $heute . ' 09:00:00', 'parentType' => 'Betreuter', 'parentId' => $e->getId(),
+    'description' => 'Dauer: 60 Minuten']);
+$vorher = $em->getRDBRepository('Meeting')->where(['parentId' => $e->getId()])->count();
+$re = $g->speichern($e, 'stammdaten', (object) ['felder' => (object) ['wohnform' => 'Eigene Wohnung'], 'einschaetzungen' => [],
+    'kontaktnachweisId' => $eg->getId()]);
+$eg2 = $em->getEntityById('Meeting', $eg->getId());
+check('am Kontaktnachweis des Erstgesprächs angehängt, kein zweiter', [$re['kontaktnachweisId'], $em->getRDBRepository('Meeting')
+    ->where(['parentId' => $e->getId()])->count() - $vorher, str_starts_with((string) $eg2->get('description'), 'Dauer: 60 Minuten'),
+    str_contains((string) $eg2->get('description'), 'Wohnform: – → Eigene Wohnung')], [$eg->getId(), 0, true, true]);
+try {
+    $g->speichern($j, 'stammdaten', (object) ['felder' => new stdClass(), 'kontaktnachweisId' => $eg->getId()]);
+    $fremd = 'angenommen';
+} catch (\Espo\Core\Exceptions\BadRequest $x) {
+    $fremd = 'abgelehnt';
+}
+check('Kontaktnachweis einer anderen Person: abgelehnt', $fremd, 'abgelehnt');
 
 $t->ende();
 fertig();

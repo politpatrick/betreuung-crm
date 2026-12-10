@@ -52,7 +52,9 @@ class Gespraech implements Action
         $darf = $leitfaden === 'jahresbericht'
             ? $this->acl->checkEntityRead($person) && $this->acl->checkScope('Meeting', Acl\Table::ACTION_CREATE)
             : $this->acl->checkEntityEdit($person) && $this->acl->checkScope('BetreuungMerkmal', Acl\Table::ACTION_CREATE)
-                && (!isset($d->kontakt) || $this->acl->checkScope('Meeting', Acl\Table::ACTION_CREATE));
+                && (!isset($d->kontakt) || $this->acl->checkScope('Meeting', Acl\Table::ACTION_CREATE))
+                && (empty($d->kontaktnachweisId) || ($m = $this->entityManager->getEntityById('Meeting', (string) $d->kontaktnachweisId))
+                    && $this->acl->checkEntityEdit($m));
 
         if (!$darf) {
             throw new Forbidden('Keine Berechtigung, das Gespräch zu speichern.');

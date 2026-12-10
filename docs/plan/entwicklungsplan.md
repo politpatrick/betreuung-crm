@@ -557,6 +557,14 @@ Reihenfolge:
       im Berichtszeitraum. Die Vorlage Jahresbericht enthält sie, dazu neu die Kooperationsliste unter 6.2.
     - Geprüft: `tests/gespraeche-test.php` erweitert (zuerst rot); im Browser an Erika Beispiel durchgespielt;
       Jahresbericht-Vorlage mit Erikas Platzhaltern gefüllt (Antwort 1.1, Kästchen ■), danach zurückgenommen.
+    **26c erledigt in 1.51.0 – Punkt 26 damit abgeschlossen:**
+    - Das Erstgespräch hat am Ende den Schalter „Danach die Stammdaten erfassen“ (vorbelegt). Nach dem Speichern öffnet
+      sich der Ablauf „Stammdaten erfassen (Erstgespräch)“.
+    - Dessen Änderungen werden am Kontaktnachweis des Erstgesprächs vermerkt, ohne zweiten Kontaktnachweis. Ein fremder
+      Kontaktnachweis wird abgelehnt (Server und Rechteprüfung).
+    - Erstgespräche tragen die Gesprächsführung „Erstgespräch“, auch im Bestand.
+    - Geprüft: `tests/gespraeche-test.php` (zuerst rot); im Browser an Erika Beispiel (Erstgespräch → Stammdaten →
+      ein Kontaktnachweis), Erika danach aus einem Schnappschuss wiederhergestellt.
 27. **Unterwegs: Dokumente scannen** (M).
     *Ist:* „Foto aufnehmen“ lädt das Kamerabild unverändert hoch.
     *Plan:* Scan-Modus im Browser mit OpenCV.js, lokal in der Erweiterung ausgeliefert (kein CDN, keine Daten nach

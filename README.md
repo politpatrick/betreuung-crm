@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.50.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.51.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.50.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.51.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -334,7 +334,8 @@ informieren, Konten sichern* und *Versicherungen und Verträge sichten*, mit Pos
 
 An der Person führen **▾ → Stammdaten aktualisieren** und **▾ → Jahresbericht-Gespräch** Schritt für Schritt durch ein
 Gespräch (Zurück/Weiter, Schrittleiste; ein abgebrochenes Gespräch bleibt als Entwurf im Browser und lässt sich
-fortsetzen). Zum Schluss wird es ein Kontaktnachweis.
+fortsetzen). Zum Schluss wird es ein Kontaktnachweis. Nach dem **Erstgespräch** schließt sich auf Wunsch (Schalter am
+Ende, vorbelegt) „Stammdaten erfassen“ an; die Änderungen stehen dann am Kontaktnachweis des Erstgesprächs.
 - **Stammdaten aktualisieren:** je Bereich der Stammdaten die Felder der Person und die Einschätzung (Ist-Stand,
   Ressourcen, Wunsch). Geänderte Felder stehen im Änderungsprotokoll; eine geänderte Einschätzung wird ein neuer Stand
   ab heute, der alte bleibt im Verlauf.

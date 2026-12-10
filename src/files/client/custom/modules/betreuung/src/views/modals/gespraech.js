@@ -105,7 +105,9 @@ define('betreuung:views/modals/gespraech', ['views/modal', 'betreuung:suchauswah
                 ${l.vorjahrDatum ? `<div class="small text-muted">Vorbelegt aus dem Gespräch vom ${esc(l.vorjahrDatum.split('-').reverse().join('.'))}</div>` : ''}` : '';
             const abschluss = `<div class="bt-gs-schritt" data-schritt="${l.schritte.length}">
                 <h5>Zusammenfassung</h5><div class="bt-gs-zusammen small" style="margin-bottom: 12px"></div>${empfehlung}
-                <div class="checkbox${bericht ? ' hidden' : ''}"><label><input type="checkbox" name="kontakt" checked> Gespräch als Kontaktnachweis festhalten</label></div>
+                ${this.options.kontaktnachweisId ? '<div class="text-muted small">Die Änderungen werden am Kontaktnachweis des Erstgesprächs vermerkt.</div>' : ''}
+                <div class="checkbox${bericht || this.options.kontaktnachweisId ? ' hidden' : ''}"><label><input type="checkbox" name="kontakt"
+                    ${this.options.kontaktnachweisId ? '' : 'checked'}> Gespräch als Kontaktnachweis festhalten</label></div>
                 <div class="row bt-gs-kontakt">
                     <div class="col-sm-4 form-group"><label class="control-label">Art</label><select class="form-control" name="kontaktart">
                         ${arten.map(a => `<option${a === 'Hausbesuch' ? ' selected' : ''}>${esc(a)}</option>`).join('')}</select></div>
@@ -134,6 +136,7 @@ define('betreuung:views/modals/gespraech', ['views/modal', 'betreuung:suchauswah
             this.$el.find('select[data-feld], select[name="kontaktart"]').each((i, el) => Suche.init(el));
             this.$el.find('.bt-gs-weg').on('click', '[data-gehe]', e => this.gehe(+e.currentTarget.dataset.gehe));
             this.$el.find('[name="kontakt"]').on('change', e => this.$el.find('.bt-gs-kontakt').toggleClass('hidden', !e.currentTarget.checked));
+            this.$el.find('.bt-gs-kontakt').toggleClass('hidden', !this.$el.find('[name="kontakt"]').is(':checked'));
             this.$el.find('[data-uebernehmen]').on('click', e => {
                 const $f = $(e.currentTarget).closest('.form-group');
 
@@ -276,6 +279,7 @@ define('betreuung:views/modals/gespraech', ['views/modal', 'betreuung:suchauswah
             const daten = this.leitfaden.art === 'bericht' ? {antworten: s.antworten, empfehlung: s.empfehlung}
                 : {felder: this.geaenderteFelder(s.felder), einschaetzungen: s.einschaetzungen};
 
+            this.options.kontaktnachweisId && (daten.kontaktnachweisId = this.options.kontaktnachweisId);
             this.$el.find('[name="kontakt"]').is(':checked') && (daten.kontakt = {kontaktart: w('kontaktart'), datum: w('datum'),
                 uhrzeit: w('uhrzeit'), dauer: parseInt(w('dauer'), 10) || 0, ort: w('ort'), notiz: w('notiz')});
 

@@ -66,6 +66,7 @@ class Erstgespraech
         $termin = $this->entityManager->createEntity('Meeting', $zeit + [
             'name' => 'Erstgespräch',
             'kontaktart' => self::KONTAKTART,
+            'leitfaden' => 'Erstgespräch',
             'status' => 'Held',
             'parentType' => 'Betreuter',
             'parentId' => $person->getId(),

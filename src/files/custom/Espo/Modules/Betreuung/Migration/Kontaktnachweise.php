@@ -13,7 +13,8 @@ use Espo\ORM\EntityManager;
 
 /**
  * Kontaktnachweise (Plan 25, ADR 0019): Termin ist das eine Objekt für Termin, Telefonat und Aktennotiz.
- * - Bestand: „mit wem“ leer → „mit der Person“ (so wurde bisher gezählt).
+ * - Bestand: „mit wem“ leer → „mit der Person“ (so wurde bisher gezählt); Erstgespräche bekommen die Gesprächsführung
+ *   „Erstgespräch“.
  * - Einmalig: „Anruf“ aus Menü, Schnellerfassung und Aktivitäten (dort entstehen neue Einträge); Verlauf und Kalender
  *   zeigen alte Anrufe weiter. Ein Merker verhindert, dass ein von Hand wieder eingetragener Anruf erneut verschwindet.
  */
@@ -28,6 +29,9 @@ class Kontaktnachweise implements Schritt
     public function ausfuehren(string $dateien): void
     {
         $this->entityManager->getPDO()->exec("UPDATE meeting SET mit_wem = 'mit der Person' WHERE mit_wem IS NULL OR mit_wem = ''");
+        // 1.50.1: Erstgespräche tragen die Gesprächsführung „Erstgespräch“
+        $this->entityManager->getPDO()->exec("UPDATE meeting SET leitfaden = 'Erstgespräch'
+            WHERE kontaktart = 'Erstgespräch' AND (leitfaden IS NULL OR leitfaden = '')");
 
         if ($this->config->get('betreuungAnrufAusgeblendet')) {
             return;

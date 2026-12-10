@@ -16,9 +16,14 @@ define('betreuung:handlers/erstgespraech', ['action-handler'], function (ActionH
         oeffnen() {
             this.view.createView('erstgespraech', 'betreuung:views/modals/erstgespraech', {
                 model: this.view.model,
-                nachher: () => {
+                nachher: r => {
                     this.view.model.fetch();
                     this.view.model.trigger('bt-aufgaben');
+                    // im Anschluss die Stammdaten, am selben Kontaktnachweis (Plan 26c)
+                    r && r.stammdatenDanach && this.view.createView('gespraech', 'betreuung:views/modals/gespraech', {
+                        model: this.view.model, leitfaden: 'stammdaten', titel: 'Stammdaten erfassen (Erstgespräch)',
+                        kontaktnachweisId: r.termin, nachher: () => this.view.model.fetch(),
+                    }, v => v.render());
                 },
             }, v => v.render());
         }

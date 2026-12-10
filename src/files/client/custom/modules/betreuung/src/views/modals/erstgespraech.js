@@ -92,7 +92,9 @@ define('betreuung:views/modals/erstgespraech', ['views/modal', 'betreuung:datum-
                     <div class="row"><div class="col-sm-6">${zeile('Nächster Termin', '<input type="date" class="form-control" name="naechsterDatum">')}</div>
                         <div class="col-sm-6">${zeile('Uhrzeit', '<input type="time" class="form-control" name="naechsterZeit">')}</div></div>
                     ${zeile('Mein persönlicher Eindruck (Beobachtung, getrennt von Deutung)', ta('eindruck', '', 3))}
-                </div></div>`;
+                </div>
+                <div class="checkbox" style="margin-top: 12px"><label><input type="checkbox" name="stammdatenDanach" checked>
+                    Danach die Stammdaten erfassen (Schritt für Schritt; hängt am Kontaktnachweis des Erstgesprächs)</label></div></div>`;
         }
 
         afterRender() {
@@ -130,6 +132,7 @@ define('betreuung:views/modals/erstgespraech', ['views/modal', 'betreuung:datum-
                 anwesende: wert('anwesende'), ankommen: $('[name="ankommen"]:checked').get().map(e => e.value),
                 person, akut, zusagen: wert('zusagen'), eindruck: wert('eindruck'), naechsterTermin: naechster,
             }).then(r => {
+                r.stammdatenDanach = $('[name="stammdatenDanach"]').is(':checked');
                 Espo.Ui.success('Erstgespräch gespeichert' + (r.aufgaben ? ` – ${r.aufgaben} Akut-Aufgabe${r.aufgaben > 1 ? 'n' : ''} angelegt` : ''));
                 this.options.nachher && this.options.nachher(r);
                 this.close();

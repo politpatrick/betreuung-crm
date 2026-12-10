@@ -9,6 +9,7 @@ namespace Espo\Modules\Betreuung\Tools\Gespraeche;
 
 use DateTimeImmutable;
 use DateTimeZone;
+use Espo\Core\Exceptions\BadRequest;
 use Espo\Core\Utils\Config;
 use Espo\Core\Utils\Language;
 use Espo\Modules\Betreuung\Tools\Brief\Berichtsdaten;
@@ -86,7 +87,8 @@ class Gespraech
 
     /**
      * d: felder {feld: wert}, einschaetzungen [{bereich, merkmal, istStand, ressourcen, wunsch}],
-     * kontakt {kontaktart, datum, uhrzeit, dauer, ort, notiz} (ohne: kein Kontaktnachweis).
+     * kontakt {kontaktart, datum, uhrzeit, dauer, ort, notiz} (ohne: kein Kontaktnachweis) oder kontaktnachweisId: an einen
+     * bestehenden Kontaktnachweis der Person anhängen (Stammdaten im Anschluss an das Erstgespräch, Plan 26c).
      *
      * @return array{felder: int, einschaetzungen: int, ignoriert: list<string>, kontaktnachweisId: ?string}
      */
@@ -164,7 +166,8 @@ class Gespraech
         }
 
         $kontakt = isset($d->kontakt) ? (object) $d->kontakt : null;
-        $kontaktnachweisId = $kontakt ? $this->kontaktnachweis($person, $name, $kontakt, $zusammenfassung)->getId() : null;
+        $kontaktnachweisId = !empty($d->kontaktnachweisId) ? $this->anhaengen($person, (string) $d->kontaktnachweisId, $zusammenfassung)
+            : ($kontakt ? $this->kontaktnachweis($person, $name, $kontakt, $zusammenfassung)->getId() : null);
 
         return ['felder' => $felder, 'einschaetzungen' => $einschaetzungen, 'ignoriert' => $ignoriert, 'kontaktnachweisId' => $kontaktnachweisId];
     }
@@ -232,6 +235,27 @@ class Gespraech
         $this->entityManager->saveEntity($m);
 
         return ['abschnitte' => count($antworten), 'kontaktnachweisId' => $m->getId()];
+    }
+
+    /**
+     * Zusammenfassung an einen bestehenden Kontaktnachweis derselben Person anhängen.
+     *
+     * @param list<string> $zusammenfassung
+     * @throws BadRequest
+     */
+    private function anhaengen(Entity $person, string $id, array $zusammenfassung): string
+    {
+        $m = $this->entityManager->getEntityById('Meeting', $id);
+
+        if (!$m || $m->get('parentType') !== 'Betreuter' || $m->get('parentId') !== $person->getId()) {
+            throw new BadRequest('Der Kontaktnachweis gehört nicht zu dieser Person.');
+        }
+
+        $text = $zusammenfassung ? "Stammdaten:\n- " . implode("\n- ", $zusammenfassung) : 'Stammdaten: keine Änderungen.';
+        $m->set('description', trim((string) $m->get('description') . "\n\n" . $text));
+        $this->entityManager->saveEntity($m);
+
+        return $m->getId();
     }
 
     /** @param list<string> $zusammenfassung */
