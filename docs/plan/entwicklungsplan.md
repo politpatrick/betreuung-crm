@@ -405,6 +405,229 @@ statt Eigenbau; Kategorien/Kontierung dort, Übergabe als CSV/CAMT. Vorher prüf
     jetzt übersprungen und im Protokoll genannt.
 20. **Wissensgraph** (S): nach jeder Phase `/graphify . --update`. Zuletzt am 10.12.2026 (nach 1.42.0): 2924 Knoten, 242 Gruppen.
 
+### Phase 7 – Rückmeldungen aus der Nutzung (10.12.2026)
+
+Wünsche des Nutzers, geprüft gegen Code und Instanz (1.45.0); ergänzt am selben Tag um 33–36.
+
+Reihenfolge:
+1. schnelle Verbesserungen der Oberfläche (21–24);
+2. Menü „Organisation“ (33);
+3. Kontaktmodell (25), darauf Gespräche (26) und Übergabe (29);
+4. Scan, IBAN, Eingangswege (27, 28, 30, 34, 35);
+5. Design (36) – als Thema ohne Eingriff in die Masken, darum jederzeit einschiebbar; die Grundlagen (Farben, Schrift,
+   Abstände) am besten vor größeren neuen Masken;
+6. gemeinsame Anmeldung (31, eigene Infrastruktur).
+
+21. **Datumsformat 31.12.2026 überall** (S).
+    *Ist:* EspoCRM steht auf `DD.MM.YYYY`. Die eigenen Masken nutzen aber 27 native Felder `<input type="date">` in 13
+    Dateien (Serienbrief- und Brief-Modal, Beteiligung, Buchungen, Erstgespräch, Auswertung, Haushaltsbuch, Unterwegs u. a.).
+    Diese zeigen das Format der Browsersprache, bei englischem Browser also `12/31/2026`.
+    *Plan:* ein gemeinsames Datumsfeld (Eingabe `TT.MM.JJJJ`, Kalender wie in EspoCRM, intern ISO) und alle 27 Stellen
+    darauf umstellen; Texte aus PHP (Verlauf, Briefe, Protokolle) auf `d.m.Y` prüfen.
+    *Prüfkriterium:* Ein Browser auf Englisch zeigt in keiner Maske ein anderes Format als `31.12.2026`; ein Test
+    sucht im Client nach `type="date"`.
+22. **Beteiligte mit Symbol** (S).
+    *Ist:* In den Stammdaten (`betreuter/panels/merkmale.js`) stehen verknüpfte Beteiligte als reiner Link; Vorgänge und
+    Aufgaben haben schon ein Symbol.
+    *Plan:* Institution mit Gebäude-, Kontaktperson mit Personensymbol (wie in „Beteiligte/r hinzufügen“), als kleine
+    gemeinsame Hilfe, die auch die übrigen Beteiligten-Listen nutzen.
+    *Prüfkriterium:* im Browser an Erika Beispiel geprüft.
+23. **Adressen in Google Maps und Apple Karten öffnen** (S).
+    *Ist:* nirgends Kartenlinks.
+    *Plan:* an der Anschrift von Person, Institution und Kontaktperson, am Ort eines Termins und in Unterwegs zwei kleine
+    Links „Google Maps“ und „Apple Karten“, Adresse URL-kodiert. Es werden keine Daten an die Kartendienste gesendet,
+    solange niemand klickt.
+    *Prüfkriterium:* Links öffnen die richtige Adresse; ohne Anschrift erscheinen sie nicht.
+24. **Auswahllisten der Stammdaten prüfen und ergänzen** (S–M).
+    *Ist:* 66 Auswahlfelder an der Person sind gut gefüllt. Es fehlen:
+    - ein Bereich **Finanzen** in den Stammdaten: Einkommensarten (Rente, Erwerbsminderungsrente, Bürgergeld,
+      Grundsicherung, Hilfe zum Lebensunterhalt, Wohngeld, Kindergeld, Erwerbseinkommen, Werkstattlohn), Schulden,
+      Pfändungen, P-Konto; Schulden stehen bisher nur als Aufgabenvorlage;
+    - Freitext statt Auswahl bei Religion/Konfession und Staatsangehörigkeit;
+    - eine Grundliste für Medikamente (wie bei Allergien und Hilfsmitteln) – nur Wirkstoffgruppen, keine Dosierungen;
+    - beim Termin die Kontaktarten „Telefonat“, „Begleitung“, „Fallkonferenz/Hilfeplangespräch“ (siehe 25).
+    *Plan:* Liste der Ergänzungen dem Nutzer vorlegen, dann eintragen. Bestehende Freitextwerte bleiben erhalten:
+    Was nicht in der Liste steht, wird bei der Installation ergänzt, nicht verworfen.
+    *Prüfkriterium:* keine vorhandenen Werte gehen verloren (Zählung vor und nach der Installation).
+25. **Persönliche Kontakte: ein Objekt für Termin, Telefonat und Aktennotiz; eigener Reiter an der Person** (M).
+    *Ist:* Termin (Meeting) hat Kontaktart, Ort, Anwesende, Eindruck; Anruf (Call) hat keine eigenen Felder. Beide
+    haben 0 Einträge. Aktennotizen entstehen als Dokument (2 vorhanden). An der Person gibt es keinen Reiter dafür,
+    nur „Letzter persönlicher Kontakt“.
+    *Empfehlung:* Termin wird das eine Objekt; Anruf verschwindet aus Menü und Masken (keine Daten betroffen).
+    - Neue Kontaktarten **Telefonat** und **Aktennotiz**.
+    - Neues Feld **mit wem**: mit der betreuten Person, oder für sie mit Dritten (Beteiligte aus dem Adressbuch).
+    - Der Reiter **Persönliche Kontakte** an der Person zeigt alles chronologisch, mit Filter „mit der Person“ und „für
+      die Person“. Dort gibt es auch die Schnellerfassung (Hausbesuch, Telefonat, Aktennotiz).
+    - „Letzter persönlicher Kontakt“ zählt nur Kontakte mit der Person.
+    *Zu klären* (Glossar): „Kontakt“ allein ist dort der Adressbucheintrag. Vorschlag für die Oberfläche: Objekt
+    „Kontaktnachweis“, Reiter „Persönliche Kontakte“, „Aktennotiz“ als Art.
+    *Bestand:* Die 2 Aktennotiz-Dokumente bleiben Dokumente; neue Aktennotizen entstehen als Kontaktnachweis.
+    Vor dem Bau ADR „Kontaktnachweis statt Termin/Anruf“.
+    *Prüfkriterium:* Jahresbericht Abschnitt 6.1 (persönliche Kontakte) und 6.2 (Kooperation mit Dritten) lassen sich
+    aus dem Reiter füllen; Kalender zeigt weiter alle Termine.
+26. **Gesprächsführungen: Erstgespräch schreibt Stammdaten, dazu Jahresbericht- und Stammdaten-Gespräch** (L).
+    *Ist:* Das Erstgespräch speichert die Sicht der Person (13 Felder), Akut-Themen als Vorgänge/Aufgaben und den Termin.
+    Die Stammdaten (Merkmale je Bereich) und die Auswahlfelder der Person füllt es nicht.
+    *Plan:* ein gemeinsamer Gesprächsablauf, gesteuert über Metadaten (`betreuungGespraeche.json`), mit drei Leitfäden:
+    - **Erstgespräch**: wie bisher, zusätzlich je Bereich die Stammdaten-Felder zum Ausfüllen.
+    - **Jahresbericht-Gespräch**: Fragen entlang der Berichtsgliederung (1–7). Dabei getrennt erfasst: Sicht der Person,
+      eigene Beobachtung, fachliche Einschätzung. Vorjahresantworten sind sichtbar, Ergebnis über Platzhalter direkt in
+      den Jahresbericht (Punkt 6).
+    - **Stammdaten aktualisieren**: geht die Bereiche durch, zeigt den aktuellen Wert, bestätigen oder ändern. Änderungen
+      laufen über die Merkmale, damit der Verlauf „gültig ab“ erhalten bleibt.
+    Jedes Gespräch legt einen Kontaktnachweis (Punkt 25) mit Protokoll an. Hängt von 24 und 25 ab.
+    *Prüfkriterium:* Nach einem Jahresbericht-Gespräch an Erika Beispiel ist der Berichtsentwurf in 1–7 vorbefüllt;
+    Stammdaten-Änderungen stehen im Änderungsprotokoll.
+27. **Unterwegs: Dokumente scannen** (M).
+    *Ist:* „Foto aufnehmen“ lädt das Kamerabild unverändert hoch.
+    *Plan:* Scan-Modus im Browser mit OpenCV.js, lokal in der Erweiterung ausgeliefert (kein CDN, keine Daten nach
+    außen):
+    - Kanten erkennen und von Hand nachziehen;
+    - Perspektive entzerren, Kontrast, wahlweise Schwarzweiß;
+    - mehrere Seiten zu einem PDF.
+    Das PDF geht in den Posteingang mit Personen-Tag; OCR macht paperless. Fotos ohne Scan bleiben möglich.
+    *Zu prüfen:* Ladezeit auf dem Handy (OpenCV.js ca. 8 MB, nur beim ersten Scan laden); Kamera über
+    Dateiauswahl braucht kein HTTPS.
+    *Prüfkriterium:* schräg fotografierter Brief wird gerade, lesbar und in paperless durchsuchbar.
+28. **IBAN an Personen, Institutionen und Kontaktpersonen; Zuordnung im Kontoimport** (M).
+    *Ist:* IBAN gibt es nur an der Abrechnungsvorlage und an der Buchung (aus dem Kontoauszug). Konten der Person
+    (Vermögen) haben „Nummer“, keine geprüfte IBAN.
+    *Plan:*
+    - IBAN-Liste an Institution und Kontaktperson (mehrere möglich), IBAN am Konto der Person;
+    - Prüfung mod 97 und einheitliche Schreibweise;
+    - der Kontoimport ordnet die Gegenseite einer Buchung über die IBAN zu (Feld „Gegenseite“ als Verknüpfung) und
+      schlägt das Konto der Person über die eigene IBAN vor;
+    - eine unbekannte IBAN kann direkt an einen Adressbucheintrag gehängt werden.
+    *Bestand:* Ist „Nummer“ am Konto eine gültige IBAN, wird sie übernommen; vorhandene Buchungen werden einmal
+    nachträglich zugeordnet.
+    *Prüfkriterium:* Kontoauszug von Erika Beispiel mit Miete und Rente: Vermieter und Rentenversicherung erkannt.
+29. **Vertretung: Übergabe automatisch dokumentieren** (M).
+    *Ist:* Vertretung gibt Team-Rechte auf Zeit und zeigt die offenen Aufgaben; was in der Vertretung geschah, wird
+    nicht zusammengefasst.
+    *Plan:* **Übergabebericht** je Vertretung, aus vorhandenen Daten erzeugt statt eigens mitgeschrieben. Erfasst wird,
+    was die vertretende Person im Zeitraum in den vertretenen Akten getan hat:
+    - Aufgaben angelegt oder erledigt, Kontaktnachweise, Dokumente und Briefe, E-Mails;
+    - Zuordnungen im Posteingang;
+    - Änderungen an Stammdaten (aus dem Änderungsprotokoll).
+    Darstellung je Akte als Panel an der Vertretung und als PDF in jeder Akte. Bei Ende der Vertretung bekommt die
+    vertretene Person eine Benachrichtigung mit Link.
+    *Prüfkriterium:* Test mit Vertretung über drei Tage, Aktionen davor, darin und danach: nur die mittleren erscheinen.
+30. **E-Mail, Fax und eBO als Dokumenttyp in paperless** (S–M; die Eingangswege selbst in 34).
+    *Ist:* paperless hat die Dokumenttypen Bericht, Bescheid, E-Mail, Rechnung. Die Mail-Ablage
+    (`Email/Archiv.php`) setzt **keinen** Dokumenttyp, auch nicht für die EML.
+    *Plan:*
+    - Die EML bekommt Typ „E-Mail“, Anhänge erben den Eingangsweg.
+    - „Fax“ wird erkannt über die Absenderadresse des Fax-zu-Mail-Dienstes und „eBO“ über die Weiterleitung des
+      eBO-Programms (ADR 0017: eBO selbst bleibt außerhalb). Beide Absender sind in den Einstellungen hinterlegt;
+      fehlende Typen werden angelegt.
+    *Prüfkriterium:* je eine Test-Mail der drei Wege landet mit richtigem Typ in paperless.
+31. **Eine Anmeldung für EspoCRM, paperless und ONLYOFFICE** (L, Entscheidung nötig).
+    *Ist:* ONLYOFFICE hat keine eigenen Benutzer; es öffnet Dateien nur über das CRM (signiert), ist also schon
+    abgedeckt. paperless hat eigene Konten (`admin`, `claude`), getrennt von EspoCRM.
+    *Wege:*
+    - (a) **Gemeinsamer Anmeldedienst (OpenID Connect)** als weiterer Docker-Dienst. EspoCRM kann OIDC eingebaut,
+      paperless über seine Social-Login-Einstellungen. Ein Benutzername, ein Passwort, 2-Faktor an einer Stelle.
+    - (b) **Benutzerabgleich ohne Anmeldedienst:** Das CRM legt paperless-Konten mit gleichem Namen und passenden Rechten
+      an. Das Passwort bleibt aber getrennt, denn EspoCRM speichert nur Prüfsummen.
+    - (c) paperless nur noch über das CRM nutzen: Vorschau und Suche im CRM, die paperless-Oberfläche nur für Admins.
+    *Empfehlung:* (a), dazu (c) für den Alltag. Vor dem Bau Auswahl des Anmeldedienstes (leicht, selbst gehostet)
+    und ADR.
+    *Prüfkriterium:* Anmeldung einmal, danach paperless ohne zweite Anmeldung; Sperren des Kontos sperrt beide.
+33. **Menüpunkt „Organisation“ mit Reitern** (M).
+    *Ist:* Im Menü stehen Vergütungsabrechnungen, Registrierung, Vertretungen und Auswertungen einzeln. Die
+    Bestandsliste (halbjährliche Meldung an die Stammbehörde) ist nur ein Knopf in der Personenliste. Die Registrierung
+    ist eine gewöhnliche Liste mit Nachweisdaten. Die Vergütungseinstufung ist ein Textfeld.
+    *Plan:* eine Seite `#BetreuungOrganisation` als ein Menüpunkt mit fünf Reitern. Die Einzelpunkte verschwinden aus
+    dem Menü, ihre Listen bleiben über die Reiter und Links erreichbar.
+    - **Registrierung:** eigene Registrierung als Übersicht statt Liste.
+      - Nachweise mit Ablaufdatum (Haftpflicht, Führungszeugnis, Auskunft Schuldnerverzeichnis, Sachkunde,
+        Fortbildungen) und Warnung vor Ablauf.
+      - **Mitteilungspflichten** nach § 25 BtOG (Straf-/Ermittlungs-, Insolvenzverfahren, Änderungen der Angaben) als
+        Prüfliste mit Datum der Mitteilung.
+      - **Eingruppierung** nach § 8 VBVG als Auswahl (Vergütungstabelle A/B/C) mit Bescheid und Datum. Sie liefert
+        die Vergütungsabrechnung (statt Textfeld; vorhandener Text wird zugeordnet oder bleibt als Bemerkung).
+    - **Meldepflichten:** Bestandsliste nach Stichtag (bisheriger Dialog) mit Verlauf der abgegebenen Meldungen und
+      der Aufgabe „Meldung an die Stammbehörde“; Jahresbericht- und Rechnungslegungsfristen bleiben in der Akte.
+    - **Vergütungsabrechnungen:** Liste mit Filtern (Entwurf, beantragt, festgesetzt, bezahlt) und Summen.
+    - **Auswertung:** die bisherige Seite.
+    - **Vertretung:** die bisherige Liste mit Übergabeberichten (29).
+    *Rechte:* Jeder Reiter folgt den bisherigen Rechten; wer einen Bereich nicht sehen darf, sieht den Reiter nicht.
+    *Prüfkriterium:* Menü hat einen Punkt „Organisation“; alle bisherigen Funktionen sind von dort erreichbar
+    (Browser); die Lesen-Rolle sieht nur ihre Reiter.
+34. **Fax und eBO über das E-Mail-Programm, Brücke zu Outlook** (M, Prüfung zuerst).
+    *Ist:* Mails holt EspoCRM selbst ab (Postfach in EspoCRM), paperless hat keine Mailkonten. Fax gibt es nicht.
+    Das eBO bleibt außerhalb, weil Programme registriert sein müssen (ADR 0017).
+    *Wege:*
+    - **Fax empfangen:** Ein Fax-zu-Mail-Dienst des Telefonanbieters liefert das Fax als PDF an eine eigene Adresse.
+      Das CRM holt diese Mail wie jede andere ab, Absenderregel → Typ „Fax“ (30), PDF in den Posteingang.
+    - **Fax senden:** „Als Fax senden“ neben „Als E-Mail senden“ am Brief. Je nach Anbieter als Mail an
+      `<nummer>@<anbieter>` (Mail-zu-Fax, ohne neue Schnittstelle) oder über dessen Web-Schnittstelle. Sendebericht
+      (Rückmeldung per Mail) wird der Akte zugeordnet.
+    - **eBO empfangen:** Das zugelassene eBO-Programm bleibt der Kanal. Brücke je nach Programm:
+      - (1) Ablageordner des Programms → paperless-Eingangsordner mit Tag „eBO“;
+      - (2) Weiterleitung oder Benachrichtigung per Mail → Absenderregel, Typ „eBO“;
+      - (3) Programme mit Outlook-Anbindung legen Nachrichten ins Postfach → Abruf wie (2).
+      Senden bleibt im eBO-Programm. Das CRM erzeugt das PDF, der Versand wird als Kontaktnachweis/Dokument
+      vermerkt.
+    - **Outlook:**
+      - Abruf des Exchange-/Microsoft-365-Postfachs per IMAP. Zu prüfen: Anmeldung mit OAuth in EspoCRM 10 (Microsoft
+        erlaubt kein Passwort mehr).
+      - Dazu ein **Outlook-Add-in „In Akte ablegen“**: Office-Add-in aus HTML/JS, vom CRM ausgeliefert, braucht HTTPS.
+        Es liest die geöffnete Mail als EML und schickt sie an die bestehende Zuordnung (Aktenzeichen, Absender,
+        Beteiligte) mit Auswahl der Akte. Läuft in Outlook für Windows, Mac und Web.
+    *Stand 10.12.2026:*
+    - **Anbieter:** Noch kein Fax- und kein eBO-Anbieter gewählt. Darum wird alles **anbieterneutral** gebaut:
+      Absenderregeln (Adresse oder Muster → Typ Fax/eBO) und die Mail-zu-Fax-Adresse stehen in den Einstellungen, nicht
+      im Code. Geprüft wird mit simulierten Mails. Bei der Wahl des Anbieters auf Fax-zu-Mail mit PDF achten, und beim
+      eBO-Programm auf Weiterleitung per Mail oder einen Ablageordner.
+    - **Mail:** Möglich sind Gmail, Outlook.com, Microsoft 365 und selbst gehostetes IMAP. EspoCRM 10 kann das mit
+      Bordmitteln: OAuth-Anbieter (Administration) und Anmeldeart XOAUTH2 für IMAP und SMTP am Postfach.
+      - Gmail, Outlook.com und Microsoft 365 brauchen je eine App-Registrierung beim Anbieter (Google Cloud bzw. Microsoft
+        Entra). Dafür kommt eine Schritt-für-Schritt-Anleitung in `docs/`.
+      - Selbst gehostetes IMAP läuft mit Passwort.
+      - Kein Eigenbau nötig; Prüfung mit einem Testpostfach je Art, soweit vorhanden.
+    - **Outlook-Add-in:** Es geht nur mit Outlook.com und Microsoft 365. Dafür braucht das CRM eine HTTPS-Adresse, die von
+      Outlook aus erreichbar ist. Darum baue ich es nach 31, wenn der Zugang von außen geklärt ist; vorher reicht
+      Drag-and-Drop (35).
+    *Prüfkriterium:* Test-Fax und Test-Nachricht des eBO-Programms erscheinen mit richtigem Typ in der richtigen Akte;
+    eine Mail aus Outlook landet per Add-in in der Akte.
+35. **E-Mails per Drag-and-Drop in die Akte** (M).
+    *Ist:* Mails kommen nur über das abgeholte Postfach in die Akte. Ablegen von Hand geht nur als Datei-Upload eines
+    Dokuments, ohne Zuordnung von Absender und Datum.
+    *Plan:* Ablagefläche an Person und Vorgang (Reiter Schriftstücke) und im Posteingang.
+    - **Apple Mail** und **Outlook für Mac**: Beim Ziehen entsteht eine `.eml`-Datei.
+    - **Outlook für Windows (klassisch)**: Beim Ziehen in Chrome/Edge entsteht eine `.msg`-Datei. Sie wird auf dem Server
+      in EML umgewandelt; paperless liest kein `.msg`. Dazu eine kleine PHP-Bibliothek (MIT), Abwägung vor dem Einbau.
+    - **Outlook im Web**: Ziehen liefert keine Datei. Dort hilft das Add-in (34) oder „Speichern unter“ und Ziehen.
+    Die abgelegte Mail wird ein EspoCRM-E-Mail-Datensatz (Absender, Empfänger, Datum, Anhänge, Akte, Vorgang). Damit
+    läuft sie durch die Ablage nach paperless wie abgeholte Mails (Plan 12). Doppelte Mails werden über die Message-ID
+    erkannt.
+    *Prüfkriterium:* je eine Mail aus Apple Mail und Outlook (Windows) per Ziehen abgelegt: richtiges Datum, Absender
+    erkannt, Anhänge im Posteingang, kein Duplikat beim zweiten Ziehen.
+36. **Gestaltung nach Apple-Vorbild** (M–L).
+    *Geprüft:*
+    | Quelle | Inhalt | Lizenz | Nutzen |
+    |---|---|---|---|
+    | `dickwu/apple-design-skill` | Prüf- und Bau-Skill auf Grundlage der Human Interface Guidelines, Web-Tokens `apple-style.css` (hell/dunkel), Kontrastprüfung | MIT | Hauptquelle: Tokens übernehmen, Skill zum Prüfen jeder Maske |
+    | `mjmirza/apple-design-system` | Verzeichnis der HIG-Bausteine; lädt Schriften, SF Symbols und Vorlagen von Apple, verteilt selbst nichts | eigene (NOASSERTION) | nur Nachschlagen |
+    | `alex-yelisieiev/apple-design-system` | macOS-HIG-Referenz als Skill | keine | nur Nachschlagen, nichts kopieren |
+    | `sampaio-tech/iOS-design-system` | Flutter-Bibliothek (Cupertino) | MIT | nicht für Web; Maße und Farben als Vergleich |
+    *Grenzen:* SF Pro und SF Symbols dürfen laut Apple-Lizenz nicht in eine Web-Anwendung eingebunden werden. Darum:
+    Systemschrift (`-apple-system, BlinkMacSystemFont, …`, auf Mac/iPhone also SF), Symbole bleiben Font Awesome im
+    ruhigeren Strich. Keine Apple-Logos oder -Namen in der Oberfläche.
+    *Plan:* ein eigenes **EspoCRM-Thema „Betreuung“** (hell und dunkel, folgt der Systemeinstellung) statt Änderungen in
+    jeder Maske:
+    - Farben, Schriftgrößen, Abstände (8-Punkt-Raster), Radien und Schatten als CSS-Variablen aus den MIT-Tokens;
+    - Seitenleiste durchscheinend wie macOS;
+    - Listen wie iOS-Tabellen, gruppierte Formulare, Knöpfe in Systemblau, Kontrast nach WCAG AA.
+    Die eigenen Masken (Posteingang, Unterwegs, Modals) nutzen danach nur noch diese Variablen; feste Farben (derzeit in 9
+    Client-Dateien) werden ersetzt. Unterwegs bekommt iPhone-Maße (Tippflächen ab 44 pt, untere Leiste).
+    *Vorgehen:* erst Musterseiten (Person, Posteingang, Unterwegs) als Entwurf zum Abnicken, dann das Thema ausrollen.
+    Mit dem Apple-Design-Skill prüfen; Screenshots hell/dunkel, Desktop/iPhone.
+    *Prüfkriterium:* Kontrastprüfung ohne Fehler; keine fest eingetragenen Farben mehr in eigenen Masken (Test sucht
+    `#hex` außerhalb des Themas); Nutzer nimmt die Musterseiten ab.
+37. **Wissensgraph und README** (S): nach Abschluss der Phase aktualisieren.
+
 ## 3. Architektur-Review (codebase-design, Wissensgraph)
 
 ### 3.1 Fristen: gute Naht, falscher Ort für die Regeln
