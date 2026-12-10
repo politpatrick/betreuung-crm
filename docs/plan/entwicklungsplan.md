@@ -610,6 +610,18 @@ Reihenfolge:
       im Verlauf.
     - Rechte wie bei der Registrierung, Glossar ergänzt.
     - Geprüft: `tests/mitteilungen-test.php` (zuerst rot); im Browser an einer Test-Registrierung (danach entfernt).
+    **33c erledigt in 1.47.2:**
+    - Menüpunkt **Organisation** (`#BetreuungOrganisation`, Reiter in `clientDefs.BetreuungOrganisation.reiter`, nur mit
+      Leserecht sichtbar, Reiter in der Adresse). Er ersetzt die Einzelpunkte Vergütungsabrechnungen, Registrierung,
+      Vertretungen und Auswertungen, einmalig je Installation.
+    - **Registrierung:** Karten mit Stammbehörde, Vergütungsstufe, Fristen (rot fällig, gelb im Vorlauf), offenen und
+      letzten Mitteilungen; „Mitteilung erfassen“.
+    - **Meldepflichten:** offene Bestandsmeldungen, „Bestandsliste erstellen“, abgegebene Meldungen.
+    - **Vergütungsabrechnungen** und **Vertretung** als gewohnte Listen, **Auswertung** wie bisher.
+    - Dabei behoben: Der Upgrade-Schritt aus 1.6 trug „Vergütungsabrechnungen“ und „Abrechnungsvorlagen“ bei jeder
+      Installation wieder ein, sobald beide im Menü fehlten. Er greift jetzt nur noch vor „Vorlagen“/„Organisation“.
+    - Geprüft: Menü-Tests in `tests/einstellungen-test.php` (zuerst rot, auch der Fehler), zwei Installationen
+      hintereinander; alle Reiter im Browser. Nicht im Browser geprüft: eine Rolle mit weniger Rechten.
 34. **Fax und eBO über das E-Mail-Programm, Brücke zu Outlook** (M, Prüfung zuerst).
     *Ist:* Mails holt EspoCRM selbst ab (Postfach in EspoCRM), paperless hat keine Mailkonten. Fax gibt es nicht.
     Das eBO bleibt außerhalb, weil Programme registriert sein müssen (ADR 0017).

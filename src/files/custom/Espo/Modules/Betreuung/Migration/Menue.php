@@ -13,7 +13,8 @@ use Espo\Core\Utils\Config\ConfigWriter;
 /**
  * Menü: den Eintrag aus 1.15.0 (Vorgangsvorlage) entfernen und einmalig je Funktion den Menüpunkt setzen – „Vorlagen“
  * (fasst die Vorlagen-Einträge zusammen), „Registrierung“, „Vertretungen“, „Auswertungen“, „Unterwegs“. Ein Merker in
- * der Config verhindert, dass ein von Hand entfernter Menüpunkt wiederkommt.
+ * der Config verhindert, dass ein von Hand entfernter Menüpunkt wiederkommt. Seit 1.47.2 stehen Vergütungsabrechnungen,
+ * Registrierung, Vertretungen und Auswertungen unter einem Menüpunkt „Organisation“ (Seite mit Reitern).
  */
 class Menue implements Schritt
 {
@@ -21,6 +22,27 @@ class Menue implements Schritt
         private Config $config,
         private ConfigWriter $configWriter,
     ) {}
+
+    /** Menüpunkte unter „Organisation“ */
+    public const ORGANISATION = ['BetreuungAbrechnung', 'BetreuungRegistrierung', 'BetreuungVertretung', 'BetreuungAuswertung'];
+
+    /**
+     * Die Organisations-Menüpunkte durch „Organisation“ an der Stelle des ersten ersetzen (sonst ans Ende).
+     *
+     * @param list<string|object> $tabList
+     * @return list<string|object>
+     */
+    public static function organisation(array $tabList): array
+    {
+        $ist = fn ($t) => is_string($t) && in_array($t, self::ORGANISATION, true);
+        $stelle = array_key_first(array_filter($tabList, $ist));
+        $ohne = array_values(array_filter($tabList, fn ($t) => !$ist($t) && $t !== 'BetreuungOrganisation'));
+        $vorher = $stelle === null ? count($ohne) : count(array_filter(array_slice($tabList, 0, $stelle),
+            fn ($t) => !$ist($t) && $t !== 'BetreuungOrganisation'));
+        array_splice($ohne, $vorher, 0, ['BetreuungOrganisation']);
+
+        return $ohne;
+    }
 
     public function ausfuehren(string $dateien): void
     {
@@ -72,7 +94,17 @@ class Menue implements Schritt
             $configWriter->set('betreuungUnterwegsMenue', true);
         }
 
-        if ($neu !== $tabList || $menueNeu || $registrierungNeu || $unterwegsNeu) {
+        // Einmalig (1.47.2): Vergütungsabrechnungen, Registrierung, Vertretungen, Auswertungen → ein Menüpunkt „Organisation“;
+        // dabei auch „Abrechnungsvorlagen“ entfernen, die Einstellungen bis 1.47.1 wieder eintrug (steht unter „Vorlagen“).
+        $organisationNeu = !$config->get('betreuungOrganisationsMenue');
+
+        if ($organisationNeu) {
+            $neu = self::organisation($neu);
+            in_array('BetreuungVorlagen', $neu, true) && $neu = array_values(array_diff($neu, ['BetreuungAbrechnungsvorlage']));
+            $configWriter->set('betreuungOrganisationsMenue', true);
+        }
+
+        if ($neu !== $tabList || $menueNeu || $registrierungNeu || $unterwegsNeu || $organisationNeu) {
             $configWriter->set('tabList', $neu);
             $configWriter->save();
         }

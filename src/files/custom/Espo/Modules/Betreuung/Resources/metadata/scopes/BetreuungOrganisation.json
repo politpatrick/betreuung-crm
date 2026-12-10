@@ -1,0 +1,9 @@
+{
+    "entity": false,
+    "tab": true,
+    "acl": false,
+    "aclPortal": false,
+    "module": "Betreuung",
+    "customizable": false,
+    "disabled": false
+}

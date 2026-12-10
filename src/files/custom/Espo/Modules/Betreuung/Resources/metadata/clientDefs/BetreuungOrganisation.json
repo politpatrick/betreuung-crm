@@ -1,0 +1,36 @@
+{
+    "controller": "betreuung:controllers/organisation",
+    "iconClass": "fas fa-building-user",
+    "reiter": [
+        {
+            "name": "registrierung",
+            "label": "Registrierung",
+            "scope": "BetreuungRegistrierung",
+            "view": "betreuung:views/organisation/registrierung"
+        },
+        {
+            "name": "meldepflichten",
+            "label": "Meldepflichten",
+            "scope": "BetreuungRegistrierung",
+            "view": "betreuung:views/organisation/meldepflichten"
+        },
+        {
+            "name": "verguetung",
+            "label": "Vergütungsabrechnungen",
+            "scope": "BetreuungAbrechnung",
+            "liste": true
+        },
+        {
+            "name": "auswertung",
+            "label": "Auswertung",
+            "scope": "Betreuter",
+            "view": "betreuung:views/auswertung"
+        },
+        {
+            "name": "vertretung",
+            "label": "Vertretung",
+            "scope": "BetreuungVertretung",
+            "liste": true
+        }
+    ]
+}

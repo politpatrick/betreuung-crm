@@ -104,8 +104,9 @@ class Einstellungen implements Schritt
 
         $tabList = $config->get('tabList') ?? [];
 
-        if (!in_array('BetreuungAbrechnung', $tabList, true) && !in_array('BetreuungAbrechnungsvorlage', $tabList, true)) {
-            // Upgrade auf 1.6: Abrechnungen nach den Vorgängen, Vorlagen ans Ende (Büro).
+        // Upgrade auf 1.6 (nur von davor): Abrechnungen nach den Vorgängen, Vorlagen ans Ende (Büro). Seit „Vorlagen“ und
+        // „Organisation“ (Menue) stehen beide dort – dann nichts mehr eintragen.
+        if (!array_intersect(['BetreuungAbrechnung', 'BetreuungAbrechnungsvorlage', 'BetreuungVorlagen', 'BetreuungOrganisation'], $tabList)) {
             $pos = array_search('Case', $tabList, true);
             array_splice($tabList, $pos === false ? count($tabList) : $pos + 1, 0, ['BetreuungAbrechnung']);
             $tabList[] = 'BetreuungAbrechnungsvorlage';

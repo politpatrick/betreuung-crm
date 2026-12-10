@@ -26,7 +26,8 @@
         "BetreuungLoeschung": "Löschprotokoll",
         "BetreuungVertretung": "Vertretung",
         "BetreuungAuswertung": "Auswertungen",
-        "BetreuungMitteilung": "Mitteilung an die Stammbehörde"
+        "BetreuungMitteilung": "Mitteilung an die Stammbehörde",
+        "BetreuungOrganisation": "Organisation"
     },
     "scopeNamesPlural": {
         "Account": "Institutionen",
@@ -55,7 +56,8 @@
         "BetreuungLoeschung": "Löschprotokoll",
         "BetreuungVertretung": "Vertretungen",
         "BetreuungAuswertung": "Auswertungen",
-        "BetreuungMitteilung": "Mitteilungen an die Stammbehörde"
+        "BetreuungMitteilung": "Mitteilungen an die Stammbehörde",
+        "BetreuungOrganisation": "Organisation"
     },
     "links": {
         "cases": "Vorgänge"

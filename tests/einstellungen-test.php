@@ -8,6 +8,7 @@ require __DIR__ . '/lib/espo-test.php';
 
 use Espo\Core\Utils\Config;
 use Espo\Modules\Betreuung\Migration\FreitextInAuswahl;
+use Espo\Modules\Betreuung\Migration\Menue;
 
 $t = EspoTest::start();
 $config = $t->create(Config::class);
@@ -21,6 +22,15 @@ check('Freitext → Auswahl: fehlende Werte ergänzt, leere und vorhandene nicht
 check('Auswahl Religion und Staatsangehörigkeit erweiterbar', [
     $t->create(\Espo\Core\Utils\Metadata::class)->get(['entityDefs', 'Betreuter', 'fields', 'religion', 'type']),
     $t->create(\Espo\Core\Utils\Metadata::class)->get(['entityDefs', 'Betreuter', 'fields', 'staatsangehoerigkeit', 'erweiterbar'])], ['enum', true]);
+
+$trenner = (object) ['type' => 'divider', 'text' => 'Büro'];
+check('Menü: vier Punkte → „Organisation“ an der Stelle des ersten', Menue::organisation(['Betreuter', 'Case', 'BetreuungAbrechnung', 'Task',
+    'BetreuungVorlagen', 'BetreuungRegistrierung', 'BetreuungVertretung', 'BetreuungAuswertung', $trenner, 'User']),
+    ['Betreuter', 'Case', 'BetreuungOrganisation', 'Task', 'BetreuungVorlagen', $trenner, 'User']);
+check('Menü ohne diese Punkte: „Organisation“ ans Ende, nicht doppelt', Menue::organisation(['Betreuter', 'BetreuungOrganisation']),
+    ['Betreuter', 'BetreuungOrganisation']);
+check('Menü nach der Installation', [in_array('BetreuungOrganisation', $config->get('tabList'), true),
+    array_values(array_intersect([...Menue::ORGANISATION, 'BetreuungAbrechnungsvorlage'], $config->get('tabList')))], [true, []]);
 
 $t->ende();
 fertig();

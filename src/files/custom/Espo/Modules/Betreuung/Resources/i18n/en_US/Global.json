@@ -24,7 +24,8 @@
         "BetreuungLoeschung": "Deletion log",
         "BetreuungVertretung": "Substitution",
         "BetreuungAuswertung": "Reports",
-        "BetreuungMitteilung": "Notification to the authority"
+        "BetreuungMitteilung": "Notification to the authority",
+        "BetreuungOrganisation": "Organisation"
     },
     "scopeNamesPlural": {
         "Betreuter": "Betreute Personen",
@@ -51,7 +52,8 @@
         "BetreuungLoeschung": "Deletion log",
         "BetreuungVertretung": "Substitutions",
         "BetreuungAuswertung": "Reports",
-        "BetreuungMitteilung": "Notifications to the authority"
+        "BetreuungMitteilung": "Notifications to the authority",
+        "BetreuungOrganisation": "Organisation"
     },
     "links": {
         "cases": "Vorgänge"
