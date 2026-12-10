@@ -122,7 +122,8 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
                     </div>
                     <div class="small text-muted">Zuerst Gericht, Institutionen und Kontaktpersonen der Person${this.options.vorgangId
                         ? ' sowie Institution und Kontakte des Vorgangs' : ''}, dann das übrige Adressbuch; „Ich (intern)“ für
-                        Aktennotizen. Der Brief verknüpft den Empfänger mit der Person.</div></div>`);
+                        interne Schreiben (Aktennotizen als Kontaktnachweis im Reiter „Persönliche Kontakte“). Der Brief verknüpft
+                        den Empfänger mit der Person.</div></div>`);
 
             $box.find('[data-neu]').on('click', e => this.empfaengerAnlegen(e.currentTarget.dataset.neu));
 

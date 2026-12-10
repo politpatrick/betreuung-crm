@@ -10,6 +10,7 @@ namespace Espo\Modules\Betreuung\Tools\Brief;
 use DateTimeImmutable;
 use DateTimeZone;
 use Espo\Core\Utils\Config;
+use Espo\Modules\Betreuung\Tools\Kontakte\Kontaktnachweise;
 use Espo\Modules\Betreuung\Tools\Vermoegen\Vermoegen;
 use Espo\Modules\Betreuung\Tools\Zahlungen\Zahlungen;
 use Espo\Modules\Betreuung\Tools\Ziele\Ziele;
@@ -44,6 +45,7 @@ class Berichtsdaten
         $von = $this->beginn($p, $stichtag);
         $umfang = trim((string) $p->get('einwilligungsvorbehaltUmfang'));
         $kontakte = $this->kontakte($p, $von, $stichtag);
+        $kooperation = $this->kontakte($p, $von, $stichtag, false);
 
         return [
             'berichtszeitraum' => $von ? $fmt($von) . ' bis ' . $fmt($stichtag) : '',
@@ -55,6 +57,8 @@ class Berichtsdaten
             'betreuter.aktennummer' => (string) $p->get('aktennummer'),
             'kontakte' => implode("\n", $kontakte),
             'kontakte.anzahl' => (string) count($kontakte),
+            'kooperation' => implode("\n", $kooperation),
+            'kooperation.anzahl' => (string) count($kooperation),
             'vorgaenge.offen' => $this->vorgaenge($p, ['status!=' => 'Abgeschlossen']),
             'vorgaenge.abgeschlossen' => $this->vorgaenge($p, ['status' => 'Abgeschlossen',
                 'modifiedAt>=' => ($von ?: '1900-01-01') . ' 00:00:00', 'modifiedAt<=' => $stichtag . ' 23:59:59']),
@@ -148,7 +152,7 @@ class Berichtsdaten
      *
      * @return string[]
      */
-    private function kontakte(Entity $p, ?string $von, string $bis): array
+    private function kontakte(Entity $p, ?string $von, string $bis, bool $mitPerson = true): array
     {
         $vorgaenge = array_map(fn ($c) => $c->getId(), iterator_to_array(
             $this->entityManager->getRDBRepository('Case')->select(['id'])->where(['betreuterId' => $p->getId()])->find()));
@@ -164,12 +168,14 @@ class Berichtsdaten
             foreach ($liste as $a) {
                 $tag = (new DateTimeImmutable($a->get('dateStart'), new DateTimeZone('UTC')))->setTimezone($zone)->format('Y-m-d');
 
-                if (($von && $tag < $von) || $tag > $bis) {
+                if (($von && $tag < $von) || $tag > $bis || Kontaktnachweise::mitPerson($a) !== $mitPerson) {
                     continue;
                 }
 
                 $art = $typ === 'Call' ? 'Telefon' : ($a->get('kontaktart') ?: 'Termin');
-                $zeilen[$tag . $a->getId()] = date('d.m.Y', strtotime($tag)) . " $art: " . $a->get('name');
+                $partner = !$mitPerson && $a->get('gespraechspartnerId')
+                    ? $this->entityManager->getEntityById((string) $a->get('gespraechspartnerType'), (string) $a->get('gespraechspartnerId'))?->get('name') : null;
+                $zeilen[$tag . $a->getId()] = date('d.m.Y', strtotime($tag)) . " $art" . ($partner ? " mit $partner" : '') . ': ' . $a->get('name');
             }
         }
 

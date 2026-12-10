@@ -19,6 +19,14 @@
             ],
             [
                 {
+                    "name": "mitWem"
+                },
+                {
+                    "name": "gespraechspartner"
+                }
+            ],
+            [
+                {
                     "name": "dateStart"
                 },
                 {

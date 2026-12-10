@@ -30,6 +30,7 @@ class AfterInstall
         Migration\FreitextInAuswahl::class,
         Migration\BestandAdressbuch::class,
         Migration\Stammbehoerde::class,
+        Migration\Kontaktnachweise::class,
         Migration\BestandPersonen::class,
         Migration\BestandZuordnungen::class,
         Migration\Leistungsarten::class,

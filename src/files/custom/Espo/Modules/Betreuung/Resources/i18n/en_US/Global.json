@@ -25,7 +25,8 @@
         "BetreuungVertretung": "Substitution",
         "BetreuungAuswertung": "Reports",
         "BetreuungMitteilung": "Notification to the authority",
-        "BetreuungOrganisation": "Organisation"
+        "BetreuungOrganisation": "Organisation",
+        "Meeting": "Contact record"
     },
     "scopeNamesPlural": {
         "Betreuter": "Betreute Personen",
@@ -53,7 +54,8 @@
         "BetreuungVertretung": "Substitutions",
         "BetreuungAuswertung": "Reports",
         "BetreuungMitteilung": "Notifications to the authority",
-        "BetreuungOrganisation": "Organisation"
+        "BetreuungOrganisation": "Organisation",
+        "Meeting": "Contact records"
     },
     "links": {
         "cases": "Vorgänge"

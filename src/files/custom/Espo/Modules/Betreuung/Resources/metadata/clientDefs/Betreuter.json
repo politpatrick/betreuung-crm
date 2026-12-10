@@ -73,6 +73,11 @@
                 "bereich": "biografie"
             },
             {
+                "name": "persoenlicheKontakte",
+                "label": "Persönliche Kontakte",
+                "view": "betreuung:views/betreuter/panels/persoenliche-kontakte"
+            },
+            {
                 "name": "fristen",
                 "label": "Offene Aufgaben",
                 "view": "betreuung:views/betreuter/panels/fristen"
@@ -295,6 +300,14 @@
                 "activities",
                 "history",
                 "stream"
+            ]
+        },
+        {
+            "name": "kontakte",
+            "label": "Persönliche Kontakte",
+            "felder": [],
+            "panels": [
+                "persoenlicheKontakte"
             ]
         },
         {

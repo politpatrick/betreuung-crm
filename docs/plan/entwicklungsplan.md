@@ -503,6 +503,21 @@ Reihenfolge:
     Vor dem Bau ADR „Kontaktnachweis statt Termin/Anruf“.
     *Prüfkriterium:* Jahresbericht Abschnitt 6.1 (persönliche Kontakte) und 6.2 (Kooperation mit Dritten) lassen sich
     aus dem Reiter füllen; Kalender zeigt weiter alle Termine.
+    **Erledigt in 1.48.0** (Entscheidungen 10.12.2026: Termin wird das eine Objekt, Name „Kontaktnachweis“, Warnung nur
+    für Kontakte mit der Person; ADR 0019):
+    - Termin heißt „Kontaktnachweis“. Neu sind die Art „Aktennotiz“, das Feld „mit wem“ (mit der Person / für die Person)
+      und „Gesprächspartner/in“ (Institution oder Kontakt, nur bei „für die Person“).
+    - „Anruf“ ist aus Menü, Schnellerfassung und Aktivitäten verschwunden (einmalig, Merker); alte Anrufe zählen weiter.
+    - „Letzter persönlicher Kontakt“ zählt nur Kontakte mit der Person, ohne Aktennotizen.
+    - Reiter **Persönliche Kontakte** an der Person: Liste mit Filtern (alle, mit, für, Aktennotizen) und Schnellerfassung
+      (Hausbesuch, Telefonat, Telefonat für die Person, Aktennotiz). Dienst `Kontakte\Kontaktnachweise`, Route
+      `person/:id/kontaktnachweise`.
+    - Bericht: `{{kontakte}}` nur mit der Person (6.1), neu `{{kooperation}}` und `{{kooperation.anzahl}}` (6.2, mit
+      Gesprächspartner).
+    - Dabei behoben: Bezugsfelder mit Art (z. B. „Bezieht sich auf“) zeigten ohne gespeicherten Wert die letzte Art der
+      Liste statt der vorgesehenen. Jetzt ist „Betreute Person“ vorbelegt, wenn möglich, sonst die erste Art.
+    - Geprüft: `tests/kontakte-test.php`, `tests/berichte-test.php` (zuerst rot); im Browser an Erika Beispiel
+      (Schnellerfassung, Gesprächspartner, Filter), Testeinträge danach entfernt.
 26. **Gesprächsführungen: Erstgespräch schreibt Stammdaten, dazu Jahresbericht- und Stammdaten-Gespräch** (L).
     *Ist:* Das Erstgespräch speichert die Sicht der Person (13 Felder), Akut-Themen als Vorgänge/Aufgaben und den Termin.
     Die Stammdaten (Merkmale je Bereich) und die Auswahlfelder der Person füllt es nicht.

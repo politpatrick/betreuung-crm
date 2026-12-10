@@ -19,10 +19,30 @@
                 "Telefonat",
                 "Begleitung",
                 "Fallkonferenz/Hilfeplangespräch",
+                "Aktennotiz",
                 "Sonstiges"
             ],
             "maxLength": 50,
             "erweiterbar": true
+        },
+        "mitWem": {
+            "type": "enum",
+            "options": [
+                "mit der Person",
+                "für die Person"
+            ],
+            "default": "mit der Person",
+            "tooltip": true,
+            "audited": true,
+            "maxLength": 30
+        },
+        "gespraechspartner": {
+            "type": "linkParent",
+            "entityList": [
+                "Account",
+                "Contact"
+            ],
+            "tooltip": true
         },
         "ort": {
             "type": "varchar",
@@ -62,6 +82,15 @@
             "type": "text",
             "rows": 3,
             "tooltip": true
+        }
+    },
+    "links": {
+        "gespraechspartner": {
+            "type": "belongsToParent",
+            "entityList": [
+                "Account",
+                "Contact"
+            ]
         }
     }
 }

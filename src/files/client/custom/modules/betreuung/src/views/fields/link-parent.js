@@ -32,6 +32,13 @@ define('betreuung:views/fields/link-parent', ['views/fields/link-parent', 'betre
             const art = this.$elementType.get(0);
 
             Select.destroy(art);
+            // Abbau der EspoCRM-Auswahl lässt das <select> auf der letzten Option stehen. Ohne gespeicherte Art:
+            // „Betreute Person“, wenn möglich (so war es bisher im Alltag), sonst die erste Art.
+            if (!this.model.get(this.typeName) && this.foreignScopeList.includes('Betreuter')) {
+                this.foreignScope = 'Betreuter';
+            }
+
+            this.foreignScope && (art.value = this.foreignScope);
             Suche.init(art);
             this.$elementType.next('.bt-such').css('min-width', '170px');
 

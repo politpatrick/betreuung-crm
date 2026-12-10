@@ -26,6 +26,13 @@ foreach ([['2026-02-10 09:00:00', 'Held', 'Hausbesuch', 'Vor dem Zeitraum'], ['2
 }
 $em->createEntity('Call', ['name' => 'Rückfrage Rente', 'status' => 'Held', 'dateStart' => '2026-06-02 07:30:00',
     'dateEnd' => '2026-06-02 07:40:00', 'parentType' => 'Betreuter', 'parentId' => $p->getId()]);
+// für die Person mit Dritten und Aktennotiz: Kooperation (6.2), nicht persönliche Kontakte
+$amt = $em->createEntity('Account', ['name' => 'Bürgeramt Bericht']);
+$em->createEntity('Meeting', ['name' => 'Ausweis beantragen', 'status' => 'Held', 'kontaktart' => 'Telefonat', 'mitWem' => 'für die Person',
+    'gespraechspartnerType' => 'Account', 'gespraechspartnerId' => $amt->getId(), 'dateStart' => '2026-05-10 08:00:00',
+    'dateEnd' => '2026-05-10 08:10:00', 'parentType' => 'Betreuter', 'parentId' => $p->getId()]);
+$em->createEntity('Meeting', ['name' => 'Rücksprache Heimleitung', 'status' => 'Held', 'kontaktart' => 'Aktennotiz',
+    'dateStart' => '2026-05-20 08:00:00', 'dateEnd' => '2026-05-20 08:00:00', 'parentType' => 'Betreuter', 'parentId' => $p->getId()]);
 $em->createEntity('Case', ['name' => 'Jobcenter – Bürgergeld', 'vorgangsart' => 'Behörden und Sozialleistungen',
     'betreuterId' => $p->getId(), 'status' => 'Offen']);
 $em->createEntity('Case', ['name' => 'Umzug ins Heim', 'vorgangsart' => 'Wohnen', 'betreuterId' => $p->getId(), 'status' => 'Abgeschlossen']);
@@ -51,6 +58,8 @@ check('Aktennummer', ($w['betreuter.aktennummer'] ?? '') !== '', true);
 check('Kontakte im Zeitraum', $w['kontakte'] ?? null,
     "07.04.2026 Hausbesuch: Wohnungsbesichtigung\n02.06.2026 Telefon: Rückfrage Rente\n15.09.2026 Klinik/Heim: Besuch im Krankenhaus");
 check('Zahl der Kontakte', $w['kontakte.anzahl'] ?? null, '3');
+check('Kooperation mit Dritten und Aktennotizen (6.2), nicht unter Kontakte', [$w['kooperation'] ?? null, $w['kooperation.anzahl'] ?? null],
+    ["10.05.2026 Telefonat mit Bürgeramt Bericht: Ausweis beantragen\n20.05.2026 Aktennotiz: Rücksprache Heimleitung", '2']);
 check('offene Vorgänge', $w['vorgaenge.offen'] ?? null, 'Jobcenter – Bürgergeld (Behörden und Sozialleistungen)');
 check('abgeschlossene Vorgänge', $w['vorgaenge.abgeschlossen'] ?? null, 'Umzug ins Heim (Wohnen)');
 check('Einnahmen als Liste', array_column($w['einnahmen'] ?? [], 'anzeige'), ['Altersrente']);

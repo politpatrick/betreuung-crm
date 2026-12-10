@@ -37,7 +37,7 @@ class Vorlagenvorschlag
 
         $vorlage = $this->entityManager->getRDBRepository(AbrechnungService::VORLAGE)
             ->where(['art' => 'Berufsbetreuer', 'verguetungsstufe' => $stufe, 'aktiv' => true])
-            ->order('gueltigAb', 'DESC')->findOne();
+            ->order('gueltigAb', 'DESC')->order('name')->findOne();
 
         $vorlage && $case->set(['abrechnungsvorlageId' => $vorlage->getId(), 'abrechnungsvorlageName' => $vorlage->get('name')]);
     }

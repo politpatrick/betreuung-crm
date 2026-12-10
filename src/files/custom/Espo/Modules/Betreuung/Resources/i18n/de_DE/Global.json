@@ -27,7 +27,8 @@
         "BetreuungVertretung": "Vertretung",
         "BetreuungAuswertung": "Auswertungen",
         "BetreuungMitteilung": "Mitteilung an die Stammbehörde",
-        "BetreuungOrganisation": "Organisation"
+        "BetreuungOrganisation": "Organisation",
+        "Meeting": "Kontaktnachweis"
     },
     "scopeNamesPlural": {
         "Account": "Institutionen",
@@ -57,7 +58,8 @@
         "BetreuungVertretung": "Vertretungen",
         "BetreuungAuswertung": "Auswertungen",
         "BetreuungMitteilung": "Mitteilungen an die Stammbehörde",
-        "BetreuungOrganisation": "Organisation"
+        "BetreuungOrganisation": "Organisation",
+        "Meeting": "Kontaktnachweise"
     },
     "links": {
         "cases": "Vorgänge"

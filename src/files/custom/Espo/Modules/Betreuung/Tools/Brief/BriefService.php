@@ -116,7 +116,7 @@ class BriefService
             }
         }
 
-        $empfaenger[] = ['id' => 'User:' . $this->user->getId(), 'name' => 'Ich (intern, z. B. Aktennotiz)'];
+        $empfaenger[] = ['id' => 'User:' . $this->user->getId(), 'name' => 'Ich (intern)'];
 
         $vorlagen = [];
 

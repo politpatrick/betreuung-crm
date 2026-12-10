@@ -14,9 +14,10 @@ use Espo\ORM\Entity;
 use Espo\ORM\EntityManager;
 
 /**
- * Persönliche Kontakte (§ 1821 Abs. 5, § 1863 Abs. 3 Nr. 1 BGB) sind stattgefundene Termine und Anrufe an der betreuten
- * Person oder an einem ihrer Vorgänge – jede Kontaktart zählt. Der jüngste steht als „Letzter persönlicher Kontakt“
- * (Tag in der Zeitzone des Büros) an der Person.
+ * Persönliche Kontakte (§ 1821 Abs. 5, § 1863 Abs. 3 Nr. 1 BGB) sind stattgefundene Kontaktnachweise „mit der Person“
+ * (und alte Anrufe) an der betreuten Person oder an einem ihrer Vorgänge – jede Kontaktart außer der Aktennotiz zählt;
+ * Kontakte für die Person mit Dritten nicht (Entscheidung 10.12.2026). Der jüngste steht als „Letzter persönlicher
+ * Kontakt“ (Tag in der Zeitzone des Büros) an der Person.
  */
 class LetzterKontakt
 {
@@ -56,9 +57,12 @@ class LetzterKontakt
         $max = null;
 
         foreach (self::TYPEN as $tabelle) {
+            // Kontaktnachweis: nur mit der Person (leer = Bestand vor 1.48), keine Aktennotizen (Plan 25)
+            $nurPerson = $tabelle === 'meeting' ? "AND (a.mit_wem IS NULL OR a.mit_wem = 'mit der Person')
+                  AND (a.kontaktart IS NULL OR a.kontaktart <> 'Aktennotiz')" : '';
             $sth = $pdo->prepare("SELECT MAX(a.date_start) FROM `$tabelle` a
                 LEFT JOIN `case` c ON a.parent_type = 'Case' AND c.id = a.parent_id AND c.deleted = 0
-                WHERE a.deleted = 0 AND a.status = 'Held'
+                WHERE a.deleted = 0 AND a.status = 'Held' $nurPerson
                   AND ((a.parent_type = 'Betreuter' AND a.parent_id = :p) OR c.betreuter_id = :p)");
             $sth->execute(['p' => $personId]);
             $wert = $sth->fetchColumn();

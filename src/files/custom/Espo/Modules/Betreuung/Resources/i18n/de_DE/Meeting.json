@@ -6,7 +6,9 @@
         "ankommen": "Ankommen (A2)",
         "akutcheck": "Akutcheck (A4)",
         "zusagen": "Was erledige ich bis wann?",
-        "eindruck": "Persönlicher Eindruck"
+        "eindruck": "Persönlicher Eindruck",
+        "mitWem": "Mit wem",
+        "gespraechspartner": "Gesprächspartner/in"
     },
     "options": {
         "kontaktart": {
@@ -17,11 +19,23 @@
             "Video": "Video",
             "Schriftlich": "Schriftlich",
             "Sonstiges": "Sonstiges"
+        },
+        "mitWem": {
+            "mit der Person": "mit der betreuten Person",
+            "für die Person": "für die Person (mit Dritten)"
         }
     },
     "tooltips": {
         "weitereAnwesende": "Wer war dabei – und auf wessen Wunsch?",
         "zusagen": "Zusagen aus dem Gespräch mit Termin.",
-        "eindruck": "Beobachtung, getrennt von Deutung."
+        "eindruck": "Beobachtung, getrennt von Deutung.",
+        "mitWem": "„mit der betreuten Person“ zählt als persönlicher Kontakt (letzter Kontakt, Bericht 6.1). „Für die Person“: Telefonate und Gespräche mit Ämtern, Ärzten, Angehörigen – im Bericht unter Kooperation mit Dritten (6.2).",
+        "gespraechspartner": "Institution oder Kontakt aus dem Adressbuch, mit der bzw. dem gesprochen wurde."
+    },
+    "links": {
+        "gespraechspartner": "Gesprächspartner/in"
+    },
+    "labels": {
+        "Create Meeting": "Kontaktnachweis erfassen"
     }
 }

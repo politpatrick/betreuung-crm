@@ -31,7 +31,7 @@ class Einstellungen implements Schritt
         if (!in_array('Betreuter', $tabList, true)) {
             // Erste Installation: Menü für ein Betreuungsbüro; Leads, Verkaufschancen, Kampagnen ausgeblendet.
             $configWriter->set('tabList', [
-                'BetreuungPosteingang', 'Betreuter', 'Case', 'Task', 'Calendar', 'Meeting', 'Call', 'Email',
+                'BetreuungPosteingang', 'Betreuter', 'Case', 'Task', 'Calendar', 'Meeting', 'Email',
                 (object) ['type' => 'divider', 'text' => 'Adressbuch', 'id' => 'btAdr'],
                 'Account', 'Contact', 'Document',
                 (object) ['type' => 'divider', 'text' => 'Büro', 'id' => 'btBuero'],

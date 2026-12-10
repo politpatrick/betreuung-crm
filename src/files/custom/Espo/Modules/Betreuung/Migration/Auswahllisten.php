@@ -41,6 +41,7 @@ class Auswahllisten implements Schritt
             ['Meeting', 'kontaktart', 'Telefonat'],
             ['Meeting', 'kontaktart', 'Begleitung'],
             ['Meeting', 'kontaktart', 'Fallkonferenz/Hilfeplangespräch'],
+            ['Meeting', 'kontaktart', 'Aktennotiz'],
         ];
 
         foreach (['Antrag', 'Widerspruch', 'Klage', 'Genehmigung beantragen', 'Schriftverkehr'] as $art) {

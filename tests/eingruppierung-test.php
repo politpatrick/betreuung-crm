@@ -21,8 +21,8 @@ $vorlage = fn (string $name, string $stufe, string $ab, string $art = 'Berufsbet
     ['name' => $name, 'art' => $art, 'verguetungsstufe' => $stufe, 'gueltigAb' => $ab, 'aktiv' => true]);
 $v1 = $vorlage('Test Stufe 1', '1', '2026-01-01');
 $v2alt = $vorlage('Test Stufe 2 alt', '2', '2025-01-01');
-$v2 = $vorlage('Test Stufe 2', '2', '2026-01-01');
-$vorlage('Test Verein Stufe 2', '2', '2026-06-01', 'Betreuungsverein');
+$v2 = $vorlage('Test Stufe 2', '2', '2026-07-01');  // neuer als die Vorlagen der Installation (01.01.2026)
+$vorlage('Test Verein Stufe 2', '2', '2026-08-01', 'Betreuungsverein');
 
 $rb = fn (string $userId, array $w = []) => $em->getEntityById('Case', $em->createEntity('Case', $w + ['name' => 'Rechtliche Betreuung',
     'vorgangsart' => AbrechnungService::VORGANGSART, 'status' => 'Offen', 'assignedUserId' => $userId,

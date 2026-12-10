@@ -63,10 +63,19 @@ Die Betreuung geht an eine andere Betreuerin oder einen anderen Betreuer über (
 Schlussbericht.
 _Avoid_: Übergabe, Betreuerwechsel (als Status)
 
+**Kontaktnachweis**:
+Ein festgehaltener Termin, ein Telefonat oder eine Aktennotiz zur betreuten Person – mit Art, Datum, „mit wem“ (mit der
+Person oder für die Person mit Dritten) und Inhalt. Im Kalender als Termin sichtbar.
+_Avoid_: Termin (für Telefonate und Notizen), Anruf (gibt es nicht mehr als eigene Art), Kontakt (allein)
+
 **Persönlicher Kontakt**:
-Eine Begegnung oder ein Gespräch mit der betreuten Person – Hausbesuch, im Büro, in Klinik oder Heim, per Telefon,
-Video oder schriftlich – mit Art, Anlass und Inhalt; Grundlage für die Kontaktangaben im Jahresbericht.
+Ein Kontaktnachweis *mit der betreuten Person* – Hausbesuch, im Büro, in Klinik oder Heim, per Telefon, Video oder
+schriftlich; keine Aktennotiz. Zählt für „Letzter persönlicher Kontakt“ und die Kontaktangaben im Jahresbericht (6.1).
 _Avoid_: Kontakt (allein, das ist ein Adressbucheintrag), Besuch, Termin
+
+**Aktennotiz**:
+Ein Kontaktnachweis der Art „Aktennotiz“: ein Vermerk zur Akte ohne Begegnung, z. B. eine Rücksprache oder Entscheidung.
+_Avoid_: interner Brief (dafür war früher „Ich (intern)“ als Empfänger gedacht)
 
 **Genehmigung**:
 Ein Beschluss des Betreuungsgerichts, der eine Maßnahme erlaubt (z. B. Unterbringung, Wohnungsaufgabe,

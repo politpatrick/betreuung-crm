@@ -54,6 +54,17 @@
                     }
                 ]
             }
+        },
+        "gespraechspartner": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "equals",
+                        "attribute": "mitWem",
+                        "value": "für die Person"
+                    }
+                ]
+            }
         }
     },
     "panels": {

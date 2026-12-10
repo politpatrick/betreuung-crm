@@ -1,6 +1,8 @@
 {
     "fields": {
-        "kontaktart": "Kontaktart"
+        "kontaktart": "Kontaktart",
+        "mitWem": "With whom",
+        "gespraechspartner": "Counterpart"
     },
     "options": {
         "kontaktart": {
@@ -11,6 +13,20 @@
             "Video": "Video",
             "Schriftlich": "Schriftlich",
             "Sonstiges": "Sonstiges"
+        },
+        "mitWem": {
+            "mit der Person": "with the person",
+            "für die Person": "for the person (third parties)"
         }
+    },
+    "links": {
+        "gespraechspartner": "Counterpart"
+    },
+    "tooltips": {
+        "mitWem": "Only contacts with the person count as personal contact.",
+        "gespraechspartner": "Institution or contact from the address book."
+    },
+    "labels": {
+        "Create Meeting": "Create contact record"
     }
 }
