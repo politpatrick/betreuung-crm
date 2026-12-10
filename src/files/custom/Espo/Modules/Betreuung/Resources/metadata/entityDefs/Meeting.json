@@ -23,7 +23,8 @@
         },
         "ort": {
             "type": "varchar",
-            "maxLength": 150
+            "maxLength": 150,
+            "view": "betreuung:views/meeting/fields/ort"
         },
         "weitereAnwesende": {
             "type": "text",

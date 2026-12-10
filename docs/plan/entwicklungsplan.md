@@ -456,6 +456,12 @@ Reihenfolge:
     Links „Google Maps“ und „Apple Karten“, Adresse URL-kodiert. Es werden keine Daten an die Kartendienste gesendet,
     solange niemand klickt.
     *Prüfkriterium:* Links öffnen die richtige Adresse; ohne Anschrift erscheinen sie nicht.
+    **Erledigt in 1.46.3:** `betreuung:karten` baut die Links an einer Stelle.
+    - Eingebunden am Adressfeld (global: Person, Kontakt, Postanschrift), an der Hausanschrift der Institution
+      (eigene EspoCRM-Ansicht) und am Ort eines Termins, jeweils nur in der Detailansicht.
+    - In Unterwegs als Knöpfe; der bisherige OpenStreetMap-Link vom Server entfällt.
+    - Im Browser geprüft: Person, Institution, Kontakt, Unterwegs, Testtermin (danach entfernt); ohne Anschrift keine
+      Links. Test `tests/js/karten-test.cjs`.
 24. **Auswahllisten der Stammdaten prüfen und ergänzen** (S–M).
     *Ist:* 66 Auswahlfelder an der Person sind gut gefüllt. Es fehlen:
     - ein Bereich **Finanzen** in den Stammdaten: Einkommensarten (Rente, Erwerbsminderungsrente, Bürgergeld,

@@ -23,7 +23,7 @@ use stdClass;
 
 /**
  * Unterwegs (Plan 2c.12): schlanke Daten für die Handy-Seite beim Hausbesuch – Personensuche, das Wichtigste zur Person
- * (Anschrift mit Kartenlink, Telefon, Notfallkontakte, Hausarzt/Pflegedienst/Einrichtung, Gesundheit, offene Aufgaben)
+ * (Anschrift, Telefon, Notfallkontakte, Hausarzt/Pflegedienst/Einrichtung, Gesundheit, offene Aufgaben)
  * und Kontakt erfassen als abgehaltenen Termin (zählt als persönlicher Kontakt).
  */
 class Unterwegs
@@ -89,7 +89,6 @@ class Unterwegs
             'name' => (string) $p->get('name'),
             'aktenzeichen' => (string) $p->get('aktenzeichen'),
             'anschrift' => trim($strasse . "\n" . $ort),
-            'karte' => $strasse . $ort !== '' ? 'https://www.openstreetmap.org/search?query=' . rawurlencode(trim($strasse . ', ' . $ort, ', ')) : '',
             'telefon' => (string) $p->get('phoneNumber'),
             'email' => (string) $p->get('emailAddress'),
             'letzterKontakt' => $p->get('letzterKontakt'),

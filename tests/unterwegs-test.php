@@ -45,7 +45,6 @@ $em->createEntity('Task', ['name' => 'Rezept abholen', 'status' => 'Not Started'
 
 $d = $u->person($a->getId());
 check('Kopf', [$d['name'], $d['aktenzeichen'], $d['anschrift'], $d['telefon']], ['Udo Unterwegs-Alt', 'XVII 77/25', "Hauptstraße 5\n12345 Teststadt", '0170 1234567']);
-check('Kartenlink', str_contains($d['karte'], 'Hauptstra%C3%9Fe%205%2C%2012345%20Teststadt'), true);
 check('Notfallkontakt mit Telefon', $d['notfall'], [['name' => 'Tina Test-Tochter', 'rolle' => 'Angehörige/r (Tochter)', 'telefon' => '0170 222']]);
 check('Hausarzt mit Telefon', array_values(array_filter($d['rollen'], fn ($r) => $r['rolle'] === 'Hausarzt/-ärztin'))[0]['telefon'] ?? null, '0123 111');
 check('Gesundheit', [$d['gesundheit']['notfallDiagnosen'], $d['gesundheit']['allergien']], [['E11.9 Diabetes mellitus'], ['Penicillin']]);

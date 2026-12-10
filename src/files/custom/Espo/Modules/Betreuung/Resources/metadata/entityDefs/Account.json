@@ -97,6 +97,9 @@
             ],
             "importDisabled": true,
             "exportDisabled": true
+        },
+        "shippingAddress": {
+            "view": "betreuung:views/account/fields/shipping-address"
         }
     },
     "links": {

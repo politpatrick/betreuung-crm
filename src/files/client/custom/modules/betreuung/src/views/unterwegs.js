@@ -4,12 +4,12 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  *
  * Unterwegs (Plan 2c.12): fürs Handy beim Hausbesuch. Person suchen (ohne Suchbegriff: eigene Akten, längster Abstand
- * zum letzten Kontakt zuerst); zur Person Anschrift mit Karte, Telefon zum Antippen, Notfallkontakte, Hausarzt und
+ * zum letzten Kontakt zuerst); zur Person Anschrift mit Google Maps/Apple Karten, Telefon zum Antippen, Notfallkontakte, Hausarzt und
  * Pflegedienst, Gesundheit, offene Aufgaben (abhaken); Kontakt erfassen (abgehaltener Termin) und Foto/Dokument mit der
  * Kamera als Dokument der Person ablegen.
  */
-define('betreuung:views/unterwegs', ['view', 'betreuung:suchauswahl', 'betreuung:datum-eingabe'],
-    function (View, Suche, Datum) {
+define('betreuung:views/unterwegs', ['view', 'betreuung:suchauswahl', 'betreuung:datum-eingabe', 'betreuung:karten'],
+    function (View, Suche, Datum, Karten) {
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
     const datum = d => d ? d.split('-').reverse().join('.') : '';
@@ -80,7 +80,7 @@ define('betreuung:views/unterwegs', ['view', 'betreuung:suchauswahl', 'betreuung
                 <h3>${esc(p.name)}</h3><div class="text-muted small">${esc(p.aktenzeichen)}${p.letzterKontaktTage !== null
                     ? ` · letzter Kontakt ${datum(p.letzterKontakt)} (vor ${p.letzterKontaktTage} Tagen)` : ' · noch kein Kontakt erfasst'}</div>
                 <div class="bt-uw-block">${p.anschrift ? `<div style="white-space: pre-line">${esc(p.anschrift)}</div>` : ''}
-                    ${p.karte ? `<a class="btn btn-default" href="${esc(p.karte)}" target="_blank" rel="noopener"><span class="fas fa-map-location-dot"></span> Karte</a>` : ''}
+                    ${Karten.html(p.anschrift, true)}
                     ${tel(p.telefon)} ${p.email ? `<a class="btn btn-default" href="mailto:${esc(p.email)}"><span class="fas fa-envelope"></span> E-Mail</a>` : ''}</div>
                 <button type="button" class="btn btn-primary btn-lg" data-kontakt><span class="fas fa-handshake"></span> Kontakt erfassen</button>
                 <label class="btn btn-default btn-lg" style="font-weight: normal"><span class="fas fa-camera"></span> Foto aufnehmen
