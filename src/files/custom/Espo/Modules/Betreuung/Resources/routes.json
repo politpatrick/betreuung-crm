@@ -360,5 +360,10 @@
         "route": "/Betreuung/vertretung/:id/uebergabe",
         "method": "get",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Uebergabe"
+    },
+    {
+        "route": "/Betreuung/iban/zuordnen",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\PostIbanZuordnen"
     }
 ]

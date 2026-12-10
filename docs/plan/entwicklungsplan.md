@@ -588,6 +588,19 @@ Reihenfolge:
     *Bestand:* Ist „Nummer“ am Konto eine gültige IBAN, wird sie übernommen; vorhandene Buchungen werden einmal
     nachträglich zugeordnet.
     *Prüfkriterium:* Kontoauszug von Erika Beispiel mit Miete und Rente: Vermieter und Rentenversicherung erkannt.
+    **Erledigt in 1.53.0** (Entscheidungen 10.12.2026: Liste mehrerer IBANs an Institution/Kontakt; IBAN der Person über
+    ihre Konten im Vermögen):
+    - Feld **IBANs** an Institution und Kontakt, Feld **IBAN** am Vermögensposten (aus einer gültigen „Nummer“
+      übernommen). Von Hand eingetragene IBANs werden auf die Prüfziffer geprüft und kompakt gespeichert; angezeigt
+      werden sie in Vierergruppen (`Finanzen\Iban`).
+    - Kontoimport: Die Gegenseite einer Buchung wird über die IBAN verknüpft (Feld „Gegenseite im Adressbuch“:
+      Institution, Kontakt oder betreute Person über ihr Konto), nur bei eindeutigem Treffer (`Finanzen\IbanZuordnung`).
+      Die Konto-Erkennung beim Import und die Umbuchungen nutzen die IBAN am Konto.
+    - Buchungsliste: zeigt die Gegenseite mit Symbol. Eine unbekannte IBAN lässt sich per „zuordnen: Institution ·
+      Kontakt“ an einen Eintrag hängen; alle Buchungen mit dieser IBAN folgen.
+    - Bestand: Migration `Ibans` (IBAN aus „Nummer“, vorhandene Buchungen zuordnen).
+    - Geprüft: `tests/iban-test.php` (zuerst rot); im Browser mit Testkonto an Erika (Erkennung AOK, Zuordnen an Anna
+      Beispiel), danach zurückgesetzt.
 29. **Vertretung: Übergabe automatisch dokumentieren** (M).
     *Ist:* Vertretung gibt Team-Rechte auf Zeit und zeigt die offenen Aufgaben; was in der Vertretung geschah, wird
     nicht zusammengefasst.

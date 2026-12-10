@@ -16,7 +16,8 @@
         "titel": "Titel / Pfändung",
         "rate": "Rate (monatlich)",
         "naechsterSchritt": "Nächster Schritt",
-        "zahlungen": "Zahlungen"
+        "zahlungen": "Zahlungen",
+        "iban": "IBAN"
     },
     "links": {
         "betreuter": "Betreute Person",
@@ -37,7 +38,8 @@
         "zugriff": "Wer kann über das Konto verfügen (Kontovollmacht, gemeinsames Konto, Karte)?",
         "pKonto": "Pfändungsschutzkonto (§ 850k ZPO).",
         "sperrvereinbarung": "Anlagekonten: Sperrvereinbarung mit der Bank (§ 1845 BGB) oder Befreiung (§ 1859 BGB).",
-        "rate": "Vereinbarte monatliche Rate an den Gläubiger."
+        "rate": "Vereinbarte monatliche Rate an den Gläubiger.",
+        "iban": "IBAN des Kontos (Prüfziffer wird geprüft). Daran erkennt der Kontoimport das Konto und Überweisungen zwischen den Konten betreuter Personen."
     },
     "labels": {
         "Create BetreuungVermoegen": "Vermögensposten anlegen",

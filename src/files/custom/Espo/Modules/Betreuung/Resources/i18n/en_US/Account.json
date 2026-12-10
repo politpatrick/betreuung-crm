@@ -6,7 +6,8 @@
         "paperlessKorrespondentId": "paperless-Korrespondent",
         "uebergeordnet": "Gehört zu",
         "einheiten": "Organisationseinheiten",
-        "cases": "Vorgänge"
+        "cases": "Vorgänge",
+        "ibans": "IBANs"
     },
     "options": {
         "institutionsart": {
@@ -34,7 +35,8 @@
         "cases": "Vorgänge"
     },
     "tooltips": {
-        "uebergeordnet": "Nur bei Organisationseinheiten (Abteilung, Geschäftsstelle): die übergeordnete Institution, z. B. „Jobcenter Kreis Steinfurt“ für „Geschäftsstelle Rheine“."
+        "uebergeordnet": "Nur bei Organisationseinheiten (Abteilung, Geschäftsstelle): die übergeordnete Institution, z. B. „Jobcenter Kreis Steinfurt“ für „Geschäftsstelle Rheine“.",
+        "ibans": "Bank accounts; used to recognise the counterparty when importing statements."
     },
     "presetFilters": {
         "organisationen": "Organisationen",

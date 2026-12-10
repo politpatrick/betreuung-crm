@@ -28,6 +28,12 @@
             ],
             [
                 {
+                    "name": "partner"
+                },
+                false
+            ],
+            [
+                {
                     "name": "verwendungszweck"
                 }
             ],

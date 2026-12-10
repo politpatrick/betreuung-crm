@@ -14,13 +14,15 @@
         "herkunft": "Herkunft",
         "schluessel": "Schlüssel",
         "betreuter": "Betreute Person",
-        "description": "Notizen"
+        "description": "Notizen",
+        "partner": "Gegenseite im Adressbuch"
     },
     "links": {
         "posten": "Konto/Kasse",
         "betreuter": "Betreute Person",
         "zahlung": "Regelmäßige Zahlung",
-        "beleg": "Beleg"
+        "beleg": "Beleg",
+        "partner": "Gegenseite im Adressbuch"
     },
     "options": {
         "kategorie": {
@@ -46,7 +48,8 @@
     "tooltips": {
         "betrag": "Eingang positiv, Ausgang negativ.",
         "kategorie": "Gliederung der Rechnungslegung. Umbuchungen zwischen eigenen Konten und der Barkasse zählen nicht als Einnahme oder Ausgabe.",
-        "zahlung": "Beim Import erkannte regelmäßige Zahlung, aus der die Kategorie stammt."
+        "zahlung": "Beim Import erkannte regelmäßige Zahlung, aus der die Kategorie stammt.",
+        "partner": "Beim Import über die IBAN erkannt (Institution, Kontakt oder betreute Person); von Hand änderbar."
     },
     "labels": {
         "Create BetreuungBuchung": "Buchung erfassen"

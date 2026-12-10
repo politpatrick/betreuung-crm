@@ -34,6 +34,15 @@
             "maxLength": 40,
             "audited": true
         },
+        "partner": {
+            "type": "linkParent",
+            "entityList": [
+                "Account",
+                "Contact",
+                "Betreuter"
+            ],
+            "tooltip": true
+        },
         "verwendungszweck": {
             "type": "text",
             "rows": 3,
@@ -154,6 +163,14 @@
         "modifiedBy": {
             "type": "belongsTo",
             "entity": "User"
+        },
+        "partner": {
+            "type": "belongsToParent",
+            "entityList": [
+                "Account",
+                "Contact",
+                "Betreuter"
+            ]
         }
     },
     "collection": {

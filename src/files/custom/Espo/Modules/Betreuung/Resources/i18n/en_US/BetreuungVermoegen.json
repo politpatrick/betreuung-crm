@@ -9,7 +9,8 @@
         "aufgeloestAm": "Closed",
         "betreuter": "Person",
         "description": "Notes",
-        "staende": "Balances"
+        "staende": "Balances",
+        "iban": "IBAN"
     },
     "links": {
         "betreuter": "Person",
@@ -20,5 +21,8 @@
     "labels": {
         "Create BetreuungVermoegen": "Create asset",
         "Stand erfassen": "Record balance"
+    },
+    "tooltips": {
+        "iban": "IBAN of the account."
     }
 }

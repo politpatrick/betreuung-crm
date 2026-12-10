@@ -54,6 +54,13 @@
             "maxLength": 100,
             "audited": true
         },
+        "iban": {
+            "type": "varchar",
+            "maxLength": 34,
+            "tooltip": true,
+            "audited": true,
+            "view": "betreuung:views/fields/iban"
+        },
         "eroeffnetAm": {
             "type": "date",
             "audited": true

@@ -11,6 +11,8 @@ use Espo\Core\Acl;
 use Espo\Core\Exceptions\BadRequest;
 use Espo\Core\Exceptions\Forbidden;
 use Espo\Core\Exceptions\NotFound;
+use Espo\Modules\Betreuung\Tools\Finanzen\Iban;
+use Espo\Modules\Betreuung\Tools\Finanzen\IbanZuordnung;
 use Espo\Modules\Betreuung\Tools\Protokoll\Verlauf;
 use Espo\ORM\Entity;
 use Espo\ORM\EntityManager;
@@ -43,6 +45,7 @@ class Buchungen
         private Acl $acl,
         private Kontoauszug $kontoauszug,
         private Verlauf $verlauf,
+        private IbanZuordnung $ibanZuordnung,
     ) {}
 
     /** Vor dem Speichern: Name aus Gegenseite bzw. Zweck; Person und Zuständigkeit vom Konto bzw. der Kasse. */
@@ -87,9 +90,9 @@ class Buchungen
             return ['braucheZuordnung' => true, 'spalten' => $a['spalten'], 'beispiel' => $a['beispiel']];
         }
 
-        $kontoIban = self::iban((string) $po->get('nummer'));
+        $kontoIban = Iban::kompakt((string) ($po->get('iban') ?: $po->get('nummer')));
 
-        if ($a['iban'] !== '' && $kontoIban !== '' && $kontoIban !== self::iban($a['iban'])) {
+        if ($a['iban'] !== '' && $kontoIban !== '' && $kontoIban !== Iban::kompakt($a['iban'])) {
             throw new BadRequest("Die Datei gehört zum Konto {$a['iban']}, nicht zu „{$po->get('name')}“ ({$po->get('nummer')}).");
         }
 
@@ -101,7 +104,12 @@ class Buchungen
             $po->set('nummer', $a['iban']);
         }
 
-        $po->isAttributeChanged('importZuordnung') || $po->isAttributeChanged('nummer') ? $this->entityManager->saveEntity($po) : null;
+        if ($a['iban'] !== '' && !$po->get('iban') && Iban::gueltig($a['iban'])) {
+            $po->set('iban', Iban::kompakt($a['iban']));
+        }
+
+        $po->isAttributeChanged('importZuordnung') || $po->isAttributeChanged('nummer') || $po->isAttributeChanged('iban')
+            ? $this->entityManager->saveEntity($po) : null;
 
         // Schlüssel: Bankreferenz, sonst Prüfsumme (mit laufender Nummer für gleiche Buchungen in einer Datei)
         $gesehen = [];
@@ -126,7 +134,9 @@ class Buchungen
             }
 
             [$kategorie, $zahlungId] = $this->vorschlag($po, $z);
+            $partner = $this->ibanZuordnung->finde($z['iban']);
             $this->entityManager->createEntity('BetreuungBuchung', [
+                'partnerType' => $partner['typ'] ?? null, 'partnerId' => $partner['id'] ?? null,
                 'postenId' => $po->getId(), 'datum' => $z['datum'], 'valuta' => $z['valuta'], 'betrag' => $z['betrag'],
                 'gegenseite' => mb_substr($z['gegenseite'], 0, 200), 'iban' => mb_substr($z['iban'], 0, 40),
                 'verwendungszweck' => $z['zweck'], 'kategorie' => $kategorie, 'zahlungId' => $zahlungId,
@@ -176,6 +186,9 @@ class Buchungen
                     ->getEntityById('BetreuungZahlung', $b->get('zahlungId'))?->get('name') : null,
                 'belegId' => $b->get('belegId'), 'belegName' => $b->get('belegId') ? (string) $this->entityManager
                     ->getEntityById('Document', $b->get('belegId'))?->get('name') : null,
+                'iban' => Iban::kompakt((string) $b->get('iban')), 'partnerTyp' => $b->get('partnerType'), 'partnerId' => $b->get('partnerId'),
+                'partnerName' => $b->get('partnerId') ? (string) $this->entityManager
+                    ->getEntityById((string) $b->get('partnerType'), (string) $b->get('partnerId'))?->get('name') : null,
                 'darf' => $this->acl->checkEntityEdit($b)];
         }
 
@@ -234,10 +247,10 @@ class Buchungen
         $personId = (string) $po->get('betreuterId');
         $eigene = $this->entityManager->getRDBRepository('BetreuungVermoegen')->where(['betreuterId' => $personId, 'id!=' => $po->getId()])->find();
         $text = mb_strtolower($z['gegenseite'] . ' ' . $z['zweck']);
-        $iban = self::iban($z['iban']);
+        $iban = Iban::kompakt($z['iban']);
 
         foreach ($eigene as $e) {
-            if ($iban !== '' && self::iban((string) $e->get('nummer')) === $iban) {
+            if ($iban !== '' && Iban::kompakt((string) ($e->get('iban') ?: $e->get('nummer'))) === $iban) {
                 return [self::UMBUCHUNG, null];
             }
         }
@@ -318,10 +331,4 @@ class Buchungen
         return $po;
     }
 
-    private static function iban(string $s): string
-    {
-        $s = strtoupper(str_replace([' ', '-'], '', trim($s)));
-
-        return preg_match('/^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/', $s) ? $s : '';
-    }
 }

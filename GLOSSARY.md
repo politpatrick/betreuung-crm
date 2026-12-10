@@ -289,6 +289,11 @@ Ein einzelner Geldein- oder -ausgang auf einem Konto oder in der Barkasse der be
 (Eingang positiv, Ausgang negativ), Gegenseite, Verwendungszweck und Kategorie; meist aus dem Kontoauszug übernommen.
 _Avoid_: Zahlung (ist die regelmäßige Zahlung), Umsatz, Transaktion
 
+**Gegenseite**:
+Wer Geld schickt oder bekommt: als Text aus dem Kontoauszug und, wo die IBAN eindeutig passt, verknüpft mit einer
+Institution, einem Kontakt oder einer betreuten Person (über ihr Konto).
+_Avoid_: Partner (meint bei regelmäßigen Zahlungen dasselbe, im Kontoauszug „Empfänger/Auftraggeber“)
+
 **Kassenbuch**:
 Die Kontobewegungen der Barkasse (Vermögensposten der Art „Bargeld“), von Hand erfasst, mit Beleg oder Quittung.
 _Avoid_: Taschengeldkonto

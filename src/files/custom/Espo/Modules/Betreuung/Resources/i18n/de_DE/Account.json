@@ -23,7 +23,8 @@
         "betreuungMerkmale": "Stammblatt-Merkmale",
         "betreuterRolle": "Rolle",
         "betreuterZusatz": "Zusatz",
-        "betreuterBis": "Rolle bis"
+        "betreuterBis": "Rolle bis",
+        "ibans": "IBANs"
     },
     "options": {
         "institutionsart": {
@@ -54,7 +55,8 @@
     },
     "tooltips": {
         "uebergeordnet": "Nur bei Organisationseinheiten (Abteilung, Geschäftsstelle): die übergeordnete Institution, z. B. „Jobcenter Kreis Steinfurt“ für „Geschäftsstelle Rheine“. Beim Anlegen werden Post- und Hausanschrift der Organisation als Vorschlag übernommen, wenn sie noch leer sind.",
-        "billingAddress": "Maßgeblich für Briefe und Anträge (auch Postfach). Ist sie leer, wird die Hausanschrift verwendet."
+        "billingAddress": "Maßgeblich für Briefe und Anträge (auch Postfach). Ist sie leer, wird die Hausanschrift verwendet.",
+        "ibans": "Bankverbindungen dieser Stelle (mehrere möglich). Der Kontoimport erkennt daran die Gegenseite einer Buchung."
     },
     "presetFilters": {
         "organisationen": "Organisationen",

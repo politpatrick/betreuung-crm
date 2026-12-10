@@ -7,8 +7,8 @@
  * Kategorie per Klick ändern, Kontoauszug importieren (CAMT/CSV; unbekannte CSV: Spalten zuordnen). Bei der Barkasse
  * Buchungen von Hand (mit Beleg) und Quittung als PDF.
  */
-define('betreuung:views/vermoegen/panels/buchungen', ['views/record/panels/bottom', 'betreuung:suchauswahl', 'betreuung:datum-eingabe'],
-    function (BottomPanel, Suche, Datum) {
+define('betreuung:views/vermoegen/panels/buchungen', ['views/record/panels/bottom', 'betreuung:suchauswahl', 'betreuung:datum-eingabe',
+    'betreuung:symbol'], function (BottomPanel, Suche, Datum, Symbole) {
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
     const euro = b => Number(b || 0).toLocaleString('de-DE', {minimumFractionDigits: 2, maximumFractionDigits: 2});
@@ -66,7 +66,8 @@ define('betreuung:views/vermoegen/panels/buchungen', ['views/record/panels/botto
             });
             $k.find('[data-name="kasse"]').on('click', () => this.kassenFormular());
             this.$el.find('.bt-bu').on('click', '[data-kat]', e => this.kategorieWaehlen(e.currentTarget))
-                .on('click', '[data-quittung]', e => this.quittung(e.currentTarget));
+                .on('click', '[data-quittung]', e => this.quittung(e.currentTarget))
+                .on('click', '[data-iban]', e => this.ibanZuordnen(e.currentTarget.dataset.iban, e.currentTarget.dataset.typ));
             this.laden();
         }
 
@@ -103,7 +104,11 @@ define('betreuung:views/vermoegen/panels/buchungen', ['views/record/panels/botto
                     ${liste.map(b => `<tr><td style="white-space: nowrap">${datum(b.datum)}</td>
                         <td><a href="#BetreuungBuchung/view/${esc(b.id)}">${esc(b.gegenseite || b.zweck.slice(0, 60) || 'Buchung')}</a>
                             ${b.gegenseite && b.zweck ? `<div class="bt-sub">${esc(b.zweck)}</div>` : ''}
-                            ${b.zahlungName ? `<div class="bt-sub"><span class="fas fa-repeat"></span> ${esc(b.zahlungName)}</div>` : ''}</td>
+                            ${b.zahlungName ? `<div class="bt-sub"><span class="fas fa-repeat"></span> ${esc(b.zahlungName)}</div>` : ''}
+                            ${b.partnerId ? `<div class="bt-sub">${Symbole.html(this, b.partnerTyp)}<a href="#${esc(b.partnerTyp)}/view/${esc(b.partnerId)}">${esc(b.partnerName)}</a></div>`
+                                : b.iban && b.darf ? `<div class="bt-sub">${esc(b.iban.replace(/(.{4})/g, '$1 ').trim())} – zuordnen:
+                                    <a role="button" data-iban="${esc(b.iban)}" data-typ="Account">Institution</a> ·
+                                    <a role="button" data-iban="${esc(b.iban)}" data-typ="Contact">Kontakt</a></div>` : ''}</td>
                         <td class="bt-betrag ${b.betrag < 0 ? 'bt-minus' : ''}">${euro(b.betrag)} €</td>
                         <td class="bt-kat">${b.darf ? `<a role="button" data-kat="${esc(b.id)}" data-wert="${esc(b.kategorie)}">${b.kategorie
                             ? esc(b.kategorie) : '<span class="label label-warning">zuordnen</span>'}</a>` : esc(b.kategorie)}</td>
@@ -111,6 +116,18 @@ define('betreuung:views/vermoegen/panels/buchungen', ['views/record/panels/botto
                                 <span class="fas fa-paperclip"></span></a>`
                             : r.kasse && b.darf ? `<button type="button" class="btn btn-default btn-xs" data-quittung="${esc(b.id)}">Quittung</button>` : ''}</td></tr>`).join('')}
                     </tbody></table>` : '<span class="text-muted">Keine Buchungen im Zeitraum.</span>'}`);
+        }
+
+        /** Unbekannte IBAN an eine Institution bzw. einen Kontakt hängen; alle Buchungen mit dieser IBAN bekommen die Gegenseite. */
+        ibanZuordnen(iban, typ) {
+            this.createView('ibanZiel', 'views/modals/select-records', {
+                entityType: typ, multiple: false, createButton: false,
+                headerText: `IBAN ${iban.replace(/(.{4})/g, '$1 ').trim()} zuordnen`,
+                onSelect: models => models[0] && Espo.Ajax.postRequest('Betreuung/iban/zuordnen', {iban, typ, id: models[0].id}).then(r => {
+                    Espo.Ui.success(`IBAN bei ${models[0].get('name')} hinterlegt – ${r.buchungen} Buchung${r.buchungen === 1 ? '' : 'en'} zugeordnet`);
+                    this.laden();
+                }),
+            }, v => v.render());
         }
 
         kategorieWaehlen(a) {

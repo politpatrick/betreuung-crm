@@ -14,13 +14,15 @@
         "herkunft": "Source",
         "schluessel": "Key",
         "betreuter": "Client",
-        "description": "Notes"
+        "description": "Notes",
+        "partner": "Counterparty (address book)"
     },
     "links": {
         "posten": "Account/cash",
         "betreuter": "Client",
         "zahlung": "Recurring payment",
-        "beleg": "Receipt"
+        "beleg": "Receipt",
+        "partner": "Counterparty (address book)"
     },
     "options": {
         "kategorie": {
@@ -46,7 +48,8 @@
     "tooltips": {
         "betrag": "Incoming positive, outgoing negative.",
         "kategorie": "Grouping for the annual account; transfers between own accounts are neutral.",
-        "zahlung": "Recurring payment matched on import."
+        "zahlung": "Recurring payment matched on import.",
+        "partner": "Recognised by IBAN on import."
     },
     "labels": {
         "Create BetreuungBuchung": "Create booking"

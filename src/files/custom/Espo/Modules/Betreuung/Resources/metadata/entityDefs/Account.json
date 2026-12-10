@@ -100,6 +100,13 @@
         },
         "shippingAddress": {
             "view": "betreuung:views/account/fields/shipping-address"
+        },
+        "ibans": {
+            "type": "array",
+            "tooltip": true,
+            "audited": true,
+            "noEmptyString": true,
+            "view": "betreuung:views/fields/ibans"
         }
     },
     "links": {

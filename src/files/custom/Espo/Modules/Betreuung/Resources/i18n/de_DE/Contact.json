@@ -9,7 +9,8 @@
         "betreuungMerkmale": "Stammblatt-Merkmale",
         "betreuterRolle": "Rolle",
         "betreuterZusatz": "Zusatz",
-        "betreuterBis": "Rolle bis"
+        "betreuterBis": "Rolle bis",
+        "ibans": "IBANs"
     },
     "options": {
         "rolle": {
@@ -33,5 +34,8 @@
     "presetFilters": {
         "privatpersonen": "Privatpersonen",
         "ansprechpartner": "Ansprechpartner"
+    },
+    "tooltips": {
+        "ibans": "Bankverbindungen dieser Stelle (mehrere möglich). Der Kontoimport erkennt daran die Gegenseite einer Buchung."
     }
 }

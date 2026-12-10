@@ -67,6 +67,13 @@
             ],
             "importDisabled": true,
             "exportDisabled": true
+        },
+        "ibans": {
+            "type": "array",
+            "tooltip": true,
+            "audited": true,
+            "noEmptyString": true,
+            "view": "betreuung:views/fields/ibans"
         }
     },
     "links": {

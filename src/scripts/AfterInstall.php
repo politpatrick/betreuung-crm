@@ -34,6 +34,7 @@ class AfterInstall
         Migration\BestandPersonen::class,
         Migration\BestandZuordnungen::class,
         Migration\Leistungsarten::class,
+        Migration\Ibans::class,
         Migration\OnlyofficeFreigabe::class,
     ];
 
