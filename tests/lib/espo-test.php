@@ -3,6 +3,9 @@
  * Testgerüst für Tests gegen die laufende EspoCRM-Instanz: alles geschieht in einer Datenbank-Transaktion, die am Ende
  * (auch bei Abbruch) zurückgerollt wird. paperless ist innerhalb der Transaktion abgeschaltet, damit Hooks keine
  * Tags oder Korrespondenten anlegen; verbrauchte Nummern (Aktennummer, Vorgangsnummer) werden danach zurückgesetzt.
+ * Tabellensperren (LOCK TABLES, z. B. im Mail-Import von EspoCRM) würden die Transaktion in MySQL beenden und alles
+ * festschreiben – darum ist die Sperre im Test wirkungslos, und paperless wird am Ende ausdrücklich wieder in den
+ * vorherigen Zustand gesetzt, auch wenn das Zurückrollen scheitert.
  * Nur die Datenbank wird zurückgerollt – Dateien oder Aufrufe anderer Dienste nicht. Instanz: ESPO_DIR, Standard ~/Sites/espocrm.
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
@@ -34,6 +37,8 @@ class EspoTest
 {
     private bool $offen = true;
     private int $beginn;
+    /** enabled der paperless-Integration vor dem Test (false: nicht vorhanden) */
+    private string|int|false $paperlessVorher = false;
 
     private function __construct(private Application $app) {}
 
@@ -55,6 +60,16 @@ class EspoTest
         $t->beginn = time() - 1;
 
         $pdo = $t->em()->getPDO();
+        $t->paperlessVorher = $pdo->query("SELECT enabled FROM integration WHERE id = 'Paperless'")->fetchColumn();
+        // LOCK TABLES beendet in MySQL die Transaktion: im Test eine Sperre ohne Wirkung (es gibt keine gleichzeitigen Zugriffe)
+        (new ReflectionProperty(Espo\ORM\EntityManager::class, 'locker'))->setValue($t->em(), new class implements Espo\ORM\Locker\Locker {
+            private bool $gesperrt = false;
+            public function isLocked(): bool { return $this->gesperrt; }
+            public function lockExclusive(string $entityType): void { $this->gesperrt = true; }
+            public function lockShare(string $entityType): void { $this->gesperrt = true; }
+            public function commit(): void { $this->gesperrt = false; }
+            public function rollback(): void { $this->gesperrt = false; }
+        });
         // über EspoCRMs TransactionManager, damit eigene Transaktionen (z. B. Mehrfachauswahl speichern) zu Savepoints werden
         $t->em()->getTransactionManager()->start();
         $pdo->exec("UPDATE integration SET enabled = 0 WHERE id = 'Paperless'");
@@ -102,8 +117,14 @@ class EspoTest
             $pdo = $this->em()->getPDO();
             $tm = $this->em()->getTransactionManager();
 
-            while ($tm->getLevel() > 0) {
-                $tm->rollback();
+            try {
+                while ($tm->getLevel() > 0) {
+                    $tm->rollback();
+                }
+            } finally {
+                // paperless wie vorher, auch wenn die Transaktion schon beendet war (sonst bliebe die Anbindung aus)
+                $this->paperlessVorher !== false && $pdo->prepare("UPDATE integration SET enabled = ? WHERE id = 'Paperless'")
+                    ->execute([$this->paperlessVorher]);
             }
 
             // Ein Rollback gibt verbrauchte Zähler (Aktennummer, Vorgangsnummer) nicht zurück: auf höchste Nummer + 1

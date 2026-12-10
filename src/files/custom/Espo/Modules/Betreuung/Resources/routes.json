@@ -365,5 +365,10 @@
         "route": "/Betreuung/iban/zuordnen",
         "method": "post",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\PostIbanZuordnen"
+    },
+    {
+        "route": "/Betreuung/email/ablegen",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\PostEmailAblegen"
     }
 ]

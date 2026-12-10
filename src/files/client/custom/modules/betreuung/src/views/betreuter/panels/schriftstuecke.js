@@ -5,7 +5,7 @@
  *
  * Panel „Schriftstücke“: paperless-ngx documents of this betreute Person (tag) or this Vorgang (custom field).
  */
-define('betreuung:views/betreuter/panels/schriftstuecke', ['views/record/panels/bottom'], function (BottomPanel) {
+define('betreuung:views/betreuter/panels/schriftstuecke', ['views/record/panels/bottom', 'betreuung:mail-ablage'], function (BottomPanel, MailAblage) {
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
         ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -34,6 +34,8 @@ define('betreuung:views/betreuter/panels/schriftstuecke', ['views/record/panels/
                     <input type="search" class="form-control input-sm bt-docs-search"
                         placeholder="Volltext durchsuchen …" aria-label="Schriftstücke durchsuchen">
                     <span class="text-muted bt-docs-count"></span>
+                    <span class="text-muted small bt-docs-mail" style="margin-left: auto"><span class="fas fa-envelope-open-text"></span>
+                        E-Mails (.eml) hierher ziehen</span>
                 </div>
                 <div class="bt-docs-body"><span class="text-muted">Lade …</span></div>
                 <div class="bt-docs-more hidden">
@@ -78,6 +80,18 @@ define('betreuung:views/betreuter/panels/schriftstuecke', ['views/record/panels/
                     this.load(true);
                 }, 350);
             });
+
+            if (this.getAcl().check('Email', 'create')) {
+                const istVorgang = this.model.entityType === 'Case';
+
+                MailAblage.einrichten(this, this.$el.find('.bt-docs'), {
+                    betreuterId: istVorgang ? this.model.get('betreuterId') : this.model.id,
+                    vorgangId: istVorgang ? this.model.id : null,
+                    nachher: () => this.model.trigger('bt-aufgaben'),
+                });
+            } else {
+                this.$el.find('.bt-docs-mail').addClass('hidden');
+            }
 
             this.$more.find('[data-name="more"]').on('click', () => {
                 this.page++;

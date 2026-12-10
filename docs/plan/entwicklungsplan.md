@@ -753,6 +753,19 @@ Reihenfolge:
     erkannt.
     *Prüfkriterium:* je eine Mail aus Apple Mail und Outlook (Windows) per Ziehen abgelegt: richtiges Datum, Absender
     erkannt, Anhänge im Posteingang, kein Duplikat beim zweiten Ziehen.
+    **Erledigt in 1.55.0** (Entscheidung 10.12.2026: erst nur .eml, .msg folgt mit dem Outlook-Add-in):
+    - Ablagefläche im Panel **Schriftstücke** an Person und Vorgang („E-Mails (.eml) hierher ziehen“, Hervorhebung
+      beim Ziehen; `betreuung:mail-ablage`, Route `email/ablegen`).
+    - `Email\Ablage` liest die .eml mit EspoCRMs eigenem Mail-Import ein (Absender, Datum, Anhänge), prüft Duplikate
+      vorab über die Message-ID und ordnet die Mail Person und Vorgang zu. Der Ablage-Job bringt sie wie abgerufene
+      Mails nach paperless.
+    - .msg und andere Dateien werden mit Hinweis abgelehnt. Nicht im Posteingang, denn dort fehlt die Person.
+    - Dabei behoben:
+      - Testgerüst gegen `LOCK TABLES` abgesichert. Der erste Testlauf hatte Testdaten festgeschrieben und paperless
+        abgeschaltet; beides ist sofort bereinigt bzw. wieder eingeschaltet.
+      - Umlaute in allen Fehlermeldungen (`lib/fehlertexte.js`).
+    - Geprüft: `tests/email-ablage-test.php`; im Browser Ziehen einer .eml und einer .msg an Erika, danach entfernt.
+      Nicht geprüft: echtes Ziehen aus Apple Mail bzw. Outlook. Das Ziehen ist im Browser nachgestellt.
 36. **Gestaltung nach Apple-Vorbild** (M–L).
     *Geprüft:*
     | Quelle | Inhalt | Lizenz | Nutzen |

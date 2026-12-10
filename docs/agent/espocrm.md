@@ -101,3 +101,13 @@ Jeder Punkt hat schon einmal Zeit gekostet. Neue Erkenntnisse hier ergänzen, ü
 - API-Aktionen (`Espo\Core\Api\Action`): `process(Request $request): Response` – mit zweitem Parameter antwortet die
   Route mit 200 und leerem Körper, ohne Fehler im Log.
 - Entry Point ohne Anmeldung: `use Espo\Core\EntryPoint\Traits\NoAuth;` (z. B. Kalender-Abo über geheimen Schlüssel).
+- **Tabellensperren beenden Transaktionen:** EspoCRMs Mail-Import (`DefaultImporter`, auch `ImportEmlService`) sperrt mit
+  `LOCK TABLES` – in MySQL ein stilles COMMIT. Im Testgerüst ist die Sperre deshalb wirkungslos (eigener Locker per
+  Reflection), und paperless wird am Ende ausdrücklich wieder eingeschaltet. Vorfall 10.12.2026: Testdaten festgeschrieben
+  und paperless abgeschaltet, bis das Gerüst abgesichert war.
+- **Umlaute in Fehlermeldungen:** Die Meldung einer Ausnahme (`BadRequest('…')`) geht als rohes UTF-8 im Header
+  `X-Status-Reason` an den Browser, der ihn als Latin-1 liest („fÃ¼r“). Das Startskript `lib/fehlertexte.js` übersetzt den
+  Header beim Lesen zurück.
+- **Startskripte** (beim Laden der App, z. B. um feste EspoCRM-Ansichten zu ergänzen): Datei unter
+  `client/custom/modules/betreuung/lib/`, eingetragen in `metadata/app/client.json` → `scriptList` (`__APPEND__`);
+  Module darin mit `Espo.loader.require([...], fn)`.
