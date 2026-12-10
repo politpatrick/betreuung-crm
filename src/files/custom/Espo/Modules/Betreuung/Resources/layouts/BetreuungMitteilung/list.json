@@ -1,0 +1,17 @@
+[
+    {
+        "name": "name",
+        "link": true
+    },
+    {
+        "name": "anlass"
+    },
+    {
+        "name": "eingetretenAm",
+        "width": 14
+    },
+    {
+        "name": "mitgeteiltAm",
+        "width": 14
+    }
+]

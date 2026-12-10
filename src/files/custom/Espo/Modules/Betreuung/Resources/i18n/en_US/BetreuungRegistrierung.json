@@ -8,7 +8,8 @@
         "Create BetreuungRegistrierung": "Create Registration"
     },
     "links": {
-        "vbvgBescheid": "Determination notice"
+        "vbvgBescheid": "Determination notice",
+        "mitteilungen": "Notifications"
     },
     "options": {
         "vbvgEinstufung": {

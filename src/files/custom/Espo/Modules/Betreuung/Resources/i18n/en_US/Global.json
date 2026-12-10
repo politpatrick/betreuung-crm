@@ -23,7 +23,8 @@
         "BetreuungBuchung": "Booking",
         "BetreuungLoeschung": "Deletion log",
         "BetreuungVertretung": "Substitution",
-        "BetreuungAuswertung": "Reports"
+        "BetreuungAuswertung": "Reports",
+        "BetreuungMitteilung": "Notification to the authority"
     },
     "scopeNamesPlural": {
         "Betreuter": "Betreute Personen",
@@ -49,7 +50,8 @@
         "BetreuungBuchung": "Bookings",
         "BetreuungLoeschung": "Deletion log",
         "BetreuungVertretung": "Substitutions",
-        "BetreuungAuswertung": "Reports"
+        "BetreuungAuswertung": "Reports",
+        "BetreuungMitteilung": "Notifications to the authority"
     },
     "links": {
         "cases": "Vorgänge"

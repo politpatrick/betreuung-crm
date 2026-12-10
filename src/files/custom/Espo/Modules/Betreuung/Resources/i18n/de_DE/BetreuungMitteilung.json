@@ -1,0 +1,29 @@
+{
+    "fields": {
+        "name": "Bezeichnung",
+        "registrierung": "Registrierung",
+        "anlass": "Anlass",
+        "eingetretenAm": "Eingetreten am",
+        "mitgeteiltAm": "Mitgeteilt am",
+        "nachweis": "Nachweis",
+        "description": "Notiz",
+        "assignedUser": "Zuständig",
+        "teams": "Teams",
+        "createdAt": "Erstellt",
+        "modifiedAt": "Geändert",
+        "createdBy": "Erstellt von",
+        "modifiedBy": "Geändert von"
+    },
+    "links": {
+        "registrierung": "Registrierung",
+        "nachweis": "Nachweis"
+    },
+    "labels": {
+        "Create BetreuungMitteilung": "Mitteilung erfassen"
+    },
+    "tooltips": {
+        "eingetretenAm": "Wann der mitzuteilende Umstand eingetreten bzw. bekannt geworden ist. Ist noch nichts mitgeteilt, entsteht die Aufgabe „Mitteilung an die Stammbehörde“ – unverzüglich, fällig nach 7 Tagen.",
+        "mitgeteiltAm": "Wann die Stammbehörde informiert wurde; erledigt die Aufgabe. Erledigen der Aufgabe setzt das Datum auf heute.",
+        "nachweis": "Das Schreiben an die Stammbehörde oder ein Beleg (Dokument)."
+    }
+}

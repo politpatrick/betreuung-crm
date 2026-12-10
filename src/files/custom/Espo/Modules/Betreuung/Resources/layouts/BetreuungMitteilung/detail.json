@@ -1,0 +1,35 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "anlass"
+                },
+                {
+                    "name": "registrierung"
+                }
+            ],
+            [
+                {
+                    "name": "eingetretenAm"
+                },
+                {
+                    "name": "mitgeteiltAm"
+                }
+            ],
+            [
+                {
+                    "name": "nachweis"
+                },
+                false
+            ],
+            [
+                {
+                    "name": "description",
+                    "fullWidth": true
+                }
+            ]
+        ]
+    }
+]

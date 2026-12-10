@@ -167,6 +167,11 @@
         "vbvgBescheid": {
             "type": "belongsTo",
             "entity": "Document"
+        },
+        "mitteilungen": {
+            "type": "hasMany",
+            "entity": "BetreuungMitteilung",
+            "foreign": "registrierung"
         }
     },
     "collection": {

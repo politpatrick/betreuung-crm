@@ -1,0 +1,25 @@
+{
+    "fields": {
+        "name": "Name",
+        "registrierung": "Registration",
+        "anlass": "Reason",
+        "eingetretenAm": "Occurred on",
+        "mitgeteiltAm": "Notified on",
+        "nachweis": "Proof",
+        "description": "Note",
+        "assignedUser": "Assigned user",
+        "teams": "Teams",
+        "createdAt": "Created",
+        "modifiedAt": "Modified",
+        "createdBy": "Created by",
+        "modifiedBy": "Modified by"
+    },
+    "links": {
+        "registrierung": "Registration",
+        "nachweis": "Proof"
+    },
+    "labels": {
+        "Create BetreuungMitteilung": "Create notification"
+    },
+    "tooltips": {}
+}

@@ -19,6 +19,10 @@ use Espo\ORM\EntityManager;
  * - reg:sachkunde – vollständige Sachkunde binnen eines Jahres (§ 23 Abs. 4), zwei Monate vorher
  * - reg:vbvg – Ergebnis der Feststellung nach § 8 Abs. 3 VBVG mitteilen (§ 25 Abs. 3), binnen 14 Tagen
  * Dazu die halbjährliche Bestandsmeldung (§ 25 Abs. 1) für diese Person. Erledigte Aufgaben schreiben das Datum zurück.
+ *
+ * Mitteilungen an die Stammbehörde (§ 25 BtOG, Objekt BetreuungMitteilung): je offene Mitteilung (eingetreten, noch nicht
+ * mitgeteilt) eine Aufgabe „mit:<id>“, unverzüglich – fällig nach 7 Tagen. Erledigte Pflichtaufgaben (Nachweise,
+ * VBVG-Ergebnis, Bestandsmeldung) erscheinen als erledigte Mitteilung im Verlauf.
  */
 class Registrierung
 {
@@ -26,6 +30,10 @@ class Registrierung
     private const ERLEDIGT = ['Completed', 'Canceled'];
     /** Aufgabe erledigt → Feld der Registrierung auf heute */
     private const RUECKSCHREIBEN = ['reg:vorlage' => 'nachweisVorgelegtAm', 'reg:vbvg' => 'vbvgMitgeteiltAm', 'reg:sachkunde' => 'sachkundeNachgewiesenAm'];
+    /** Erledigte Pflichtaufgabe → Mitteilung im Verlauf */
+    private const VERLAUF = ['reg:vorlage' => 'Nachweise (alle drei Jahre)', 'reg:vbvg' => 'Ergebnis Feststellungsverfahren (VBVG)'];
+    public const MITTEILUNG = 'BetreuungMitteilung';
+    private const MITTEILUNG_TAGE = 7;
 
     public function __construct(private EntityManager $entityManager) {}
 
@@ -62,13 +70,92 @@ class Registrierung
         $this->bestandsmeldung($r);
     }
 
-    /** Erledigte Registrierungs-Aufgabe: Datum in der Registrierung setzen (löst die nächste Frist aus). */
+    /**
+     * Erledigte Registrierungs-Aufgabe: Datum in der Registrierung bzw. Mitteilung setzen (löst die nächste Frist aus),
+     * Pflichtmitteilungen in den Verlauf.
+     */
     public function erledigt(Entity $aufgabe): void
     {
-        $feld = self::RUECKSCHREIBEN[(string) $aufgabe->get('fristFeld')] ?? null;
+        $fristFeld = (string) $aufgabe->get('fristFeld');
+
+        if ($aufgabe->get('fristart') === Berichtsfristen::STAMMBEHOERDE) {
+            $r = $aufgabe->get('assignedUserId') ? $this->entityManager->getRDBRepository('BetreuungRegistrierung')
+                ->where(['betreuerId' => $aufgabe->get('assignedUserId')])->findOne() : null;
+            $r && $this->verlauf($r, 'Bestandsmeldung');
+
+            return;
+        }
+
+        if (str_starts_with($fristFeld, 'mit:')) {
+            $m = $this->entityManager->getEntityById(self::MITTEILUNG, substr($fristFeld, 4));
+            $m && !$m->get('mitgeteiltAm') && $this->entityManager->saveEntity($m->set('mitgeteiltAm', date('Y-m-d')));
+
+            return;
+        }
+
+        $feld = self::RUECKSCHREIBEN[$fristFeld] ?? null;
         $r = $feld && $aufgabe->get('registrierungId') ? $this->entityManager->getEntityById('BetreuungRegistrierung', $aufgabe->get('registrierungId')) : null;
 
         $r && $this->entityManager->saveEntity($r->set($feld, date('Y-m-d')));
+        $r && isset(self::VERLAUF[$fristFeld]) && $this->verlauf($r, self::VERLAUF[$fristFeld]);
+    }
+
+    /** Vor dem Speichern einer Mitteilung: Name, Zuständigkeit und Teams von der Registrierung. */
+    public function mitteilungVorbereiten(Entity $m): void
+    {
+        $r = $m->get('registrierungId') ? $this->entityManager->getEntityById('BetreuungRegistrierung', $m->get('registrierungId')) : null;
+        $datum = $m->get('eingetretenAm') ?: $m->get('mitgeteiltAm');
+        $m->set('name', $m->get('anlass') . ($datum ? ' – ' . date('d.m.Y', (int) strtotime($datum)) : ''));
+        $r && $m->set('assignedUserId', $r->get('betreuerId'));
+        $r && !$m->getLinkMultipleIdList('teams') && $m->set('teamsIds', $r->getLinkMultipleIdList('teams'));
+    }
+
+    /** Nach dem Speichern bzw. Löschen ($entfernt) einer Mitteilung: ihre Aufgabe anlegen, nachführen, erledigen, abbrechen. */
+    public function mitteilungAufgabe(Entity $m, bool $entfernt = false): void
+    {
+        $offen = $this->entityManager->getRDBRepository('Task')
+            ->where(['fristFeld' => 'mit:' . $m->getId(), 'status!=' => self::ERLEDIGT])->findOne();
+
+        if ($entfernt || !$m->get('eingetretenAm') || $m->get('mitgeteiltAm')) {
+            $offen && $this->entityManager->saveEntity($offen->set('status', !$entfernt && $m->get('mitgeteiltAm') ? 'Completed' : 'Canceled'));
+
+            return;
+        }
+
+        $faellig = $this->plus((string) $m->get('eingetretenAm'), '+' . self::MITTEILUNG_TAGE . ' days');
+        $name = 'Mitteilung an die Stammbehörde: ' . $m->get('anlass') . ' (§ 25 BtOG)';
+
+        if ($offen) {
+            ($offen->get('dateEndDate') !== $faellig || $offen->get('name') !== $name)
+                && $this->entityManager->saveEntity($offen->set(['dateEndDate' => $faellig, 'name' => $name]));
+
+            return;
+        }
+
+        $this->entityManager->createEntity('Task', [
+            'name' => $name,
+            'fristart' => self::FRISTART,
+            'fristFeld' => 'mit:' . $m->getId(),
+            'registrierungId' => $m->get('registrierungId'),
+            'status' => 'Not Started',
+            'priority' => 'High',
+            'dateEndDate' => $faellig,
+            'assignedUserId' => $m->get('assignedUserId'),
+            'teamsIds' => $m->getLinkMultipleIdList('teams'),
+            'description' => 'Unverzüglich der Stammbehörde mitteilen (§ 25 BtOG). Erledigen setzt „Mitgeteilt am“ auf heute; '
+                . 'das Schreiben als Nachweis an der Mitteilung ablegen.',
+        ]);
+    }
+
+    /** Erledigte Pflichtmitteilung in den Verlauf (einmal je Tag und Anlass). */
+    private function verlauf(Entity $r, string $anlass): void
+    {
+        $heute = date('Y-m-d');
+
+        if (!$this->entityManager->getRDBRepository(self::MITTEILUNG)
+            ->where(['registrierungId' => $r->getId(), 'anlass' => $anlass, 'mitgeteiltAm' => $heute])->findOne()) {
+            $this->entityManager->createEntity(self::MITTEILUNG, ['registrierungId' => $r->getId(), 'anlass' => $anlass, 'mitgeteiltAm' => $heute]);
+        }
     }
 
     private function aufgabe(Entity $r, string $feld, ?string $frist, string $vorlauf, string $titel, string $beschreibung): void

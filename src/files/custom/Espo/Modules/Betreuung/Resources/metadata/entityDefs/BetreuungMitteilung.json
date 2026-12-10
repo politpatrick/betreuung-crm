@@ -1,0 +1,110 @@
+{
+    "fields": {
+        "name": {
+            "type": "varchar",
+            "readOnly": true,
+            "maxLength": 150
+        },
+        "registrierung": {
+            "type": "link",
+            "required": true
+        },
+        "anlass": {
+            "type": "enum",
+            "options": [
+                "Änderung Umfang/Organisation",
+                "Ermittlungs- oder Strafverfahren",
+                "Insolvenzverfahren",
+                "Wegfall der Berufshaftpflicht",
+                "Ergebnis Feststellungsverfahren (VBVG)",
+                "Nachweise (alle drei Jahre)",
+                "Bestandsmeldung",
+                "Sonstiges"
+            ],
+            "default": "Änderung Umfang/Organisation",
+            "required": true,
+            "audited": true
+        },
+        "eingetretenAm": {
+            "type": "date",
+            "tooltip": true,
+            "audited": true
+        },
+        "mitgeteiltAm": {
+            "type": "date",
+            "tooltip": true,
+            "audited": true
+        },
+        "nachweis": {
+            "type": "link",
+            "tooltip": true
+        },
+        "description": {
+            "type": "text",
+            "rows": 3
+        },
+        "assignedUser": {
+            "type": "link",
+            "view": "views/fields/assigned-user",
+            "readOnly": true
+        },
+        "teams": {
+            "type": "linkMultiple",
+            "view": "views/fields/teams"
+        },
+        "createdAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "modifiedAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "createdBy": {
+            "type": "link",
+            "readOnly": true,
+            "view": "views/fields/user"
+        },
+        "modifiedBy": {
+            "type": "link",
+            "readOnly": true,
+            "view": "views/fields/user"
+        }
+    },
+    "links": {
+        "registrierung": {
+            "type": "belongsTo",
+            "entity": "BetreuungRegistrierung",
+            "foreign": "mitteilungen"
+        },
+        "nachweis": {
+            "type": "belongsTo",
+            "entity": "Document"
+        },
+        "assignedUser": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "teams": {
+            "type": "hasMany",
+            "entity": "Team",
+            "relationName": "entityTeam",
+            "layoutRelationshipsDisabled": true
+        },
+        "createdBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "modifiedBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        }
+    },
+    "collection": {
+        "orderBy": "eingetretenAm",
+        "order": "desc",
+        "textFilterFields": [
+            "name"
+        ]
+    }
+}

@@ -33,7 +33,8 @@
         "haftpflichtVersicherer": "Versicherer",
         "nachweise": "Nachweise",
         "aufgaben": "Aufgaben",
-        "vbvgBescheid": "Feststellungsbescheid"
+        "vbvgBescheid": "Feststellungsbescheid",
+        "mitteilungen": "Mitteilungen an die Stammbehörde"
     },
     "tooltips": {
         "betreuer": "Benutzer, dessen Registrierung als beruflicher Betreuer das ist; die Aufgaben gehen an ihn.",

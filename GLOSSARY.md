@@ -299,6 +299,17 @@ Summe der Vermögensposten abzüglich der Verbindlichkeiten zu einem Stichtag.
 Liste der vom Büro geführten Betreuungen mit Aktenzeichen, Amtsgericht, Beginn und gegebenenfalls Ende – zu einem
 Stichtag oder für einen Zeitraum; Grundlage der Mitteilungen an die Stammbehörde.
 
+**Mitteilung an die Stammbehörde**:
+Was eine berufliche Betreuerin der Stammbehörde nach § 25 BtOG mitteilen muss (Änderung von Umfang oder Organisation,
+Ermittlungs-, Straf- oder Insolvenzverfahren, Wegfall der Berufshaftpflicht, Ergebnis der VBVG-Feststellung, Nachweise
+alle drei Jahre, Bestandsmeldung) – mit eingetreten am, mitgeteilt am und Nachweis.
+_Avoid_: Meldung (allein; „Bestandsmeldung“ ist eine Art der Mitteilung), Anzeige
+
+**Vergütungsstufe**:
+Die Eingruppierung einer Berufsbetreuerin nach § 8 VBVG, festgestellt im Feststellungsverfahren: Stufe 1 oder Stufe 2
+(Hochschulabschluss; seit dem VBVG 2026 nur zwei Stufen). Bestimmt die Abrechnungsvorlage.
+_Avoid_: Vergütungstabelle A/B/C (altes Recht), Einstufung
+
 ## Vergütung
 
 **Abrechnung**:

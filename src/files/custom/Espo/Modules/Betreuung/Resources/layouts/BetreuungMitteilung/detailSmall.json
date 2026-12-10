@@ -1,0 +1,32 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "anlass"
+                }
+            ],
+            [
+                {
+                    "name": "eingetretenAm"
+                }
+            ],
+            [
+                {
+                    "name": "mitgeteiltAm"
+                }
+            ],
+            [
+                {
+                    "name": "nachweis"
+                }
+            ],
+            [
+                {
+                    "name": "description"
+                }
+            ]
+        ]
+    }
+]

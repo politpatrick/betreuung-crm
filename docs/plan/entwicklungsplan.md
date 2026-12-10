@@ -600,6 +600,16 @@ Reihenfolge:
     - Neuer Vorgang „Rechtliche Betreuung“ ohne Vorlage: Vorlage für Berufsbetreuer dieser Stufe, die neueste aktive
       (`Verguetung\Vorlagenvorschlag`, Hook am Vorgang). Gewählte Vorlagen und bestehende Vorgänge bleiben.
     - Bestand: keine Registrierung vorhanden. Test `tests/eingruppierung-test.php` (zuerst rot).
+    **33b erledigt in 1.47.1:**
+    - Neues Objekt „Mitteilung an die Stammbehörde“ (Anlass, eingetreten am, mitgeteilt am, Nachweis) als Panel an der
+      Registrierung.
+    - Aufgaben dazu:
+      - Eine offene Mitteilung erzeugt die Aufgabe „unverzüglich“, fällig nach 7 Tagen.
+      - Erledigen der Aufgabe setzt „mitgeteilt am“; „mitgeteilt am“ erledigt die Aufgabe, Löschen bricht sie ab.
+    - Erledigte Pflichtaufgaben (Nachweise alle drei Jahre, VBVG-Ergebnis, Bestandsmeldung) erscheinen als Mitteilung
+      im Verlauf.
+    - Rechte wie bei der Registrierung, Glossar ergänzt.
+    - Geprüft: `tests/mitteilungen-test.php` (zuerst rot); im Browser an einer Test-Registrierung (danach entfernt).
 34. **Fax und eBO über das E-Mail-Programm, Brücke zu Outlook** (M, Prüfung zuerst).
     *Ist:* Mails holt EspoCRM selbst ab (Postfach in EspoCRM), paperless hat keine Mailkonten. Fax gibt es nicht.
     Das eBO bleibt außerhalb, weil Programme registriert sein müssen (ADR 0017).
