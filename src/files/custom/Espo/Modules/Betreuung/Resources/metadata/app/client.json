@@ -1,4 +1,8 @@
 {
     "favicon": "client/custom/modules/betreuung/img/favicon.svg",
-    "faviconAlternate": "client/custom/modules/betreuung/img/favicon.ico"
+    "faviconAlternate": "client/custom/modules/betreuung/img/favicon.ico",
+    "scriptList": [
+        "__APPEND__",
+        "client/custom/modules/betreuung/lib/datum-kurz.js"
+    ]
 }

@@ -434,6 +434,12 @@ Reihenfolge:
       Kalender, change-Ereignis.
     - Server-Texte formatieren schon deutsch (keine Fundstellen).
     - `tests/js/datum-test.cjs` wacht über neue Masken; `tools/browser.mjs` kennt `BROWSER_LANG`.
+    **Nachtrag 1.46.1** (Hinweis des Nutzers: „10 Sep, 2025“ bei Aufgaben): Das war das „lesbare Datum“ von EspoCRM in
+    Listen und Detailansichten. Die Installation schaltet es ab (`readableDateFormatDisabled`, dazu `DD.MM.YYYY` und
+    `HH:mm`, solange noch die EspoCRM-Vorgabe gilt). Die Kurzzeit im Verlauf und in Benachrichtigungen
+    (`datetime-short`) richtet sich nicht danach; ein Startskript (`lib/datum-kurz.js`) zeigt dort ebenfalls
+    `07.12.2026`, heute nur die Uhrzeit. Geprüft: Aufgabenliste, Aufgabe, Vorgang, Person mit Verlauf,
+    Benachrichtigungen, Kalender; `tests/einstellungen-test.php`.
 22. **Beteiligte mit Symbol** (S).
     *Ist:* In den Stammdaten (`betreuter/panels/merkmale.js`) stehen verknüpfte Beteiligte als reiner Link; Vorgänge und
     Aufgaben haben schon ein Symbol.

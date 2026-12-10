@@ -12,7 +12,8 @@ use Espo\Core\Utils\Config\ConfigWriter;
 
 /**
  * Grundeinstellungen: Menü bei der ersten Installation (Zeitzone, Wochenbeginn), Vertrieb und Marketing aus Menü,
- * Schnellerfassung und Suche, Name und Logo der Anwendung, Standard-Dashboard, Menüpunkte der Vergütung (Upgrade 1.6).
+ * Schnellerfassung und Suche, Name und Logo der Anwendung, deutsches Datumsformat ohne „lesbares Datum“,
+ * Standard-Dashboard, Menüpunkte der Vergütung (Upgrade 1.6).
  */
 class Einstellungen implements Schritt
 {
@@ -71,6 +72,18 @@ class Einstellungen implements Schritt
         if (in_array($config->get('applicationName'), [null, '', 'EspoCRM'], true)) {
             $configWriter->set('applicationName', 'Betreuung');
             $configWriter->save();
+        }
+
+        // Datum als 31.12.2026 und Uhrzeit 24 Stunden, auch in Listen und Detailansichten statt „10 Sep, 2025“
+        // (lesbares Datum von EspoCRM aus). Nur gesetzt, solange noch die Vorgabe von EspoCRM gilt.
+        $datum = ['dateFormat' => [['MM/DD/YYYY', null], 'DD.MM.YYYY'], 'timeFormat' => [['hh:mm a', 'hh:mma', null], 'HH:mm'],
+            'readableDateFormatDisabled' => [[null], true]];
+
+        foreach ($datum as $name => [$vorgaben, $wert]) {
+            if (in_array($config->get($name), $vorgaben, true)) {
+                $configWriter->set($name, $wert);
+                $configWriter->save();
+            }
         }
 
         // Logo der Anmeldeseite (in der Leiste je Theme über metadata/themes); ein Firmenlogo hat Vorrang
