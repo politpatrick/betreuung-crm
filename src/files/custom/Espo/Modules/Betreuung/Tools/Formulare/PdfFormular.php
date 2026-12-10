@@ -149,6 +149,38 @@ class PdfFormular
         return is_array($n) ? array_values(array_filter(array_map(fn ($k) => ltrim((string) $k, '/'), array_keys($n)), fn ($k) => $k !== 'Off')) : [];
     }
 
+    /**
+     * Mehrere PDFs zu einem zusammenfügen (Sammel-PDF des Serienbriefs, Plan 13c).
+     *
+     * @param list<string> $pdfs Inhalte in Reihenfolge
+     * @throws Error
+     */
+    public function zusammenfuegen(array $pdfs): string
+    {
+        $qpdf = $this->qpdf() ?? throw new Error('qpdf fehlt auf dem Server – bitte qpdf installieren oder den Pfad in der Config „betreuungQpdf“ eintragen.');
+        $dateien = array_map(function (string $pdf) {
+            $datei = tempnam(sys_get_temp_dir(), 'sb');
+            file_put_contents($datei, $pdf);
+
+            return $datei;
+        }, $pdfs);
+        $aus = tempnam(sys_get_temp_dir(), 'sb');
+        $prozess = proc_open([$qpdf, '--empty', '--pages', ...$dateien, '--', $aus], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $rohre);
+        stream_get_contents($rohre[1]);
+        $fehler = stream_get_contents($rohre[2]);
+        fclose($rohre[1]);
+        fclose($rohre[2]);
+        $code = proc_close($prozess);
+        $ergebnis = (string) file_get_contents($aus);
+        array_map('unlink', [...$dateien, $aus]);
+
+        if (!in_array($code, [0, 3], true) || $ergebnis === '') {
+            throw new Error('qpdf: ' . trim((string) $fehler));
+        }
+
+        return $ergebnis;
+    }
+
     /** @param ?array<string, mixed> $patch */
     private function qpdfLaufen(string $pdf, array $optionen, ?array $patch, bool $json = false): string
     {

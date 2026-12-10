@@ -348,6 +348,7 @@ class BriefService
         return $this->absenderprofile->werte($profil, $this->werte($p, $absender,
             $this->beteiligter((string) ($data->empfaenger ?? ''), 'Empfänger'), $vorgang, trim((string) ($data->betreff ?? ''))),
             $absender->getEntityType() === 'User')
+            + ['brief.text' => trim((string) ($data->text ?? ''))]
             + $this->berichtsdaten->werte($p, $stichtag)
             + $this->stammblatt->platzhalter($p, $stichtag)
             + $this->beteiligte->platzhalter($p, $stichtag)

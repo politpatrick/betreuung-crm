@@ -11,6 +11,7 @@ use Espo\Core\InjectableFactory;
 use Espo\Core\Utils\Config;
 use Espo\Core\Utils\Config\ConfigWriter;
 use Espo\Core\Utils\Metadata;
+use Espo\ORM\Entity;
 use Espo\ORM\EntityManager;
 
 /**
@@ -444,23 +445,7 @@ class AfterInstall
             $vorhanden = $entityManager->getRDBRepository('BetreuungBriefvorlage')->where(['name' => $name])->findOne();
 
             if ($vorhanden) {
-                $alt = $vorhanden->get('dateiId') ? $entityManager->getEntityById('Attachment', $vorhanden->get('dateiId')) : null;
-                $inhalt = $alt ? $entityManager->getRDBRepository('Attachment')->getContents($alt) : '';
-
-                if ($alt && in_array(md5($inhalt), $frueher[$datei] ?? [], true)) {
-                    $neu = $entityManager->createEntity('Attachment', [
-                        'name' => $alt->get('name'),
-                        'type' => $alt->get('type'),
-                        'role' => 'Attachment',
-                        'relatedType' => 'BetreuungBriefvorlage',
-                        'relatedId' => $vorhanden->getId(),
-                        'field' => 'datei',
-                        'contents' => file_get_contents(__DIR__ . '/' . $datei),
-                    ]);
-                    $vorhanden->set('dateiId', $neu->getId());
-                    $entityManager->saveEntity($vorhanden);
-                    $entityManager->removeEntity($alt);
-                }
+                $this->vorlageErneuern($entityManager, $vorhanden, $datei, $frueher);
 
                 continue;
             }
@@ -631,9 +616,42 @@ class AfterInstall
         }
     }
 
+    /**
+     * Unverändert ausgelieferte Fassung einer Vorlage durch die neue ersetzen; selbst bearbeitete bleiben.
+     *
+     * @param array<string, list<string>> $frueher MD5 früherer Fassungen je Datei (vorlagen-fruehere.json)
+     */
+    private function vorlageErneuern(EntityManager $entityManager, Entity $vorlage, string $datei, array $frueher): void
+    {
+        $alt = $vorlage->get('dateiId') ? $entityManager->getEntityById('Attachment', $vorlage->get('dateiId')) : null;
+        $inhalt = $alt ? $entityManager->getRDBRepository('Attachment')->getContents($alt) : '';
+
+        if (!$alt || !in_array(md5($inhalt), $frueher[$datei] ?? [], true)) {
+            return;
+        }
+
+        $neu = $entityManager->createEntity('Attachment', [
+            'name' => $alt->get('name'),
+            'type' => $alt->get('type'),
+            'role' => 'Attachment',
+            'relatedType' => 'BetreuungBriefvorlage',
+            'relatedId' => $vorlage->getId(),
+            'field' => 'datei',
+            'contents' => file_get_contents(__DIR__ . '/' . $datei),
+        ]);
+        $vorlage->set('dateiId', $neu->getId());
+        $entityManager->saveEntity($vorlage);
+        $entityManager->removeEntity($alt);
+    }
+
     private function createBriefvorlage(EntityManager $entityManager): bool
     {
         if ($entityManager->getRDBRepository('BetreuungBriefvorlage')->findOne()) {
+            // Standardbrief neu (z. B. {{brief.text}} für Serienbriefe), solange unverändert
+            $standard = $entityManager->getRDBRepository('BetreuungBriefvorlage')->where(['name' => 'Standardbrief (DIN 5008)'])->findOne();
+            $standard && $this->vorlageErneuern($entityManager, $standard, 'briefvorlage-standard.docx',
+                json_decode((string) file_get_contents(__DIR__ . '/vorlagen-fruehere.json'), true) ?: []);
+
             return false;
         }
 

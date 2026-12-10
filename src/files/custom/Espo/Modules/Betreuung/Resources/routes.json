@@ -305,5 +305,30 @@
         "route": "/Betreuung/dokument/:id/mailanhang",
         "method": "post",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Email"
+    },
+    {
+        "route": "/Betreuung/serienbrief/optionen",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Serienbrief"
+    },
+    {
+        "route": "/Betreuung/serienbrief/vorschau",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Serienbrief"
+    },
+    {
+        "route": "/Betreuung/serienbrief/briefe",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Serienbrief"
+    },
+    {
+        "route": "/Betreuung/serienbrief/sammeln",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Serienbrief"
+    },
+    {
+        "route": "/Betreuung/serienbrief/senden",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Serienbrief"
     }
 ]

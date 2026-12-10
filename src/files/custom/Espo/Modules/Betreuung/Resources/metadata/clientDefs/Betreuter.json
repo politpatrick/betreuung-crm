@@ -249,6 +249,14 @@
                     "acl": "create",
                     "handler": "betreuung:handlers/paket-einspielen",
                     "actionFunction": "oeffnen"
+                },
+                {
+                    "label": "Serienbrief",
+                    "name": "serienbrief",
+                    "iconHtml": "<span class=\"fas fa-mail-bulk fa-sm\"></span>",
+                    "acl": "read",
+                    "handler": "betreuung:handlers/serienbrief",
+                    "actionFunction": "oeffnen"
                 }
             ]
         }

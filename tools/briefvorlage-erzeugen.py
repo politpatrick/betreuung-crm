@@ -35,7 +35,7 @@ body = ''.join([
     para(run('Betreuung für {{betreuter.name}}, geb. {{betreuter.geburtsdatum}}')),
     para(run('Aktenzeichen: {{betreuter.aktenzeichen}}'), after=360),
     para(run('Sehr geehrte Damen und Herren,'), after=240),
-    para(run(''), after=240),
+    para(run('{{brief.text}}'), after=240),   # Text des Serienbriefs; beim Einzelbrief leer
     para(run('Mit freundlichen Grüßen'), after=720),
     para(run('{{absender.name}}')),
     para(run('rechtliche Betreuung')),

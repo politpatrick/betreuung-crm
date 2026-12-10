@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.41.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.42.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.41.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.42.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -369,6 +369,27 @@ An der Person (Menü ▾):
   werden dir zugewiesen; automatische Fristen und Standardvorgänge entstehen nicht zusätzlich. Dokumente kommen mit
   Datei in die Akte und lassen sich danach in paperless ablegen. Nicht im Paket und damit nicht dabei: Vergütungen,
   E-Mails, Verlauf. Pakete bis 500 MB.
+
+### Serienbrief
+
+In der Personenliste öffnet **Serienbrief** einen Dialog. Markierte Personen werden übernommen. Du wählst:
+- eine Briefvorlage, den Betreff und den Text. Im Standardbrief steht der Text zwischen Anrede und Grußformel; eigene
+  Vorlagen brauchen dafür den Platzhalter `{{brief.text}}`.
+- an wen der Brief geht: **an die betreuten Personen selbst** (Rundschreiben, z. B. Urlaub oder neue Büroanschrift)
+  oder **an die Beteiligten einer Rolle** in jeder Akte (Jahresanfrage, z. B. alle Banken: Kontoauszüge zum
+  Jahresende; alle Krankenkassen: Zuzahlungsbefreiung).
+- welche Akten: alle laufenden, nur deine oder die markierten.
+
+Die **Vorschau** zeigt jedes Paar aus Akte und Empfänger. Fehlt eine Anschrift, ist das Paar abgewählt. Hat ein
+Empfänger eine E-Mail-Adresse, lässt sich **per E-Mail** ankreuzen.
+
+Beim **Erstellen** passiert Folgendes:
+- Jeder Brief entsteht wie ein Einzelbrief als Dokument in seiner Akte.
+- Die Briefe für die Post kommen als **Sammel-PDF** zum Drucken (ein Dokument „Serienbrief … (Sammel-PDF)“).
+- Für Empfänger per E-Mail entstehen **E-Mail-Entwürfe** mit dem Brief als PDF. Du prüfst sie unter E-Mails ›
+  Entwürfe und verschickst sie mit **E-Mails senden** über dein Postfach.
+
+Ein Brief braucht ein bis zwei Sekunden für die PDF-Umwandlung; der Dialog zeigt den Fortschritt.
 
 ### E-Mail in der Akte
 

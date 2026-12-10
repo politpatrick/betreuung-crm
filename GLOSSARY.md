@@ -100,6 +100,11 @@ _Avoid_: Verlauf (das ist die Zeitleiste der Akte mit Notizen und Ereignissen), 
 Nachweis, dass und wann eine Akte gelöscht wurde, ohne Namen und Inhalte.
 _Avoid_: Papierkorb (dort ist nichts endgültig gelöscht)
 
+**Serienbrief**:
+Ein Schreiben mit demselben Text für viele Akten, an die betreuten Personen selbst oder an deren Beteiligte einer
+Rolle; jeder Brief liegt danach in seiner Akte.
+_Avoid_: Rundschreiben (nur die Variante an die betreuten Personen), Massenbrief
+
 **Übergabepaket**:
 Die ganze Akte einer betreuten Person als eine Datei, zum Abgeben, Archivieren oder Wiedereinspielen; eingespielt
 entsteht daraus immer eine neue Akte.

@@ -339,6 +339,14 @@ statt Eigenbau; Kategorien/Kontierung dort, Übergabe als CSV/CAMT. Vorher prüf
     prüfen. Fällt mit Punkt 4 zusammen.
 13b. **Kalender-Abo** (S–M): ICS-Link je Benutzer (nur lesen) für Handy/Outlook; Zwei-Wege-Abgleich bleibt außerhalb.
 13c. **Serienbrief** (M): eine Vorlage an viele Empfänger bzw. für viele Personen (z. B. Rundschreiben, Jahresanfragen).
+    **Erledigt in 1.42.0:**
+    - Knopf „Serienbrief“ in der Personenliste. Empfänger sind die betreuten Personen selbst oder die aktiven
+      Beteiligten einer Rolle je Akte.
+    - Vorschau der Paare mit Prüfung der Anschrift. Je Brief entsteht ein Dokument in der Akte, dazu ein Sammel-PDF
+      (ONLYOFFICE und qpdf).
+    - Empfänger mit E-Mail-Adresse wahlweise per E-Mail: Entwürfe, die nach Durchsicht gesendet werden.
+    - Der Text kommt über `{{brief.text}}`, neu im Standardbrief; unveränderte Standardbriefe werden bei der Installation
+      erneuert.
 13d. **Office-Formate im Archiv** (S, Einstellen): paperless mit **Tika** und **Gotenberg** (Docker) für DOCX/XLSX/E-Mail –
     Voraussetzung für Punkt 12. **Erledigt im Dezember 2026** (nur Dienste, kein neues Paket): Tika 3.3.1.0 und Gotenberg 8.38 (wie in der Beispielkonfiguration
     von paperless 3.5.1), E-Mails ohne externe Inhalte. Mit einem DOCX und einer EML geprüft: Text erkannt, Archiv-PDF
