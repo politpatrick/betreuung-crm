@@ -399,6 +399,10 @@ statt Eigenbau; Kategorien/Kontierung dort, Übergabe als CSV/CAMT. Vorher prüf
     (1014 → 45 Zeilen). Geprüft mit einem Fingerabdruck des Installationsergebnisses vor und nach dem Umbau und bei
     wiederholter Installation – identisch.
 19. **Weitere Tests über das Testgerüst** (M): Gericht-Abgleich, Aufgaben-Zuordnung, Anschrift, Vergütungsentwürfe.
+    **Erledigt in 1.45.0:** `tests/zuordnungen-test.php` (17 Prüfungen) für Anschrift, Gericht-Abgleich Person ↔
+    Vorgang, Berichtsaufgaben am Vorgang „Rechtliche Betreuung“, Person an Aufgaben und Vergütungsentwürfe. Dabei
+    gefunden und behoben: Ein Entwurf ohne gültigen Vorgang brach die Neuberechnung aller übrigen Entwürfe ab; er wird
+    jetzt übersprungen und im Protokoll genannt.
 20. **Wissensgraph** (S): nach jeder Phase `/graphify . --update`. Zuletzt am 10.12.2026 (nach 1.42.0): 2924 Knoten, 242 Gruppen.
 
 ## 3. Architektur-Review (codebase-design, Wissensgraph)

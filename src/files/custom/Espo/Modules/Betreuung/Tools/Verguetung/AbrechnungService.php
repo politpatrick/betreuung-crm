@@ -11,6 +11,7 @@ use Espo\Core\Acl;
 use Espo\Core\Exceptions\BadRequest;
 use Espo\Core\Exceptions\Forbidden;
 use Espo\Core\Exceptions\NotFound;
+use Espo\Core\Utils\Log;
 use Espo\Modules\Betreuung\Tools\Adressbuch\Anschrift;
 use Espo\ORM\Entity;
 use Espo\ORM\EntityManager;
@@ -45,6 +46,7 @@ class AbrechnungService
         private VerguetungsRechner $rechner,
         private Acl $acl,
         private Anschrift $anschrift,
+        private Log $log,
     ) {}
 
     /**
@@ -288,7 +290,8 @@ class AbrechnungService
 
     /**
      * Entwürfe neu berechnen, wenn sich Person, Gericht, Vorgang oder Vorlage ändern, damit Anschriften und
-     * Beträge aktuell sind. Ausgestellte Abrechnungen bleiben, wie sie sind.
+     * Beträge aktuell sind. Ausgestellte Abrechnungen bleiben, wie sie sind. Ein Entwurf, der sich nicht mehr berechnen
+     * lässt (z. B. Vorgang gelöscht), wird übersprungen und im Protokoll genannt – er hält die übrigen nicht auf.
      *
      * @param array<string, mixed> $where
      */
@@ -299,7 +302,12 @@ class AbrechnungService
             ->find();
 
         foreach ($entwuerfe as $entwurf) {
-            $this->entityManager->saveEntity($entwurf);
+            try {
+                $this->entityManager->saveEntity($entwurf);
+            } catch (BadRequest $e) {
+                $this->log->warning('Betreuung: Abrechnungsentwurf „' . $entwurf->get('name') . '“ (' . $entwurf->getId()
+                    . ') nicht neu berechnet: ' . $e->getMessage());
+            }
         }
     }
 
