@@ -3,6 +3,7 @@
     "faviconAlternate": "client/custom/modules/betreuung/img/favicon.ico",
     "scriptList": [
         "__APPEND__",
-        "client/custom/modules/betreuung/lib/datum-kurz.js"
+        "client/custom/modules/betreuung/lib/datum-kurz.js",
+        "client/custom/modules/betreuung/lib/kalender-abo.js"
     ]
 }

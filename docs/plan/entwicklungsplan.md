@@ -338,6 +338,8 @@ statt Eigenbau; Kategorien/Kontierung dort, Übergabe als CSV/CAMT. Vorher prüf
 13. **Termine und Hausbesuche** (S, Bordmittel): EspoCRM-Kalender und Termine mit Ort, mobil im Browser; nur Tagesliste
     prüfen. Fällt mit Punkt 4 zusammen.
 13b. **Kalender-Abo** (S–M): ICS-Link je Benutzer (nur lesen) für Handy/Outlook; Zwei-Wege-Abgleich bleibt außerhalb.
+    **1.48.1:** Knopf „Kalender-Abo“ oben auf der Kalenderseite neben der Ansichtswahl statt in den Listen Termine und
+    Aufgaben (Hinweis des Nutzers); Startskript `lib/kalender-abo.js`, nicht im Dashboard-Kalender.
 13c. **Serienbrief** (M): eine Vorlage an viele Empfänger bzw. für viele Personen (z. B. Rundschreiben, Jahresanfragen).
     **Erledigt in 1.42.0:**
     - Knopf „Serienbrief“ in der Personenliste. Empfänger sind die betreuten Personen selbst oder die aktiven
