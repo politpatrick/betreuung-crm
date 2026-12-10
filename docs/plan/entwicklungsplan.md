@@ -426,6 +426,14 @@ Reihenfolge:
     darauf umstellen; Texte aus PHP (Verlauf, Briefe, Protokolle) auf `d.m.Y` prüfen.
     *Prüfkriterium:* Ein Browser auf Englisch zeigt in keiner Maske ein anderes Format als `31.12.2026`; ein Test
     sucht im Client nach `type="date"`.
+    **Erledigt in 1.46.0:**
+    - `betreuung:datum-eingabe` stellt jedes native Datumsfeld einer Ansicht auf ein Textfeld `TT.MM.JJJJ` mit dem
+      Kalender von EspoCRM um, auch später eingefügte Felder. `value` und `val()` bleiben ISO, darum blieb der Code
+      der 13 Masken unverändert; getippt werden darf auch `1.2.26`.
+    - Im Browser mit englischer Sprache geprüft: „Akte drucken“, Auswertung, Erstgespräch (14 Felder), Auswahl im
+      Kalender, change-Ereignis.
+    - Server-Texte formatieren schon deutsch (keine Fundstellen).
+    - `tests/js/datum-test.cjs` wacht über neue Masken; `tools/browser.mjs` kennt `BROWSER_LANG`.
 22. **Beteiligte mit Symbol** (S).
     *Ist:* In den Stammdaten (`betreuter/panels/merkmale.js`) stehen verknüpfte Beteiligte als reiner Link; Vorgänge und
     Aufgaben haben schon ein Symbol.

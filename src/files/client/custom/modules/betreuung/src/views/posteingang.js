@@ -6,8 +6,9 @@
  * Posteingang: paperless-ngx documents tagged as inbox, processed one after another. Diese Datei: Seite mit Liste,
  * Blättern und Admin-Aktionen; das Formular steht in posteingang/formular.js, Hilfen in posteingang/hilfen.js.
  */
-define('betreuung:views/posteingang', ['view', 'betreuung:views/posteingang/hilfen', 'betreuung:views/posteingang/formular'],
-    function (View, Hilfen, Formular) {
+define('betreuung:views/posteingang', ['view', 'betreuung:views/posteingang/hilfen', 'betreuung:views/posteingang/formular',
+    'betreuung:datum-eingabe'],
+    function (View, Hilfen, Formular, Datum) {
 
     const {esc, fmtDate, reason} = Hilfen;
 
@@ -86,6 +87,7 @@ define('betreuung:views/posteingang', ['view', 'betreuung:views/posteingang/hilf
         }
 
         setup() {
+            Datum.einrichten(this);
             this.documents = [];
             this.currentId = null;
             this.persons = [];

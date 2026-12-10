@@ -19,6 +19,9 @@ Gesammelt aus der Zusammenarbeit; beim Bauen neuer Masken gilt alles hier. Neue 
   `<select>` ohne das. Mehrwortsuche auch serverseitig (Vorgänge: Wort für Wort über Name, Beschreibung, Nummer, Person).
   In EspoCRM-Masken gilt das global: Auswahlfelder (enum) über `fields.enum.view` → `betreuung:views/fields/enum`,
   Anrede im Namensfeld über `fields.personName.view`; Verknüpfungen (link) sind ohnehin Suchfelder. Filter bleiben EspoCRM.
+- **Datum immer `31.12.2026`**, unabhängig von der Browsersprache. Eigene Masken dürfen `<input type="date">` schreiben,
+  rufen aber im `setup()` `Datum.einrichten(this)` auf (`betreuung:datum-eingabe`): Textfeld mit dem Kalender von
+  EspoCRM, nach außen weiter ISO. `tests/js/datum-test.cjs` prüft das.
 - **Vorschläge vorausfüllen**, nie still überschreiben: Was der Nutzer von Hand geändert hat, bleibt.
 - **Fehlendes direkt aus dem Feld anlegen**: erweiterbare Auswahllisten (Feldparameter `erweiterbar`: Vorgangsart,
   Aufgabenart, Art der Institution, Rolle, Wohnform) mit **+** und „„…“ neu anlegen“ unter den Treffern – gilt dann

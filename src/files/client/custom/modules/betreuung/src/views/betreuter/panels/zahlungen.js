@@ -6,8 +6,8 @@
  * Panel „Zahlungen“ an der betreuten Person: laufende Einnahmen und Ausgaben zum Stichtag mit Monatsbeträgen, Summen
  * und Überschuss/Fehlbetrag; auf Wunsch alle Zahlungen (auch beendete und künftige). „+“ legt eine Zahlung an.
  */
-define('betreuung:views/betreuter/panels/zahlungen', ['views/record/panels/bottom', 'helpers/record-modal'],
-    function (BottomPanel, RecordModal) {
+define('betreuung:views/betreuter/panels/zahlungen', ['views/record/panels/bottom', 'helpers/record-modal', 'betreuung:datum-eingabe'],
+    function (BottomPanel, RecordModal, Datum) {
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
     const euro = b => Number(b || 0).toLocaleString('de-DE', {minimumFractionDigits: 2, maximumFractionDigits: 2});
@@ -29,6 +29,7 @@ define('betreuung:views/betreuter/panels/zahlungen', ['views/record/panels/botto
                 .bt-zahl .bt-sub { font-size: 12px; opacity: .75; } .bt-zahl tr.bt-vorbei { opacity: .55; }</style>`
 
         setup() {
+            Datum.einrichten(this);
             super.setup();
             this.stichtag = heute();
             this.alle = false;

@@ -7,7 +7,8 @@
  * Umbuchungen, Endbestand und Kontostand im Zeitraum; Einnahmen und Ausgaben nach Kategorien – dieselbe Rechnung wie die
  * Briefvorlage „Rechnungslegung“. Import und Zuordnung am jeweiligen Konto (Panel „Kontobewegungen“).
  */
-define('betreuung:views/betreuter/panels/haushaltsbuch', ['views/record/panels/bottom'], function (BottomPanel) {
+define('betreuung:views/betreuter/panels/haushaltsbuch', ['views/record/panels/bottom', 'betreuung:datum-eingabe'],
+    function (BottomPanel, Datum) {
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
     const euro = b => b === null || b === undefined ? '–' : Number(b).toLocaleString('de-DE', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' €';
@@ -26,6 +27,7 @@ define('betreuung:views/betreuter/panels/haushaltsbuch', ['views/record/panels/b
                 .bt-hb .bt-spalten { display: flex; flex-wrap: wrap; gap: 24px; } .bt-hb .bt-spalten > div { flex: 1 1 280px; }</style>`
 
         setup() {
+            Datum.einrichten(this);
             super.setup();
             const jahr = new Date().getFullYear();
 

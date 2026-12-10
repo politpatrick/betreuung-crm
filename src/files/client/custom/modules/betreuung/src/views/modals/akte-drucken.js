@@ -5,7 +5,7 @@
  *
  * Akte drucken: Bereiche und Stichtag wählen; der Auszug entsteht als PDF-Dokument bei der Person und öffnet sich.
  */
-define('betreuung:views/modals/akte-drucken', ['views/modal'], function (ModalView) {
+define('betreuung:views/modals/akte-drucken', ['views/modal', 'betreuung:datum-eingabe'], function (ModalView, Datum) {
 
     const BEREICHE = [['stammdaten', 'Stammdaten und Betreuung'], ['stammblatt', 'Stammblatt'], ['beteiligte', 'Beteiligte'],
         ['ziele', 'Ziele und Maßnahmen'], ['finanzen', 'Finanzen'], ['vorgaenge', 'Vorgänge und Aufgaben'],
@@ -19,6 +19,7 @@ define('betreuung:views/modals/akte-drucken', ['views/modal'], function (ModalVi
                 <input type="date" class="form-control" name="stichtag" style="width: auto" value="${new Date().toLocaleDateString('sv-SE')}"></div>`
 
         setup() {
+            Datum.einrichten(this);
             this.headerText = 'Akte drucken – ' + this.model.get('name');
             this.buttonList = [{name: 'erstellen', label: 'PDF erstellen', style: 'primary'}, {name: 'cancel', label: 'Abbrechen'}];
         }

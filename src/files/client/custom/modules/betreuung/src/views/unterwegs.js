@@ -8,7 +8,8 @@
  * Pflegedienst, Gesundheit, offene Aufgaben (abhaken); Kontakt erfassen (abgehaltener Termin) und Foto/Dokument mit der
  * Kamera als Dokument der Person ablegen.
  */
-define('betreuung:views/unterwegs', ['view', 'betreuung:suchauswahl'], function (View, Suche) {
+define('betreuung:views/unterwegs', ['view', 'betreuung:suchauswahl', 'betreuung:datum-eingabe'],
+    function (View, Suche, Datum) {
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
     const datum = d => d ? d.split('-').reverse().join('.') : '';
@@ -28,6 +29,7 @@ define('betreuung:views/unterwegs', ['view', 'betreuung:suchauswahl'], function 
                 .bt-uw .bt-uw-alt { color: var(--danger, #c0392b); }</style>`
 
         setup() {
+            Datum.einrichten(this);
             this.id = this.options.id;
         }
 

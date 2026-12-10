@@ -7,7 +7,7 @@
  * Fallbelastung, Fristeneinhaltung, Vergütungen und persönliche Kontakte als Tabellen, je mit CSV-Export.
  * Admins und Büro sehen alle Mitarbeiter:innen, Betreuer:innen nur sich selbst (entscheidet der Server).
  */
-define('betreuung:views/auswertung', ['view'], function (View) {
+define('betreuung:views/auswertung', ['view', 'betreuung:datum-eingabe'], function (View, Datum) {
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
     const datum = d => d ? d.split('-').reverse().join('.') : '';
@@ -54,6 +54,7 @@ define('betreuung:views/auswertung', ['view'], function (View) {
                 .bt-aw tfoot th { border-top: 2px solid var(--table-border-color, #ddd); } .bt-aw .bt-aw-rot td { color: var(--danger, #c0392b); }</style>`
 
         setup() {
+            Datum.einrichten(this);
             const jetzt = new Date();
             this.von = `${jetzt.getFullYear()}-01-01`;
             this.bis = tag(jetzt);

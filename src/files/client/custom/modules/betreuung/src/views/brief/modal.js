@@ -10,8 +10,8 @@
  * dann das übrige Adressbuch; „+“ legt eine fehlende Institution oder einen Kontakt an. Hat die Vorlage Rückfragen
  * (Plan 2c.5), stehen sie unter der Vorlage, vorbelegt mit den letzten Antworten für diese Person.
  */
-define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', 'helpers/record-modal', 'betreuung:email-versand'],
-    function (ModalView, Suche, RecordModal, Versand) {
+define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', 'helpers/record-modal', 'betreuung:email-versand', 'betreuung:datum-eingabe'],
+    function (ModalView, Suche, RecordModal, Versand, Datum) {
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
         ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -34,6 +34,7 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
             <div class="bt-brief"></div>`
 
         setup() {
+            Datum.einrichten(this);
             this.headerText = this.options.titel || 'Neues Dokument';
             this.betreuterId = this.options.betreuterId || null;
             this.buttonList = [

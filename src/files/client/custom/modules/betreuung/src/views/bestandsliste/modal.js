@@ -6,7 +6,7 @@
  * Bestandsliste (Mitwirkungspflichten): geführte Betreuungen zu einem Stichtag oder in einem Zeitraum mit Aktennummer,
  * Aktenzeichen, Amtsgericht, Beginn und Ende – anzeigen, als CSV speichern oder drucken (PDF über den Druckdialog).
  */
-define('betreuung:views/bestandsliste/modal', ['views/modal'], function (ModalView) {
+define('betreuung:views/bestandsliste/modal', ['views/modal', 'betreuung:datum-eingabe'], function (ModalView, Datum) {
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
     const datum = d => d ? d.split('-').reverse().join('.') : '';
@@ -30,6 +30,7 @@ define('betreuung:views/bestandsliste/modal', ['views/modal'], function (ModalVi
             </div>`
 
         setup() {
+            Datum.einrichten(this);
             this.headerText = 'Bestandsliste';
             this.buttonList = [
                 {name: 'anzeigen', label: 'Anzeigen', style: 'primary'},

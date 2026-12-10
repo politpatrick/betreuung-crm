@@ -10,7 +10,7 @@
  * Optionen: personId, eintrag (vorhanden),
  * rollen (Vorschläge), nachSpeichern.
  */
-define('betreuung:views/modals/beteiligung', ['views/modal'], function (ModalView) {
+define('betreuung:views/modals/beteiligung', ['views/modal', 'betreuung:datum-eingabe'], function (ModalView, Datum) {
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
@@ -48,6 +48,7 @@ define('betreuung:views/modals/beteiligung', ['views/modal'], function (ModalVie
                 <div class="bt-nachweise" style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"></div></div></div>`
 
         setup() {
+            Datum.einrichten(this);
             const e = this.options.eintrag || {};
 
             this.wahl = e.id ? {typ: e.typ, id: e.id, name: e.name} : null;

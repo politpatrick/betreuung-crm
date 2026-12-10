@@ -1,7 +1,8 @@
 // Browserprüfung echter Masken über das DevTools-Protokoll (ohne Abhängigkeiten): meldet sich mit dem Claude-Konto aus
 // dienste.env in EspoCRM an und arbeitet Schritte ab. Aufruf:
 //   node tools/browser.mjs <Ausgabeordner> 'geh:#Betreuter/view/<id>' 'klick:<css>[|Text]' 'tipp:<css>|Wert' 'warte:<ms>' 'js:<Ausdruck>' 'bild:<name>' 'handy:'
-// Chromium aus dem Playwright-Cache (CHROME= überschreibt), EspoCRM unter ESPO_URL (Standard http://localhost:8090).
+// Chromium aus dem Playwright-Cache (CHROME= überschreibt), EspoCRM unter ESPO_URL (Standard http://localhost:8090),
+// Browsersprache mit BROWSER_LANG (z. B. en-US).
 // Nur mit Beispielpersonen (Musterstadt) arbeiten; angelegte Testeinträge danach entfernen.
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import {spawn} from 'node:child_process';
@@ -18,7 +19,8 @@ const chrome = process.env.CHROME || fs.readdirSync(cache).filter(d => /^chromiu
 const basis = process.env.ESPO_URL || 'http://localhost:8090';
 fs.mkdirSync(out, {recursive: true});
 fs.rmSync(path.join(out, 'profil'), {recursive: true, force: true});
-const proc = spawn(chrome, ['--headless', '--remote-debugging-port=9333', '--window-size=1400,1000', `--user-data-dir=${out}/profil`, 'about:blank'], {stdio: 'ignore'});
+const sprache = process.env.BROWSER_LANG ? [`--lang=${process.env.BROWSER_LANG}`, `--accept-lang=${process.env.BROWSER_LANG}`] : [];
+const proc = spawn(chrome, ['--headless', '--remote-debugging-port=9333', '--window-size=1400,1000', `--user-data-dir=${out}/profil`, ...sprache, 'about:blank'], {stdio: 'ignore'});
 const warte = ms => new Promise(r => setTimeout(r, ms));
 let ws, id = 0; const offen = new Map(); const fehler = [];
 for (let i = 0; i < 50 && !ws; i++) { await warte(200); try { const t = await (await fetch('http://127.0.0.1:9333/json/list')).json(); const p = t.find(x => x.type === 'page'); if (p) ws = new WebSocket(p.webSocketDebuggerUrl); } catch {} }

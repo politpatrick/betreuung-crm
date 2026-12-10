@@ -7,7 +7,7 @@
  * Person, A4 Akutcheck, A5 Absprachen. Sicht, Verständigung und Absprachen sind vorbelegt aus der Akte und werden dort
  * gespeichert; dazu entstehen der Termin „Erstgespräch“, je Akut-Thema mit Bedarf eine Aufgabe und der nächste Termin.
  */
-define('betreuung:views/modals/erstgespraech', ['views/modal'], function (ModalView) {
+define('betreuung:views/modals/erstgespraech', ['views/modal', 'betreuung:datum-eingabe'], function (ModalView, Datum) {
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
     const datum = d => d ? d.split('-').reverse().join('.') : '–';
@@ -21,6 +21,7 @@ define('betreuung:views/modals/erstgespraech', ['views/modal'], function (ModalV
         className = 'dialog dialog-record'
 
         setup() {
+            Datum.einrichten(this);
             this.headerText = 'Erstgespräch – ' + this.model.get('name');
             this.buttonList = [{name: 'speichern', label: 'Erstgespräch speichern', style: 'primary'}, {name: 'cancel', label: 'Abbrechen'}];
             this.katalog = this.getMetadata().get(['app', 'betreuungErstgespraech']) || {ankommen: [], akutcheck: []};

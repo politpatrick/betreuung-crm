@@ -5,7 +5,7 @@
  *
  * Export für die Buchhaltung: Zeitraum, Bezug (Antrag, Festsetzung, Zahlung) und Format wählen; Download als CSV.
  */
-define('betreuung:views/modals/buchhaltung', ['views/modal'], function (ModalView) {
+define('betreuung:views/modals/buchhaltung', ['views/modal', 'betreuung:datum-eingabe'], function (ModalView, Datum) {
 
     const jahr = new Date().getFullYear();
 
@@ -27,6 +27,7 @@ define('betreuung:views/modals/buchhaltung', ['views/modal'], function (ModalVie
                 in <code>data/config.php</code>: <code>'betreuungBuchhaltung' => ['kontoBank' => '1200', 'kontoErloese' => '8100']</code>.</p>`
 
         setup() {
+            Datum.einrichten(this);
             this.headerText = 'Export für die Buchhaltung';
             this.buttonList = [{name: 'laden', label: 'Herunterladen', style: 'primary'}, {name: 'cancel', label: 'Abbrechen'}];
         }

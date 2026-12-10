@@ -7,7 +7,8 @@
  * Kategorie per Klick ändern, Kontoauszug importieren (CAMT/CSV; unbekannte CSV: Spalten zuordnen). Bei der Barkasse
  * Buchungen von Hand (mit Beleg) und Quittung als PDF.
  */
-define('betreuung:views/vermoegen/panels/buchungen', ['views/record/panels/bottom', 'betreuung:suchauswahl'], function (BottomPanel, Suche) {
+define('betreuung:views/vermoegen/panels/buchungen', ['views/record/panels/bottom', 'betreuung:suchauswahl', 'betreuung:datum-eingabe'],
+    function (BottomPanel, Suche, Datum) {
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
     const euro = b => Number(b || 0).toLocaleString('de-DE', {minimumFractionDigits: 2, maximumFractionDigits: 2});
@@ -42,6 +43,7 @@ define('betreuung:views/vermoegen/panels/buchungen', ['views/record/panels/botto
                 .bt-bu .bt-minus { color: var(--danger, #c0392b); } .bt-bu td.bt-kat { width: 26%; } .bt-bu td.bt-aktion { width: 1%; white-space: nowrap; }</style>`
 
         setup() {
+            Datum.einrichten(this);
             super.setup();
             this.von = new Date().getFullYear() + '-01-01';
             this.bis = heute();

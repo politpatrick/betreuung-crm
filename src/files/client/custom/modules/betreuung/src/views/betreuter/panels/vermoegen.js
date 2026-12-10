@@ -6,8 +6,8 @@
  * Panel „Vermögen“ an der betreuten Person: Konten, Vermögenswerte und Verbindlichkeiten mit dem letzten Stand bis zum
  * Stichtag, Summen und Reinvermögen. Je Posten „Stand erfassen“; Posten ohne Stand sind markiert.
  */
-define('betreuung:views/betreuter/panels/vermoegen', ['views/record/panels/bottom', 'helpers/record-modal'],
-    function (BottomPanel, RecordModal) {
+define('betreuung:views/betreuter/panels/vermoegen', ['views/record/panels/bottom', 'helpers/record-modal', 'betreuung:datum-eingabe'],
+    function (BottomPanel, RecordModal, Datum) {
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
     const euro = b => Number(b || 0).toLocaleString('de-DE', {minimumFractionDigits: 2, maximumFractionDigits: 2});
@@ -28,6 +28,7 @@ define('betreuung:views/betreuter/panels/vermoegen', ['views/record/panels/botto
                 .bt-verm .bt-sub { font-size: 12px; opacity: .75; } .bt-verm td.bt-aktion { width: 1%; white-space: nowrap; }</style>`
 
         setup() {
+            Datum.einrichten(this);
             super.setup();
             this.stichtag = heute();
             this.buttonList = [
