@@ -8,7 +8,7 @@ Jeder Punkt hat schon einmal Zeit gekostet. Neue Erkenntnisse hier ergänzen, ü
 - Modul-Layouts greifen nur mit Eintrag in `metadata/app/layouts.json` (`{"Scope": {"layout": {"module": "Betreuung"}}}`),
   sonst gewinnt das Modul des Objekts (Crm).
 - `custom/Espo/Custom` (Entity Manager, Layout-Manager des Nutzers) schlägt alles aus dem Modul. Werte dort nur per
-  Migration in `AfterInstall.php` anpassen (siehe `ensureAuswahlwerte`).
+  Migration anpassen (siehe `Migration/Auswahllisten`).
 - `bottomPanelsDetail`-Layout schaltet aufgeführte Panels **ein**: `activities`/`history` dort mit `"disabled": true`
   führen, sonst stehen sie doppelt (unten und in der Seitenspalte).
 - `readOnly`-Felder verwirft EspoCRM beim Anlegen über die Oberfläche/API (nur PHP-Hooks dürfen sie setzen). Felder, die
@@ -67,7 +67,7 @@ Jeder Punkt hat schon einmal Zeit gekostet. Neue Erkenntnisse hier ergänzen, ü
 - paperless-ngx 3.x: Tasks-Endpunkt paginiert, Status klein geschrieben, `related_document_ids`; Tags beim Upload als
   wiederholte Multipart-Felder; Tag- und Korrespondentennamen müssen eindeutig sein.
 - Berichtsvorlagen neu erzeugt (`tools/berichtsvorlagen-erzeugen.py`, reproduzierbar): MD5 **jeder** zuvor installierten
-  Fassung in `AfterInstall::createBerichtsvorlagen` (`$frueher`) eintragen, auch von Zwischenständen der lokalen
+  Fassung in `vorlagen-fruehere.json` (build.sh aus der Git-Historie; `Migration/Vorlagen` liest sie), auch von Zwischenständen der lokalen
   Instanz – sonst bleibt beim Nutzer die alte Vorlage. Listen in Vorlagen: Tabellenzeile mit `{{liste.feld}}` (DocxMerge).
 - ONLYOFFICE ruft EspoCRM über `host.docker.internal` (Colima) zurück; JWT-Geheimnis in `dienste.env`.
 - ONLYOFFICE-PDF (`zuPdf`): Ankreuzfelder als Inhaltssteuerelement (`w14:checkbox`) fehlen im PDF – unabhängig von der

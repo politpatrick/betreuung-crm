@@ -385,7 +385,10 @@ statt Eigenbau; Kategorien/Kontierung dort, Übergabe als CSV/CAMT. Vorher prüf
 16. **Posteingang aufteilen** (M): `Posteingang\Service` nach Zweck schneiden (siehe 3.2), `posteingang.js` in Teilansichten.
 17. **Kompatibilität EspoCRM 10** (S): installiert ist 10.1.4, das README nennt „getestet mit 9.3.11“ – Abgleich und
     README nachziehen. **Erledigt 2026-12-02:** Fehlerprotokoll der 10.1.4 frei von Meldungen der Erweiterung, README angepasst.
-18. **Migrationen ordnen** (S–M): `AfterInstall.php` in benannte, wiederholbare Migrationsklassen.
+18. **Migrationen ordnen** (S–M): `AfterInstall.php` in benannte, wiederholbare Migrationsklassen. **Erledigt in 1.43.0:**
+    15 Schritte in `Modules/Betreuung/Migration/` (Interface `Schritt`), `AfterInstall.php` reiht sie nur noch ein
+    (1014 → 45 Zeilen). Geprüft mit einem Fingerabdruck des Installationsergebnisses vor und nach dem Umbau und bei
+    wiederholter Installation – identisch.
 19. **Weitere Tests über das Testgerüst** (M): Gericht-Abgleich, Aufgaben-Zuordnung, Anschrift, Vergütungsentwürfe.
 20. **Wissensgraph** (S): nach jeder Phase `/graphify . --update`. Zuletzt am 10.12.2026 (nach 1.42.0): 2924 Knoten, 242 Gruppen.
 

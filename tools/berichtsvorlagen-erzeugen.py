@@ -4,8 +4,8 @@
 # Gliederung 0–7 nach dem Skill „betreuerbericht-vorlage“. Ausfüllhinweise stehen als Word-Kommentare an den
 # Überschriften – sie erscheinen nicht im Ausdruck/PDF (ausgeblendeter Text würde ONLYOFFICE mitdrucken).
 # Aufruf: python3 tools/berichtsvorlagen-erzeugen.py
-# Nach dem Neuerzeugen die MD5 der bisher ausgelieferten Fassung in AfterInstall::createBerichtsvorlagen ($frueher)
-# eintragen – nur dann ersetzt die Installation unveränderte Vorlagen beim Nutzer.
+# Die MD5 der bisher ausgelieferten Fassungen stehen in src/scripts/vorlagen-fruehere.json (build.sh, aus der
+# Git-Historie); nur dann ersetzt die Installation (Migration/Vorlagen) unveränderte Vorlagen beim Nutzer.
 # SPDX-License-Identifier: AGPL-3.0-or-later
 import pathlib, zipfile
 from xml.sax.saxutils import escape
@@ -873,7 +873,7 @@ STYLES = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     '</w:styles>')
 
 class Fest:
-    """Schreibt Zip-Einträge mit fester Zeit: gleicher Inhalt ergibt dieselbe Datei (MD5 für AfterInstall)."""
+    """Schreibt Zip-Einträge mit fester Zeit: gleicher Inhalt ergibt dieselbe Datei (MD5 für Migration/Vorlagen)."""
     def __init__(self, z):
         self.z = z
 

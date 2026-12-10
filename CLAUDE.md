@@ -19,11 +19,12 @@ Aktenführung für ein Berufsbetreuungsbüro: EspoCRM 9 (nativ, http://localhost
 ## Arbeitsablauf
 
 1. **Ändern** nur unter `src/` (Server: `src/files/custom/Espo/Modules/Betreuung/`, Browser:
-   `src/files/client/custom/modules/betreuung/src/`, Installation/Migration: `src/scripts/AfterInstall.php`). Nie direkt
+   `src/files/client/custom/modules/betreuung/src/`, Installation/Migration: Schritte in `Modules/Betreuung/Migration/`,
+   Reihenfolge in `src/scripts/AfterInstall.php`). Nie direkt
    in `~/Sites/espocrm/custom` – das überschreibt die nächste Installation.
 2. **Bauen und installieren**: altes `dist/betreuung-<version>.zip` löschen, `./build.sh`, dann in `~/Sites/espocrm`
-   `php command.php extension --file=$HOME/betreuung-crm/dist/betreuung-<version>.zip`. Migrationen gehören in
-   `AfterInstall.php` und müssen wiederholt laufen können.
+   `php command.php extension --file=$HOME/betreuung-crm/dist/betreuung-<version>.zip`. Migrationen sind Klassen in
+   `Migration/` (Interface `Schritt`), in `AfterInstall.php` eingereiht, und müssen wiederholt laufen können.
 3. **Prüfen** auf der Server-Seite mit einem `php -r 'require "bootstrap.php"; …'`-Aufruf gegen die echte Instanz und
    `for t in tests/*.php; do php $t | tail -1; done` sowie `node tests/js/reiter-test.cjs`. Testdaten danach wieder entfernen (auch paperless-Tags und
    -Korrespondenten). Daten des Nutzers nicht verändern – er arbeitet parallel im Browser.
