@@ -2,7 +2,7 @@
     "stylesheet": "client/custom/modules/betreuung/css/thema.css",
     "stylesheetIframe": "client/custom/modules/betreuung/css/thema-iframe.css",
     "stylesheetIframeFallback": "client/css/espo/light-iframe.css",
-    "logo": "client/img/logo-light.svg",
+    "logo": "client/custom/modules/betreuung/img/logo.png",
     "textColor": "#1c1c1e",
     "chartGridColor": "#d1d1d6",
     "chartTickColor": "#e5e5ea",

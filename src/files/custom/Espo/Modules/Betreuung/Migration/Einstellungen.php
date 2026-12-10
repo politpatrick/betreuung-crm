@@ -92,6 +92,13 @@ class Einstellungen implements Schritt
             $configWriter->save();
         }
 
+        // Thema „Betreuung“ (Plan 36) einmalig als Standard; wer danach ein anderes wählt, behält es
+        if (!$config->get('betreuungThemaStandard')) {
+            $configWriter->set('theme', 'Betreuung');
+            $configWriter->set('betreuungThemaStandard', true);
+            $configWriter->save();
+        }
+
         // Standard-Dashboard für neue Benutzer (nur statt des unveränderten Dashboards von EspoCRM)
         $ids = array_column(json_decode(json_encode($config->get('dashboardLayout') ?? []), true)[0]['layout'] ?? [], 'id');
 

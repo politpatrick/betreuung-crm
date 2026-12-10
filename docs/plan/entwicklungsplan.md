@@ -810,6 +810,8 @@ Reihenfolge:
     - `tests/js/thema-test.cjs`: 26 Text-/Hintergrund-Paare hell und dunkel ab 4,5:1, keine eingebundenen Apple-Schriften.
     - Musterseiten Person, Posteingang, Unterwegs hell/dunkel, Desktop/Handy (Claude-Konto; `tools/browser.mjs`
       kann jetzt `schema:dark|light`).
+    **1.57.1:** Farben vom Nutzer abgenommen (10.12.2026). Thema ist bei der Installation einmal Standard
+    (`betreuungThemaStandard`), mit dem Logo der Erweiterung (dunkle Fassung im dunklen Modus).
     *Offen (nach Abnahme):* feste Farben in den eigenen Masken auf Variablen umstellen (mit Test), Unterwegs mit
     Tippflächen ab 44 pt und unterer Leiste; danach ggf. als Standardthema für alle.
 37. **Wissensgraph und README** (S): nach Abschluss der Phase aktualisieren.

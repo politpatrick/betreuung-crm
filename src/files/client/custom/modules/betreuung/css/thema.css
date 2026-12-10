@@ -300,3 +300,10 @@ h3, h4 {
 .btn {
   font-weight: 500;
 }
+
+/* Logo der Erweiterung: dunkle Fassung im dunklen Modus (ein eigenes Firmenlogo bleibt unverändert) */
+@media (prefers-color-scheme: dark) {
+  img[src*="modules/betreuung/img/logo.png"] {
+    content: url("../img/logo-dunkel.png");
+  }
+}
