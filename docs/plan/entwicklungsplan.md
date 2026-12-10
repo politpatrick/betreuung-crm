@@ -389,6 +389,9 @@ statt Eigenbau; Kategorien/Kontierung dort, Übergabe als CSV/CAMT. Vorher prüf
     Posteingangs-Tags – auch von „In paperless ablegen“ genutzt, dort die Kopie entfernt) und `Paperless\Abgleich`.
     Geprüft mit aufgezeichneten Antworten aller lesenden Endpunkte vor und nach dem Umbau (identisch) und einem
     Testschreiben durch Zuordnen, Optionen, Abgleich und Ablage.
+    **Oberfläche in 1.44.1:** `posteingang.js` (961 Zeilen) in Seite (Liste, Blättern, Admin-Aktionen, 279 Zeilen),
+    `posteingang/formular.js` (Formular für ein Dokument, Methoden wortgleich, per Mixin eingebunden) und
+    `posteingang/hilfen.js` geteilt; im Browser mit einem Testschreiben bis zum Zuordnen geprüft.
 17. **Kompatibilität EspoCRM 10** (S): installiert ist 10.1.4, das README nennt „getestet mit 9.3.11“ – Abgleich und
     README nachziehen. **Erledigt 2026-12-02:** Fehlerprotokoll der 10.1.4 frei von Meldungen der Erweiterung, README angepasst.
 18. **Migrationen ordnen** (S–M): `AfterInstall.php` in benannte, wiederholbare Migrationsklassen. **Erledigt in 1.43.0:**
