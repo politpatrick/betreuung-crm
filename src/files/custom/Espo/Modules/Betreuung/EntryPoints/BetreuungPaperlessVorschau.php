@@ -14,7 +14,7 @@ use Espo\Core\EntryPoint\EntryPoint;
 use Espo\Core\Exceptions\BadRequest;
 use Espo\Core\Exceptions\Forbidden;
 use Espo\Modules\Betreuung\Tools\Paperless\Client;
-use Espo\Modules\Betreuung\Tools\Posteingang\Service;
+use Espo\Modules\Betreuung\Tools\Posteingang\Schriftstuecke;
 
 /**
  * Streams the PDF preview (or thumbnail) of a paperless document through EspoCRM,
@@ -26,7 +26,7 @@ class BetreuungPaperlessVorschau implements EntryPoint
     public function __construct(
         private Client $client,
         private Acl $acl,
-        private Service $service,
+        private Schriftstuecke $service,
     ) {}
 
     public function run(Request $request, Response $response): void

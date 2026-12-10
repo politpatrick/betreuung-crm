@@ -16,9 +16,9 @@ use Espo\Entities\Email;
 use Espo\Modules\Betreuung\Tools\Beteiligte\Beteiligte;
 use Espo\Modules\Betreuung\Tools\Paperless\Client;
 use Espo\Modules\Betreuung\Tools\Paperless\DokumentArchiv;
+use Espo\Modules\Betreuung\Tools\Paperless\Kennzeichen;
 use Espo\Modules\Betreuung\Tools\Paperless\KorrespondentSync;
 use Espo\Modules\Betreuung\Tools\Paperless\TagSync;
-use Espo\Modules\Betreuung\Tools\Posteingang\Service as Posteingang;
 use Espo\ORM\EntityManager;
 use Symfony\Component\Mime\Address;
 use Symfony\Component\Mime\Email as Mime;
@@ -103,7 +103,7 @@ class Archiv
             'correspondent' => $korrespondent], fn ($v) => $v !== null);
 
         $paperlessId = $this->ablage->hochladen(self::dateiname($titel) . '.eml', $this->eml($email),
-            $felder + ['tags' => array_values(array_filter([(int) $this->client->tagId(Posteingang::ABLAGE_TAG, true), $personTag]))],
+            $felder + ['tags' => array_values(array_filter([(int) $this->client->tagId(Kennzeichen::ABLAGE_TAG, true), $personTag]))],
             $email->get('vorgangId'));
 
         if ($eingang && !$email->get('anhaengeImPosteingang')) {

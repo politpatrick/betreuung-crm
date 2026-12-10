@@ -85,7 +85,7 @@ class WebhookService
 
         $doc = $this->client->json('GET', "documents/$docId/", ['fields' => 'id,title,created,added,tags,correspondent']);
 
-        $ablage = $this->client->tagId(\Espo\Modules\Betreuung\Tools\Posteingang\Service::ABLAGE_TAG);
+        $ablage = $this->client->tagId(\Espo\Modules\Betreuung\Tools\Paperless\Kennzeichen::ABLAGE_TAG);
 
         if ($ablage && in_array($ablage, $doc['tags'] ?? [], true)) {
             return (object) ['status' => 'ausgelassen', 'grund' => 'von EspoCRM abgelegt'];

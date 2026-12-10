@@ -383,6 +383,12 @@ statt Eigenbau; Kategorien/Kontierung dort, Übergabe als CSV/CAMT. Vorher prüf
     und Stammbehörde neue Fristen anlegen. Detailplan: [`2026-12-02-berichtsfristen-in-php.md`](2026-12-02-berichtsfristen-in-php.md).
     **Erledigt in 1.9.0** (ADR 0009).
 16. **Posteingang aufteilen** (M): `Posteingang\Service` nach Zweck schneiden (siehe 3.2), `posteingang.js` in Teilansichten.
+    **Server erledigt in 1.44.0:** `Posteingang\Service` (966 Zeilen) aufgeteilt in `Posteingang\Eingang` (Liste,
+    Dokument, Zuordnen, Vorgangsvorschlag), `Auswahl` (Absender, Dokumenttypen, neue Einträge), `Schriftstuecke` (Person,
+    Vorgang, Vorschau-Prüfung), `Zugriff` (Rechte, Tag → Person) sowie `Paperless\Kennzeichen` (Ablage-Tag, Vorgangsfeld,
+    Posteingangs-Tags – auch von „In paperless ablegen“ genutzt, dort die Kopie entfernt) und `Paperless\Abgleich`.
+    Geprüft mit aufgezeichneten Antworten aller lesenden Endpunkte vor und nach dem Umbau (identisch) und einem
+    Testschreiben durch Zuordnen, Optionen, Abgleich und Ablage.
 17. **Kompatibilität EspoCRM 10** (S): installiert ist 10.1.4, das README nennt „getestet mit 9.3.11“ – Abgleich und
     README nachziehen. **Erledigt 2026-12-02:** Fehlerprotokoll der 10.1.4 frei von Meldungen der Erweiterung, README angepasst.
 18. **Migrationen ordnen** (S–M): `AfterInstall.php` in benannte, wiederholbare Migrationsklassen. **Erledigt in 1.43.0:**

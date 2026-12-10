@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.43.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.44.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.43.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.44.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -612,7 +612,8 @@ src/files/custom/Espo/Modules/Betreuung/
     Resources/layouts/…                Detail- und Listenansichten
     Resources/i18n/de_DE, en_US        Bezeichnungen
     Tools/Paperless/                   API-Client, Personen-Tags
-    Tools/Posteingang/Service.php      Liste, Vorschläge, Zuordnen
+    Tools/Posteingang/                 Eingang (Liste, Vorschläge, Zuordnen), Auswahl, Schriftstücke, Zugriff
+    Tools/Paperless/                   Client, Kennzeichen (Ablage-Tag, Vorgangsfeld), Tags, Korrespondenten, Ablage
     Api/, EntryPoints/, Hooks/         Endpunkte, PDF-Vorschau, Tag-Abgleich
 src/files/client/custom/modules/betreuung/src/
                                        Posteingang-Seite, Panel Schriftstücke (JavaScript)

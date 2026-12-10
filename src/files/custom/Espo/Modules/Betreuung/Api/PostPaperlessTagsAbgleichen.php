@@ -12,14 +12,14 @@ use Espo\Core\Api\Request;
 use Espo\Core\Api\Response;
 use Espo\Core\Api\ResponseComposer;
 use Espo\Core\Exceptions\BadRequest;
-use Espo\Modules\Betreuung\Tools\Posteingang\Service;
+use Espo\Modules\Betreuung\Tools\Paperless\Abgleich;
 
 class PostPaperlessTagsAbgleichen implements Action
 {
-    public function __construct(private Service $service) {}
+    public function __construct(private Abgleich $service) {}
 
     public function process(Request $request): Response
     {
-        return ResponseComposer::json($this->service->syncAllTags());
+        return ResponseComposer::json($this->service->alles());
     }
 }

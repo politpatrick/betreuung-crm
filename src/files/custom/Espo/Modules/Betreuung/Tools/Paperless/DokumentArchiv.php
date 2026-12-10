@@ -13,7 +13,6 @@ use Espo\Core\Exceptions\Forbidden;
 use Espo\Core\Exceptions\NotFound;
 use Espo\Core\Acl;
 use Espo\Modules\Betreuung\Tools\Onlyoffice\OnlyofficeService;
-use Espo\Modules\Betreuung\Tools\Posteingang\Service as Posteingang;
 use Espo\ORM\Entity;
 use Espo\ORM\EntityManager;
 
@@ -37,7 +36,7 @@ class DokumentArchiv
         private TagSync $tagSync,
         private KorrespondentSync $korrespondenten,
         private OnlyofficeService $onlyoffice,
-        private Posteingang $posteingang,
+        private Kennzeichen $kennzeichen,
     ) {}
 
     /**
@@ -70,7 +69,7 @@ class DokumentArchiv
         }
 
         $personen = $this->entityManager->getRDBRepository('Document')->getRelation($doc, 'betreute')->find();
-        $tags = [(int) $this->client->tagId(Posteingang::ABLAGE_TAG, true)];
+        $tags = [(int) $this->client->tagId(Kennzeichen::ABLAGE_TAG, true)];
 
         foreach ($personen as $p) {
             $tags[] = (int) ($p->get('paperlessTagId') ?: $this->tagSync->sync($p));
@@ -113,12 +112,12 @@ class DokumentArchiv
         $paperlessId = $this->warteAufDokument($this->client->upload('documents/post_document/', $name, $inhalt, $felder));
         $neu = $this->client->json('GET', "documents/$paperlessId/", ['fields' => 'id,tags,custom_fields']);
         $patch = ['tags' => array_values(array_unique(array_merge(
-            array_diff($neu['tags'] ?? [], $this->inboxTagIds()),
+            array_diff($neu['tags'] ?? [], $this->kennzeichen->inboxTagIds()),
             (array) ($felder['tags'] ?? [])
         )))];
 
         if ($vorgangId) {
-            $feld = $this->posteingang->vorgangFeldId();
+            $feld = $this->kennzeichen->vorgangFeldId();
             $patch['custom_fields'] = array_values(array_merge(
                 array_filter($neu['custom_fields'] ?? [], fn ($cf) => (int) $cf['field'] !== $feld),
                 [['field' => $feld, 'value' => $vorgangId]]
@@ -158,7 +157,7 @@ class DokumentArchiv
 
         // Neue Fassungen dürfen das Dokument nicht in den Posteingang holen.
         $neu = $this->client->json('GET', "documents/$paperlessId/", ['fields' => 'id,tags']);
-        $ohneEingang = array_values(array_diff($neu['tags'] ?? [], $this->inboxTagIds()));
+        $ohneEingang = array_values(array_diff($neu['tags'] ?? [], $this->kennzeichen->inboxTagIds()));
 
         if ($ohneEingang !== array_values($neu['tags'] ?? [])) {
             $this->client->json('PATCH', "documents/$paperlessId/", [], ['tags' => $ohneEingang]);
@@ -236,16 +235,5 @@ class DokumentArchiv
         }
 
         throw new Error('paperless verarbeitet das Dokument noch. Bitte in einigen Minuten in paperless prüfen, bevor du es erneut ablegst.');
-    }
-
-    /**
-     * @return int[]
-     */
-    private function inboxTagIds(): array
-    {
-        return array_map('intval', array_column(
-            array_filter($this->client->all('tags/'), fn ($t) => !empty($t['is_inbox_tag'])),
-            'id'
-        ));
     }
 }

@@ -8,7 +8,6 @@
 namespace Espo\Modules\Betreuung\Tools\Posteingang;
 
 use Espo\Core\Acl;
-use Espo\Modules\Betreuung\Tools\Adressbuch\Organisation;
 use Espo\Core\Exceptions\BadRequest;
 use Espo\Core\Exceptions\Error;
 use Espo\Core\Exceptions\Forbidden;
@@ -17,6 +16,7 @@ use Espo\Entities\User;
 use Espo\Modules\Betreuung\Tools\Fristen\FristRechner;
 use Espo\Modules\Betreuung\Tools\Fristen\WebhookService;
 use Espo\Modules\Betreuung\Tools\Paperless\Client;
+use Espo\Modules\Betreuung\Tools\Paperless\Kennzeichen;
 use Espo\Modules\Betreuung\Tools\Paperless\KorrespondentSync;
 use Espo\Modules\Betreuung\Tools\Paperless\TagSync;
 use Espo\ORM\Entity;
@@ -24,20 +24,11 @@ use Espo\ORM\EntityManager;
 use stdClass;
 
 /**
- * Posteingang: documents tagged as inbox in paperless-ngx, processed one by one.
+ * Posteingang: neue Dokumente in paperless (Posteingangs-Tag, nicht von EspoCRM abgelegt) der Reihe nach – Liste,
+ * ein Dokument mit Vorschlägen (Person, Absender, Datum, Fristen), Zuordnen zu Person, Vorgang und Frist.
  */
-class Service
+class Eingang
 {
-    public const SCOPE = 'BetreuungPosteingang';
-
-    private const LIST_FIELDS = 'id,title,created,added,tags,correspondent,document_type,original_file_name,page_count';
-
-    /** Tag an Dokumenten, die EspoCRM selbst in paperless abgelegt hat (nicht Posteingang, keine Frist). */
-    public const ABLAGE_TAG = 'EspoCRM-Ablage';
-
-    /** paperless-Feld am Dokument mit der EspoCRM-ID des Vorgangs. */
-    private const VORGANG_FIELD = 'EspoCRM-Vorgang';
-
     public function __construct(
         private Client $client,
         private TagSync $tagSync,
@@ -50,7 +41,8 @@ class Service
         private KorrespondentSync $korrespondenten,
         private VorgangVorschlag $vorschlag,
         private AbsenderErkennung $absenderErkennung,
-        private Organisation $organisation,
+        private Zugriff $zugriff,
+        private Kennzeichen $kennzeichen,
     ) {}
 
     /**
@@ -59,21 +51,21 @@ class Service
      */
     public function getList(): stdClass
     {
-        $this->checkAccess();
+        $this->zugriff->pruefen();
 
-        $ablage = $this->client->tagId(self::ABLAGE_TAG);
+        $ablage = $this->client->tagId(Kennzeichen::ABLAGE_TAG);
         $data = $this->client->json('GET', 'documents/', array_filter([
             'tags__id__none' => $ablage,
             'is_in_inbox' => 'true',
             'ordering' => 'added',
             'page_size' => 100,
-            'fields' => self::LIST_FIELDS,
+            'fields' => Kennzeichen::LISTENFELDER,
         ]));
 
         $list = $data['results'] ?? [];
         $allTagIds = array_merge([], ...array_map(fn ($d) => $d['tags'] ?? [], $list));
-        $personMap = $this->getPersonMap($allTagIds);
-        $anyPersonMap = $this->getPersonMap($allTagIds, false);
+        $personMap = $this->zugriff->personen($allTagIds);
+        $anyPersonMap = $this->zugriff->personen($allTagIds, false);
 
         // Hide inbox documents already tagged for persons this user may not see.
         $list = array_values(array_filter($list, function ($doc) use ($personMap, $anyPersonMap) {
@@ -86,7 +78,7 @@ class Service
         $fristen = $this->getAutoFristen(array_column($list, 'id'));
 
         foreach ($list as &$doc) {
-            $doc['betreute'] = $this->pickPersons($doc['tags'] ?? [], $personMap);
+            $doc['betreute'] = $this->zugriff->auswahl($doc['tags'] ?? [], $personMap);
             $doc['frist'] = $fristen[$doc['id']] ?? null;
         }
 
@@ -103,16 +95,16 @@ class Service
      */
     public function getDocument(int $id): stdClass
     {
-        $this->checkAccess();
+        $this->zugriff->pruefen();
 
         $doc = $this->client->json('GET', "documents/$id/", [
-            'fields' => self::LIST_FIELDS . ',content',
+            'fields' => Kennzeichen::LISTENFELDER . ',content',
         ]);
-        $this->assertTagsAccess($doc['tags'] ?? []);
+        $this->zugriff->dokumentPruefen($doc['tags'] ?? []);
         $suggestions = $this->client->json('GET', "documents/$id/suggestions/");
 
         $tagIds = array_unique(array_merge($doc['tags'] ?? [], $suggestions['tags'] ?? []));
-        $persons = $this->pickPersons($tagIds, $this->getPersonMap($tagIds));
+        $persons = $this->zugriff->auswahl($tagIds, $this->zugriff->personen($tagIds));
 
         $content = trim(preg_replace('/\s+/u', ' ', (string) ($doc['content'] ?? '')));
         unset($doc['content']);
@@ -151,94 +143,6 @@ class Service
     }
 
     /**
-     * Correspondents and document types for the dropdowns.
-     *
-     * @throws Forbidden
-     * @throws Error
-     */
-    public function getOptions(): stdClass
-    {
-        $this->checkAccess();
-
-        $map = fn (array $item) => ['id' => $item['id'], 'name' => $item['name']];
-        $adressbuch = [];
-
-        // Absender: Institutionen/Einheiten und Privatpersonen; Ansprechpartner wählt man separat.
-        if ($this->acl->checkScope('Account', Acl\Table::ACTION_READ)) {
-            // Einheiten tragen ihre Organisation im Namen
-            foreach ($this->entityManager->getRDBRepository('Account')->order('name')->find() as $e) {
-                $adressbuch[] = ['id' => 'Account:' . $e->getId(), 'name' => $e->get('name'), 'gruppe' => 'Institutionen',
-                    'ort' => $this->organisation->ort($e)];
-            }
-
-            usort($adressbuch, fn ($a, $b) => strcoll($a['name'], $b['name']));
-        }
-
-        if ($this->acl->checkScope('Contact', Acl\Table::ACTION_READ)) {
-            foreach ($this->entityManager->getRDBRepository('Contact')->where(['accountId' => null])->order('lastName')->find() as $e) {
-                $adressbuch[] = ['id' => 'Contact:' . $e->getId(), 'name' => $e->get('name'), 'gruppe' => 'Privatpersonen',
-                    'ort' => $e->get('addressCity')];
-            }
-        }
-
-        // Gleiche Namen unterscheidbar machen: Ort als Zusatz (in der Auswahl grau dahinter, nicht im Titel)
-        $anzahl = array_count_values(array_map(fn ($e) => mb_strtolower((string) $e['name']), $adressbuch));
-
-        foreach ($adressbuch as &$eintrag) {
-            $ort = trim((string) ($eintrag['ort'] ?? ''));
-
-            if ($anzahl[mb_strtolower((string) $eintrag['name'])] > 1 && $ort !== '') {
-                $eintrag['zusatz'] = $ort;
-            }
-
-            unset($eintrag['ort']);
-        }
-
-        unset($eintrag);
-
-        return (object) [
-            'correspondents' => $adressbuch,
-            'documentTypes' => array_map($map, $this->client->all('document_types/', ['ordering' => 'name'])),
-        ];
-    }
-
-    /**
-     * Neuer Absender oder Dokumenttyp in paperless. Gibt es den Namen schon, wird der vorhandene geliefert.
-     *
-     * @return array{id: int, name: string}
-     * @throws BadRequest
-     * @throws Forbidden
-     * @throws Error
-     */
-    public function createOption(string $art, string $name, string $typ = 'Account', ?string $accountId = null): array
-    {
-        $this->checkAccess();
-
-        if ($art === 'ansprechpartner') {
-            return $this->neuerAnsprechpartner(mb_substr(trim(preg_replace('/\s+/u', ' ', $name)), 0, 128), (string) $accountId);
-        }
-
-        $path = ['correspondent' => 'correspondents/', 'documentType' => 'document_types/'][$art] ?? null;
-        $name = mb_substr(trim(preg_replace('/\s+/u', ' ', $name)), 0, 128);
-
-        if (!$path || $name === '') {
-            throw new BadRequest('Bitte einen Namen angeben.');
-        }
-
-        if ($art === 'correspondent') {
-            return $this->neuerAdressbuchEintrag(in_array($typ, KorrespondentSync::TYPEN, true) ? $typ : 'Account', $name);
-        }
-
-        $existing = $this->client->json('GET', $path, ['name__iexact' => $name, 'fields' => 'id,name']);
-        // Automatische Zuordnung: paperless lernt aus den zugeordneten Dokumenten.
-        $item = ($existing['results'] ?? [])[0]
-            ?? $this->client->json('POST', $path, [], ['name' => $name, 'matching_algorithm' => 6]);
-
-        return ['id' => (int) $item['id'], 'name' => (string) $item['name']];
-    }
-
-
-    /**
      * Assign one inbox document to a betreute Person; optionally create a Vorgang and a Frist.
      *
      * @throws BadRequest
@@ -248,7 +152,7 @@ class Service
      */
     public function assign(int $id, stdClass $data): stdClass
     {
-        $this->checkAccess();
+        $this->zugriff->pruefen();
 
         $betreuter = $this->entityManager->getEntityById('Betreuter', (string) ($data->betreuterId ?? ''));
 
@@ -297,8 +201,8 @@ class Service
         }
 
         $doc = $this->client->json('GET', "documents/$id/", ['fields' => 'id,title,tags,custom_fields']);
-        $this->assertTagsAccess($doc['tags'] ?? []);
-        $inboxTagIds = $this->getInboxTagIds();
+        $this->zugriff->dokumentPruefen($doc['tags'] ?? []);
+        $inboxTagIds = $this->kennzeichen->inboxTagIds();
 
         $tags = array_values(array_unique(array_merge(
             array_diff($doc['tags'] ?? [], $inboxTagIds),
@@ -366,7 +270,7 @@ class Service
 
         if ($case) {
             // Schriftstück am Vorgang ablegen (Panel „Schriftstücke“ am Vorgang).
-            $fieldId = $this->getVorgangFieldId();
+            $fieldId = $this->kennzeichen->vorgangFeldId();
             $customFields = array_values(array_filter(
                 $doc['custom_fields'] ?? [],
                 fn ($cf) => (int) $cf['field'] !== $fieldId
@@ -489,38 +393,6 @@ class Service
     }
 
     /**
-     * Neuer Kontakt bei einer Institution (Ansprechpartner/in). Bekommt keinen eigenen Korrespondenten.
-     *
-     * @return array{id: string, name: string}
-     * @throws BadRequest
-     * @throws Forbidden
-     */
-    private function neuerAnsprechpartner(string $name, string $accountId): array
-    {
-        $institution = $accountId !== '' ? $this->entityManager->getEntityById('Account', $accountId) : null;
-
-        if ($name === '' || !$institution || !$this->acl->checkEntityRead($institution)) {
-            throw new BadRequest('Bitte Name und Institution angeben.');
-        }
-
-        if (!$this->acl->checkScope('Contact', Acl\Table::ACTION_CREATE)) {
-            throw new Forbidden('Keine Berechtigung, Kontakte anzulegen.');
-        }
-
-        $teile = preg_split('/\s+/u', $name);
-        $nachname = array_pop($teile);
-        $kontakt = $this->entityManager->createEntity('Contact', [
-            'firstName' => implode(' ', $teile) ?: null,
-            'lastName' => $nachname,
-            'accountId' => $institution->getId(),
-            'rolle' => 'Sachbearbeiter/in',
-            'assignedUserId' => $this->user->getId(),
-        ]);
-
-        return ['id' => $kontakt->getId(), 'name' => (string) $kontakt->get('name')];
-    }
-
-    /**
      * Vorgangsvorschlag für ein Schreiben (siehe VorgangVorschlag), nur lesbare Vorgänge.
      *
      * @return ?array{id: string, name: string, grund: string}
@@ -528,7 +400,7 @@ class Service
      */
     public function vorgangVorschlag(string $betreuterId, string $absender, ?string $ansprechpartnerId): ?array
     {
-        $this->checkAccess();
+        $this->zugriff->pruefen();
 
         $person = $this->entityManager->getEntityById('Betreuter', $betreuterId);
         $abs = $this->beteiligter($absender);
@@ -562,72 +434,6 @@ class Service
     private function wert(?Entity $e): ?string
     {
         return $e ? $e->getEntityType() . ':' . $e->getId() : null;
-    }
-
-    /**
-     * Neue Institution bzw. neuer Kontakt aus dem Posteingang (gleichnamige werden wiederverwendet).
-     *
-     * @return array{id: string, name: string, gruppe: string}
-     * @throws Forbidden
-     * @throws Error
-     */
-    private function neuerAdressbuchEintrag(string $typ, string $name): array
-    {
-        if (!$this->acl->checkScope($typ, Acl\Table::ACTION_CREATE)) {
-            throw new Forbidden('Keine Berechtigung, Einträge im Adressbuch anzulegen.');
-        }
-
-        $gruppe = $typ === 'Account' ? 'Institutionen' : 'Privatpersonen';
-
-        if ($typ === 'Account') {
-            $e = $this->entityManager->getRDBRepository('Account')->where(['name' => $name])->findOne()
-                ?? $this->entityManager->createEntity('Account', ['name' => $name, 'assignedUserId' => $this->user->getId()]);
-        } else {
-            $teile = preg_split('/\s+/u', $name);
-            $nachname = array_pop($teile);
-            $e = $this->entityManager->createEntity('Contact', [
-                'firstName' => implode(' ', $teile) ?: null,
-                'lastName' => $nachname,
-                'assignedUserId' => $this->user->getId(),
-            ]);
-        }
-
-        if (!$e->get('paperlessKorrespondentId')) {
-            $this->korrespondenten->sync($e);
-        }
-
-        return ['id' => "$typ:" . $e->getId(), 'name' => (string) $e->get('name'), 'gruppe' => $gruppe];
-    }
-
-    /**
-     * Create/refresh paperless tags for all betreute Personen (admin).
-     *
-     * @throws Forbidden
-     * @throws Error
-     */
-    public function syncAllTags(): stdClass
-    {
-        if (!$this->user->isAdmin()) {
-            throw new Forbidden();
-        }
-
-        $count = 0;
-        $errors = [];
-
-        $collection = $this->entityManager->getRDBRepository('Betreuter')->find();
-
-        foreach ($collection as $betreuter) {
-            try {
-                $this->tagSync->sync($betreuter);
-                $count++;
-            } catch (Error $e) {
-                $errors[] = $betreuter->get('name') . ': ' . $e->getMessage();
-            }
-        }
-
-        $adressbuch = $this->korrespondenten->abgleichen();
-
-        return (object) ['count' => $count, 'errors' => array_merge($errors, $adressbuch['fehler']), 'adressbuch' => $adressbuch];
     }
 
     private function getOpenAutoTask(int $docId): ?Entity
@@ -680,254 +486,6 @@ class Service
     }
 
     /**
-     * Schriftstücke einer betreuten Person (paperless-Dokumente mit ihrem Tag).
-     *
-     * @throws Forbidden
-     * @throws NotFound
-     * @throws Error
-     */
-    public function getPersonDocuments(string $betreuterId, string $search, int $page): stdClass
-    {
-        $betreuter = $this->getReadable('Betreuter', $betreuterId);
-
-        if (!$this->client->isEnabled()) {
-            return (object) ['enabled' => false, 'list' => [], 'total' => 0];
-        }
-
-        $tagId = $betreuter->get('paperlessTagId');
-
-        if (!$tagId) {
-            return (object) ['enabled' => true, 'noTag' => true, 'list' => [], 'total' => 0];
-        }
-
-        return $this->listDocuments(['tags__id__all' => $tagId], $search, $page);
-    }
-
-    /**
-     * Schriftstücke eines Vorgangs (paperless-Feld „EspoCRM-Vorgang“).
-     *
-     * @throws Forbidden
-     * @throws NotFound
-     * @throws Error
-     */
-    public function getCaseDocuments(string $caseId, string $search, int $page): stdClass
-    {
-        $case = $this->getReadable('Case', $caseId);
-
-        if (!$this->client->isEnabled()) {
-            return (object) ['enabled' => false, 'list' => [], 'total' => 0];
-        }
-
-        $fieldId = $this->getVorgangFieldId(false);
-
-        if (!$fieldId) {
-            return (object) ['enabled' => true, 'list' => [], 'total' => 0]; // noch nie etwas zugeordnet
-        }
-
-        $query = json_encode([$fieldId, 'exact', $case->getId()]);
-
-        return $this->listDocuments(['custom_field_query' => $query], $search, $page);
-    }
-
-    /**
-     * @throws Forbidden
-     * @throws NotFound
-     */
-    private function getReadable(string $entityType, string $id): Entity
-    {
-        $entity = $this->entityManager->getEntityById($entityType, $id);
-
-        if (!$entity) {
-            throw new NotFound();
-        }
-
-        if (!$this->acl->checkEntityRead($entity)) {
-            throw new Forbidden();
-        }
-
-        return $entity;
-    }
-
-    /**
-     * @param array<string, scalar> $filter
-     * @throws Error
-     */
-    private function listDocuments(array $filter, string $search, int $page): stdClass
-    {
-        $pageSize = 20;
-        $query = $filter + [
-            'ordering' => '-created',
-            'page_size' => $pageSize,
-            'page' => max(1, $page),
-            'fields' => self::LIST_FIELDS,
-        ];
-
-        $search = trim($search);
-
-        if ($search !== '') {
-            $query['text'] = mb_substr($search, 0, 200);
-        }
-
-        try {
-            $data = $this->client->json('GET', 'documents/', $query);
-        } catch (Error $e) {
-            if ($page > 1 && str_contains($e->getMessage(), 'nicht gefunden')) {
-                $data = ['count' => 0, 'results' => []]; // page beyond the end
-            } else {
-                throw $e;
-            }
-        }
-
-        $correspondents = array_column($this->client->all('correspondents/'), 'name', 'id');
-        $documentTypes = array_column($this->client->all('document_types/'), 'name', 'id');
-        $inboxTagIds = $this->getInboxTagIds();
-
-        $list = array_map(fn (array $d) => [
-            'id' => $d['id'],
-            'title' => $d['title'],
-            'created' => $d['created'],
-            'pageCount' => $d['page_count'] ?? null,
-            'correspondent' => $correspondents[$d['correspondent'] ?? 0] ?? null,
-            'documentType' => $documentTypes[$d['document_type'] ?? 0] ?? null,
-            'inInbox' => (bool) array_intersect($d['tags'] ?? [], $inboxTagIds),
-        ], $data['results'] ?? []);
-
-        return (object) [
-            'enabled' => true,
-            'total' => $data['count'] ?? count($list),
-            'page' => max(1, $page),
-            'pageSize' => $pageSize,
-            'list' => $list,
-            'paperlessUrl' => $this->client->getPublicUrl(),
-        ];
-    }
-
-    /**
-     * For the preview: allowed if the document belongs to a person the user may read,
-     * or lies unassigned in the Posteingang and the user may use the Posteingang.
-     *
-     * @throws Forbidden
-     * @throws Error
-     */
-    public function assertDocumentAccess(int $id): void
-    {
-        $doc = $this->client->json('GET', "documents/$id/", ['fields' => 'id,tags']);
-
-        $this->assertTagsAccess($doc['tags'] ?? []);
-    }
-
-    /**
-     * @param int[] $tags
-     * @throws Forbidden
-     * @throws Error
-     */
-    private function assertTagsAccess(array $tags): void
-    {
-        if ($this->getPersonMap($tags)) {
-            return;
-        }
-
-        $belongsToSomeoneElse = (bool) $this->getPersonMap($tags, false);
-        $inInbox = (bool) array_intersect($tags, $this->getInboxTagIds());
-
-        if (!$belongsToSomeoneElse && $inInbox && $this->acl->checkScope(self::SCOPE)) {
-            return;
-        }
-
-        throw new Forbidden('Kein Zugriff auf dieses Schriftstück.');
-    }
-
-    private ?int $vorgangFieldId = null;
-
-    /**
-     * Id des paperless-Felds „EspoCRM-Vorgang“ (wird bei Bedarf angelegt).
-     *
-     * @throws Error
-     */
-    public function vorgangFeldId(): int
-    {
-        return $this->getVorgangFieldId();
-    }
-
-    /**
-     * @return ($create is true ? int : ?int)
-     * @throws Error
-     */
-    private function getVorgangFieldId(bool $create = true): ?int
-    {
-        if ($this->vorgangFieldId) {
-            return $this->vorgangFieldId;
-        }
-
-        $found = $this->client->json('GET', 'custom_fields/', ['name__iexact' => self::VORGANG_FIELD]);
-        $field = ($found['results'] ?? [])[0] ?? null;
-
-        if (!$field && $create) {
-            $field = $this->client->json('POST', 'custom_fields/', [], ['name' => self::VORGANG_FIELD, 'data_type' => 'string']);
-        }
-
-        return $this->vorgangFieldId = $field ? (int) $field['id'] : null;
-    }
-
-    /** @var ?int[] */
-    private ?array $inboxTagIds = null;
-
-    /**
-     * @return int[]
-     * @throws Error
-     */
-    private function getInboxTagIds(): array
-    {
-        return $this->inboxTagIds ??= array_map('intval', array_column(
-            array_filter($this->client->all('tags/'), fn ($t) => !empty($t['is_inbox_tag'])),
-            'id'
-        ));
-    }
-
-    /**
-     * @throws Forbidden
-     */
-    private function checkAccess(): void
-    {
-        if (!$this->acl->checkScope(self::SCOPE) || !$this->acl->checkScope('Betreuter', Acl\Table::ACTION_READ)) {
-            throw new Forbidden('Kein Zugriff auf den Posteingang.');
-        }
-    }
-
-    /**
-     * paperless tag id → readable betreute Personen.
-     *
-     * @param int[] $tagIds
-     * @return array<int, Entity>
-     */
-    private function getPersonMap(array $tagIds, bool $onlyReadable = true): array
-    {
-        $tagIds = array_values(array_unique(array_filter($tagIds)));
-
-        if (!$tagIds) {
-            return [];
-        }
-
-        $map = [];
-        $collection = $this->entityManager->getRDBRepository('Betreuter')
-            ->where(['paperlessTagId' => $tagIds])
-            ->find();
-
-        foreach ($collection as $entity) {
-            if (!$onlyReadable || $this->acl->checkEntityRead($entity)) {
-                $map[(int) $entity->get('paperlessTagId')] = $entity;
-            }
-        }
-
-        return $map;
-    }
-
-    /**
-     * @param int[] $tagIds
-     * @param array<int, Entity> $personMap
-     * @return array<int, array{id: string, name: string, aktenzeichen: ?string}>
-     */
-    /**
      * Mehrere Personen erkannt (z. B. gleicher Name): steht ein Aktenzeichen im Text, nur diese Person(en).
      *
      * @param list<array{id: string, name: mixed, aktenzeichen: mixed}> $persons
@@ -948,19 +506,5 @@ class Service
         }));
 
         return $treffer ?: $persons;
-    }
-
-    private function pickPersons(array $tagIds, array $personMap): array
-    {
-        $out = [];
-
-        foreach (array_unique($tagIds) as $tagId) {
-            if (isset($personMap[$tagId])) {
-                $e = $personMap[$tagId];
-                $out[] = ['id' => $e->getId(), 'name' => $e->get('name'), 'aktenzeichen' => $e->get('aktenzeichen')];
-            }
-        }
-
-        return $out;
     }
 }
