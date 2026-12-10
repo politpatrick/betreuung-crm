@@ -30,6 +30,8 @@ use Throwable;
  * Archiv-PDF erzeugen dort Tika und Gotenberg (13d). Anhänge eingehender Mails (PDF, Office, größere Bilder) gehen
  * zusätzlich einzeln in den Posteingang, mit Personen-Tag vorbelegt – Widerspruchsfristen werden wie bei Scans erkannt.
  * Ein Job arbeitet das ab; Fehler (paperless nicht erreichbar) bleiben offen und werden beim nächsten Lauf wiederholt.
+ * Dokumenttyp (Plan 30): die EML nach dem Eingangsweg (E-Mail, Fax, eBO); Anhänge von Fax und eBO ebenso, Anhänge
+ * gewöhnlicher Mails bekommen keinen Typ (paperless erkennt Bescheid, Rechnung … selbst).
  */
 class Archiv
 {
@@ -45,6 +47,7 @@ class Archiv
         private KorrespondentSync $korrespondenten,
         private DokumentArchiv $ablage,
         private Log $log,
+        private Eingangsweg $eingangsweg,
     ) {}
 
     public static function geeignet(string $name, string $typ, int $groesse): bool
@@ -99,8 +102,11 @@ class Archiv
         $korrespondent = $this->korrespondent($eingang ? [(string) $email->getFromAddress()] : $email->getToAddressList());
         $titel = mb_substr((string) ($email->get('name') ?: 'E-Mail'), 0, 120);
         $datum = substr((string) ($email->get('dateSent') ?: $email->get('createdAt')), 0, 10) ?: date('Y-m-d');
-        $felder = array_filter(['title' => ($eingang ? 'E-Mail von ' : 'E-Mail an ') . $titel, 'created' => $datum,
-            'correspondent' => $korrespondent], fn ($v) => $v !== null);
+        $art = $this->eingangsweg->fuer($email);
+        $felder = array_filter(['title' => ($art === Eingangsweg::EMAIL ? ($eingang ? 'E-Mail von ' : 'E-Mail an ') : "$art: ") . $titel,
+            'created' => $datum, 'correspondent' => $korrespondent, 'document_type' => $this->client->dokumenttypId($art, true)],
+            fn ($v) => $v !== null);
+        $anhangTyp = Eingangsweg::anhangTyp($art);
 
         $paperlessId = $this->ablage->hochladen(self::dateiname($titel) . '.eml', $this->eml($email),
             $felder + ['tags' => array_values(array_filter([(int) $this->client->tagId(Kennzeichen::ABLAGE_TAG, true), $personTag]))],
@@ -111,7 +117,8 @@ class Archiv
                 $this->client->upload('documents/post_document/', (string) $att->get('name'),
                     $this->entityManager->getRDBRepository('Attachment')->getContents($att),
                     array_filter(['title' => pathinfo((string) $att->get('name'), PATHINFO_FILENAME), 'created' => $datum,
-                        'tags' => [$personTag], 'correspondent' => $korrespondent], fn ($v) => $v !== null));
+                        'tags' => [$personTag], 'correspondent' => $korrespondent,
+                        'document_type' => $anhangTyp ? $this->client->dokumenttypId($anhangTyp, true) : null], fn ($v) => $v !== null));
             }
         }
 

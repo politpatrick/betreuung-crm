@@ -1,0 +1,10 @@
+{
+    "fields": {
+        "betreuungFaxAbsender": "Fax senders",
+        "betreuungEboAbsender": "eBO senders"
+    },
+    "tooltips": {
+        "betreuungFaxAbsender": "Sender addresses or @domain of the fax-to-mail service.",
+        "betreuungEboAbsender": "Sender addresses or @domain of the eBO forwarding."
+    }
+}

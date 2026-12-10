@@ -36,6 +36,7 @@ class AfterInstall
         Migration\Leistungsarten::class,
         Migration\Ibans::class,
         Migration\OnlyofficeFreigabe::class,
+        Migration\Dokumenttypen::class,
     ];
 
     public function run(Container $container, array $params = []): void

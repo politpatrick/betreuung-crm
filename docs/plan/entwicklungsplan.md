@@ -630,6 +630,16 @@ Reihenfolge:
       eBO-Programms (ADR 0017: eBO selbst bleibt außerhalb). Beide Absender sind in den Einstellungen hinterlegt;
       fehlende Typen werden angelegt.
     *Prüfkriterium:* je eine Test-Mail der drei Wege landet mit richtigem Typ in paperless.
+    **Erledigt in 1.54.0:**
+    - Administration → E-Mail → **Eingangswege (Fax, eBO)**: Absenderregeln je Weg (genaue Adresse oder `@domain`);
+      leer, solange es keinen Anbieter gibt.
+    - `Email\Eingangsweg` bestimmt den Weg einer abgerufenen Mail. Die EML in paperless bekommt den Dokumenttyp „E-Mail“,
+      „Fax“ oder „eBO“ (fehlende Typen werden angelegt), der Titel bei Fax/eBO „Fax: …“ bzw. „eBO: …“.
+    - Anhänge bekommen den Typ nur bei Fax und eBO, denn bei gewöhnlichen Mails erkennt paperless Bescheid, Rechnung …
+      selbst (Abweichung vom Plan „Anhänge erben den Eingangsweg“).
+    - Bestand: Die eine schon abgelegte Mail hat den Typ „E-Mail“ bekommen (Migration `Dokumenttypen`, einmalig).
+    - Geprüft: `tests/eingangsweg-test.php` (zuerst rot); im Browser die Einstellungsseite (Regel gespeichert, danach
+      entfernt); in paperless den Typ der abgelegten Mail. Nicht geprüft: eine echte Fax- oder eBO-Mail (kein Anbieter).
 31. **Eine Anmeldung für EspoCRM, paperless und ONLYOFFICE** (L, Entscheidung nötig).
     *Ist:* ONLYOFFICE hat keine eigenen Benutzer; es öffnet Dateien nur über das CRM (signiert), ist also schon
     abgedeckt. paperless hat eigene Konten (`admin`, `claude`), getrennt von EspoCRM.

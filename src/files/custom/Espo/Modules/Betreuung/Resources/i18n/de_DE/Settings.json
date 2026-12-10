@@ -1,0 +1,10 @@
+{
+    "fields": {
+        "betreuungFaxAbsender": "Absender von Faxen",
+        "betreuungEboAbsender": "Absender von eBO-Nachrichten"
+    },
+    "tooltips": {
+        "betreuungFaxAbsender": "Absenderadressen des Fax-zu-Mail-Dienstes: genaue Adresse (fax@anbieter.de) oder ganze Domain (@anbieter.de). Mails von dort werden in paperless als Dokumenttyp „Fax“ abgelegt, ihre Anhänge ebenso.",
+        "betreuungEboAbsender": "Absender, mit denen das eBO-Programm Nachrichten weiterleitet: genaue Adresse oder @domain. Dokumenttyp „eBO“ für Mail und Anhänge."
+    }
+}

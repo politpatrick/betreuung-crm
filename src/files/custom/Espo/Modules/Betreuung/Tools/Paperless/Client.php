@@ -100,6 +100,18 @@ class Client
         return $tag ? (int) $tag['id'] : null;
     }
 
+    /** Dokumenttyp nach Namen (auf Wunsch angelegt, ohne automatische Zuordnung). */
+    public function dokumenttypId(string $name, bool $anlegen = false): ?int
+    {
+        $typ = $this->json('GET', 'document_types/', ['name__iexact' => $name, 'page_size' => 1])['results'][0] ?? null;
+
+        if (!$typ && $anlegen) {
+            $typ = $this->json('POST', 'document_types/', [], ['name' => $name, 'matching_algorithm' => 0, 'owner' => null]);
+        }
+
+        return $typ ? (int) $typ['id'] : null;
+    }
+
     /**
      * Datei hochladen (multipart), z. B. documents/post_document/.
      *

@@ -1,0 +1,8 @@
+{
+    "labels": {
+        "Eingangswege (Fax, eBO)": "Incoming channels (fax, eBO)"
+    },
+    "descriptions": {
+        "betreuungEingangswege": "Recognise fax and eBO messages in the mailbox."
+    }
+}

@@ -1,0 +1,14 @@
+{
+    "email": {
+        "itemList": [
+            "__APPEND__",
+            {
+                "url": "#Admin/betreuungEingangswege",
+                "label": "Eingangswege (Fax, eBO)",
+                "iconClass": "fas fa-fax",
+                "description": "betreuungEingangswege",
+                "recordView": "betreuung:views/admin/eingangswege"
+            }
+        ]
+    }
+}

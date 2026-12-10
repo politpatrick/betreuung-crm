@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.53.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.54.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.53.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.54.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -427,6 +427,11 @@ einzelnen Mail geht das auch über Menü ▾ **Akte zuordnen**.
 mit Personen-Tag, Absender bzw. Empfänger als Korrespondent und Vorgang. Tika und Gotenberg machen sie durchsuchbar.
 Anhänge eingehender Mails (PDF, Office, Bilder ab 100 KB) kommen zusätzlich einzeln in den **Posteingang**, mit der
 Person vorbelegt. Dort werden Bescheide wie Scans auf Widerspruchsfristen geprüft.
+
+**Fax und eBO aus dem Postfach:** Unter Administration → **Eingangswege (Fax, eBO)** trägst du die Absender deines
+Fax-zu-Mail-Dienstes bzw. der Weiterleitung deines eBO-Programms ein (genaue Adresse oder `@domain`). Mails von dort
+legt paperless mit dem Dokumenttyp **Fax** bzw. **eBO** ab, ihre Anhänge ebenso; alle übrigen Mails bekommen den Typ
+**E-Mail** (ihre Anhänge ordnet paperless selbst ein).
 
 **Senden aus der Akte:**
 - an der Person Menü ▾ **E-Mail schreiben**: Empfänger aus den Beteiligten mit Rolle, Betreff „Betreuung Name, Az. …“;

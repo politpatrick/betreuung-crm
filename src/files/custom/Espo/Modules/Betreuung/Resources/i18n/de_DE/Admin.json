@@ -1,0 +1,8 @@
+{
+    "labels": {
+        "Eingangswege (Fax, eBO)": "Eingangswege (Fax, eBO)"
+    },
+    "descriptions": {
+        "betreuungEingangswege": "Woran Fax- und eBO-Nachrichten im Postfach erkannt werden (Dokumenttyp in paperless)."
+    }
+}

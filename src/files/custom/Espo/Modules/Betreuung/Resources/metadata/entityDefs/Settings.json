@@ -1,0 +1,14 @@
+{
+    "fields": {
+        "betreuungFaxAbsender": {
+            "type": "array",
+            "tooltip": true,
+            "noEmptyString": true
+        },
+        "betreuungEboAbsender": {
+            "type": "array",
+            "tooltip": true,
+            "noEmptyString": true
+        }
+    }
+}

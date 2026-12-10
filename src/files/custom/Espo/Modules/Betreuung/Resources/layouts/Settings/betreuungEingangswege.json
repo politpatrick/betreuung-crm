@@ -1,0 +1,15 @@
+[
+    {
+        "label": "Eingangswege",
+        "rows": [
+            [
+                {
+                    "name": "betreuungFaxAbsender"
+                },
+                {
+                    "name": "betreuungEboAbsender"
+                }
+            ]
+        ]
+    }
+]
