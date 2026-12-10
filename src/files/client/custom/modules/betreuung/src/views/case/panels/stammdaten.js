@@ -7,7 +7,7 @@
  * (heutiger Stand, seit, Nachweise; „Neuer Stand“ bzw. „Erfassen“ direkt hier), die passenden Felder der Person und die
  * Beteiligten in den zuständigen Rollen. Immer aktuell (anders als die Beschreibung, die beim Anlegen gefüllt wurde).
  */
-define('betreuung:views/case/panels/stammdaten', ['views/record/panels/bottom', 'helpers/record-modal'], function (BottomPanel, RecordModal) {
+define('betreuung:views/case/panels/stammdaten', ['views/record/panels/bottom', 'helpers/record-modal', 'betreuung:symbol'], function (BottomPanel, RecordModal, Symbole) {
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
     const datum = d => d ? d.split('-').reverse().join('.') : '';
@@ -81,7 +81,7 @@ define('betreuung:views/case/panels/stammdaten', ['views/record/panels/bottom', 
             const felder = r.felder.length ? `<h6>Daten der Person</h6>${r.felder.map(f => `<div><span class="text-muted">${esc(f.label)}:</span>
                 ${esc(f.wert) || '<span class="text-muted">–</span>'}</div>`).join('')}` : '';
             const beteiligte = r.beteiligte.length ? `<h6>Beteiligte</h6>${r.beteiligte.map(b => `<div>
-                <a href="#${b.typ}/view/${esc(b.id)}">${esc(b.name)}</a> <span class="bt-sub">${esc(b.rolle)}${b.zusatz ? ' (' + esc(b.zusatz) + ')' : ''}
+                <a href="#${b.typ}/view/${esc(b.id)}">${Symbole.html(this, b.typ)}${esc(b.name)}</a> <span class="bt-sub">${esc(b.rolle)}${b.zusatz ? ' (' + esc(b.zusatz) + ')' : ''}
                 ${b.aktenzeichen ? ' · Az. ' + esc(b.aktenzeichen) : ''}${b.telefon ? ' · ' + esc(b.telefon) : ''}</span></div>`).join('')}` : '';
 
             $box.html(`<div class="bt-sub" style="margin-bottom: 6px">Thema: <a href="#BetreuungStandardvorgang/view/${esc(r.standardvorgang.id)}">

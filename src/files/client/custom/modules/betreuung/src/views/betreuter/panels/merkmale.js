@@ -12,8 +12,8 @@
  * bestehenden Vorgang), „+ Aufgabe“ eine einzelne, „Frist“ eine Aufgabe vor dem „bis“-Datum des Stands (ADR 0001: Arbeit
  * ist Aufgabe). Der Themen-Vorgang der Zeile steht dabei; fehlt er, legt „+ Vorgang“ ihn aus dem Standardvorgang an.
  */
-define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom', 'helpers/record-modal'],
-    function (BottomPanel, RecordModal) {
+define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom', 'helpers/record-modal', 'betreuung:symbol'],
+    function (BottomPanel, RecordModal, Symbole) {
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
     const zeichen = {'bestätigt': '✓', 'offen': '?', 'nicht erforderlich': '–'};
@@ -244,7 +244,7 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
                 z.rollen.length && bearbeiten ? eintrag('data-beteiligt', 'user-plus', `Beteiligte/n: ${esc(z.rollen.join(', '))}`) : '',
             ].join('');
             const beteiligte = z => `<div class="bt-bet-zeile small">
-                ${z.beteiligte.map(b => `<div><a href="#${b.typ}/view/${esc(b.id)}">${esc(b.anzeige)}</a></div>`).join('')}
+                ${z.beteiligte.map(b => `<div><a href="#${b.typ}/view/${esc(b.id)}">${Symbole.html(this, b.typ)}${esc(b.anzeige)}</a></div>`).join('')}
                 ${z.vorgaenge.map(c => `<div><a href="#Case/view/${esc(c.id)}"><span class="fas fa-briefcase fa-sm"></span>
                     ${esc(c.name)}</a></div>`).join('')}
                 ${z.aufgaben.map(a => `<div><a href="#Task/view/${esc(a.id)}"><span class="fas fa-${a.status === 'Completed' ? 'check' : 'tasks'} fa-sm"></span>

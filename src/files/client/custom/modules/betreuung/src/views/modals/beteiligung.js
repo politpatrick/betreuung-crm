@@ -84,7 +84,7 @@ define('betreuung:views/modals/beteiligung', ['views/modal', 'betreuung:datum-ei
                 + (fest ? '' : `<button type="button" class="btn btn-default btn-sm" data-typ="Account">
                         <span class="fas fa-building"></span> Institution wählen …</button>
                     <button type="button" class="btn btn-default btn-sm" data-typ="Contact">
-                        <span class="fas fa-user"></span> Kontaktperson wählen …</button>`));
+                        <span class="fas fa-id-badge"></span> Kontaktperson wählen …</button>`));
             $wer.find('[data-typ]').on('click', e => this.waehle(e.currentTarget.dataset.typ));
         }
 

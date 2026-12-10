@@ -446,6 +446,10 @@ Reihenfolge:
     *Plan:* Institution mit Gebäude-, Kontaktperson mit Personensymbol (wie in „Beteiligte/r hinzufügen“), als kleine
     gemeinsame Hilfe, die auch die übrigen Beteiligten-Listen nutzen.
     *Prüfkriterium:* im Browser an Erika Beispiel geprüft.
+    **Erledigt in 1.46.2:** `betreuung:symbol` liefert das Menüsymbol samt Farbe aus den Metadaten (Institution: Gebäude,
+    gelb; Kontakt: Ausweis, blau). Es steht vor den Beteiligten in den Stammdaten der Person und im Stammdaten-Panel des
+    Vorgangs; der Dialog „Beteiligte/r“ nutzt dasselbe Kontaktsymbol. Im Browser geprüft (Erika Beispiel, Reiter
+    Wohnen und Gesundheit, Vorgang).
 23. **Adressen in Google Maps und Apple Karten öffnen** (S).
     *Ist:* nirgends Kartenlinks.
     *Plan:* an der Anschrift von Person, Institution und Kontaktperson, am Ort eines Termins und in Unterwegs zwei kleine
