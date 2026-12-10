@@ -1,0 +1,35 @@
+{
+    "stylesheet": "client/custom/modules/betreuung/css/thema.css",
+    "stylesheetIframe": "client/custom/modules/betreuung/css/thema-iframe.css",
+    "stylesheetIframeFallback": "client/css/espo/light-iframe.css",
+    "logo": "client/img/logo-light.svg",
+    "textColor": "#1c1c1e",
+    "chartGridColor": "#d1d1d6",
+    "chartTickColor": "#e5e5ea",
+    "chartSuccessColor": "#34c759",
+    "chartColorList": [
+        "#007aff",
+        "#ff9500",
+        "#34c759",
+        "#af52de",
+        "#ff3b30",
+        "#5ac8fa",
+        "#ffcc00",
+        "#ff2d55",
+        "#8e8e93"
+    ],
+    "chartColorAlternativeList": [
+        "#007aff",
+        "#ff9500",
+        "#34c759",
+        "#af52de",
+        "#ff2d55"
+    ],
+    "calendarColors": {
+        "": "#a2a1e8a0",
+        "bg": "#cce0ffa0",
+        "Call": "#ff6b81",
+        "Meeting": "#4da3ff",
+        "Task": "#5ed07a"
+    }
+}

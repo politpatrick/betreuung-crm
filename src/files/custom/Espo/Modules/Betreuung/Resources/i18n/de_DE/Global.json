@@ -67,5 +67,8 @@
     "dashlets": {
         "Cases": "Meine Vorgänge",
         "BetreuungVertretung": "Vertretung"
+    },
+    "themes": {
+        "Betreuung": "Betreuung (hell/dunkel nach System)"
     }
 }

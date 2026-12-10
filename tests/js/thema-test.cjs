@@ -1,0 +1,75 @@
+/*
+ * Tests (Plan 36): Thema „Betreuung“ – bindet das helle bzw. dunkle EspoCRM-Grundthema nach Systemeinstellung ein und
+ * setzt darüber die Farben nach Apple-Vorbild; jedes Text-/Hintergrund-Paar hält WCAG AA (4,5:1) hell und dunkel ein.
+ * Halbtransparente Farben werden auf ihren Hintergrund gerechnet. Aufruf: node tests/js/thema-test.cjs
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+const fs = require('fs');
+const path = require('path');
+
+const basis = path.join(__dirname, '../../src/files');
+const css = fs.readFileSync(path.join(basis, 'client/custom/modules/betreuung/css/thema.css'), 'utf8');
+const meta = JSON.parse(fs.readFileSync(path.join(basis, 'custom/Espo/Modules/Betreuung/Resources/metadata/themes/Betreuung.json'), 'utf8'));
+let fehler = 0;
+const check = (name, ist, soll) => {
+    const ok = JSON.stringify(ist) === JSON.stringify(soll);
+    fehler += ok ? 0 : 1;
+    console.log(`${ok ? '✓' : '✗'} ${name}`.padEnd(64), JSON.stringify(ist));
+};
+
+const variablen = block => Object.fromEntries([...block.matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)].map(m => [m[1], m[2].trim()]));
+const hell = variablen(css.match(/\n:root\s*\{([^}]*)\}/)[1]);
+const dunkel = {...hell, ...variablen(css.match(/@media \(prefers-color-scheme: dark\)\s*\{\s*:root\s*\{([^}]*)\}/)[1])};
+
+const farbe = (v, s) => {
+    while (/^var\(--/.test(v)) v = s[v.slice(6, -1)];
+    let m = v.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+    if (m) {
+        const h = m[1].length === 3 ? [...m[1]].map(c => c + c).join('') : m[1];
+        return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)).concat(1);
+    }
+    m = v.match(/^rgba?\(([^)]+)\)$/);
+    if (!m) throw new Error('keine Farbe: ' + v);
+    const t = m[1].split(',').map(Number);
+    return [t[0], t[1], t[2], t[3] ?? 1];
+};
+const auf = (vorn, hinten) => vorn.slice(0, 3).map((c, i) => c * vorn[3] + hinten[i] * (1 - vorn[3])).concat(1);
+const leucht = c => {
+    const [r, g, b] = c.slice(0, 3).map(x => (x /= 255) <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const kontrast = (text, grund, s, unter = 'panel-bg') => {
+    const g = auf(farbe(s[grund], s), auf(farbe(s[unter], s), [255, 255, 255, 1]));
+    const t = auf(farbe(s[text], s), g);
+    const [a, b] = [leucht(t), leucht(g)].sort((x, y) => y - x);
+    return Math.round((a + 0.05) / (b + 0.05) * 100) / 100;
+};
+
+const PAARE = [
+    ['text-color', 'panel-bg'], ['text-color', 'body-bg'], ['text-muted-color', 'panel-bg'], ['text-gray-color', 'panel-bg'],
+    ['link-color', 'panel-bg'], ['text-link-color', 'panel-bg'], ['link-record-color', 'panel-bg'],
+    ['btn-primary-color', 'btn-primary-bg'], ['btn-danger-color', 'btn-danger-bg'], ['btn-success-color', 'btn-success-bg'],
+    ['btn-warning-color', 'btn-warning-bg'], ['btn-default-color', 'btn-default-bg'],
+    ['input-color', 'input-bg'], ['navbar-inverse-link-color', 'navbar-inverse-bg'],
+    ['dropdown-link-color', 'dropdown-bg'], ['dropdown-link-hover-color', 'dropdown-link-hover-bg'],
+    ['state-primary-text', 'state-primary-bg'], ['state-success-text', 'state-success-bg'], ['state-danger-text', 'state-danger-bg'],
+    ['state-warning-text', 'state-warning-bg'], ['state-info-text', 'state-info-bg'],
+    ['panel-primary-text', 'panel-primary-bg'], ['panel-success-text', 'panel-success-bg'], ['panel-danger-text', 'panel-danger-bg'],
+    ['panel-warning-text', 'panel-warning-bg'], ['panel-info-text', 'panel-info-bg'],
+];
+
+for (const [modus, s] of [['hell', hell], ['dunkel', dunkel]]) {
+    const zuSchwach = PAARE.map(([t, g]) => [t, g, kontrast(t, g, s)]).filter(p => p[2] < 4.5);
+    check(`Kontrast ${modus}: alle ${PAARE.length} Paare ab 4,5:1`, zuSchwach, []);
+}
+
+check('Grundthema je Systemeinstellung', [
+    /@import url\("[^"]*\/css\/espo\/light\.css"\) \(prefers-color-scheme: light\);/.test(css),
+    /@import url\("[^"]*\/css\/espo\/dark\.css"\) \(prefers-color-scheme: dark\);/.test(css),
+], [true, true]);
+check('Systemschrift, keine eingebundenen Apple-Schriften', [/--font-family:\s*-apple-system/.test(css), /@font-face|SF Pro|\.otf|\.woff/.test(css)],
+    [true, false]);
+check('Thema eingetragen', [meta.stylesheet, typeof meta.stylesheetIframe], ['client/custom/modules/betreuung/css/thema.css', 'string']);
+
+console.log(fehler ? `\n${fehler} Test(s) fehlgeschlagen.` : '\nAlle Tests bestanden.');
+process.exit(fehler ? 1 : 0);

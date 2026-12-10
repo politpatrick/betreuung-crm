@@ -800,6 +800,18 @@ Reihenfolge:
     Mit dem Apple-Design-Skill prüfen; Screenshots hell/dunkel, Desktop/iPhone.
     *Prüfkriterium:* Kontrastprüfung ohne Fehler; keine fest eingetragenen Farben mehr in eigenen Masken (Test sucht
     `#hex` außerhalb des Themas); Nutzer nimmt die Musterseiten ab.
+    **Schritt 1 erledigt in 1.57.0:** Thema **„Betreuung (hell/dunkel nach System)“** (`metadata/themes/Betreuung.json`,
+    `css/thema.css`):
+    - bindet EspoCRMs helles bzw. dunkles Thema per `@import … (prefers-color-scheme: …)` ein und überschreibt nur
+      dessen CSS-Variablen;
+    - Systemschrift, Systemblau, Karten ohne Rahmen mit Radius 14, Menü-Auswahl in Blau, durchscheinende Seitenleiste;
+    - Text auf farbigem Grund in den kontraststarken Systemfarben.
+    Geprüft:
+    - `tests/js/thema-test.cjs`: 26 Text-/Hintergrund-Paare hell und dunkel ab 4,5:1, keine eingebundenen Apple-Schriften.
+    - Musterseiten Person, Posteingang, Unterwegs hell/dunkel, Desktop/Handy (Claude-Konto; `tools/browser.mjs`
+      kann jetzt `schema:dark|light`).
+    *Offen (nach Abnahme):* feste Farben in den eigenen Masken auf Variablen umstellen (mit Test), Unterwegs mit
+    Tippflächen ab 44 pt und unterer Leiste; danach ggf. als Standardthema für alle.
 37. **Wissensgraph und README** (S): nach Abschluss der Phase aktualisieren.
 
 ## 3. Architektur-Review (codebase-design, Wissensgraph)

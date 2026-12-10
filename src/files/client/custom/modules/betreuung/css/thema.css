@@ -1,0 +1,302 @@
+/*
+ * Betreuung – EspoCRM-Erweiterung für die rechtliche Betreuung
+ * Copyright (c) 2026 Patrick
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ *
+ * Thema „Betreuung“ (Plan 36): ruhige Gestaltung nach Apple-Vorbild, hell oder dunkel nach Systemeinstellung.
+ * Grundlage ist EspoCRMs eigenes helles bzw. dunkles Thema; hier werden nur dessen Variablen überschrieben und wenige
+ * Regeln ergänzt (durchscheinende Seitenleiste, Menü-Auswahl in Systemblau).
+ * Farben, Radien und Schrift nach den Tokens aus dickwu/apple-design-skill (MIT, Copyright (c) 2026 Peilin Wu,
+ * assets/apple-style.css @244c4464). Text auf farbigem Grund mit den kontraststarken Varianten der Systemfarben, damit
+ * WCAG AA hält (tests/js/thema-test.cjs). Schrift ist die Systemschrift; Apple-Schriften werden nicht eingebunden.
+ */
+@import url("../../../../css/espo/light.css") (prefers-color-scheme: light);
+@import url("../../../../css/espo/dark.css") (prefers-color-scheme: dark);
+
+:root {
+  color-scheme: light;
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-family-monospace: ui-monospace, Menlo, Consolas, monospace;
+
+  --border-radius: var(--8px);
+  --border-radius-small: var(--6px);
+  --dropdown-border-radius: var(--10px);
+  --panel-border-radius: var(--14px);
+  --panel-border-width: 0;
+
+  --body-bg: #f2f2f7;
+  --panel-bg: #ffffff;
+  --panel-default-bg: #ffffff;
+  --panel-default-text: #000000;
+  --panel-default-border: transparent;
+  --default-border-color: rgba(60, 60, 67, 0.18);
+  --default-heading-bg-color: #f2f2f7;
+  --table-bg: #ffffff;
+  --table-bg-accent: #f9f9fb;
+  --main-gray: #e5e5ea;
+  --gray-lighter: #e5e5ea;
+
+  --text-color: #000000;
+  --text-muted-color: #6c6c70;
+  --text-gray-color: #6c6c70;
+  --text-solid-color: #3a3a3c;
+  --link-color: #0062ce;
+  --link-hover-color: #004a9e;
+  --link-record-color: #000000;
+  --link-record-hover-color: #0062ce;
+  --text-link-color: #0062ce;
+  --text-link-hover-color: #004a9e;
+
+  --brand-primary: #007aff;
+  --brand-danger: #ff3b30;
+  --brand-success: #34c759;
+  --brand-warning: #ff9500;
+  --brand-info: #5856d6;
+
+  --btn-primary-bg: #0071ec;
+  --btn-primary-border: #0071ec;
+  --btn-primary-color: #ffffff;
+  --btn-primary-hover-bg: #0062ce;
+  --btn-primary-hover-border: #0062ce;
+  --btn-primary-active-bg: #0053ad;
+  --btn-primary-active-border: #0053ad;
+  --btn-danger-bg: #d70015;
+  --btn-danger-border: #d70015;
+  --btn-danger-color: #ffffff;
+  --btn-danger-hover-bg: #b80012;
+  --btn-danger-hover-border: #b80012;
+  --btn-success-bg: #1f7a36;
+  --btn-success-border: #1f7a36;
+  --btn-success-color: #ffffff;
+  --btn-success-hover-bg: #19652c;
+  --btn-success-hover-border: #19652c;
+  --btn-warning-bg: #b25000;
+  --btn-warning-border: #b25000;
+  --btn-warning-color: #ffffff;
+  --btn-warning-hover-bg: #934200;
+  --btn-warning-hover-border: #934200;
+  --btn-default-bg: #ffffff;
+  --btn-default-border: rgba(60, 60, 67, 0.2);
+  --btn-default-color: #1c1c1e;
+  --btn-default-hover-bg: #f2f2f7;
+  --btn-default-hover-border: rgba(60, 60, 67, 0.26);
+  --btn-default-active-bg: #e5e5ea;
+  --btn-default-active-border: rgba(60, 60, 67, 0.3);
+  --btn-text-color: #1c1c1e;
+  --btn-active-box-shadow: none;
+
+  --navbar-bg: rgba(242, 242, 247, 0.8);
+  --navbar-inverse-bg: rgba(242, 242, 247, 0.8);
+  --navbar-inverse-border: rgba(60, 60, 67, 0.12);
+  --navbar-inverse-link-color: #1c1c1e;
+  --navbar-inverse-link-hover-color: #000000;
+  --navbar-inverse-link-hover-bg: rgba(120, 120, 128, 0.12);
+  --navbar-inverse-link-active-bg: rgba(120, 120, 128, 0.2);
+  --navbar-inverse-link-icon-color: #0062ce;
+  --navbar-inverse-link-icon-hover-color: #0062ce;
+  --navbar-link-active-bg: rgba(120, 120, 128, 0.2);
+
+  --input-color: #000000;
+  --input-bg: #ffffff;
+  --input-border: rgba(60, 60, 67, 0.26);
+  --input-border-focus: #007aff;
+  --input-border-focus-rgba: rgba(0, 122, 255, 0.35);
+  --input-box-shadow: none;
+
+  --dropdown-bg: rgba(255, 255, 255, 0.96);
+  --dropdown-border: rgba(60, 60, 67, 0.12);
+  --dropdown-link-color: #000000;
+  --dropdown-link-hover-color: #ffffff;
+  --dropdown-link-hover-bg: #0071ec;
+  --dropdown-link-active-bg: rgba(120, 120, 128, 0.2);
+  --dropdown-box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+  --popover-bg: #ffffff;
+
+  --modal-backdrop-bg: rgba(0, 0, 0, 0.25);
+  --modal-backdrop-filter: blur(2px);
+  --modal-content-bg: #f2f2f7;
+  --modal-header-bg: #f2f2f7;
+  --modal-footer-bg: #f2f2f7;
+  --modal-box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  --modal-border-color: transparent;
+
+  --state-primary-bg: #e5f0ff;
+  --state-primary-text: #0040dd;
+  --state-primary-border: #cce0ff;
+  --state-success-bg: #e3f5e8;
+  --state-success-text: #1a6e30;
+  --state-success-border: #c8ecd2;
+  --state-danger-bg: #fde8e7;
+  --state-danger-text: #b10012;
+  --state-danger-border: #f9cfcc;
+  --state-warning-bg: #fff2dd;
+  --state-warning-text: #8a3c00;
+  --state-warning-border: #ffe2b3;
+  --state-info-bg: #ececfb;
+  --state-info-text: #3634a3;
+  --state-info-border: #d9d8f6;
+  --panel-primary-bg: #e5f0ff;
+  --panel-primary-text: #0040dd;
+  --panel-success-bg: #e3f5e8;
+  --panel-success-text: #1a6e30;
+  --panel-danger-bg: #fde8e7;
+  --panel-danger-text: #b10012;
+  --panel-warning-bg: #fff2dd;
+  --panel-warning-text: #8a3c00;
+  --panel-info-bg: #ececfb;
+  --panel-info-text: #3634a3;
+
+  --calendar-today-bg: rgba(0, 122, 255, 0.08);
+  --calendar-border: rgba(60, 60, 67, 0.18);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --body-bg: #000000;
+    --panel-bg: #1c1c1e;
+    --panel-default-bg: #1c1c1e;
+    --panel-default-text: #ffffff;
+    --default-border-color: rgba(84, 84, 88, 0.6);
+    --default-heading-bg-color: #2c2c2e;
+    --table-bg: #1c1c1e;
+    --table-bg-accent: #232325;
+    --main-gray: #38383a;
+    --gray-lighter: #38383a;
+
+    --text-color: #ffffff;
+    --text-muted-color: #98989f;
+    --text-gray-color: #aeaeb2;
+    --text-solid-color: #d1d1d6;
+    --link-color: #3f9eff;
+    --link-hover-color: #70b5ff;
+    --link-record-color: #ffffff;
+    --link-record-hover-color: #3f9eff;
+    --text-link-color: #3f9eff;
+    --text-link-hover-color: #70b5ff;
+
+    --brand-primary: #0a84ff;
+    --brand-danger: #ff453a;
+    --brand-success: #30d158;
+    --brand-warning: #ff9f0a;
+    --brand-info: #5e5ce6;
+
+    --btn-primary-bg: #0965c7;
+    --btn-primary-border: #0965c7;
+    --btn-primary-hover-bg: #0974df;
+    --btn-primary-hover-border: #0974df;
+    --btn-primary-active-bg: #0858ad;
+    --btn-primary-active-border: #0858ad;
+    --btn-danger-bg: #c4001a;
+    --btn-danger-border: #c4001a;
+    --btn-danger-hover-bg: #d70015;
+    --btn-danger-hover-border: #d70015;
+    --btn-success-bg: #1d7032;
+    --btn-success-border: #1d7032;
+    --btn-success-hover-bg: #248a3d;
+    --btn-success-hover-border: #248a3d;
+    --btn-warning-bg: #934200;
+    --btn-warning-border: #934200;
+    --btn-warning-hover-bg: #b25000;
+    --btn-warning-hover-border: #b25000;
+    --btn-default-bg: #2c2c2e;
+    --btn-default-border: rgba(84, 84, 88, 0.65);
+    --btn-default-color: #ffffff;
+    --btn-default-hover-bg: #3a3a3c;
+    --btn-default-hover-border: rgba(84, 84, 88, 0.8);
+    --btn-default-active-bg: #48484a;
+    --btn-default-active-border: rgba(84, 84, 88, 0.9);
+    --btn-text-color: #ffffff;
+
+    --navbar-bg: rgba(28, 28, 30, 0.78);
+    --navbar-inverse-bg: rgba(28, 28, 30, 0.78);
+    --navbar-inverse-border: rgba(84, 84, 88, 0.5);
+    --navbar-inverse-link-color: #ffffff;
+    --navbar-inverse-link-hover-color: #ffffff;
+    --navbar-inverse-link-hover-bg: rgba(120, 120, 128, 0.24);
+    --navbar-inverse-link-active-bg: rgba(120, 120, 128, 0.36);
+    --navbar-inverse-link-icon-color: #3f9eff;
+    --navbar-inverse-link-icon-hover-color: #3f9eff;
+    --navbar-link-active-bg: rgba(120, 120, 128, 0.36);
+
+    --input-color: #ffffff;
+    --input-bg: #2c2c2e;
+    --input-border: rgba(84, 84, 88, 0.65);
+    --input-border-focus: #0a84ff;
+    --input-border-focus-rgba: rgba(10, 132, 255, 0.45);
+    --input-bg-disabled: #232325;
+    --input-color-disabled: #8e8e93;
+
+    --dropdown-bg: rgba(44, 44, 46, 0.97);
+    --dropdown-border: rgba(84, 84, 88, 0.6);
+    --dropdown-link-color: #ffffff;
+    --dropdown-link-hover-color: #ffffff;
+    --dropdown-link-hover-bg: #0965c7;
+    --dropdown-link-active-bg: rgba(120, 120, 128, 0.36);
+    --dropdown-box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    --popover-bg: #2c2c2e;
+
+    --modal-backdrop-bg: rgba(0, 0, 0, 0.5);
+    --modal-content-bg: #1c1c1e;
+    --modal-header-bg: #1c1c1e;
+    --modal-footer-bg: #1c1c1e;
+    --modal-box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+
+    --state-primary-bg: #0a2a4d;
+    --state-primary-text: #8cc4ff;
+    --state-primary-border: #123a66;
+    --state-success-bg: #0f3519;
+    --state-success-text: #7ee29a;
+    --state-success-border: #17482a;
+    --state-danger-bg: #4a1412;
+    --state-danger-text: #ff9a93;
+    --state-danger-border: #5f1c19;
+    --state-warning-bg: #45300a;
+    --state-warning-text: #ffc66d;
+    --state-warning-border: #5a3f0f;
+    --state-info-bg: #24234d;
+    --state-info-text: #b4b3ff;
+    --state-info-border: #313066;
+    --panel-primary-bg: #0a2a4d;
+    --panel-primary-text: #8cc4ff;
+    --panel-success-bg: #0f3519;
+    --panel-success-text: #7ee29a;
+    --panel-danger-bg: #4a1412;
+    --panel-danger-text: #ff9a93;
+    --panel-warning-bg: #45300a;
+    --panel-warning-text: #ffc66d;
+    --panel-info-bg: #24234d;
+    --panel-info-text: #b4b3ff;
+
+    --calendar-today-bg: rgba(10, 132, 255, 0.16);
+    --calendar-border: rgba(84, 84, 88, 0.6);
+  }
+}
+
+/* Seitenleiste durchscheinend wie in macOS */
+#navbar .navbar,
+#navbar .navbar-inverse {
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Bereiche als ruhige Karten statt Rahmen */
+.panel {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.03);
+}
+
+.panel-heading .panel-title,
+.modal-header .modal-title,
+h3, h4 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.btn {
+  font-weight: 500;
+}
