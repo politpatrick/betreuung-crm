@@ -16,6 +16,9 @@
                 "Klinik/Heim",
                 "Video",
                 "Schriftlich",
+                "Telefonat",
+                "Begleitung",
+                "Fallkonferenz/Hilfeplangespräch",
                 "Sonstiges"
             ],
             "maxLength": 50,

@@ -206,9 +206,35 @@
             "index": true
         },
         "staatsangehoerigkeit": {
-            "type": "varchar",
-            "maxLength": 100,
-            "audited": true
+            "type": "enum",
+            "options": [
+                "",
+                "deutsch",
+                "türkisch",
+                "polnisch",
+                "syrisch",
+                "rumänisch",
+                "ukrainisch",
+                "italienisch",
+                "griechisch",
+                "kroatisch",
+                "russisch",
+                "afghanisch",
+                "irakisch",
+                "bulgarisch",
+                "serbisch",
+                "kosovarisch",
+                "bosnisch-herzegowinisch",
+                "ungarisch",
+                "eritreisch",
+                "iranisch",
+                "vietnamesisch",
+                "staatenlos",
+                "ungeklärt"
+            ],
+            "erweiterbar": true,
+            "audited": true,
+            "maxLength": 100
         },
         "familienstand": {
             "type": "enum",
@@ -330,10 +356,25 @@
             "audited": true
         },
         "religion": {
-            "type": "varchar",
-            "maxLength": 60,
+            "type": "enum",
+            "options": [
+                "",
+                "römisch-katholisch",
+                "evangelisch",
+                "evangelisch-freikirchlich",
+                "orthodox",
+                "islamisch",
+                "alevitisch",
+                "jüdisch",
+                "buddhistisch",
+                "hinduistisch",
+                "andere",
+                "keine"
+            ],
+            "erweiterbar": true,
             "tooltip": true,
-            "audited": true
+            "audited": true,
+            "maxLength": 60
         },
         "richter": {
             "type": "varchar",

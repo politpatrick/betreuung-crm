@@ -9,7 +9,32 @@
         "medikament": {
             "label": "Medikamente",
             "einzeln": "Medikament",
-            "platzhalter": "medikamente"
+            "platzhalter": "medikamente",
+            "grundliste": [
+                "Blutdrucksenker",
+                "Gerinnungshemmer",
+                "Thrombozytenaggregationshemmer (z. B. ASS 100)",
+                "Insulin",
+                "Orale Antidiabetika",
+                "Cholesterinsenker (Statine)",
+                "Entwässerungsmittel (Diuretika)",
+                "Herzmedikamente",
+                "Schilddrüsenhormone",
+                "Magenschutz (Protonenpumpenhemmer)",
+                "Schmerzmittel",
+                "Opioide",
+                "Neuroleptika/Antipsychotika",
+                "Antidepressiva",
+                "Beruhigungs-/Schlafmittel (Benzodiazepine)",
+                "Antiepileptika",
+                "Parkinsonmittel",
+                "Antidementiva",
+                "Inhalationsmittel (Asthma/COPD)",
+                "Antibiotika",
+                "Abführmittel",
+                "Substitutionsmittel",
+                "Depotspritze"
+            ]
         },
         "allergie": {
             "label": "Allergien/Unverträglichkeiten",

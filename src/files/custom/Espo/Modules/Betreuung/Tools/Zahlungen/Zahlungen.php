@@ -139,6 +139,8 @@ class Zahlungen
             'bezeichnung' => (string) $z->get('name'),
             'partner' => (string) $partner?->get('name'),
             'turnus' => (string) $z->get('turnus'),
+            'kategorie' => (string) $z->get('kategorie'),
+            'leistungsart' => (string) $z->get('leistungsart'),
             'betrag' => round((float) $z->get('betrag'), 2),
             'monatlich' => $this->monatlich($z),
             'beginn' => $z->get('beginn'),

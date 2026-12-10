@@ -20,7 +20,8 @@
         "konto": "Konto",
         "vertragsnummer": "Vertrags-/Kundennummer",
         "kuendigungsfrist": "Kündigungsfrist",
-        "bewertung": "Behalten / prüfen"
+        "bewertung": "Behalten / prüfen",
+        "leistungsart": "Leistungsart"
     },
     "links": {
         "betreuter": "Betreute Person",
@@ -48,7 +49,8 @@
         "kategorie": "Zeile in der Übersicht „Monatliche Einnahmen und Ausgaben“ (Stammblatt B7a). Versicherungen, Mitgliedschaften und Abonnements erscheinen außerdem unter B9 Verträge.",
         "faelligkeitstag": "An welchem Tag des Monats die Zahlung abgeht bzw. eingeht.",
         "konto": "Über welches Konto die Zahlung läuft.",
-        "bewertung": "Für Verträge (B9): behalten, prüfen, kündigen …"
+        "bewertung": "Für Verträge (B9): behalten, prüfen, kündigen …",
+        "leistungsart": "Art der Einnahme (Rente, Bürgergeld, Wohngeld …) – ergibt die Einkommensarten in „Finanzen auf einen Blick“."
     },
     "labels": {
         "Create BetreuungZahlung": "Zahlung anlegen",

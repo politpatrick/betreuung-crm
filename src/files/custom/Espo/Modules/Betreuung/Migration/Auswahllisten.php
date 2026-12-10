@@ -38,6 +38,9 @@ class Auswahllisten implements Schritt
             ['Task', 'fristart', 'Ende vorläufige Bestellung'],
             ['Task', 'fristart', 'Betreuungsende'],
             ['Task', 'fristart', 'Meldung an die Stammbehörde'],
+            ['Meeting', 'kontaktart', 'Telefonat'],
+            ['Meeting', 'kontaktart', 'Begleitung'],
+            ['Meeting', 'kontaktart', 'Fallkonferenz/Hilfeplangespräch'],
         ];
 
         foreach (['Antrag', 'Widerspruch', 'Klage', 'Genehmigung beantragen', 'Schriftverkehr'] as $art) {

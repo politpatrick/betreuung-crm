@@ -27,10 +27,12 @@ class AfterInstall
         Migration\AlteFormeln::class,
         Migration\Abrechnungsentwuerfe::class,
         Migration\Auswahllisten::class,
+        Migration\FreitextInAuswahl::class,
         Migration\BestandAdressbuch::class,
         Migration\Stammbehoerde::class,
         Migration\BestandPersonen::class,
         Migration\BestandZuordnungen::class,
+        Migration\Leistungsarten::class,
         Migration\OnlyofficeFreigabe::class,
     ];
 

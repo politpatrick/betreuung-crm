@@ -83,6 +83,11 @@
                 "view": "betreuung:views/betreuter/panels/schriftstuecke"
             },
             {
+                "name": "finanzueberblick",
+                "label": "Finanzen auf einen Blick",
+                "view": "betreuung:views/betreuter/panels/finanzueberblick"
+            },
+            {
                 "name": "zahlungen",
                 "label": "Zahlungen",
                 "view": "betreuung:views/betreuter/panels/zahlungen"
@@ -332,6 +337,7 @@
                 "finanzen"
             ],
             "panels": [
+                "finanzueberblick",
                 "zahlungen",
                 "vermoegen",
                 "haushaltsbuch",

@@ -120,6 +120,31 @@
             "tooltip": true,
             "audited": true
         },
+        "leistungsart": {
+            "type": "enum",
+            "options": [
+                "",
+                "Altersrente",
+                "Erwerbsminderungsrente",
+                "Witwen-/Waisenrente",
+                "Betriebsrente",
+                "Bürgergeld",
+                "Grundsicherung im Alter/bei Erwerbsminderung",
+                "Hilfe zum Lebensunterhalt",
+                "Wohngeld",
+                "Kindergeld",
+                "Arbeitslosengeld",
+                "Krankengeld",
+                "Pflegegeld",
+                "Erwerbseinkommen",
+                "Werkstattlohn",
+                "Unterhalt",
+                "Sonstiges"
+            ],
+            "maxLength": 60,
+            "tooltip": true,
+            "audited": true
+        },
         "zahlweg": {
             "type": "enum",
             "options": [

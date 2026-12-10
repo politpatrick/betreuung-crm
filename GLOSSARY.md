@@ -250,6 +250,11 @@ Eine laufende Einnahme oder Ausgabe der betreuten Person (z. B. Rente, Miete, B�
 Adressbuch, Betrag, Turnus, Beginn und gegebenenfalls Ende.
 _Avoid_: Buchung, Dauerauftrag (das ist nur eine Art, eine Ausgabe zu zahlen)
 
+**Leistungsart**:
+Woraus eine regelmäßige Einnahme stammt (Altersrente, Erwerbsminderungsrente, Bürgergeld, Grundsicherung, Wohngeld,
+Werkstattlohn …); fasst die Einnahmen zu den Einkommensarten der Person zusammen.
+_Avoid_: Kategorie (ist die Zeile im Stammblatt B7a), Einkommensart (als Feld – sie ergibt sich aus den Einnahmen)
+
 **Folgezahlung**:
 Die Fortsetzung einer regelmäßigen Zahlung mit geändertem Betrag oder anderen Angaben ab einem neuen Beginn; die
 bisherige endet am Vortag.

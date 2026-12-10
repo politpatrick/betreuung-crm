@@ -13,7 +13,8 @@
         "bescheid": "Bescheid",
         "description": "Notizen",
         "aufgaben": "Aufgaben",
-        "nachfolger": "Folgezahlungen"
+        "nachfolger": "Folgezahlungen",
+        "leistungsart": "Type of benefit"
     },
     "links": {
         "betreuter": "Betreute Person",
@@ -36,7 +37,8 @@
     },
     "tooltips": {
         "ende": "Letzter Tag der Zahlung (z. B. Ende des Bewilligungszeitraums). Bei einer Folgezahlung wird es automatisch gesetzt.",
-        "weiterbewilligung": "Befristete Leistung: sechs Wochen vor dem Ende entsteht die Aufgabe „Weiterbewilligung beantragen“."
+        "weiterbewilligung": "Befristete Leistung: sechs Wochen vor dem Ende entsteht die Aufgabe „Weiterbewilligung beantragen“.",
+        "leistungsart": "Type of income (pension, benefits …) – used for “Finances at a glance”."
     },
     "labels": {
         "Create BetreuungZahlung": "Zahlung anlegen",

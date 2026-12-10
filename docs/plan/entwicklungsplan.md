@@ -473,6 +473,20 @@ Reihenfolge:
     *Plan:* Liste der Ergänzungen dem Nutzer vorlegen, dann eintragen. Bestehende Freitextwerte bleiben erhalten:
     Was nicht in der Liste steht, wird bei der Installation ergänzt, nicht verworfen.
     *Prüfkriterium:* keine vorhandenen Werte gehen verloren (Zählung vor und nach der Installation).
+    **Erledigt in 1.46.4** (Auswahl des Nutzers: alle vier; Finanzen abgeleitet statt eigener Felder):
+    - **Finanzen:** Schulden, Pfändung, Insolvenz und P-Konto stehen schon im Vermögen. Darum keine neuen
+      Personenfelder, sondern:
+      - Feld **Leistungsart** an jeder Einnahme (nur bei Einnahmen sichtbar). Vorhandene Einnahmen werden nach dem
+        Namen eingeordnet, nur wenn eindeutig (Migration `Leistungsarten`).
+      - Panel **Finanzen auf einen Blick** im Reiter Finanzen, gelesen aus Zahlungen und Vermögen (`Finanzen\Ueberblick`):
+        Einkommensarten mit Monatsbetrag, Schulden mit Pfändung/Insolvenz, P-Konto bzw. Girokonto ohne P-Konto.
+    - **Religion, Staatsangehörigkeit:** erweiterbare Auswahl (Suchfeld mit „+“). Vorhandener Freitext wird als
+      Auswahlwert ergänzt (Migration `FreitextInAuswahl`); in den Daten war noch nichts eingetragen.
+    - **Medikamente:** Grundliste mit 23 Wirkstoffgruppen, ohne Dosierung.
+    - **Kontaktarten am Termin:** Telefonat, Begleitung, Fallkonferenz/Hilfeplangespräch. Sie werden auch in eine
+      eigene, im Büro erweiterte Liste eingetragen.
+    - Geprüft: `tests/finanzueberblick-test.php`, `tests/einstellungen-test.php`; im Browser Panel, Zahlungsmaske
+      (Leistungsart nur bei Einnahme), Staatsangehörigkeit als Suchfeld.
 25. **Persönliche Kontakte: ein Objekt für Termin, Telefonat und Aktennotiz; eigener Reiter an der Person** (M).
     *Ist:* Termin (Meeting) hat Kontaktart, Ort, Anwesende, Eindruck; Anruf (Call) hat keine eigenen Felder. Beide
     haben 0 Einträge. Aktennotizen entstehen als Dokument (2 vorhanden). An der Person gibt es keinen Reiter dafür,

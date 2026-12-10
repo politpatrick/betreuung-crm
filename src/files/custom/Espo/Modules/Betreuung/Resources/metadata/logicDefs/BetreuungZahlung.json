@@ -32,6 +32,17 @@
                     }
                 ]
             }
+        },
+        "leistungsart": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "equals",
+                        "attribute": "richtung",
+                        "value": "Einnahme"
+                    }
+                ]
+            }
         }
     }
 }

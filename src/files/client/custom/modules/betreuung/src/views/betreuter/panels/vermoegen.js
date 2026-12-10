@@ -52,7 +52,7 @@ define('betreuung:views/betreuter/panels/vermoegen', ['views/record/panels/botto
             await new RecordModal().showCreate(this, {
                 entityType: 'BetreuungVermoegen',
                 attributes: {betreuterId: this.model.id, betreuterName: this.model.get('name')},
-                afterSave: () => this.laden(),
+                afterSave: () => { this.laden(); this.model.trigger('bt-finanzen'); },
             });
         }
 
@@ -60,7 +60,7 @@ define('betreuung:views/betreuter/panels/vermoegen', ['views/record/panels/botto
             await new RecordModal().showCreate(this, {
                 entityType: 'BetreuungVermoegensstand',
                 attributes: {postenId: id, postenName: name, stichtag: this.stichtag},
-                afterSave: () => this.laden(),
+                afterSave: () => { this.laden(); this.model.trigger('bt-finanzen'); },
             });
         }
 

@@ -20,6 +20,12 @@
             ],
             [
                 {
+                    "name": "leistungsart"
+                },
+                false
+            ],
+            [
+                {
                     "name": "partner"
                 },
                 {

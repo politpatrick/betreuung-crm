@@ -112,6 +112,11 @@
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\GetBestandsliste"
     },
     {
+        "route": "/Betreuung/person/:id/finanzen",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\GetFinanzueberblick"
+    },
+    {
         "route": "/Betreuung/person/:id/zahlungen",
         "method": "get",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\GetZahlungen"

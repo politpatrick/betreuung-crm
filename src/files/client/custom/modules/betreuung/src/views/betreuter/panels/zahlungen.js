@@ -54,7 +54,7 @@ define('betreuung:views/betreuter/panels/zahlungen', ['views/record/panels/botto
             await new RecordModal().showCreate(this, {
                 entityType: 'BetreuungZahlung',
                 attributes: {betreuterId: this.model.id, betreuterName: this.model.get('name'), beginn: heute()},
-                afterSave: () => this.laden(),
+                afterSave: () => { this.laden(); this.model.trigger('bt-finanzen'); },
             });
         }
 
