@@ -176,6 +176,14 @@
             "iconClass": "fas fa-clipboard-check"
         },
         {
+            "name": "jahresberichtGespraech",
+            "label": "Jahresbericht-Gespräch",
+            "handler": "betreuung:handlers/gespraech",
+            "actionFunction": "jahresbericht",
+            "checkVisibilityFunction": "isVerfuegbar",
+            "iconClass": "fas fa-comments"
+        },
+        {
             "name": "neuesDokument",
             "label": "Neues Dokument",
             "handler": "betreuung:handlers/brief",

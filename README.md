@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.49.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.50.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.49.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.50.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -330,6 +330,20 @@ aus der Akte. Ist die **Vermögenssorge** angeordnet, entstehen mit „Bestellt 
 informieren, Konten sichern* und *Versicherungen und Verträge sichten*, mit Postangelegenheiten *Post umleiten
 (Nachsendeauftrag)* (Art *Vermögenssicherung*).
 
+### Gesprächsführung
+
+An der Person führen **▾ → Stammdaten aktualisieren** und **▾ → Jahresbericht-Gespräch** Schritt für Schritt durch ein
+Gespräch (Zurück/Weiter, Schrittleiste; ein abgebrochenes Gespräch bleibt als Entwurf im Browser und lässt sich
+fortsetzen). Zum Schluss wird es ein Kontaktnachweis.
+- **Stammdaten aktualisieren:** je Bereich der Stammdaten die Felder der Person und die Einschätzung (Ist-Stand,
+  Ressourcen, Wunsch). Geänderte Felder stehen im Änderungsprotokoll; eine geänderte Einschätzung wird ein neuer Stand
+  ab heute, der alte bleibt im Verlauf.
+- **Jahresbericht-Gespräch:** die Gliederung des Jahresberichts 1–7 mit Ausfüllhinweisen, je Abschnitt Sicht der
+  betreuten Person, eigene Beobachtung und fachliche Einschätzung; daneben die Antworten des letzten Gesprächs
+  („übernehmen“) und Angaben aus der Akte; zum Schluss die Einschätzung (7.3). Die Antworten füllen die Vorlage
+  **Jahresbericht** (`{{gespraech.1.1}}` … `{{gespraech.7.3}}`, einzelne Perspektiven `{{gespraech.1.1.sicht}}`,
+  Kästchen `{{gespraech.kasten.0}}`–`4`) aus dem letzten Gespräch im Berichtszeitraum.
+
 ### Registrierung nach dem BtOG
 
 Im Menü **Registrierung** legt jede Betreuerin und jeder Betreuer die eigene Registrierung als beruflicher Betreuer an
@@ -543,10 +557,13 @@ Adressbuch, mit Rolle und der Person (so wie im Kalender-Abo eingestellt) in der
 
 ### Persönliche Kontakte
 
-Persönliche Kontakte erfasst du als **Termin** (Hausbesuch, im Büro, Klinik/Heim, Video, schriftlich – Feld
-*Kontaktart*) oder **Anruf** an der betreuten Person oder an einem ihrer Vorgänge. Zählt der Termin als stattgefunden
-(Status *Stattgefunden*), steht er im Verlauf der Person, und die Person zeigt **Letzter persönlicher Kontakt** mit
-„vor … Tagen“. Ist das bei einer aktiven Akte länger als drei Monate her (oder noch nie erfasst), steht es rot.
+Termine, Telefonate und Aktennotizen sind **Kontaktnachweise** (ADR 0019): Feld *Kontaktart* (Hausbesuch, im Büro,
+Klinik/Heim, Telefonat, Video, schriftlich, Begleitung, Fallkonferenz, Aktennotiz) und *mit wem* – **mit der betreuten
+Person** oder **für die Person** mit Dritten (dann mit Gesprächspartner/in aus dem Adressbuch). Der Reiter **Persönliche
+Kontakte** an der Person zeigt alle, mit Filtern und Schnellerfassung (Hausbesuch, Telefonat, Telefonat für die Person,
+Aktennotiz). Stattgefundene Kontakte *mit der Person* (ohne Aktennotizen) ergeben **Letzter persönlicher Kontakt** mit
+„vor … Tagen“; ist das bei einer aktiven Akte länger als drei Monate her (oder noch nie erfasst), steht es rot. Im
+Bericht stehen sie unter `{{kontakte}}` (6.1), Kontakte mit Dritten unter `{{kooperation}}` (6.2).
 Die Frist änderst du in `data/config.php` mit `'betreuungKontaktWarnungMonate' => 2`.
 
 ## Benutzer einrichten

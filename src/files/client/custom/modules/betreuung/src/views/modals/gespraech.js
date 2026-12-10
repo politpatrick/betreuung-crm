@@ -7,6 +7,9 @@
  * der Einschätzung (Ist-Stand, Ressourcen, Wunsch), zum Schluss Zusammenfassung und Kontaktnachweis. Zurück/Weiter,
  * Fortschritt; der Entwurf bleibt im Browser (Abbrechen behält ihn, Speichern verwirft ihn). Gespeichert wird über
  * Betreuung/person/:id/gespraech/:leitfaden – nur geänderte Felder, Einschätzungen vergleicht der Server.
+ * Leitfäden der Art „bericht“ (Jahresbericht-Gespräch, Plan 26b): je Abschnitt Hinweis, die vorgesehenen Perspektiven,
+ * darunter die Vorjahresantwort („übernehmen“) und Angaben aus der Akte; im Abschluss die Empfehlung. Der Kontaktnachweis
+ * trägt die Antworten und wird immer angelegt.
  */
 define('betreuung:views/modals/gespraech', ['views/modal', 'betreuung:suchauswahl', 'betreuung:datum-eingabe'], function (ModalView, Suche, Datum) {
 
@@ -63,9 +66,26 @@ define('betreuung:views/modals/gespraech', ['views/modal', 'betreuung:suchauswah
             }
         }
 
+        /** Schritt eines Bericht-Leitfadens: Abschnitte mit Perspektiven, Vorjahr und Akte. */
+        berichtSchritt(s, i) {
+            const l = this.leitfaden;
+
+            return `<div class="bt-gs-schritt" data-schritt="${i}">${s.abschnitte.map(a => `<div class="panel panel-default bt-gs-abschnitt"
+                data-nr="${esc(a.nr)}"><div class="panel-heading"><b>${esc(a.nr)} ${esc(a.titel)}</b></div><div class="panel-body">
+                <div class="small text-muted" style="margin-bottom: 8px">${esc(a.hinweis)}</div>
+                ${a.akte.length ? `<div class="well well-sm small" style="white-space: pre-line; margin-bottom: 8px">${a.akte.map(x =>
+                    `<b>${esc(x.label)}:</b> ${esc(x.wert)}`).join('\n')}</div>` : ''}
+                ${a.perspektiven.map(p => `<div class="form-group"><label class="control-label">${esc(l.perspektiven[p])}</label>
+                    <textarea class="form-control" rows="2" data-persp="${p}"></textarea>
+                    ${a.vorjahr[p] ? `<div class="small text-muted bt-gs-vorjahr">Vorjahr: <span>${esc(a.vorjahr[p])}</span>
+                        <a role="button" data-uebernehmen="${p}">übernehmen</a></div>` : ''}</div>`).join('')}
+                </div></div>`).join('')}</div>`;
+        }
+
         inhalt() {
             const l = this.leitfaden;
-            const schritte = l.schritte.map((s, i) => `<div class="bt-gs-schritt" data-schritt="${i}">
+            const bericht = l.art === 'bericht';
+            const schritte = bericht ? l.schritte.map((s, i) => this.berichtSchritt(s, i)).join('') : l.schritte.map((s, i) => `<div class="bt-gs-schritt" data-schritt="${i}">
                 ${s.zeilen.map(z => `<div class="panel panel-default"><div class="panel-heading"><b>${esc(z.merkmal)}</b></div><div class="panel-body">
                     ${z.felder.length ? `<div class="bt-gs-felder">${z.felder.map(f => `<div class="form-group">
                         <label class="control-label">${esc(this.translate(f, 'fields', 'Betreuter'))}</label>${this.eingabe(f, l.werte[f])}</div>`).join('')}</div>` : ''}
@@ -80,9 +100,12 @@ define('betreuung:views/modals/gespraech', ['views/modal', 'betreuung:suchauswah
                             – geänderte Angaben werden ein neuer Stand ab heute</div>` : ''}</div>
                 </div></div>`).join('')}</div>`).join('');
             const arten = (this.getMetadata().get(['entityDefs', 'Meeting', 'fields', 'kontaktart', 'options']) || []).filter(Boolean);
+            const empfehlung = bericht ? `<h5>Einschätzung (7.3)</h5>${l.empfehlung.optionen.map((o, i) => `<div class="radio"><label>
+                <input type="radio" name="empfehlung" value="${i}"${l.empfehlung.vorjahr === i ? ' checked' : ''}> ${esc(o)}</label></div>`).join('')}
+                ${l.vorjahrDatum ? `<div class="small text-muted">Vorbelegt aus dem Gespräch vom ${esc(l.vorjahrDatum.split('-').reverse().join('.'))}</div>` : ''}` : '';
             const abschluss = `<div class="bt-gs-schritt" data-schritt="${l.schritte.length}">
-                <h5>Zusammenfassung</h5><div class="bt-gs-zusammen small" style="margin-bottom: 12px"></div>
-                <div class="checkbox"><label><input type="checkbox" name="kontakt" checked> Gespräch als Kontaktnachweis festhalten</label></div>
+                <h5>Zusammenfassung</h5><div class="bt-gs-zusammen small" style="margin-bottom: 12px"></div>${empfehlung}
+                <div class="checkbox${bericht ? ' hidden' : ''}"><label><input type="checkbox" name="kontakt" checked> Gespräch als Kontaktnachweis festhalten</label></div>
                 <div class="row bt-gs-kontakt">
                     <div class="col-sm-4 form-group"><label class="control-label">Art</label><select class="form-control" name="kontaktart">
                         ${arten.map(a => `<option${a === 'Hausbesuch' ? ' selected' : ''}>${esc(a)}</option>`).join('')}</select></div>
@@ -98,7 +121,7 @@ define('betreuung:views/modals/gespraech', ['views/modal', 'betreuung:suchauswah
                     .bt-gs .bt-gs-weg { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; }
                     .bt-gs .bt-gs-weg .btn { padding: 2px 8px; font-size: 12px; }</style>
                 <div class="bt-gs"><div class="bt-gs-weg">${[...l.schritte.map(s => s.label), 'Abschluss'].map((t, i) =>
-                    `<button type="button" class="btn btn-default" data-gehe="${i}">${i + 1}. ${esc(t)}</button>`).join('')}</div>
+                    `<button type="button" class="btn btn-default" data-gehe="${i}">${bericht ? '' : (i + 1) + '. '}${esc(t)}</button>`).join('')}</div>
                     <div class="bt-gs-entwurf hidden alert alert-info small"></div>${schritte}${abschluss}</div>`;
         }
 
@@ -111,6 +134,11 @@ define('betreuung:views/modals/gespraech', ['views/modal', 'betreuung:suchauswah
             this.$el.find('select[data-feld], select[name="kontaktart"]').each((i, el) => Suche.init(el));
             this.$el.find('.bt-gs-weg').on('click', '[data-gehe]', e => this.gehe(+e.currentTarget.dataset.gehe));
             this.$el.find('[name="kontakt"]').on('change', e => this.$el.find('.bt-gs-kontakt').toggleClass('hidden', !e.currentTarget.checked));
+            this.$el.find('[data-uebernehmen]').on('click', e => {
+                const $f = $(e.currentTarget).closest('.form-group');
+
+                $f.find('textarea').val($f.find('.bt-gs-vorjahr span').text()).trigger('input');
+            });
             this.$el.find('.bt-gs').on('change input', () => this.entwurfSichern());
             this.entwurfAnbieten();
             this.gehe(this.schritt);
@@ -149,7 +177,11 @@ define('betreuung:views/modals/gespraech', ['views/modal', 'betreuung:suchauswah
             const einschaetzungen = this.$el.find('.bt-gs-einsch').get().map(el => Object.fromEntries([['bereich', el.dataset.bereich],
                 ['merkmal', el.dataset.merkmal], ...TEILE.map(([t]) => [t, $(el).find(`[data-teil="${t}"]`).val()])]));
 
-            return {felder, einschaetzungen};
+            const antworten = Object.fromEntries(this.$el.find('.bt-gs-abschnitt').get().map(el => [el.dataset.nr,
+                Object.fromEntries($(el).find('[data-persp]').get().map(t => [t.dataset.persp, t.value]))]));
+            const gewaehlt = this.$el.find('[name="empfehlung"]:checked').val();
+
+            return {felder, einschaetzungen, antworten, empfehlung: gewaehlt === undefined ? null : +gewaehlt};
         }
 
         /** Nur geänderte Felder (Vergleich mit den geladenen Werten). */
@@ -161,6 +193,17 @@ define('betreuung:views/modals/gespraech', ['views/modal', 'betreuung:suchauswah
 
         zusammenfassen() {
             const s = this.stand();
+
+            if (this.leitfaden.art === 'bericht') {
+                const gefuellt = Object.entries(s.antworten).filter(([nr, a]) => Object.values(a).some(v => v.trim())).map(([nr]) => nr);
+
+                this.$el.find('.bt-gs-zusammen').html(gefuellt.length
+                    ? `<b>Beantwortete Abschnitte (${gefuellt.length}):</b> ${esc(gefuellt.join(', '))}`
+                    : '<span class="text-muted">Noch keine Antworten.</span>');
+
+                return;
+            }
+
             const felder = Object.keys(this.geaenderteFelder(s.felder)).map(f => this.translate(f, 'fields', 'Betreuter'));
             const vorher = Object.fromEntries(this.leitfaden.schritte.flatMap(x => x.zeilen.map(z => [x.bereich + '|' + z.merkmal, z.einschaetzung])));
             const einsch = s.einschaetzungen.filter(e => TEILE.some(([t]) => (e[t] || '').trim() !== ((vorher[e.bereich + '|' + e.merkmal] || {})[t] || '').trim()))
@@ -211,6 +254,9 @@ define('betreuung:views/modals/gespraech', ['views/modal', 'betreuung:suchauswah
                     $el.val(v ?? '');
                 }
             });
+            Object.entries(e.antworten || {}).forEach(([nr, a]) => Object.entries(a).forEach(([p, v]) =>
+                this.$el.find('.bt-gs-abschnitt').filter((i, el) => el.dataset.nr === nr).find(`[data-persp="${p}"]`).val(v)));
+            e.empfehlung !== null && e.empfehlung !== undefined && this.$el.find(`[name="empfehlung"][value="${e.empfehlung}"]`).prop('checked', true);
             (e.einschaetzungen || []).forEach(x => {
                 const $z = this.$el.find('.bt-gs-einsch').filter((i, el) => el.dataset.bereich === x.bereich && el.dataset.merkmal === x.merkmal);
                 TEILE.forEach(([t]) => $z.find(`[data-teil="${t}"]`).val(x[t] ?? ''));
@@ -227,7 +273,8 @@ define('betreuung:views/modals/gespraech', ['views/modal', 'betreuung:suchauswah
         actionSpeichern() {
             const s = this.stand();
             const w = n => (this.$el.find(`[name="${n}"]`).val() || '').trim();
-            const daten = {felder: this.geaenderteFelder(s.felder), einschaetzungen: s.einschaetzungen};
+            const daten = this.leitfaden.art === 'bericht' ? {antworten: s.antworten, empfehlung: s.empfehlung}
+                : {felder: this.geaenderteFelder(s.felder), einschaetzungen: s.einschaetzungen};
 
             this.$el.find('[name="kontakt"]').is(':checked') && (daten.kontakt = {kontaktart: w('kontaktart'), datum: w('datum'),
                 uhrzeit: w('uhrzeit'), dauer: parseInt(w('dauer'), 10) || 0, ort: w('ort'), notiz: w('notiz')});
@@ -235,8 +282,10 @@ define('betreuung:views/modals/gespraech', ['views/modal', 'betreuung:suchauswah
             this.disableButton('speichern');
             Espo.Ajax.postRequest(`Betreuung/person/${this.model.id}/gespraech/${this.leitfadenName}`, daten).then(r => {
                 this.entwurfLoeschen();
-                Espo.Ui.success(`Gespräch gespeichert – ${r.felder} Angabe${r.felder === 1 ? '' : 'n'}, ${r.einschaetzungen} Einschätzung`
-                    + `${r.einschaetzungen === 1 ? '' : 'en'} geändert${r.kontaktnachweisId ? ', Kontaktnachweis angelegt' : ''}`);
+                Espo.Ui.success(this.leitfaden.art === 'bericht'
+                    ? `Gespräch gespeichert – ${r.abschnitte} Abschnitt${r.abschnitte === 1 ? '' : 'e'} beantwortet; sie füllen den Jahresbericht`
+                    : `Gespräch gespeichert – ${r.felder} Angabe${r.felder === 1 ? '' : 'n'}, ${r.einschaetzungen} Einschätzung`
+                        + `${r.einschaetzungen === 1 ? '' : 'en'} geändert${r.kontaktnachweisId ? ', Kontaktnachweis angelegt' : ''}`);
                 this.options.nachher && this.options.nachher(r);
                 this.close();
             }).catch(() => this.enableButton('speichern'));

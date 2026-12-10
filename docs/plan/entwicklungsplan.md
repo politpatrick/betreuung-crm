@@ -546,6 +546,17 @@ Reihenfolge:
     - Auf Wunsch entsteht ein Kontaktnachweis mit Zusammenfassung; neues Feld „Gesprächsführung“ am Kontaktnachweis.
     - Geprüft: `tests/gespraeche-test.php` (zuerst rot); im Browser an Erika Beispiel (Schritte, Entwurf fortsetzen,
       Speichern), danach zurückgenommen.
+    **26b erledigt in 1.50.0:**
+    - Leitfaden **Jahresbericht-Gespräch** (Aktion an der Person) nach der Berichtsgliederung 1–7. Die Abschnitte mit
+      Titel, Hinweis, Perspektiven und Akte-Angaben stehen in `metadata/app/betreuungGespraeche.json`; der
+      Vorlagen-Generator liest die Hinweise von dort (eine Quelle).
+    - Je Abschnitt die vorgesehenen Perspektiven, die Vorjahresantwort („übernehmen“) und Akte-Werte (z. B.
+      Kontakte, Ziele); im Abschluss die Einschätzung 7.3, vorbelegt aus dem Vorjahr.
+    - Die Antworten stehen am Kontaktnachweis (Feld `gespraech`). `Gespraeche\Berichtsgespraech` liefert
+      `{{gespraech.<nr>}}`, `{{gespraech.<nr>.<perspektive>}}` und `{{gespraech.kasten.0–4}}` aus dem letzten Gespräch
+      im Berichtszeitraum. Die Vorlage Jahresbericht enthält sie, dazu neu die Kooperationsliste unter 6.2.
+    - Geprüft: `tests/gespraeche-test.php` erweitert (zuerst rot); im Browser an Erika Beispiel durchgespielt;
+      Jahresbericht-Vorlage mit Erikas Platzhaltern gefüllt (Antwort 1.1, Kästchen ■), danach zurückgenommen.
 27. **Unterwegs: Dokumente scannen** (M).
     *Ist:* „Foto aufnehmen“ lädt das Kamerabild unverändert hoch.
     *Plan:* Scan-Modus im Browser mit OpenCV.js, lokal in der Erweiterung ausgeliefert (kein CDN, keine Daten nach

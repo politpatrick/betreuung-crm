@@ -1,0 +1,259 @@
+{
+    "perspektiven": {
+        "sicht": "Sicht der betreuten Person",
+        "beobachtung": "Eigene Beobachtung",
+        "einschaetzung": "Fachliche Einschätzung"
+    },
+    "jahresbericht": {
+        "label": "Jahresbericht-Gespräch",
+        "schritte": [
+            {
+                "nr": "1",
+                "label": "1. Lebens-, Wohn- und Arbeitssituation",
+                "abschnitte": [
+                    {
+                        "nr": "1.1",
+                        "titel": "Allgemeine Befindlichkeit, persönliche Situation, persönlicher Eindruck",
+                        "hinweis": "Kurzes Porträt der aktuellen Lebenslage. Psychisches und physisches Befinden im Alltag. Einschneidende Veränderungen (Umzug, Verlust von Bezugspersonen, Unfälle)? Längere Auslandsaufenthalte: Zeitraum und Auswirkungen.",
+                        "perspektiven": [
+                            "sicht",
+                            "beobachtung",
+                            "einschaetzung"
+                        ]
+                    },
+                    {
+                        "nr": "1.2",
+                        "titel": "Fähigkeiten und Ressourcen",
+                        "hinweis": "Fokus auf Selbstständigkeit: Was bewältigt die Person allein (Haushalt, Arztbesuche, Umgang mit Geld)? Vorhandene Kompetenzen.",
+                        "perspektiven": [
+                            "sicht",
+                            "beobachtung",
+                            "einschaetzung"
+                        ]
+                    },
+                    {
+                        "nr": "1.3",
+                        "titel": "Beeinträchtigungen und Problemlagen",
+                        "hinweis": "Konkrete Herausforderungen, Grenzen, Gefahren für Person oder Vermögen. Wie wurde der Unterstützungsbedarf ermittelt (Gespräch, Beobachtung, Fachberichte)? Welche Unterstützungsform war jeweils erforderlich?",
+                        "perspektiven": [
+                            "sicht",
+                            "beobachtung",
+                            "einschaetzung"
+                        ]
+                    },
+                    {
+                        "nr": "1.4",
+                        "titel": "Unterbringungen und freiheitsentziehende Maßnahmen",
+                        "hinweis": "Geschlossene Unterbringung oder freiheitsentziehende Maßnahmen (§ 1831 BGB, § 312 FamFG): Bettgitter, Fixierung, sedierende Medikamente? Gerichtlich genehmigt? Mildere Alternativen geprüft? Rückblickende Bewertung. Wenn nicht zutreffend: „Unterbringungen oder freiheitsentziehende Maßnahmen gab es nicht.“",
+                        "perspektiven": [
+                            "sicht",
+                            "beobachtung",
+                            "einschaetzung"
+                        ]
+                    },
+                    {
+                        "nr": "1.5",
+                        "titel": "Ambulante/stationäre Versorgung und Teilhabeleistungen",
+                        "hinweis": "Wohnform (eigene Wohnung, Pflegeheim, besondere Wohnform). Installierte Hilfen (Pflegedienst, Eingliederungshilfe, Betreutes Wohnen). Entwicklung und Annahme durch die betreute Person. Bei Wohnortwechsel: Gründe und Haltung der Person.",
+                        "perspektiven": [
+                            "sicht",
+                            "beobachtung",
+                            "einschaetzung"
+                        ]
+                    },
+                    {
+                        "nr": "1.6",
+                        "titel": "Beschäftigung und Tagesstruktur",
+                        "hinweis": "Arbeit (allgemeiner Arbeitsmarkt, WfbM, Tagesförderstätte), arbeitssuchend, Rente, Bürgergeld? Tagesstruktur, Wünsche und Perspektiven zur beruflichen Teilhabe.",
+                        "perspektiven": [
+                            "sicht",
+                            "beobachtung",
+                            "einschaetzung"
+                        ]
+                    }
+                ]
+            },
+            {
+                "nr": "2",
+                "label": "2. Familiäre und soziale Kontakte",
+                "abschnitte": [
+                    {
+                        "nr": "2",
+                        "titel": "Familiäre und soziale Kontakte",
+                        "hinweis": "Kontakte zu Angehörigen, Freunden, Nachbarn. Wurden Angehörige einbezogen oder erhielten sie Auskünfte? Ressourcen im Umfeld für eine spätere ehrenamtliche Betreuung?",
+                        "perspektiven": [
+                            "sicht",
+                            "beobachtung",
+                            "einschaetzung"
+                        ]
+                    }
+                ]
+            },
+            {
+                "nr": "3",
+                "label": "3. Gesundheitliche Entwicklung",
+                "abschnitte": [
+                    {
+                        "nr": "3",
+                        "titel": "Gesundheitliche Entwicklung",
+                        "hinweis": "Maßgebliche Diagnosen. Behandlungen, Therapien, Krankenhausaufenthalte. Medikamente (Wirkung, Wechselwirkungen, Dosierung) – wer stellt die Versorgung sicher, ggf. Delegation? Einwilligungen, ärztliche Zwangsmaßnahmen? Patientenverfügung/Behandlungsvereinbarung vorhanden und mit der Person besprochen?",
+                        "perspektiven": [
+                            "sicht",
+                            "beobachtung",
+                            "einschaetzung"
+                        ]
+                    }
+                ]
+            },
+            {
+                "nr": "4",
+                "label": "4. Finanzielle Situation",
+                "abschnitte": [
+                    {
+                        "nr": "4.1",
+                        "titel": "Vermögenslage und Entwicklung",
+                        "hinweis": "Nur grober Überblick – Rechnungslegung bzw. Vermögensverzeichnis gesondert. Die Tabellen rechnen: Beträge eintragen, danach Felder aktualisieren (Word: alles markieren, F9; ONLYOFFICE: Rechtsklick auf die Summe → Feld aktualisieren).\nIm Text: Entwicklung des Vermögens und Gründe, eigene Handhabung der Finanzen, Absprachen zu Konto und Bargeld, Schulden/Pfändungen/P-Konto, Einwilligungsvorbehalt, Besonderheiten (Kfz, Immobilie, Bestattungsvorsorge).",
+                        "perspektiven": [
+                            "sicht",
+                            "beobachtung",
+                            "einschaetzung"
+                        ],
+                        "akte": [
+                            "einnahmen.summe",
+                            "ausgaben.summe",
+                            "vermoegen.ende"
+                        ]
+                    },
+                    {
+                        "nr": "4.2",
+                        "titel": "Regelungsbedarfe gegenüber Behörden, Versicherungen und Sozialleistungsträgern",
+                        "hinweis": "Bearbeitete Ansprüche und Anträge mit Ergebnis. Wer hat es erledigt – die Person allein, mit Unterstützung oder stellvertretend? Erforderliche Unterstützungsform.",
+                        "perspektiven": [
+                            "sicht",
+                            "beobachtung",
+                            "einschaetzung"
+                        ],
+                        "akte": [
+                            "vorgaenge.offen"
+                        ]
+                    }
+                ]
+            },
+            {
+                "nr": "5",
+                "label": "5. Ziele, Tätigkeiten und Maßnahmen der Betreuung",
+                "abschnitte": [
+                    {
+                        "nr": "5.1",
+                        "titel": "Wünsche der betreuten Person",
+                        "hinweis": "Geäußerte Wünsche zur Lebensgestaltung und zur Betreuung. Nicht umgesetzte Wünsche: warum? Ermittlung mutmaßlicher Wünsche. Entscheidungen gegen den erklärten Willen zwingend begründen.",
+                        "perspektiven": [
+                            "sicht",
+                            "beobachtung",
+                            "einschaetzung"
+                        ],
+                        "akte": [
+                            "ziele.wuensche"
+                        ]
+                    },
+                    {
+                        "nr": "5.2",
+                        "titel": "Umsetzung der bisherigen Ziele und Ziele für den nächsten Zeitraum",
+                        "hinweis": "Konkrete Ziele/Meilensteine für den nächsten Zeitraum (z. B. Schuldenregulierung, Pflegegrad, Umzug).",
+                        "perspektiven": [
+                            "sicht",
+                            "beobachtung",
+                            "einschaetzung"
+                        ],
+                        "akte": [
+                            "ziele.umsetzung",
+                            "ziele.offen"
+                        ],
+                        "vorspann": "Was wurde von den Zielen des letzten Berichts erreicht, was nicht und warum?"
+                    },
+                    {
+                        "nr": "5.3",
+                        "titel": "Durchgeführte und beabsichtigte Maßnahmen",
+                        "hinweis": "Tätigkeiten nach Themenbereichen mit Eingriffsstufe. „Unterstützung vor Vertretung“ muss erkennbar sein. Maßnahmen zur Wiederherstellung der Fähigkeit, eigene Angelegenheiten zu besorgen (§ 1821 Abs. 6 BGB).",
+                        "perspektiven": [
+                            "beobachtung",
+                            "einschaetzung"
+                        ],
+                        "akte": [
+                            "ziele.massnahmen",
+                            "aufgaben.erledigt"
+                        ]
+                    }
+                ]
+            },
+            {
+                "nr": "6",
+                "label": "6. Art, Umfang und Anlass der persönlichen Kontakte",
+                "abschnitte": [
+                    {
+                        "nr": "6.1",
+                        "titel": "Zusammenarbeit im Berichtszeitraum",
+                        "hinweis": "Wie oft, wann, wo (persönlich, telefonisch, schriftlich)? Verlauf der Kommunikation, Beteiligung an Entscheidungen.",
+                        "perspektiven": [
+                            "sicht",
+                            "beobachtung",
+                            "einschaetzung"
+                        ],
+                        "akte": [
+                            "kontakte"
+                        ],
+                        "nachsatz": "Wurde dieser Bericht mit der betreuten Person besprochen (§ 1863 Abs. 3 Satz 2 BGB)? Falls nicht: warum?"
+                    },
+                    {
+                        "nr": "6.2",
+                        "titel": "Kooperation mit Dritten",
+                        "hinweis": "Zusammenarbeit mit Fachstellen, Behörden, Pflegediensten, Angehörigen – Anlass, Häufigkeit, Ergebnis.",
+                        "perspektiven": [
+                            "beobachtung"
+                        ],
+                        "akte": [
+                            "kooperation"
+                        ]
+                    }
+                ]
+            },
+            {
+                "nr": "7",
+                "label": "7. Einschätzung des betreuungsrelevanten Unterstützungsbedarfs",
+                "abschnitte": [
+                    {
+                        "nr": "7.1",
+                        "titel": "Äußerung der betreuten Person zur Kontaktgestaltung und Zusammenarbeit",
+                        "hinweis": "Sinngemäße Wiedergabe der Sicht der betreuten Person. Zufrieden mit Erreichbarkeit und Art der Unterstützung?",
+                        "perspektiven": [
+                            "sicht"
+                        ]
+                    },
+                    {
+                        "nr": "7.2",
+                        "titel": "Äußerung der betreuten Person zur Erforderlichkeit der Betreuung",
+                        "hinweis": "Möchte die Person die Betreuung behalten? Wunsch nach Aufhebung, Einschränkung oder Erweiterung?",
+                        "perspektiven": [
+                            "sicht"
+                        ]
+                    },
+                    {
+                        "nr": "7.3",
+                        "titel": "Begründung der Einschätzung durch die Betreuerin bzw. den Betreuer",
+                        "hinweis": "Fazit und Empfehlung. Betreuung noch passend? Angelegenheiten wieder selbst wahrnehmbar? Einwilligungsvorbehalt noch erforderlich? Ehrenamtliche Führung möglich (§ 1863 Abs. 3 Nr. 4 BGB)? Genau ein Kästchen ankreuzen (□ durch ■ ersetzen).",
+                        "perspektiven": [
+                            "einschaetzung"
+                        ]
+                    }
+                ]
+            }
+        ],
+        "empfehlung": [
+            "Die Betreuung sollte im bestehenden Umfang aufrechterhalten werden.",
+            "Die Betreuung sollte aufgehoben werden.",
+            "Die Betreuung sollte eingeschränkt werden.",
+            "Die Betreuung sollte erweitert werden.",
+            "Die Betreuung sollte/kann ehrenamtlich geführt werden."
+        ]
+    }
+}

@@ -11,6 +11,7 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Espo\Core\Utils\Config;
 use Espo\Core\Utils\Language;
+use Espo\Modules\Betreuung\Tools\Brief\Berichtsdaten;
 use Espo\Modules\Betreuung\Tools\Stammblatt\Stammblatt;
 use Espo\ORM\Entity;
 use Espo\ORM\EntityManager;
@@ -22,10 +23,20 @@ use stdClass;
  * Einschätzung (Ist-Stand, Ressourcen, Wunsch). Gespeichert wird wie in den Karten: Personenfelder direkt
  * (Änderungsprotokoll), eine geänderte Einschätzung als neuer Stand „gültig ab heute“ (der alte endet gestern),
  * Unverändertes bleibt. Das Gespräch selbst wird auf Wunsch ein Kontaktnachweis mit Zusammenfassung.
+ * „Jahresbericht-Gespräch“ (Plan 26b) folgt der Berichtsgliederung 1–7 (metadata app/betreuungGespraeche): je Abschnitt
+ * die vorgesehenen Perspektiven, daneben die Antworten des letzten Gesprächs und passende Angaben aus der Akte; die
+ * Antworten werden am Kontaktnachweis gespeichert (Berichtsgespraech) und füllen den Jahresbericht.
  */
 class Gespraech
 {
-    public const LEITFADEN = ['stammdaten' => 'Stammdaten aktualisieren'];
+    public const LEITFADEN = ['stammdaten' => 'Stammdaten aktualisieren', 'jahresbericht' => Berichtsgespraech::LEITFADEN];
+    /** Angaben aus der Akte, die im Jahresbericht-Gespräch neben einem Abschnitt stehen (Platzhalter → Bezeichnung) */
+    private const AKTE = [
+        'einnahmen.summe' => 'Einnahmen monatlich (€)', 'ausgaben.summe' => 'Ausgaben monatlich (€)', 'vermoegen.ende' => 'Vermögen heute',
+        'vorgaenge.offen' => 'Offene Vorgänge', 'ziele.wuensche' => 'Wünsche laut Akte', 'ziele.umsetzung' => 'Bisherige Ziele und ihr Stand',
+        'ziele.offen' => 'Offene Ziele', 'ziele.massnahmen' => 'Maßnahmen je Ziel', 'aufgaben.erledigt' => 'Erledigte Aufgaben',
+        'kontakte' => 'Persönliche Kontakte', 'kooperation' => 'Kooperation mit Dritten',
+    ];
     private const EINSCHAETZUNG = ['istStand', 'ressourcen', 'wunsch'];
 
     public function __construct(
@@ -33,6 +44,8 @@ class Gespraech
         private Stammblatt $stammblatt,
         private Language $language,
         private Config $config,
+        private Berichtsgespraech $berichtsgespraech,
+        private Berichtsdaten $berichtsdaten,
     ) {}
 
     /**
@@ -40,6 +53,10 @@ class Gespraech
      */
     public function leitfaden(string $name, Entity $person): array
     {
+        if ($name === 'jahresbericht') {
+            return $this->jahresbericht($person);
+        }
+
         $schritte = [];
         $werte = [];
 
@@ -75,6 +92,10 @@ class Gespraech
      */
     public function speichern(Entity $person, string $name, stdClass $d): array
     {
+        if ($name === 'jahresbericht') {
+            return $this->jahresberichtSpeichern($person, $d);
+        }
+
         $erlaubt = [];
         $zeilen = [];
 
@@ -148,12 +169,77 @@ class Gespraech
         return ['felder' => $felder, 'einschaetzungen' => $einschaetzungen, 'ignoriert' => $ignoriert, 'kontaktnachweisId' => $kontaktnachweisId];
     }
 
+    /**
+     * @return array{name: string, label: string, art: string, perspektiven: array<string, string>, schritte: list<array<string, mixed>>,
+     *     empfehlung: array{optionen: list<string>, vorjahr: ?int}, vorjahrDatum: ?string}
+     */
+    private function jahresbericht(Entity $person): array
+    {
+        $k = $this->berichtsgespraech->katalog();
+        $vorjahr = $this->berichtsgespraech->letztes($person->getId());
+        $alt = Berichtsgespraech::daten($vorjahr);
+        $akte = $this->berichtsdaten->werte($person, date('Y-m-d'));
+        $schritte = [];
+
+        foreach ($k['jahresbericht']['schritte'] as $s) {
+            $schritte[] = ['bereich' => $s['nr'], 'label' => $s['label'], 'abschnitte' => array_map(fn ($a) => [
+                'nr' => $a['nr'],
+                'titel' => $a['titel'],
+                'hinweis' => trim(($a['vorspann'] ?? '') . ' ' . $a['hinweis'] . ' ' . ($a['nachsatz'] ?? '')),
+                'perspektiven' => $a['perspektiven'],
+                'vorjahr' => (object) ($alt['antworten'][$a['nr']] ?? []),
+                'akte' => array_values(array_filter(array_map(fn ($ph) => ['label' => self::AKTE[$ph] ?? $ph,
+                    'wert' => is_scalar($akte[$ph] ?? null) ? trim((string) $akte[$ph]) : ''], $a['akte'] ?? []), fn ($x) => $x['wert'] !== '')),
+            ], $s['abschnitte'])];
+        }
+
+        return ['name' => 'jahresbericht', 'label' => Berichtsgespraech::LEITFADEN, 'art' => 'bericht', 'perspektiven' => $k['perspektiven'],
+            'schritte' => $schritte, 'empfehlung' => ['optionen' => $k['jahresbericht']['empfehlung'], 'vorjahr' => $alt['empfehlung']],
+            'vorjahrDatum' => $vorjahr?->get('dateStart') ? substr((string) $vorjahr->get('dateStart'), 0, 10) : null];
+    }
+
+    /**
+     * d: antworten {nr: {perspektive: text}}, empfehlung (Nummer oder null), kontakt {…} – der Kontaktnachweis trägt die Antworten.
+     *
+     * @return array{abschnitte: int, kontaktnachweisId: string}
+     */
+    private function jahresberichtSpeichern(Entity $person, stdClass $d): array
+    {
+        $k = $this->berichtsgespraech->katalog();
+        $antworten = [];
+        $text = [];
+
+        foreach ($k['jahresbericht']['schritte'] as $s) {
+            foreach ($s['abschnitte'] as $a) {
+                $eingabe = (array) ($d->antworten->{$a['nr']} ?? []);
+                $werte = array_filter(array_map(fn ($p) => trim((string) ($eingabe[$p] ?? '')), array_combine($a['perspektiven'], $a['perspektiven'])),
+                    fn ($v) => $v !== '');
+
+                if ($werte) {
+                    $antworten[$a['nr']] = $werte;
+                    $text[] = $a['nr'] . ' ' . $a['titel'] . "\n" . implode("\n", array_map(fn ($p, $v) => $k['perspektiven'][$p] . ': ' . $v,
+                        array_keys($werte), $werte));
+                }
+            }
+        }
+
+        $optionen = $k['jahresbericht']['empfehlung'];
+        $empfehlung = isset($d->empfehlung) && is_numeric($d->empfehlung) && isset($optionen[(int) $d->empfehlung]) ? (int) $d->empfehlung : null;
+        $empfehlung !== null && $text[] = 'Einschätzung: ' . $optionen[$empfehlung];
+        $kontakt = isset($d->kontakt) ? (object) $d->kontakt : new stdClass();
+        $m = $this->kontaktnachweis($person, 'jahresbericht', $kontakt, [], implode("\n\n", $text) ?: 'Keine Antworten erfasst.');
+        $m->set('gespraech', ['antworten' => (object) $antworten, 'empfehlung' => $empfehlung]);
+        $this->entityManager->saveEntity($m);
+
+        return ['abschnitte' => count($antworten), 'kontaktnachweisId' => $m->getId()];
+    }
+
     /** @param list<string> $zusammenfassung */
-    private function kontaktnachweis(Entity $person, string $name, stdClass $k, array $zusammenfassung): Entity
+    private function kontaktnachweis(Entity $person, string $name, stdClass $k, array $zusammenfassung, ?string $inhalt = null): Entity
     {
         $datum = preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) ($k->datum ?? '')) ? $k->datum : date('Y-m-d');
         $notiz = trim((string) ($k->notiz ?? ''));
-        $text = implode("\n", array_filter([$notiz, $zusammenfassung ? "Geändert:\n- " . implode("\n- ", $zusammenfassung) : 'Keine Änderungen.']));
+        $text = implode("\n", array_filter([$notiz, $inhalt ?? ($zusammenfassung ? "Geändert:\n- " . implode("\n- ", $zusammenfassung) : 'Keine Änderungen.')]));
 
         return $this->entityManager->createEntity('Meeting', $this->zeitraum($datum, (string) ($k->uhrzeit ?? ''), max(0, (int) ($k->dauer ?? 0)) ?: 30) + [
             'name' => self::LEITFADEN[$name] ?? $name,

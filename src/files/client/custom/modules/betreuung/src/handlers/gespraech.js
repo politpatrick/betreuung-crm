@@ -18,6 +18,10 @@ define('betreuung:handlers/gespraech', ['action-handler'], function (ActionHandl
             this.oeffnen('stammdaten', 'Stammdaten aktualisieren');
         }
 
+        jahresbericht() {
+            this.oeffnen('jahresbericht', 'Jahresbericht-Gespräch');
+        }
+
         oeffnen(leitfaden, titel) {
             this.view.createView('gespraech', 'betreuung:views/modals/gespraech', {
                 model: this.view.model,

@@ -94,6 +94,15 @@
             "type": "text",
             "rows": 3,
             "tooltip": true
+        },
+        "gespraech": {
+            "type": "jsonObject",
+            "readOnly": true,
+            "layoutDetailDisabled": true,
+            "layoutListDisabled": true,
+            "layoutFiltersDisabled": true,
+            "layoutMassUpdateDisabled": true,
+            "importDisabled": true
         }
     },
     "links": {

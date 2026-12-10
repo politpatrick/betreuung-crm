@@ -48,8 +48,13 @@ class Gespraech implements Action
 
         $d = $request->getParsedBody();
 
-        if (!$this->acl->checkEntityEdit($person) || !$this->acl->checkScope('BetreuungMerkmal', Acl\Table::ACTION_CREATE)
-            || (isset($d->kontakt) && !$this->acl->checkScope('Meeting', Acl\Table::ACTION_CREATE))) {
+        // Jahresbericht-Gespräch legt nur den Kontaktnachweis an; Stammdaten ändern die Person und ihre Einschätzungen
+        $darf = $leitfaden === 'jahresbericht'
+            ? $this->acl->checkEntityRead($person) && $this->acl->checkScope('Meeting', Acl\Table::ACTION_CREATE)
+            : $this->acl->checkEntityEdit($person) && $this->acl->checkScope('BetreuungMerkmal', Acl\Table::ACTION_CREATE)
+                && (!isset($d->kontakt) || $this->acl->checkScope('Meeting', Acl\Table::ACTION_CREATE));
+
+        if (!$darf) {
             throw new Forbidden('Keine Berechtigung, das Gespräch zu speichern.');
         }
 

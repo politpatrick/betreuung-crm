@@ -3,7 +3,8 @@
         "kontaktart": "Kontaktart",
         "mitWem": "With whom",
         "gespraechspartner": "Counterpart",
-        "leitfaden": "Interview guide"
+        "leitfaden": "Interview guide",
+        "gespraech": "Interview answers"
     },
     "options": {
         "kontaktart": {

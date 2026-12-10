@@ -10,6 +10,7 @@ namespace Espo\Modules\Betreuung\Tools\Brief;
 use DateTimeImmutable;
 use DateTimeZone;
 use Espo\Core\Utils\Config;
+use Espo\Modules\Betreuung\Tools\Gespraeche\Berichtsgespraech;
 use Espo\Modules\Betreuung\Tools\Kontakte\Kontaktnachweise;
 use Espo\Modules\Betreuung\Tools\Vermoegen\Vermoegen;
 use Espo\Modules\Betreuung\Tools\Zahlungen\Zahlungen;
@@ -34,6 +35,7 @@ class Berichtsdaten
         private Zahlungen $zahlungen,
         private Vermoegen $vermoegen,
         private Ziele $ziele,
+        private Berichtsgespraech $berichtsgespraech,
     ) {}
 
     /**
@@ -64,7 +66,8 @@ class Berichtsdaten
                 'modifiedAt>=' => ($von ?: '1900-01-01') . ' 00:00:00', 'modifiedAt<=' => $stichtag . ' 23:59:59']),
             'aufgaben.erledigt' => $this->erledigt($p, $von, $stichtag),
             'stichtag' => $fmt($stichtag),
-        ] + $this->zahlungen($p, $stichtag) + $this->vermoegen($p, $von, $stichtag) + $this->ziele->platzhalter($p, $von, $stichtag);
+        ] + $this->zahlungen($p, $stichtag) + $this->vermoegen($p, $von, $stichtag) + $this->ziele->platzhalter($p, $von, $stichtag)
+            + $this->berichtsgespraech->platzhalter($p, $von, $stichtag);
     }
 
     /**

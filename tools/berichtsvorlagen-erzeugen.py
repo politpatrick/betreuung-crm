@@ -7,6 +7,7 @@
 # Die MD5 der bisher ausgelieferten Fassungen stehen in src/scripts/vorlagen-fruehere.json (build.sh, aus der
 # Git-Historie); nur dann ersetzt die Installation (Migration/Vorlagen) unveränderte Vorlagen beim Nutzer.
 # SPDX-License-Identifier: AGPL-3.0-or-later
+import json
 import pathlib, zipfile
 from xml.sax.saxutils import escape
 
@@ -182,9 +183,6 @@ def akte(titel, platzhalter):
 def kaestchen(optionen):
     return ''.join(para(KASTEN(), run(' ' + o), after=40) for o in optionen)
 
-EINSCHAETZUNG = ['Die Betreuung sollte im bestehenden Umfang aufrechterhalten werden.',
-                 'Die Betreuung sollte aufgehoben werden.', 'Die Betreuung sollte eingeschränkt werden.',
-                 'Die Betreuung sollte erweitert werden.', 'Die Betreuung sollte/kann ehrenamtlich geführt werden.']
 
 # ---------------------------------------------------------------- Hinweise (Kommentare)
 
@@ -235,6 +233,14 @@ H = {
         'noch erforderlich? Ehrenamtliche Führung möglich (§ 1863 Abs. 3 Nr. 4 BGB)? Genau ein Kästchen ankreuzen (□ durch ■ ersetzen).',
 }
 
+# Hinweise und Zusätze der nummerierten Abschnitte stehen im Leitfaden des Jahresbericht-Gesprächs (eine Quelle für
+# Vorlage und Gesprächsführung, Plan 26b)
+LEITFADEN = json.loads((ZIEL.parent / 'files/custom/Espo/Modules/Betreuung/Resources/metadata/app/betreuungGespraeche.json')
+                       .read_text(encoding='utf-8'))
+ABSCHNITTE = {a['nr']: a for s in LEITFADEN['jahresbericht']['schritte'] for a in s['abschnitte']}
+H.update({nr: a['hinweis'] for nr, a in ABSCHNITTE.items()})
+EINSCHAETZUNG = LEITFADEN['jahresbericht']['empfehlung']
+
 # ---------------------------------------------------------------- Gliederungen
 
 def gliederung(art):
@@ -242,7 +248,8 @@ def gliederung(art):
     g = []
     h1 = lambda t, k=None: g.append(('h1', t, H.get(k)))
     h2 = lambda t, k: g.append(('h2', t, H.get(k)))
-    text = lambda: g.append(('text', '', None))
+    # im Jahresbericht trägt der Textabsatz den Platzhalter des Gesprächs (Plan 26b): {{gespraech.<nr>}}
+    text = lambda nr=None: g.append(('text', nr if art == 'jahr' else '', None))
 
     h1('0. Persönliche Daten', 'daten'); g.append(('daten', '', None))
 
@@ -253,15 +260,15 @@ def gliederung(art):
         h2('1.3 Wohnen, Versorgung und Teilhabeleistungen', '1.5'); text()
     else:
         h1('1. Lebens-, Wohn- und Arbeitssituation')
-        h2('1.1 Allgemeine Befindlichkeit, persönliche Situation, persönlicher Eindruck', '1.1'); text()
-        h2('1.2 Fähigkeiten und Ressourcen', '1.2'); text()
-        h2('1.3 Beeinträchtigungen und Problemlagen', '1.3'); text()
-        h2('1.4 Unterbringungen und freiheitsentziehende Maßnahmen', '1.4'); text()
-        h2('1.5 Ambulante/stationäre Versorgung und Teilhabeleistungen', '1.5'); text()
-        h2('1.6 Beschäftigung und Tagesstruktur', '1.6'); text()
+        h2('1.1 Allgemeine Befindlichkeit, persönliche Situation, persönlicher Eindruck', '1.1'); text('1.1')
+        h2('1.2 Fähigkeiten und Ressourcen', '1.2'); text('1.2')
+        h2('1.3 Beeinträchtigungen und Problemlagen', '1.3'); text('1.3')
+        h2('1.4 Unterbringungen und freiheitsentziehende Maßnahmen', '1.4'); text('1.4')
+        h2('1.5 Ambulante/stationäre Versorgung und Teilhabeleistungen', '1.5'); text('1.5')
+        h2('1.6 Beschäftigung und Tagesstruktur', '1.6'); text('1.6')
 
-    h1('2. Familiäre und soziale Kontakte', '2'); text()
-    h1('3. Gesundheitliche Entwicklung', '3'); text()
+    h1('2. Familiäre und soziale Kontakte', '2'); text('2')
+    h1('3. Gesundheitliche Entwicklung', '3'); text('3')
 
     h1('4. Finanzielle Situation')
     h2('4.1 Vermögenslage und Entwicklung', '4.1')
@@ -270,8 +277,8 @@ def gliederung(art):
         g.append(('vermoegen', ('Vermögen zu Beginn des Berichtszeitraums', 'Vermögen am Ende des Berichtszeitraums'), None))
     if art == 'schluss':
         g.append(('vermoegen', ('Vermögen laut letztem Jahresbericht', 'Vermögen bei Beendigung'), None))
-    text()
-    h2('4.2 Regelungsbedarfe gegenüber Behörden, Versicherungen und Sozialleistungsträgern', '4.2'); text()
+    text('4.1')
+    h2('4.2 Regelungsbedarfe gegenüber Behörden, Versicherungen und Sozialleistungsträgern', '4.2'); text('4.2')
     if art == 'schluss':
         g.append(('h2', '4.3 Herausgabe von Vermögen und Unterlagen (§ 1872 Abs. 3 Satz 1 BGB)',
                   'An wen wurden Vermögen, Unterlagen und Schlüssel herausgegeben (neue:r Betreuer:in, betreute Person, Erben)? '
@@ -296,18 +303,18 @@ def gliederung(art):
         h1('5. Ziele, Tätigkeiten und Maßnahmen der Betreuung')
         h2('5.1 Wünsche der betreuten Person', '5.1')
         g.append(('akte', ('Wünsche laut Akte (Ziele und Stammblatt):', '{{ziele.wuensche}}'), None))
-        text()
+        text('5.1')
         g.append(('h2', '5.2 Umsetzung der bisherigen Ziele und Ziele für den nächsten Zeitraum',
-                  'Was wurde von den Zielen des letzten Berichts erreicht, was nicht und warum? ' + H['5.2']))
+                  ABSCHNITTE['5.2']['vorspann'] + ' ' + H['5.2']))
         g.append(('akte', ('Bisherige Ziele und ihr Stand:', '{{ziele.umsetzung}}'), None))
         g.append(('akte', ('Ziele laut Akte:', '{{ziele.offen}}'), None))
-        text()
+        text('5.2')
         h2('5.3 Durchgeführte und beabsichtigte Maßnahmen', '5.3')
         g.append(('akte', ('Maßnahmen je Ziel (Unterstützungsform):', '{{ziele.massnahmen}}'), None))
         g.append(('akte', ('Offene Vorgänge laut Akte:', '{{vorgaenge.offen}}'), None))
         g.append(('akte', ('Im Berichtszeitraum abgeschlossen:', '{{vorgaenge.abgeschlossen}}'), None))
         g.append(('akte', ('Erledigte Aufgaben im Berichtszeitraum:', '{{aufgaben.erledigt}}'), None))
-        text()
+        text('5.3')
     else:
         h1('5. Umsetzung der Betreuungsziele und Maßnahmen')
         g.append(('h2', '5.1 Umsetzung der bisherigen Ziele',
@@ -327,14 +334,16 @@ def gliederung(art):
     h1('6. Art, Umfang und Anlass der persönlichen Kontakte')
     kontaktliste = ('akte', ('Persönliche Kontakte im Berichtszeitraum laut Akte ({{kontakte.anzahl}}):', '{{kontakte}}'), None)
     if art == 'jahr':
-        g.append(('h2', '6.1 Zusammenarbeit im Berichtszeitraum',
-                  H['6.1'] + ' Wurde dieser Bericht mit der betreuten Person besprochen (§ 1863 Abs. 3 Satz 2 BGB)? Falls nicht: warum?'))
-        g.append(kontaktliste); text()
+        g.append(('h2', '6.1 Zusammenarbeit im Berichtszeitraum', H['6.1'] + ' ' + ABSCHNITTE['6.1']['nachsatz']))
+        g.append(kontaktliste); text('6.1')
         g.append(('kaestchen', ['Der Bericht wurde mit der betreuten Person besprochen am __.__.____.',
                                 'Der Bericht wurde nicht besprochen, weil: '], None))
     else:
         h2('6.1 Zusammenarbeit im Berichtszeitraum', '6.1'); g.append(kontaktliste); text()
-    h2('6.2 Kooperation mit Dritten', '6.2'); text()
+    h2('6.2 Kooperation mit Dritten', '6.2')
+    if art == 'jahr':
+        g.append(('akte', ('Kooperation mit Dritten laut Akte ({{kooperation.anzahl}}):', '{{kooperation}}'), None))
+    text('6.2')
 
     if art == 'schluss':
         h1('7. Sichtweise der betreuten Person')
@@ -344,11 +353,12 @@ def gliederung(art):
         text()
     else:
         h1('7. Einschätzung des betreuungsrelevanten Unterstützungsbedarfs')
-        h2('7.1 Äußerung der betreuten Person zur Kontaktgestaltung und Zusammenarbeit', '7.1'); text()
-        h2('7.2 Äußerung der betreuten Person zur Erforderlichkeit der Betreuung', '7.2'); text()
-        h2('7.3 Begründung der Einschätzung durch die Betreuerin bzw. den Betreuer', '7.3'); text()
+        h2('7.1 Äußerung der betreuten Person zur Kontaktgestaltung und Zusammenarbeit', '7.1'); text('7.1')
+        h2('7.2 Äußerung der betreuten Person zur Erforderlichkeit der Betreuung', '7.2'); text('7.2')
+        h2('7.3 Begründung der Einschätzung durch die Betreuerin bzw. den Betreuer', '7.3'); text('7.3')
         g.append(('kaestchen_titel', 'Einschätzung:', None))
-        g.append(('kaestchen', EINSCHAETZUNG, None))
+        # Jahresbericht: Kästchen aus dem Gespräch (■ gewählt, sonst □)
+        g.append(('kaestchen_gespraech' if art == 'jahr' else 'kaestchen', EINSCHAETZUNG, None))
     return g
 
 ARTEN = {
@@ -391,7 +401,7 @@ def dokument(art):
             r = run(text)
             teile.append(para(k.an(r, hinweis) if hinweis else r, style='Heading1' if typ == 'h1' else 'Heading2'))
         elif typ == 'text':
-            teile.append(para(run(''), style='Berichtstext'))
+            teile.append(para(run('{{gespraech.%s}}' % text if text else ''), style='Berichtstext'))
         elif typ == 'daten':
             teile.append(daten_tabelle(art))
         elif typ == 'monat':
@@ -407,6 +417,8 @@ def dokument(art):
             teile.append(para(run(text, bold=True), before=120, after=60, keep=True))
         elif typ == 'kaestchen':
             teile.append(kaestchen(text))
+        elif typ == 'kaestchen_gespraech':
+            teile.append(''.join(para(run('{{gespraech.kasten.%d}}' % i, size=28), run(' ' + o), after=40) for i, o in enumerate(text)))
 
     teile += [
         para(run('Mit freundlichen Grüßen'), before=360, after=840, keep=True),
