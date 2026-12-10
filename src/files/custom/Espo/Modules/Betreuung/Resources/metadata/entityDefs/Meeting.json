@@ -25,6 +25,18 @@
             "maxLength": 50,
             "erweiterbar": true
         },
+        "leitfaden": {
+            "type": "enum",
+            "options": [
+                "",
+                "Erstgespräch",
+                "Jahresbericht-Gespräch",
+                "Stammdaten aktualisieren"
+            ],
+            "readOnly": true,
+            "maxLength": 40,
+            "tooltip": true
+        },
         "mitWem": {
             "type": "enum",
             "options": [

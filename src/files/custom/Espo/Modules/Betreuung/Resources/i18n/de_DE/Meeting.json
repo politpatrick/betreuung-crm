@@ -8,7 +8,8 @@
         "zusagen": "Was erledige ich bis wann?",
         "eindruck": "Persönlicher Eindruck",
         "mitWem": "Mit wem",
-        "gespraechspartner": "Gesprächspartner/in"
+        "gespraechspartner": "Gesprächspartner/in",
+        "leitfaden": "Gesprächsführung"
     },
     "options": {
         "kontaktart": {
@@ -30,7 +31,8 @@
         "zusagen": "Zusagen aus dem Gespräch mit Termin.",
         "eindruck": "Beobachtung, getrennt von Deutung.",
         "mitWem": "„mit der betreuten Person“ zählt als persönlicher Kontakt (letzter Kontakt, Bericht 6.1). „Für die Person“: Telefonate und Gespräche mit Ämtern, Ärzten, Angehörigen – im Bericht unter Kooperation mit Dritten (6.2).",
-        "gespraechspartner": "Institution oder Kontakt aus dem Adressbuch, mit der bzw. dem gesprochen wurde."
+        "gespraechspartner": "Institution oder Kontakt aus dem Adressbuch, mit der bzw. dem gesprochen wurde.",
+        "leitfaden": "Mit welchem Leitfaden das Gespräch geführt wurde (Person → Gespräch führen)."
     },
     "links": {
         "gespraechspartner": "Gesprächspartner/in"

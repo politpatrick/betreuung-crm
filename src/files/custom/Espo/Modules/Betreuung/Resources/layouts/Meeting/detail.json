@@ -27,6 +27,12 @@
             ],
             [
                 {
+                    "name": "leitfaden"
+                },
+                false
+            ],
+            [
+                {
                     "name": "dateStart"
                 },
                 {

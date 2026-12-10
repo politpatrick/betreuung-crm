@@ -533,6 +533,19 @@ Reihenfolge:
     Jedes Gespräch legt einen Kontaktnachweis (Punkt 25) mit Protokoll an. Hängt von 24 und 25 ab.
     *Prüfkriterium:* Nach einem Jahresbericht-Gespräch an Erika Beispiel ist der Berichtsentwurf in 1–7 vorbefüllt;
     Stammdaten-Änderungen stehen im Änderungsprotokoll.
+    *Entscheidungen 10.12.2026:* Antworten des Jahresbericht-Gesprächs am Kontaktnachweis (kein neues Objekt);
+    Änderungen wie in den Karten (Felder direkt, Einschätzungen als neuer Stand); Ablauf Schritt für Schritt.
+    Umsetzung in drei Schritten (a–c).
+    **26a erledigt in 1.49.0:**
+    - Gemeinsamer Gesprächsablauf (`views/modals/gespraech`) mit Schritten, Fortschritt, Zurück/Weiter und Entwurf im
+      Browser; Dienst `Gespraeche\Gespraech`, Route `person/:id/gespraech/:leitfaden`.
+    - Leitfaden **Stammdaten aktualisieren** (Aktion an der Person): je Bereich die Karten-Zeilen mit Feldern und
+      Einschätzung.
+    - Gespeichert werden nur geänderte, erlaubte Felder (Änderungsprotokoll). Eine geänderte Einschätzung wird ein neuer
+      Stand ab heute (Quelle „P“), der alte endet gestern.
+    - Auf Wunsch entsteht ein Kontaktnachweis mit Zusammenfassung; neues Feld „Gesprächsführung“ am Kontaktnachweis.
+    - Geprüft: `tests/gespraeche-test.php` (zuerst rot); im Browser an Erika Beispiel (Schritte, Entwurf fortsetzen,
+      Speichern), danach zurückgenommen.
 27. **Unterwegs: Dokumente scannen** (M).
     *Ist:* „Foto aufnehmen“ lädt das Kamerabild unverändert hoch.
     *Plan:* Scan-Modus im Browser mit OpenCV.js, lokal in der Erweiterung ausgeliefert (kein CDN, keine Daten nach

@@ -168,6 +168,14 @@
             "iconClass": "fas fa-handshake"
         },
         {
+            "name": "stammdatenGespraech",
+            "label": "Stammdaten aktualisieren",
+            "handler": "betreuung:handlers/gespraech",
+            "actionFunction": "stammdaten",
+            "checkVisibilityFunction": "isVerfuegbar",
+            "iconClass": "fas fa-clipboard-check"
+        },
+        {
             "name": "neuesDokument",
             "label": "Neues Dokument",
             "handler": "betreuung:handlers/brief",

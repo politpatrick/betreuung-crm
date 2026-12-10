@@ -73,6 +73,11 @@ Ein Kontaktnachweis *mit der betreuten Person* – Hausbesuch, im Büro, in Klin
 schriftlich; keine Aktennotiz. Zählt für „Letzter persönlicher Kontakt“ und die Kontaktangaben im Jahresbericht (6.1).
 _Avoid_: Kontakt (allein, das ist ein Adressbucheintrag), Besuch, Termin
 
+**Gesprächsführung**:
+Ein Gespräch nach einem Leitfaden, Schritt für Schritt (Stammdaten aktualisieren, Jahresbericht-Gespräch, Erstgespräch);
+das Ergebnis geht in die Akte, das Gespräch selbst wird ein Kontaktnachweis.
+_Avoid_: Interview, Fragebogen
+
 **Aktennotiz**:
 Ein Kontaktnachweis der Art „Aktennotiz“: ein Vermerk zur Akte ohne Begegnung, z. B. eine Rücksprache oder Entscheidung.
 _Avoid_: interner Brief (dafür war früher „Ich (intern)“ als Empfänger gedacht)

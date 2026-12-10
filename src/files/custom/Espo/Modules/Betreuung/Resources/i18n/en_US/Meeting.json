@@ -2,7 +2,8 @@
     "fields": {
         "kontaktart": "Kontaktart",
         "mitWem": "With whom",
-        "gespraechspartner": "Counterpart"
+        "gespraechspartner": "Counterpart",
+        "leitfaden": "Interview guide"
     },
     "options": {
         "kontaktart": {
@@ -24,7 +25,8 @@
     },
     "tooltips": {
         "mitWem": "Only contacts with the person count as personal contact.",
-        "gespraechspartner": "Institution or contact from the address book."
+        "gespraechspartner": "Institution or contact from the address book.",
+        "leitfaden": "Guide used for the conversation."
     },
     "labels": {
         "Create Meeting": "Create contact record"

@@ -187,6 +187,16 @@
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\GetAngabenVorschlaege"
     },
     {
+        "route": "/Betreuung/person/:id/gespraech/:leitfaden",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Gespraech"
+    },
+    {
+        "route": "/Betreuung/person/:id/gespraech/:leitfaden",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Gespraech"
+    },
+    {
         "route": "/Betreuung/person/:id/erstgespraech",
         "method": "post",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\PostErstgespraech"
