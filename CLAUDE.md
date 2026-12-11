@@ -28,8 +28,8 @@ Aktenführung für ein Berufsbetreuungsbüro: EspoCRM 9 (nativ, http://localhost
 3. **Prüfen** auf der Server-Seite mit einem `php -r 'require "bootstrap.php"; …'`-Aufruf gegen die echte Instanz und
    `for t in tests/*.php; do php $t | tail -1; done` sowie `node tests/js/reiter-test.cjs`. Testdaten danach wieder entfernen (auch paperless-Tags und
    -Korrespondenten). Daten des Nutzers nicht verändern – er arbeitet parallel im Browser.
-4. **Browser**: Claude hat ein eigenes Admin-Konto in EspoCRM und paperless (`CLAUDE_BENUTZER`/`CLAUDE_PASSWORT` in
-   `dienste.env`, nie ins Repository oder in Ausgaben). Echte Masken damit prüfen (`node tools/browser.mjs`, Schritte
+4. **Browser**: Claude hat ein eigenes Admin-Konto in EspoCRM und paperless (`CLAUDE_BENUTZER`/`CLAUDE_PASSWORT`,
+   für den zweiten Anmeldeschritt `CLAUDE_TOTP_SECRET` in `dienste.env`, nie ins Repository oder in Ausgaben). Echte Masken damit prüfen (`node tools/browser.mjs`, Schritte
    siehe Dateikopf; Screenshots in den Scratchpad) – mit den
    Beispielpersonen (Musterstadt), nicht mit Akten des Nutzers; Testeinträge danach entfernen. Im Bericht klar
    trennen: im Browser geprüft vs. nur per Test.

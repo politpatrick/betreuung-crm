@@ -133,3 +133,9 @@ Jeder Punkt hat schon einmal Zeit gekostet. Neue Erkenntnisse hier ergänzen, ü
   Schrift), also rund 184 px – nicht die 40 px aus `dashboardCellHeight`. Viertelschritte (3,75) sind erlaubt.
 - **Namen von Bezügen in Listen:** `find()` lädt `parentName` bzw. `…Name` von Links nicht; `loadParentNameField('parent')`
   bzw. `loadLinkField('betreuter')` aufrufen.
+- **Strenger Rechtemodus ist an (Plan 2):** Jedes neue Objekt mit `acl` muss in alle drei Rollen
+  (`Migration/Rollen.php`), sonst sehen normale Benutzer es nicht. `tests/zugang-test.php` schlägt dann fehl.
+- **Zwei-Faktor:** Passwort-Anmeldungen verlangen einen TOTP-Code. Das Prüfkonto `claude` hat einen Schlüssel
+  (`CLAUDE_TOTP_SECRET` in `dienste.env`); `tools/browser.mjs` rechnet den Code aus und bestätigt den zweiten Schritt.
+- **nginx nur lokal:** EspoCRM lauscht auf `127.0.0.1:8090`/`[::1]:8090`. Container erreichen es über
+  `host.docker.internal` (Colima leitet auf den Rechner um).

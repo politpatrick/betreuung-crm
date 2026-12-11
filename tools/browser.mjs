@@ -6,6 +6,7 @@
 // Nur mit Beispielpersonen (Musterstadt) arbeiten; angelegte Testeinträge danach entfernen.
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import {spawn} from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -37,6 +38,28 @@ await bis(`!!document.querySelector('#field-userName')`);
 await js(`document.querySelector('[data-action="showFallback"]')?.click()`); // Anmeldung über Pocket ID: Passwortformular für Admins aufklappen
 await js(`(() => { const s = (q, v) => { const el = document.querySelector(q); el.value = v; el.dispatchEvent(new Event('input', {bubbles: true})); };
   s('#field-userName', ${JSON.stringify(env.CLAUDE_BENUTZER)}); s('#field-password', ${JSON.stringify(env.CLAUDE_PASSWORT)}); document.querySelector('#btn-login').click(); })()`);
+// Zwei-Faktor (TOTP, Plan 2): zweiten Schritt mit dem Code aus CLAUDE_TOTP_SECRET bestätigen
+const totp = geheim => {
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  const bits = [...geheim.replace(/=+$/, '').toUpperCase()].map(z => alphabet.indexOf(z).toString(2).padStart(5, '0')).join('');
+  const schluessel = Buffer.from(bits.match(/.{8}/g).map(b => parseInt(b, 2)));
+  const zaehler = Buffer.alloc(8);
+  zaehler.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 30000)));
+  const h = crypto.createHmac('sha1', schluessel).update(zaehler).digest();
+  const o = h[h.length - 1] & 0xf;
+  return String((h.readUInt32BE(o) & 0x7fffffff) % 1000000).padStart(6, '0');
+};
+if (await bis(`!!document.querySelector('[data-name="field-code"], #navbar')`) && await js(`!!document.querySelector('[data-name="field-code"]')`)) {
+  if (!env.CLAUDE_TOTP_SECRET) throw new Error('Zwei-Faktor verlangt, aber CLAUDE_TOTP_SECRET fehlt in dienste.env');
+  for (let versuch = 0; versuch < 2 && await js(`!!document.querySelector('[data-name="field-code"]')`); versuch++) {
+    await js(`(() => { const el = document.querySelector('[data-name="field-code"]'); el.value = ${JSON.stringify(totp(env.CLAUDE_TOTP_SECRET))};
+      el.dispatchEvent(new Event('input', {bubbles: true})); el.dispatchEvent(new Event('keyup', {bubbles: true})); })()`);
+    await warte(400);
+    await js(`(() => { const b = document.querySelector('#btn-send'); b.disabled = false; b.classList.remove('disabled');
+      document.querySelector('#login-form').requestSubmit(b); })()`);
+    await bis(`!!document.querySelector('#navbar')`, 6000);
+  }
+}
 console.log('angemeldet:', await bis(`!!document.querySelector('#navbar')`));
 let nr = 0;
 for (const s of schritte) {

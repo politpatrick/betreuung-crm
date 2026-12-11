@@ -55,6 +55,15 @@ Fristen-Regeln PHP-Hooks.
 2. **Zugang absichern** (S, nur Einstellungen): 2-Faktor-Anmeldung (TOTP, in EspoCRM eingebaut) für alle, strenger ACL-Modus, Rollen um
    die übrigen Bereiche ergänzt; paperless-Konten mit Besitzerrechten oder nur für Vollzugriff.
    *Prüfkriterium:* Rolle „Nur lesen“ sieht keine fremden Teams, Anmeldung ohne zweiten Faktor scheitert.
+   **Erledigt in 1.64.0:**
+   - Rollen regeln alle 38 Bereiche mit Rechteprüfung (ergänzt: Löschungen, Kalender, E-Mail-/PDF-Vorlagen,
+     Wissensdatenbank, Teams, Benutzer, Arbeitszeitkalender, globaler Verlauf, Import). Strenger Rechtemodus an.
+   - Zwei-Faktor (TOTP) Pflicht für Passwort-Anmeldungen; Pocket ID (Passkey) überspringt den zweiten Schritt.
+   - nginx nur auf `127.0.0.1`/`[::1]` (vorher im ganzen WLAN erreichbar, ohne Verschlüsselung); Container erreichen
+     EspoCRM weiter über `host.docker.internal`. Installationsskript ebenso.
+   - Geprüft: `tests/zugang-test.php` (Rollen vollständig, „Nur lesen“ nur eigenes Team, Einstellungen); Prüfkonto
+     meldet sich mit Passwort und Code an; aus dem WLAN keine Verbindung mehr, paperless/ONLYOFFICE → CRM weiter 200.
+   - Offen: paperless-Konto `admin` – Zwei-Faktor im eigenen Profil einschalten (Nutzer).
 3. **Testdaten sauber** (S): Hilfsfunktion für Testskripte, die Institutionen/Kontakte samt paperless-Korrespondent
    entfernt; Prüfung „Korrespondenten ohne Gegenstück“ als Admin-Aktion.
    *Prüfkriterium:* nach jedem Test 0 Reste in EspoCRM und paperless.

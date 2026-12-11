@@ -169,7 +169,8 @@ log "Konfiguriere nginx auf Port $ESPO_PORT"
 mkdir -p "$(dirname "$NGINX_CONF")"
 cat > "$NGINX_CONF" <<'EOF'
 server {
-    listen __PORT__;
+    listen 127.0.0.1:__PORT__;   # nur dieser Rechner; Container erreichen ihn über host.docker.internal
+    listen [::1]:__PORT__;
     server_name localhost;
     root __ROOT__/public;
     index index.php;

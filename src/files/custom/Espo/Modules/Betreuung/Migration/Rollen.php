@@ -106,6 +106,17 @@ class Rollen implements Schritt
                 'Email' => ['create' => 'yes', 'read' => 'team', 'edit' => 'own', 'delete' => 'own'],
                 'Account' => $shared,
                 'Contact' => $shared,
+                // Zugang absichern (Plan 2): im strengen Rechtemodus wäre ein nicht geregelter Bereich gesperrt
+                'BetreuungLoeschung' => $noStream($read('team')),
+                'Calendar' => true,
+                'EmailTemplate' => $noStream(['create' => 'yes', 'read' => 'all', 'edit' => 'own', 'delete' => 'own']),
+                'GlobalStream' => false,
+                'Import' => false,
+                'KnowledgeBaseArticle' => $noStream($read('all')),
+                'Team' => ['read' => 'all'],
+                'Template' => $noStream($read('all')),
+                'User' => ['read' => 'all', 'edit' => 'own'],
+                'WorkingTimeCalendar' => false,
             ],
             'Büro/Verwaltung' => [
                 'BetreuungZahlung' => $noStream($full('all')),
@@ -136,6 +147,17 @@ class Rollen implements Schritt
                 'Email' => ['create' => 'yes', 'read' => 'team', 'edit' => 'own', 'delete' => 'own'],
                 'Account' => $shared,
                 'Contact' => $shared,
+                // Zugang absichern (Plan 2): im strengen Rechtemodus wäre ein nicht geregelter Bereich gesperrt
+                'BetreuungLoeschung' => $noStream($full('all', 'no')),
+                'Calendar' => true,
+                'EmailTemplate' => $noStream($full('all', 'all')),
+                'GlobalStream' => true,
+                'Import' => true,
+                'KnowledgeBaseArticle' => $noStream($full('all', 'all')),
+                'Team' => ['read' => 'all'],
+                'Template' => $noStream($full('all', 'all')),
+                'User' => ['read' => 'all', 'edit' => 'own'],
+                'WorkingTimeCalendar' => true,
             ],
             'Nur lesen (Vertretung/Praktikum)' => [
                 'BetreuungZahlung' => $noStream($read('team')),
@@ -166,6 +188,17 @@ class Rollen implements Schritt
                 'Email' => ['create' => 'no', 'read' => 'own', 'edit' => 'no', 'delete' => 'no'],
                 'Account' => $read('all'),
                 'Contact' => $read('all'),
+                // Zugang absichern (Plan 2): im strengen Rechtemodus wäre ein nicht geregelter Bereich gesperrt
+                'BetreuungLoeschung' => false,
+                'Calendar' => true,
+                'EmailTemplate' => $noStream($read('all')),
+                'GlobalStream' => false,
+                'Import' => false,
+                'KnowledgeBaseArticle' => $noStream($read('all')),
+                'Team' => ['read' => 'all'],
+                'Template' => $noStream($read('all')),
+                'User' => ['read' => 'all', 'edit' => 'own'],
+                'WorkingTimeCalendar' => false,
             ],
         ];
     }

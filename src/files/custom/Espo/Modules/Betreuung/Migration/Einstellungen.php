@@ -92,6 +92,18 @@ class Einstellungen implements Schritt
             $configWriter->save();
         }
 
+        // Zugang absichern (Plan 2) einmalig: strenger Rechtemodus (nicht geregelte Bereiche gesperrt, die Rollen regeln
+        // alle) und Zwei-Faktor-Anmeldung per Code-App als Pflicht für Anmeldungen mit Passwort; die Anmeldung über Pocket ID
+        // (Passkey) überspringt den zweiten Schritt. Wer es danach umstellt, behält es.
+        if (!$config->get('betreuungZugangAbgesichert')) {
+            $configWriter->set('aclStrictMode', true);
+            $configWriter->set('auth2FA', true);
+            $configWriter->set('auth2FAForced', true);
+            $configWriter->set('auth2FAMethodList', array_values(array_unique([...(array) ($config->get('auth2FAMethodList') ?? []), 'Totp'])));
+            $configWriter->set('betreuungZugangAbgesichert', true);
+            $configWriter->save();
+        }
+
         // Thema „Betreuung“ (Plan 36) einmalig als Standard; wer danach ein anderes wählt, behält es
         if (!$config->get('betreuungThemaStandard')) {
             $configWriter->set('theme', 'Betreuung');

@@ -13,9 +13,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.63.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.64.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.63.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.64.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -655,9 +655,16 @@ Die Frist änderst du in `data/config.php` mit `'betreuungKontaktWarnungMonate' 
 2. Weise unter **Administration → Benutzer** jedem Mitarbeitenden eine Rolle und ein Team zu, und **setze dieses Team als Standard-Team.** Ohne Standard-Team lehnt EspoCRM das Anlegen ab („Assignment failure“).
 3. Betreuer/in und Vertretung kommen ins selbe Team. Betreute Personen ordnest du diesem Team zu.
 
-Die Rollen regeln die Bereiche der Erweiterung. Für den Echtbetrieb solltest du unter
-Administration → Einstellungen den **strengen ACL-Modus** einschalten und die Rollen um die übrigen
-Bereiche ergänzen. Sonst haben nicht geregelte Bereiche (z. B. Leads) vollen Zugriff.
+Die drei Rollen regeln alle Bereiche, und der **strenge Rechtemodus** ist eingeschaltet: Was eine Rolle nicht
+ausdrücklich erlaubt, ist gesperrt. „Nur lesen“ sieht nur Akten des eigenen Teams und ändert nichts.
+
+**Anmeldung:** Über Pocket ID (Passkey) genügt ein Schritt. Wer sich mit **Benutzername und Passwort** anmeldet (bei
+Admins der Notausgang), braucht zusätzlich einen **Code aus einer Authentifizierungs-App** (z. B. Apple Passwörter,
+Google Authenticator); beim ersten Mal führt EspoCRM durch die Einrichtung. Ändern lässt sich das unter
+Administration → Authentifizierung.
+
+**Nur dieser Rechner:** EspoCRM ist nur auf dem Mac selbst erreichbar (`127.0.0.1`), nicht aus dem WLAN; paperless,
+ONLYOFFICE und Pocket ID ebenso. Für Handy und unterwegs braucht es einen Fernzugang (geplant).
 
 ## Sichern und Wiederherstellen
 
