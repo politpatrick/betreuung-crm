@@ -79,6 +79,19 @@ check('Grundthema je Systemeinstellung', [
 ], [true, true]);
 check('Systemschrift, keine eingebundenen Apple-Schriften', [/--font-family:\s*-apple-system/.test(css), /@font-face|SF Pro|\.otf|\.woff/.test(css)],
     [true, false]);
+check('Barrierefreiheit: weniger Bewegung, weniger Transparenz, mehr Kontrast, ohne backdrop-filter', [
+    /@media \(prefers-reduced-motion: reduce\)/.test(css),
+    /@media \(prefers-reduced-transparency: reduce\)[\s\S]*backdrop-filter: none/.test(css),
+    /@media \(prefers-contrast: more\)/.test(css),
+    /@supports not \(\(backdrop-filter: blur\(1px\)\) or \(-webkit-backdrop-filter: blur\(1px\)\)\)/.test(css),
+], [true, true, true, true]);
+check('Glanzkante, Drücken, Menüs aus dem Knopf, Typografie', [
+    /inset 0 1px 0 var\(--bt-glas-kante\)/.test(css) && /--bt-glas-kante: rgba\(255, 255, 255/.test(css),
+    /\.btn:active[^{]*\{[^}]*scale\(0\.97\)/.test(css),
+    /@starting-style\s*\{[^}]*\.dropdown-menu/.test(css),
+    /font-optical-sizing: auto/.test(css),
+    /letter-spacing: -0\.022em/.test(css),
+], [true, true, true, true, true]);
 check('Thema eingetragen', [meta.stylesheet, typeof meta.stylesheetIframe], ['client/custom/modules/betreuung/css/thema.css', 'string']);
 
 console.log(fehler ? `\n${fehler} Test(s) fehlgeschlagen.` : '\nAlle Tests bestanden.');

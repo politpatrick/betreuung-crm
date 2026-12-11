@@ -24,8 +24,8 @@ define('betreuung:views/betreuter/panels/fristen', ['views/record/panels/bottom'
                 .bt-fristen td { vertical-align:middle !important; }
                 .bt-fristen .bt-due { white-space:nowrap; width:1%; font-weight:500; }
                 .bt-fristen .bt-act { width:1%; white-space:nowrap; }
-                .bt-fristen tr.bt-over .bt-due { color: var(--danger, #c9302c); }
-                .bt-fristen tr.bt-soon .bt-due { color: var(--warning, #d58512); }
+                .bt-fristen tr.bt-over .bt-due { color: var(--state-danger-text); }
+                .bt-fristen tr.bt-soon .bt-due { color: var(--state-warning-text); }
                 .bt-fristen .bt-sub { font-size:12px; opacity:.75; }
                 @media (max-width: 768px) { .bt-fristen .bt-hide-sm { display:none; } }
             </style>

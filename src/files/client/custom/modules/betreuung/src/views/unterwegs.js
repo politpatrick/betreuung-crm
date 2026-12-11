@@ -26,7 +26,29 @@ define('betreuung:views/unterwegs', ['view', 'betreuung:suchauswahl', 'betreuung
                 .bt-uw .bt-uw-titel { font-size: 12px; text-transform: uppercase; opacity: .65; margin-bottom: 4px; }
                 .bt-uw .list-group-item { padding: 12px 14px; } .bt-uw .btn-lg { width: 100%; margin-bottom: 8px; }
                 .bt-uw .bt-uw-tel { margin: 2px 0; } .bt-uw input.form-control, .bt-uw select.form-control, .bt-uw textarea.form-control { font-size: 16px; }
-                .bt-uw .bt-uw-alt { color: var(--danger, #c0392b); }</style>`
+                .bt-uw .bt-uw-alt { color: var(--state-danger-text); }
+                .bt-uw .bt-uw-gross { font-size: 28px; font-weight: 700; letter-spacing: -0.022em; line-height: 1.1; margin: 10px 0 4px; }
+                .bt-uw .list-group-item, .bt-uw .btn, .bt-uw [data-zurueck], .bt-uw .bt-uw-akte { min-height: 44px; }
+                .bt-uw [data-zurueck], .bt-uw .bt-uw-akte { display: inline-flex; align-items: center; }
+                .bt-uw .checkbox { margin: 0 !important; } .bt-uw .checkbox label { display: block; min-height: 44px; padding-top: 11px; padding-bottom: 11px; }
+                .bt-uw .btn-sm { display: inline-flex; align-items: center; gap: 6px; }
+                .bt-uw .bt-kurz { display: none; }
+                @media (max-width: 767px) {
+                    .bt-uw.bt-uw-person { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+                    .bt-uw .bt-uw-aktionen { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid;
+                        grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+                        background: var(--navbar-bg); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+                        box-shadow: inset 0 1px 0 var(--bt-glas-kante, transparent), 0 -0.5px 0 var(--default-border-color); }
+                    .bt-uw .bt-uw-aktionen > .btn { width: auto; margin: 0; padding: 6px 2px; display: flex; flex-direction: column;
+                        align-items: center; justify-content: center; gap: 3px; font-size: 11px; line-height: 1.2; white-space: normal;
+                        background: transparent; border: 0; box-shadow: none; color: var(--link-color); }
+                    .bt-uw .bt-uw-aktionen > .btn .fas { font-size: 20px; color: inherit; }
+                    .bt-uw .bt-uw-aktionen > .btn-primary { color: var(--link-color); }
+                    .bt-uw .bt-uw-aktionen .bt-lang { display: none; } .bt-uw .bt-uw-aktionen .bt-kurz { display: inline; }
+                }
+                @media (max-width: 767px) and (prefers-reduced-transparency: reduce) {
+                    .bt-uw .bt-uw-aktionen { background: var(--body-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+                }</style>`
 
         setup() {
             Datum.einrichten(this);
@@ -40,7 +62,7 @@ define('betreuung:views/unterwegs', ['view', 'betreuung:suchauswahl', 'betreuung
         zeigeSuche(q) {
             const $b = this.$el.find('.bt-uw');
 
-            $b.html(`<h3><span class="fas fa-person-walking"></span> Unterwegs</h3>
+            $b.removeClass('bt-uw-person').html(`<h3 class="bt-uw-gross"><span class="fas fa-person-walking"></span> Unterwegs</h3>
                 <input class="form-control input-lg" name="q" placeholder="Name oder Aktenzeichen" value="${esc(q)}" autocomplete="off">
                 <div class="small text-muted" style="margin: 6px 0">Ohne Suchbegriff: deine Akten, längster Abstand zum letzten Kontakt zuerst.</div>
                 <div class="list-group bt-uw-liste"><div class="list-group-item text-muted">Lade …</div></div>`);
@@ -76,18 +98,24 @@ define('betreuung:views/unterwegs', ['view', 'betreuung:suchauswahl', 'betreuung
             const liste = (titel, eintraege) => eintraege.length ? `<div class="bt-uw-block"><div class="bt-uw-titel">${titel}</div>${eintraege.join('')}</div>` : '';
             const g = p.gesundheit;
 
-            $b.html(`<a role="button" data-zurueck><span class="fas fa-arrow-left"></span> Suche</a>
-                <h3>${esc(p.name)}</h3><div class="text-muted small">${esc(p.aktenzeichen)}${p.letzterKontaktTage !== null
+            $b.addClass('bt-uw-person').html(`<a role="button" data-zurueck><span class="fas fa-chevron-left"></span>&nbsp;Suche</a>
+                <h3 class="bt-uw-gross">${esc(p.name)}</h3><div class="text-muted small">${esc(p.aktenzeichen)}${p.letzterKontaktTage !== null
                     ? ` · letzter Kontakt ${datum(p.letzterKontakt)} (vor ${p.letzterKontaktTage} Tagen)` : ' · noch kein Kontakt erfasst'}</div>
                 <div class="bt-uw-block">${p.anschrift ? `<div style="white-space: pre-line">${esc(p.anschrift)}</div>` : ''}
                     ${Karten.html(p.anschrift, true)}
                     ${tel(p.telefon)} ${p.email ? `<a class="btn btn-default" href="mailto:${esc(p.email)}"><span class="fas fa-envelope"></span> E-Mail</a>` : ''}</div>
-                <button type="button" class="btn btn-primary btn-lg" data-kontakt><span class="fas fa-handshake"></span> Kontakt erfassen</button>
-                <button type="button" class="btn btn-default btn-lg" data-scan><span class="fas fa-file-image"></span> Dokument scannen</button>
-                <label class="btn btn-default btn-lg" style="font-weight: normal"><span class="fas fa-camera"></span> Foto aufnehmen
-                    <input type="file" accept="image/*" capture="environment" data-datei style="display: none"></label>
-                <label class="btn btn-default btn-lg" style="font-weight: normal"><span class="fas fa-file-arrow-up"></span> Dokument hochladen
-                    <input type="file" accept="image/*,application/pdf" data-datei style="display: none"></label>
+                <div class="bt-uw-aktionen">
+                    <button type="button" class="btn btn-primary btn-lg" data-kontakt><span class="fas fa-handshake"></span>
+                        <span class="bt-lang">Kontakt erfassen</span><span class="bt-kurz">Kontakt</span></button>
+                    <button type="button" class="btn btn-default btn-lg" data-scan><span class="fas fa-file-image"></span>
+                        <span class="bt-lang">Dokument scannen</span><span class="bt-kurz">Scannen</span></button>
+                    <label class="btn btn-default btn-lg" style="font-weight: normal"><span class="fas fa-camera"></span>
+                        <span class="bt-lang">Foto aufnehmen</span><span class="bt-kurz">Foto</span>
+                        <input type="file" accept="image/*" capture="environment" data-datei style="display: none"></label>
+                    <label class="btn btn-default btn-lg" style="font-weight: normal"><span class="fas fa-file-arrow-up"></span>
+                        <span class="bt-lang">Dokument hochladen</span><span class="bt-kurz">Hochladen</span>
+                        <input type="file" accept="image/*,application/pdf" data-datei style="display: none"></label>
+                </div>
                 <div class="bt-uw-formular"></div>
                 ${liste('Notfallkontakte', p.notfall.map(n => `<div>${esc(n.name)} <span class="text-muted small">${esc(n.rolle)}</span><br>${tel(n.telefon)}</div>`))}
                 ${liste('Wichtige Beteiligte', p.rollen.map(r => `<div>${esc(r.rolle)}: ${esc(r.name)}<br>${tel(r.telefon)}</div>`))}
@@ -100,7 +128,7 @@ define('betreuung:views/unterwegs', ['view', 'betreuung:suchauswahl', 'betreuung
                 ${liste('Offene Aufgaben', p.aufgaben.map(a => `<div class="checkbox" style="margin: 6px 0"><label>
                     <input type="checkbox" data-erledigt="${esc(a.id)}" ${a.darf ? '' : 'disabled'}> ${esc(a.name)}
                     <span class="text-muted small">${a.faellig ? 'bis ' + datum(a.faellig) : ''}</span></label></div>`))}
-                <a class="small" href="#Betreuter/view/${esc(p.id)}">Ganze Akte öffnen</a>`);
+                <a class="bt-uw-akte" href="#Betreuter/view/${esc(p.id)}">Ganze Akte öffnen</a>`);
 
             $b.find('[data-zurueck]').on('click', () => {
                 this.id = null;

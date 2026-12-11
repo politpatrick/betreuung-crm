@@ -56,7 +56,7 @@ define('betreuung:views/angabe/fields/name', ['views/fields/varchar'], function 
                     ${t.code ? `<strong>${esc(t.code)}</strong> ` : ''}${esc(t.name)}
                     ${t.hinweis ? `<div class="small text-muted">${esc(t.hinweis)}</div>` : ''}</a></li>`).join('')
                     + (r.liste.length ? '' : '<li class="small text-muted" style="padding: 3px 20px">keine Treffer – die Eingabe bleibt als freie Bezeichnung</li>')
-                    + (r.quelle ? `<li class="small text-muted" style="padding: 3px 20px; border-top: 1px solid rgba(127,127,127,.2)">Quelle: ${esc(r.quelle)}</li>` : ''))
+                    + (r.quelle ? `<li class="small text-muted" style="padding: 3px 20px; border-top: 1px solid var(--default-border-color)">Quelle: ${esc(r.quelle)}</li>` : ''))
                     .show();
             }).catch(() => this.$liste.hide());
         }

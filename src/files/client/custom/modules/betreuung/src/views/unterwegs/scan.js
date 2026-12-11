@@ -20,10 +20,11 @@ define('betreuung:views/unterwegs/scan', ['views/modal', 'betreuung:scanner'], f
             <style>.bt-sc-flaeche { position: relative; touch-action: none; user-select: none; }
                 .bt-sc-flaeche canvas { width: 100%; height: auto; display: block; border-radius: 6px; }
                 .bt-sc-flaeche svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+                .bt-sc-flaeche polygon { fill: color-mix(in srgb, var(--brand-primary) 15%, transparent); stroke: var(--brand-primary); stroke-width: 2; }
                 .bt-sc-griff { position: absolute; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%;
-                    background: rgba(74, 122, 181, .35); border: 3px solid #4a7ab5; cursor: grab; touch-action: none; }
+                    background: color-mix(in srgb, var(--brand-primary) 35%, transparent); border: 3px solid var(--brand-primary); cursor: grab; touch-action: none; }
                 .bt-sc-seiten { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
-                .bt-sc-seite { position: relative; width: 96px; } .bt-sc-seite img { width: 96px; border: 1px solid #8886; border-radius: 4px; }
+                .bt-sc-seite { position: relative; width: 96px; } .bt-sc-seite img { width: 96px; border: 1px solid var(--default-border-color); border-radius: 4px; }
                 .bt-sc-seite button { position: absolute; top: 2px; right: 2px; padding: 0 6px; }
                 .bt-sc-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }</style>
             <div class="bt-sc">
@@ -34,7 +35,7 @@ define('betreuung:views/unterwegs/scan', ['views/modal', 'betreuung:scanner'], f
                     <div class="text-muted small" style="margin-top: 6px">Blatt auf dunklen Untergrund legen, von oben fotografieren.</div>
                 </div>
                 <div class="bt-sc-bearbeiten hidden">
-                    <div class="bt-sc-flaeche"><canvas></canvas><svg><polygon fill="rgba(74,122,181,.15)" stroke="#4a7ab5" stroke-width="2"/></svg>
+                    <div class="bt-sc-flaeche"><canvas></canvas><svg><polygon/></svg>
                         ${[0, 1, 2, 3].map(i => `<div class="bt-sc-griff" data-ecke="${i}"></div>`).join('')}</div>
                     <div class="bt-sc-knoepfe">
                         <div class="btn-group">${[['sw', 'Schwarzweiß'], ['grau', 'Graustufen'], ['farbe', 'Farbe']].map(([w, l], i) =>
@@ -121,12 +122,13 @@ define('betreuung:views/unterwegs/scan', ['views/modal', 'betreuung:scanner'], f
                 const i = +griff.dataset.ecke;
 
                 griff.setPointerCapture(e.pointerId);
+                // die Ecke bleibt dort, wo sie gegriffen wurde, statt unter den Finger zu springen
+                const start = {x: e.clientX, y: e.clientY, ecke: {...this.ecken[i]}};
                 const bewegen = ev => {
-                    const r = this.leinwand.getBoundingClientRect();
-                    const s = this.leinwand.width / r.width;
+                    const s = this.leinwand.width / this.leinwand.getBoundingClientRect().width;
 
-                    this.ecken[i] = {x: Math.min(Math.max(0, (ev.clientX - r.left) * s), this.leinwand.width),
-                        y: Math.min(Math.max(0, (ev.clientY - r.top) * s), this.leinwand.height)};
+                    this.ecken[i] = {x: Math.min(Math.max(0, start.ecke.x + (ev.clientX - start.x) * s), this.leinwand.width),
+                        y: Math.min(Math.max(0, start.ecke.y + (ev.clientY - start.y) * s), this.leinwand.height)};
                     this.zeigeEcken();
                 };
                 griff.addEventListener('pointermove', bewegen);

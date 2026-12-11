@@ -26,7 +26,7 @@ define('betreuung:views/panels/bezuege', ['views/record/panels/bottom'], functio
                 .bt-bezug .bt-sub { font-size: 12px; opacity: .75; }
                 .bt-bezug .bt-eng { white-space: nowrap; width: 1%; }
                 .bt-bezug tr.bt-erledigt { opacity: .55; }
-                .bt-bezug tr.bt-ueber .bt-eng { color: var(--danger, #c9302c); }
+                .bt-bezug tr.bt-ueber .bt-eng { color: var(--state-danger-text); }
                 @media (max-width: 768px) { .bt-bezug .bt-hide-sm { display: none; } }
             </style>`
 

@@ -50,7 +50,7 @@ define('betreuung:views/posteingang', ['view', 'betreuung:views/posteingang/hilf
                 .bt-list { max-height: calc(100vh - 160px); overflow-y:auto; margin:0; }
                 .bt-list .list-group { margin:0; }
                 .bt-list .list-group-item { cursor:pointer; border-left:3px solid transparent; color:inherit; }
-                .bt-list .list-group-item.active { border-left-color: var(--brand-primary, #4a7ab5); }
+                .bt-list .list-group-item.active { border-left-color: var(--brand-primary); }
                 .bt-list .bt-item-title { font-weight:500; overflow-wrap:anywhere; }
                 .bt-list .bt-item-meta { font-size:12px; opacity:.75; }
                 .bt-work { display:grid; grid-template-columns: minmax(0,1fr) 380px; gap:12px; }
@@ -59,11 +59,11 @@ define('betreuung:views/posteingang', ['view', 'betreuung:views/posteingang/hilf
                 .bt-form { margin:0; }
                 .bt-form .form-group { margin-bottom:10px; }
                 .bt-form label { font-weight:500; margin-bottom:3px; }
-                .bt-form .bt-sub { padding:8px 10px; border-radius:4px; background: rgba(127,127,127,.08); margin-top:6px; }
+                .bt-form .bt-sub { padding:8px 10px; border-radius:4px; background: var(--default-heading-bg-color); margin-top:6px; }
                 .bt-form .bt-radio label { font-weight:normal; margin-right:12px; }
                 .bt-hint { font-size:12px; opacity:.75; }
                 .bt-chip { display:inline-block; margin:2px 4px 2px 0; padding:1px 8px; border-radius:10px;
-                           background: rgba(127,127,127,.15); cursor:pointer; font-size:12px; }
+                           background: var(--main-gray); cursor:pointer; font-size:12px; }
                 .bt-excerpt { font-size:12px; opacity:.8; max-height:120px; overflow:auto; white-space:pre-wrap; }
                 .bt-buttons { display:flex; gap:8px; margin-top:12px; }
                 .bt-form .input-group > .selectize-control { display:table-cell; width:100%; }

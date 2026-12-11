@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.58.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.59.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.58.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.59.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -540,7 +540,8 @@ In Datensicherungen bleiben die Daten, bis die jeweilige Sicherung abläuft.
 Das Thema **„Betreuung (hell/dunkel nach System)“** ist nach der Installation Standard (unter **Einstellungen → Thema** änderbar): eine ruhige Gestaltung nach
 Apple-Vorbild mit Systemschrift, Systemblau und Karten statt Rahmen, die automatisch hell oder dunkel ist – wie Mac
 oder iPhone eingestellt sind. Die Bedienelemente folgen dem Vorbild: Reiter als Segment-Steuerung, Ja/Nein-Felder als
-Umschalter, Dialoge mit runden Ecken, die auf dem Handy von unten kommen. Alle Text-Farb-Paare halten den Kontrast nach WCAG AA. Die Farbwerte stammen aus
+Umschalter, Dialoge mit runden Ecken, die auf dem Handy von unten kommen. Es folgt den Systemeinstellungen „Bewegung
+reduzieren“, „Transparenz reduzieren“ und „Kontrast erhöhen“. Alle Text-Farb-Paare halten den Kontrast nach WCAG AA. Die Farbwerte stammen aus
 `dickwu/apple-design-skill` (MIT); Apple-Schriften und -Symbole werden nicht eingebunden.
 
 ### Unterwegs (Hausbesuch am Handy)
@@ -552,6 +553,9 @@ Einrichtung und Krankenkasse mit Telefon, notfallrelevante Diagnosen, Allergien 
 offenen Aufgaben (zum Abhaken). **Kontakt erfassen** legt einen abgehaltenen Termin an (Art, Datum, Uhrzeit, Dauer,
 Notiz) – er zählt als persönlicher Kontakt. **Foto aufnehmen** öffnet die Kamera, **Dokument hochladen** nimmt Bilder
 oder PDFs; beides wird als Dokument der Person abgelegt.
+
+Auf dem Handy liegen **Kontakt**, **Scannen**, **Foto** und **Hochladen** in einer Leiste am unteren Rand, wie bei
+iPhone-Apps.
 
 **Dokument scannen** macht aus Fotos ein sauberes PDF: Seite fotografieren (Blatt auf dunklem Untergrund, von oben),
 die erkannten Ecken bei Bedarf mit dem Finger nachziehen, Schwarzweiß, Graustufen oder Farbe wählen und „Seite

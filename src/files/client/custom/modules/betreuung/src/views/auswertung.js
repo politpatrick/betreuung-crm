@@ -51,7 +51,7 @@ define('betreuung:views/auswertung', ['view', 'betreuung:datum-eingabe'], functi
             </div>
             <div class="bt-aw"><span class="text-muted">Lade …</span></div>
             <style>.bt-aw .panel-body { overflow-x: auto; } .bt-aw td.zahl, .bt-aw th.zahl { text-align: right; white-space: nowrap; }
-                .bt-aw tfoot th { border-top: 2px solid var(--table-border-color, #ddd); } .bt-aw .bt-aw-rot td { color: var(--danger, #c0392b); }</style>`
+                .bt-aw tfoot th { border-top: 2px solid var(--default-border-color); } .bt-aw .bt-aw-rot td { color: var(--state-danger-text); }</style>`
 
         setup() {
             Datum.einrichten(this);

@@ -17,8 +17,8 @@ define('betreuung:views/betreuter/panels/finanzueberblick', ['views/record/panel
             <style>.bt-fin { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
                 .bt-fin h6 { margin: 0 0 6px; text-transform: uppercase; font-size: 11px; opacity: .7; }
                 .bt-fin .bt-zeile { display: flex; justify-content: space-between; gap: 8px; }
-                .bt-fin .bt-summe { border-top: 1px solid var(--default-border-color, #8884); margin-top: 4px; padding-top: 4px; font-weight: 600; }
-                .bt-fin .bt-warn { color: var(--danger, #c9302c); }</style>`
+                .bt-fin .bt-summe { border-top: 1px solid var(--default-border-color); margin-top: 4px; padding-top: 4px; font-weight: 600; }
+                .bt-fin .bt-warn { color: var(--state-danger-text); }</style>`
 
         setup() {
             super.setup();

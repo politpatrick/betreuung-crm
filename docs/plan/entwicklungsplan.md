@@ -840,6 +840,19 @@ Reihenfolge:
     - **Unterwegs:** Tippflächen ab 44 pt, großer Titel, untere Leiste; Scan-Ecken behalten den Griffpunkt.
     *Prüfkriterium Schritt 2:* Kontrasttest grün; Aufnahmen hell/dunkel, Desktop/Handy, zusätzlich mit reduzierter
     Bewegung und Transparenz; Nutzer nimmt ab.
+    **Schritt 2 erledigt in 1.59.0:**
+    - Barrierefreiheit im Thema (alle drei Systemeinstellungen, Ausweich-Hintergrund ohne `backdrop-filter`).
+    - Glas mit Glanzkante, Haarlinie und Schatten; Knöpfe geben beim Drücken nach; Menüs wachsen aus dem Knopf.
+    - Typografie: Laufweite je Größe, `font-optical-sizing`.
+    - Feste Farben in 13 Masken ersetzt. Dabei behoben: `var(--danger, …)`/`var(--warning, …)` gab es in EspoCRM nie,
+      Warnfarben waren dadurch immer fest (im Dunkeln zu dunkel).
+    - Unterwegs: großer Titel, Tippflächen ab 44 px, untere Leiste (Kontakt, Scannen, Foto, Hochladen) auf dem Handy,
+      Scan-Ecken behalten den Griffpunkt.
+    Geprüft:
+    - Tests `farben-test`, `thema-test`.
+    - Im Browser hell/dunkel, Handy, ohne Transparenz (Leiste deckend); Scan-Ecke folgt beim Ziehen um genau die
+      Fingerbewegung.
+    - Nicht geprüft: echtes iPhone (Sicherheitsbereich unten, Tippgefühl).
 37. **Wissensgraph und README** (S): nach Abschluss der Phase aktualisieren.
 
 ## 3. Architektur-Review (codebase-design, Wissensgraph)

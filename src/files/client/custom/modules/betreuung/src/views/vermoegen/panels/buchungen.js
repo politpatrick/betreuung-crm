@@ -40,7 +40,7 @@ define('betreuung:views/vermoegen/panels/buchungen', ['views/record/panels/botto
             <div class="bt-bu-formular"></div>
             <div class="bt-bu"><span class="text-muted">Lade …</span></div>
             <style>.bt-bu .bt-betrag { text-align: right; white-space: nowrap; } .bt-bu .bt-sub { font-size: 12px; opacity: .75; }
-                .bt-bu .bt-minus { color: var(--danger, #c0392b); } .bt-bu td.bt-kat { width: 26%; } .bt-bu td.bt-aktion { width: 1%; white-space: nowrap; }</style>`
+                .bt-bu .bt-minus { color: var(--state-danger-text); } .bt-bu td.bt-kat { width: 26%; } .bt-bu td.bt-aktion { width: 1%; white-space: nowrap; }</style>`
 
         setup() {
             Datum.einrichten(this);

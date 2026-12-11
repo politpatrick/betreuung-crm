@@ -29,11 +29,11 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
             <style>.bt-merk table { margin-bottom: 4px; table-layout: fixed; } .bt-merk td, .bt-merk th { vertical-align: top; }
                 .bt-merk tr[data-zeile] { cursor: pointer; } .bt-merk tr.bt-leer td:nth-child(2), .bt-merk tr.bt-leer td:nth-child(4) { opacity: .5; }
                 .bt-merk tr.bt-leer td:first-child { opacity: .75; }
-                .bt-merk tr.bt-alt td { border-top: 0; background: rgba(127,127,127,.06); }
+                .bt-merk tr.bt-alt td { border-top: 0; background: var(--table-bg-accent); }
                 .bt-merk .bt-abschnitt + .bt-abschnitt { margin-top: 6px; }
                 .bt-merk .bt-abschnitt-titel { font-size: 11px; text-transform: uppercase; letter-spacing: .02em; opacity: .6; } .bt-merk .bt-qs { white-space: nowrap; }
                 .bt-karten { display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 12px; margin-bottom: 8px; }
-                .bt-karte { border: 1px solid rgba(127,127,127,.25); border-radius: 6px; padding: 10px 12px; min-width: 0; }
+                .bt-karte { border: 1px solid var(--default-border-color); border-radius: 6px; padding: 10px 12px; min-width: 0; }
                 .bt-karte.bt-leer { border-style: dashed; }
                 .bt-karte-kopf { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
                 .bt-karte-kopf .bt-zeile-menue { order: 3; margin-left: auto; } .bt-karte-titel { font-weight: 600; color: inherit; }
@@ -45,7 +45,7 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
                 .bt-liste { margin-bottom: 6px; } .bt-liste ul { list-style: none; padding: 0; margin: 2px 0 0; }
                 .bt-liste li[data-angabe], .bt-liste li[data-ziel] { cursor: pointer; padding: 1px 0; }
                 .bt-liste li[data-angabe]:hover, .bt-liste li[data-ziel]:hover { text-decoration: underline dotted; }
-                .bt-einsch { cursor: pointer; border-top: 1px dashed rgba(127,127,127,.25); padding-top: 4px; margin-top: 4px; }
+                .bt-einsch { cursor: pointer; border-top: 1px dashed var(--default-border-color); padding-top: 4px; margin-top: 4px; }
                 .bt-karte .bt-alt { padding: 2px 0; cursor: pointer; }
                 @media (max-width: 600px) { .bt-karten { grid-template-columns: 1fr; } .bt-karte-rumpf { flex-direction: column; } }</style>`
 

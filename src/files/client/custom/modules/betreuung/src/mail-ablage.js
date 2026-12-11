@@ -59,7 +59,7 @@ define('betreuung:mail-ablage', [], function () {
             });
 
             if (!document.getElementById('bt-mail-ablage-stil')) {
-                $('head').append(`<style id="bt-mail-ablage-stil">.bt-mail-ziel { outline: 2px dashed var(--brand-primary, #4a7ab5);
+                $('head').append(`<style id="bt-mail-ablage-stil">.bt-mail-ziel { outline: 2px dashed var(--brand-primary);
                     outline-offset: 4px; border-radius: 6px; }</style>`);
             }
         },

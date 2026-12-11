@@ -61,6 +61,19 @@ Gesammelt aus der Zusammenarbeit; beim Bauen neuer Masken gilt alles hier. Neue 
 - Neuer Vorgang heißt „Absender – Freitext“; der Titelvorschlag übernimmt den Freitext.
 - Nur Vorgänge der gewählten Person (offene zuerst, abgeschlossene wählbar); Aufgabe mit Aufgabenart optional.
 
+## Gestaltung (Thema „Betreuung“, Plan 36)
+
+- **Keine festen Farben** in eigenen Masken (`#hex`, `rgba(…)`): nur Variablen des EspoCRM-Themas, z. B.
+  `--state-danger-text`/`--state-warning-text` für Warntext, `--brand-primary`, `--default-border-color`,
+  `--table-bg-accent`, `--default-heading-bg-color`, `--text-muted-color`. Ohne Ersatzwert schreiben – eine erfundene
+  Variable (früher `--danger`) greift sonst still auf die feste Farbe zurück. Test `tests/js/farben-test.cjs`;
+  Ausnahme nur Druckansichten im eigenen Fenster.
+- Gestaltung gehört ins Thema (`css/thema.css`, Variablen überschreiben), nicht in einzelne Masken.
+- Tippflächen auf dem Handy ab 44 px; Bewegung, Transparenz und Kontrast folgen den Systemeinstellungen
+  (`prefers-reduced-motion`, `prefers-reduced-transparency`, `prefers-contrast`).
+- Prüfen hell und dunkel, Desktop und Handy: `tools/browser.mjs` mit `schema:dark`, `handy:`,
+  `medien:prefers-reduced-transparency=reduce`.
+
 ## Erwartungen an Antworten
 
 - Deutsch, knapp; bei Fragen zum Modell Abwägung und klare Empfehlung.

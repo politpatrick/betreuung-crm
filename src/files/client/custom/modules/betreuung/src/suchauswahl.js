@@ -32,7 +32,7 @@ define('betreuung:suchauswahl', [], function () {
                 pointer-events: none; opacity: .5; font-size: 10px; }
             .bt-such > .dropdown-menu { width: 100%; max-height: 320px; overflow-y: auto; margin-top: 1px; }
             .bt-such > .dropdown-menu > li > a { white-space: normal; cursor: pointer; }
-            .bt-such > .dropdown-menu > li.aktiv > a { background-color: var(--dropdown-link-hover-bg, #e8e8e8); }
+            .bt-such > .dropdown-menu > li.aktiv > a { background-color: var(--dropdown-link-active-bg); }
             .bt-such > .dropdown-menu > li.bt-such-leer { padding: 3px 20px; }
         </style>`);
     };

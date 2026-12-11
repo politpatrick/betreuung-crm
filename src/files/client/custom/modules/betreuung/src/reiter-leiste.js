@@ -33,7 +33,7 @@ define('betreuung:reiter-leiste', ['betreuung:panel-anordnung'], function (Panel
             .record-grid.bt-bearbeiten > .side { display: block; }
             .record-grid.bt-bearbeiten > .side .panel[data-name="default"].${AUS} { display: block !important; }
             .record-grid.bt-bearbeiten > .side .panel:not([data-name="default"]) { display: none; }
-            .bt-reiter-leiste > .btn.bt-ungueltig { color: var(--danger, #c0392b); }
+            .bt-reiter-leiste > .btn.bt-ungueltig { color: var(--state-danger-text); }
             .tabs.bt-reiter-leiste > .btn.btn-text { padding-left: 12px; padding-right: 12px; }
             .record-grid.bt-bearbeiten > .left > .bottom { display: none; }
             .record-grid.bt-bearbeiten.bt-karten-reiter > .left > .bottom { display: block; }
