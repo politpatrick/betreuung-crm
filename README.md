@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.57.1.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.58.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.57.1.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.58.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -539,7 +539,8 @@ In Datensicherungen bleiben die Daten, bis die jeweilige Sicherung abläuft.
 
 Das Thema **„Betreuung (hell/dunkel nach System)“** ist nach der Installation Standard (unter **Einstellungen → Thema** änderbar): eine ruhige Gestaltung nach
 Apple-Vorbild mit Systemschrift, Systemblau und Karten statt Rahmen, die automatisch hell oder dunkel ist – wie Mac
-oder iPhone eingestellt sind. Alle Text-Farb-Paare halten den Kontrast nach WCAG AA. Die Farbwerte stammen aus
+oder iPhone eingestellt sind. Die Bedienelemente folgen dem Vorbild: Reiter als Segment-Steuerung, Ja/Nein-Felder als
+Umschalter, Dialoge mit runden Ecken, die auf dem Handy von unten kommen. Alle Text-Farb-Paare halten den Kontrast nach WCAG AA. Die Farbwerte stammen aus
 `dickwu/apple-design-skill` (MIT); Apple-Schriften und -Symbole werden nicht eingebunden.
 
 ### Unterwegs (Hausbesuch am Handy)

@@ -58,10 +58,20 @@ const PAARE = [
     ['panel-warning-text', 'panel-warning-bg'], ['panel-info-text', 'panel-info-bg'],
 ];
 
+// Bedienelemente nach Apple-Vorbild: Nebenknöpfe auch auf dem Seitengrund, Text im gewählten Segment der Reiter
+const AUF_SEITE = [['btn-default-color', 'btn-default-bg', 'body-bg'], ['text-color', 'bt-segment-selected', 'bt-segment-track']];
+
 for (const [modus, s] of [['hell', hell], ['dunkel', dunkel]]) {
-    const zuSchwach = PAARE.map(([t, g]) => [t, g, kontrast(t, g, s)]).filter(p => p[2] < 4.5);
-    check(`Kontrast ${modus}: alle ${PAARE.length} Paare ab 4,5:1`, zuSchwach, []);
+    const zuSchwach = PAARE.map(([t, g]) => [t, g, kontrast(t, g, s)])
+        .concat(AUF_SEITE.map(([t, g, u]) => [t, g, kontrast(t, g, s, u)])).filter(p => p[2] < 4.5);
+    check(`Kontrast ${modus}: alle ${PAARE.length + AUF_SEITE.length} Paare ab 4,5:1`, zuSchwach, []);
 }
+
+check('Bedienelemente: Segment-Reiter, Umschalter, Blatt-Dialog auf dem Handy', [
+    /\.tabs\.btn-group > \.btn\.active/.test(css),
+    /\.field > input\.form-checkbox\[type="checkbox"\]:checked/.test(css),
+    /@media \(max-width: 767px\)[\s\S]*\.modal-content/.test(css),
+], [true, true, true]);
 
 check('Grundthema je Systemeinstellung', [
     /@import url\("[^"]*\/css\/espo\/light\.css"\) \(prefers-color-scheme: light\);/.test(css),

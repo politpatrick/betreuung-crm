@@ -812,6 +812,13 @@ Reihenfolge:
       kann jetzt `schema:dark|light`).
     **1.57.1:** Farben vom Nutzer abgenommen (10.12.2026). Thema ist bei der Installation einmal Standard
     (`betreuungThemaStandard`), mit dem Logo der Erweiterung (dunkle Fassung im dunklen Modus).
+    **1.58.0 – Bedienelemente** (Wunsch des Nutzers; SwiftUI ist nur für native Apps, Baukästen wie Framework7/Ionic/
+    Konsta bräuchten neues HTML, darum Puppertino (MIT) nur als Vorbild, kein fremder Code):
+    - Nebenknöpfe hellgrau mit blauer Schrift, Fokusring in Systemblau;
+    - Reiter als Segment-Steuerung, Ja/Nein-Felder als Umschalter (Kästchen in Listen bleiben);
+    - höhere Eingabefelder, Menüs mit eingerückter Auswahl, Dialoge mit runden Ecken (auf dem Handy von unten);
+    - klebende Knopfleiste beim Bearbeiten durchscheinend wie die Seitenleiste.
+    Kontrasttest um Nebenknopf auf Seitengrund und gewähltes Segment erweitert.
     *Offen (nach Abnahme):* feste Farben in den eigenen Masken auf Variablen umstellen (mit Test), Unterwegs mit
     Tippflächen ab 44 pt und unterer Leiste; danach ggf. als Standardthema für alle.
 37. **Wissensgraph und README** (S): nach Abschluss der Phase aktualisieren.
