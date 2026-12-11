@@ -1,0 +1,12 @@
+{
+    "fields": {
+        "umfang": "Umfang"
+    },
+    "options": {
+        "umfang": {
+            "mein": "Meine Akten",
+            "team": "Mein Team",
+            "alle": "Alle, die ich sehen darf"
+        }
+    }
+}

@@ -74,6 +74,12 @@ Fristen-Regeln PHP-Hooks.
    „Personen ohne Kontakt“. Inhalt: – überfällig, nächste 14 Tage, Berichte je Person mit Status,
    Personen ohne Kontakt; Filter je Betreuer:in/Team.
    *Prüfkriterium:* Montagmorgen in einer Ansicht erkennbar, was diese Woche fällig ist.
+   **Erledigt in 1.62.0:** Dashlet **„Fristen-Cockpit“** (`Tools/Cockpit/Cockpit`, Route `Betreuung/cockpit`) oben auf
+   der Startseite mit vier Spalten: überfällig, nächste 14 Tage, Berichte je aktiver Person mit Status (überfällig,
+   keine Frist, bald, geplant) und ohne persönlichen Kontakt seit der Warnfrist (Einstellung, Vorgabe 3 Monate);
+   Umfang Meine/Team/Alle, nur Lesbares. Bestand: einmal oben in den Standard und in Dashboards der Erweiterung
+   (Migration `Cockpit`, Merker `betreuungCockpitDashlet`). Geprüft: `tests/cockpit-test.php`; im Browser hell/dunkel,
+   Desktop/Handy.
 6. **Berichte vorbefüllen** (M): Neue Platzhalter `{{berichtszeitraum}}`, `{{betreuter.aufgabenkreise}}`,
    `{{betreuter.einwilligungsvorbehalt}}`, `{{betreuter.bestelltAm}}` und Listen-Platzhalter (Kontakte im Zeitraum,
    offene/abgeschlossene Vorgänge, erledigte Aufgaben, Ziele aus dem letzten Bericht); Berichtszeitraum aus letzter

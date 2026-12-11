@@ -13,9 +13,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.61.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.62.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.61.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.62.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -78,6 +78,14 @@ Rollen, Team und die Bezeichnungen „Institution“ und „Vorgang“ bleiben d
 | **Schriftstücke** (neu in 1.2) | Panel an der betreuten Person: alle ihr zugeordneten paperless-Dokumente, Volltextsuche, PDF-Vorschau |
 | **Posteingang** (neu in 1.1) | Scans aus paperless-ngx nacheinander einer Person zuordnen, mit Vorgang und Frist (siehe unten) |
 | Navigation | Auf Betreuung zugeschnitten. Wird nur bei der Erstinstallation gesetzt. Steht die Zeitzone dabei noch auf UTC, wird Europe/Berlin eingestellt, und der Wochenbeginn wird Montag. |
+
+### Fristen-Cockpit
+
+Oben auf der Startseite zeigt das **Fristen-Cockpit** auf einen Blick, was ansteht: **Überfällig**, **Nächste 14 Tage**,
+**Berichte** (je aktiver Person die nächste Frist für Vermögensverzeichnis, Anfangs-, Jahresbericht oder
+Rechnungslegung – rot, wenn überfällig oder wenn gar keine Berichtsfrist angelegt ist) und **Ohne Kontakt** (kein
+persönlicher Kontakt seit der Warnfrist, Vorgabe 3 Monate). Oben umschalten zwischen **Meine**, **Team** und **Alle**;
+es erscheint nur, was du sehen darfst. Das Dashlet lässt sich wie jedes andere verschieben oder entfernen.
 
 ### Fristen-Automatik
 

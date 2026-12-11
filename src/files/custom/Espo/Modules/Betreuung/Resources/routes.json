@@ -380,5 +380,10 @@
         "route": "/Betreuung/person/:id/faxversand",
         "method": "get",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Email"
+    },
+    {
+        "route": "/Betreuung/cockpit",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Cockpit"
     }
 ]

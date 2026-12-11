@@ -355,8 +355,9 @@ small, .small, .help-block, .text-muted.small {
   box-shadow: 0 0 0 3px var(--input-border-focus-rgba);
 }
 
-/* Reiter an Person und Vorgang als Segment-Steuerung */
-.record .tabs.btn-group {
+/* Reiter an Person und Vorgang (und andere Umschalter mit .bt-segment) als Segment-Steuerung */
+.record .tabs.btn-group,
+.btn-group.bt-segment {
   display: inline-flex;
   flex-wrap: wrap;
   width: fit-content;
@@ -367,7 +368,8 @@ small, .small, .help-block, .text-muted.small {
   border-radius: var(--9px);
   background: var(--bt-segment-track);
 }
-.record .tabs.btn-group > .btn {
+.record .tabs.btn-group > .btn,
+.btn-group.bt-segment > .btn {
   float: none;
   margin: 0;
   border: 0;
@@ -379,10 +381,12 @@ small, .small, .help-block, .text-muted.small {
   background: transparent;
   box-shadow: none;
 }
-.record .tabs.btn-group > .btn:hover {
+.record .tabs.btn-group > .btn:hover,
+.btn-group.bt-segment > .btn:hover {
   background: var(--btn-default-bg);
 }
-.record .tabs.btn-group > .btn.active {
+.record .tabs.btn-group > .btn.active,
+.btn-group.bt-segment > .btn.active {
   background: var(--bt-segment-selected);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 1px rgba(0, 0, 0, 0.04);
   font-weight: 600;

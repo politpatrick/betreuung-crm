@@ -1,0 +1,38 @@
+{
+    "view": "betreuung:views/dashlets/cockpit",
+    "aclScope": "Task",
+    "options": {
+        "fields": {
+            "title": {
+                "type": "varchar",
+                "required": true
+            },
+            "umfang": {
+                "type": "enum",
+                "options": [
+                    "mein",
+                    "team",
+                    "alle"
+                ]
+            }
+        },
+        "defaults": {
+            "title": "Fristen-Cockpit",
+            "umfang": "mein"
+        },
+        "layout": [
+            {
+                "rows": [
+                    [
+                        {
+                            "name": "title"
+                        },
+                        {
+                            "name": "umfang"
+                        }
+                    ]
+                ]
+            }
+        ]
+    }
+}

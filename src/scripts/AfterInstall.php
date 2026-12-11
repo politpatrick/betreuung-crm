@@ -37,6 +37,7 @@ class AfterInstall
         Migration\Ibans::class,
         Migration\OnlyofficeFreigabe::class,
         Migration\Dokumenttypen::class,
+        Migration\Cockpit::class,
     ];
 
     public function run(Container $container, array $params = []): void
