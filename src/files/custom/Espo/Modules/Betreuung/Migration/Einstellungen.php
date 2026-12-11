@@ -129,35 +129,11 @@ class Einstellungen implements Schritt
      */
     private function dashboard(): array
     {
+        // Nur das Fristen-Cockpit (Plan 5, Wunsch des Nutzers): Aufgaben, Fristen, Termine, Berichte, Kontakte und E-Mails
         $layout = [(object) ['name' => 'My Espo', 'layout' => [
-            (object) ['id' => 'bt-aufgaben', 'name' => 'Tasks', 'x' => 0, 'y' => 0, 'width' => 2, 'height' => 4],
-            (object) ['id' => 'bt-vorgaenge', 'name' => 'Cases', 'x' => 2, 'y' => 0, 'width' => 2, 'height' => 4],
-            (object) ['id' => 'bt-kalender', 'name' => 'Calendar', 'x' => 0, 'y' => 4, 'width' => 2, 'height' => 4],
-            (object) ['id' => 'bt-emails', 'name' => 'Emails', 'x' => 2, 'y' => 4, 'width' => 2, 'height' => 4],
+            (object) ['id' => Cockpit::ID, 'name' => 'BetreuungCockpit', 'x' => 0, 'y' => 0, 'width' => 4, 'height' => Cockpit::HOEHE],
         ]]];
-
-        $zeilen = fn (array ...$r) => (object) ['rows' => array_map(fn ($z) => array_map(fn ($f) => (object) $f, $z), $r)];
-
-        $optionen = (object) [
-            'bt-aufgaben' => (object) [
-                'title' => 'Meine Aufgaben', 'orderBy' => 'dateUpcoming', 'order' => 'asc', 'displayRecords' => 10,
-                'expandedLayout' => $zeilen([['name' => 'name', 'link' => true]],
-                    [['name' => 'dateEnd', 'soft' => true], ['name' => 'betreuter'], ['name' => 'parent']]),
-                'searchData' => (object) ['bool' => (object) ['onlyMy' => true], 'primary' => 'actualStartingNotInFuture'],
-            ],
-            'bt-vorgaenge' => (object) [
-                'title' => 'Meine Vorgänge', 'orderBy' => 'modifiedAt', 'order' => 'desc', 'displayRecords' => 10,
-                'expandedLayout' => $zeilen([['name' => 'name', 'link' => true]],
-                    [['name' => 'betreuter'], ['name' => 'vorgangsart'], ['name' => 'status']]),
-                'searchData' => (object) ['bool' => (object) ['onlyMy' => true], 'primary' => 'open'],
-            ],
-            'bt-kalender' => (object) [
-                'title' => 'Kalender', 'mode' => 'basicWeek', 'enabledScopeList' => ['Meeting', 'Call', 'Task'],
-            ],
-            'bt-emails' => (object) [
-                'title' => 'E-Mails', 'orderBy' => 'dateSent', 'order' => 'desc', 'displayRecords' => 10,
-            ],
-        ];
+        $optionen = (object) [Cockpit::ID => (object) ['title' => 'Fristen-Cockpit', 'umfang' => 'mein']];
 
         return [$layout, $optionen];
     }

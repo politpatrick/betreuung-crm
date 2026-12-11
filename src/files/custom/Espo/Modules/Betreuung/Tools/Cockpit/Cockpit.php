@@ -18,14 +18,18 @@ use Espo\ORM\EntityManager;
 
 /**
  * Fristen-Cockpit (Plan 5): was diese Woche zu tun ist, auf einen Blick – überfällige Aufgaben, Fälliges der nächsten
- * 14 Tage, je aktiver Person die nächste Berichtsfrist mit Status (auch „keine“) und Personen ohne persönlichen Kontakt
- * seit der Warnfrist. Umfang „mein“ (mir zugewiesen), „team“ (meinen Teams) oder „alle“; immer nur, was der Benutzer
- * lesen darf.
+ * 14 Tage, Termine von heute bis in 7 Tagen, je aktiver Person die nächste Berichtsfrist mit Status (auch „keine“),
+ * Personen ohne persönlichen Kontakt seit der Warnfrist und der Stand der E-Mails (ungelesen im eigenen Posteingang,
+ * eingegangen ohne Akte). Umfang „mein“ (mir zugewiesen), „team“ (meinen Teams) oder „alle“; immer nur, was der Benutzer
+ * lesen darf. E-Mails gelten immer für den Benutzer selbst.
  */
 class Cockpit
 {
     public const BERICHTE = ['Vermögensverzeichnis', 'Anfangsbericht', 'Jahresbericht', 'Rechnungslegung'];
     private const TAGE = 14;
+    private const TERMIN_TAGE = 7;
+    private const MAILS_TAGE = 90;
+    private const MAILS_LISTE = 5;
     private const OFFEN = ['Completed', 'Canceled'];
     private const REIHENFOLGE = ['ueberfaellig' => 0, 'keine' => 1, 'bald' => 2, 'geplant' => 3];
 
@@ -61,8 +65,79 @@ class Cockpit
             'bald' => $bald,
             'berichte' => $this->berichte($fuer, $personen, $heute, $bis),
             'ohneKontakt' => $this->ohneKontakt($personen, $heute, $monate),
+            'termine' => $this->termine($fuer, $umfang, $benutzer, $heute),
+            'emails' => $this->emails($fuer),
             'kontaktMonate' => $monate,
         ];
+    }
+
+    /**
+     * Geplante Termine von heute bis in 7 Tagen, nach Beginn. „mein“: mir zugewiesen oder ich bin eingeladen.
+     *
+     * @param ?list<string> $benutzer
+     * @return list<array<string, ?string>>
+     */
+    private function termine(User $fuer, string $umfang, ?array $benutzer, string $heute): array
+    {
+        $zone = new DateTimeZone($this->config->get('timeZone') ?: 'Europe/Berlin');
+        $von = (new DateTimeImmutable($heute, $zone))->setTimezone(new DateTimeZone('UTC'));
+        $bis = $von->modify('+' . (self::TERMIN_TAGE + 1) . ' days');
+        $wer = match (true) {
+            $benutzer === null => [],
+            $umfang === 'mein' => ['OR' => [['assignedUserId' => $fuer->getId()], ['users.id' => $fuer->getId()]]],
+            default => ['assignedUserId' => $benutzer],
+        };
+        $abfrage = $this->entityManager->getRDBRepository('Meeting')->distinct()
+            ->where(['status' => 'Planned', 'dateStart>=' => $von->format('Y-m-d H:i:s'), 'dateStart<' => $bis->format('Y-m-d H:i:s')] + $wer)
+            ->order('dateStart');
+        $liste = [];
+
+        foreach (($umfang === 'mein' ? $abfrage->leftJoin('users') : $abfrage)->find() as $m) {
+            if (!$this->aclManager->checkEntityRead($fuer, $m)) {
+                continue;
+            }
+
+            $beginn = (new DateTimeImmutable($m->get('dateStart'), new DateTimeZone('UTC')))->setTimezone($zone);
+            $person = $m->get('parentType') === 'Betreuter';
+            $person && $m->loadParentNameField('parent');
+            $liste[] = ['id' => $m->getId(), 'name' => (string) $m->get('name'), 'beginn' => $beginn->format('Y-m-d H:i'),
+                'ganztags' => $m->get('isAllDay') ? '1' : null, 'ort' => $m->get('ort') ?: null, 'kontaktart' => $m->get('kontaktart') ?: null,
+                'personId' => $person ? $m->get('parentId') : null, 'person' => $person ? $m->get('parentName') : null];
+        }
+
+        return $liste;
+    }
+
+    /**
+     * Stand der E-Mails des Benutzers: ungelesen im Posteingang (Zahl und die neuesten), eingegangen ohne Akte (90 Tage).
+     *
+     * @return array{ungelesen: int, liste: list<array<string, string>>, ohneAkte: int}
+     */
+    private function emails(User $fuer): array
+    {
+        if (!$this->aclManager->checkScope($fuer, 'Email', 'read')) {
+            return ['ungelesen' => 0, 'liste' => [], 'ohneAkte' => 0];
+        }
+
+        $ungelesen = $this->entityManager->getRDBRepository('Email')->join('users')->where(['status' => 'Archived', 'users.id' => $fuer->getId(),
+            'usersMiddle.isRead' => false, 'usersMiddle.inTrash' => false, 'usersMiddle.inArchive' => false]);
+        $liste = array_map(function ($m) {
+            $m->loadLinkField('betreuter');
+            // Absender: Name aus „Name <adresse>“, sonst die Adresse
+            $von = (string) $m->get('fromString');
+            $von = preg_match('/^\s*"?(.*?)"?\s*<[^>]+>\s*$/', $von, $t) && $t[1] !== '' ? $t[1] : ($von ?: (string) $m->get('from'));
+
+            return ['id' => $m->getId(), 'betreff' => (string) $m->get('name'), 'von' => $von, 'datum' => (string) $m->get('dateSent'),
+                'personId' => (string) $m->get('betreuterId'), 'person' => (string) $m->get('betreuterName')];
+        }, iterator_to_array((clone $ungelesen)->order('dateSent', 'DESC')->limit(0, self::MAILS_LISTE)->find()));
+        $ohneAkte = 0;
+
+        foreach ($this->entityManager->getRDBRepository('Email')->where(['status' => 'Archived', 'betreuterId' => null,
+            'dateSent>=' => date('Y-m-d H:i:s', strtotime('-' . self::MAILS_TAGE . ' days'))])->find() as $m) {
+            $this->aclManager->checkEntityRead($fuer, $m) && $ohneAkte++;
+        }
+
+        return ['ungelesen' => (clone $ungelesen)->count(), 'liste' => array_values($liste), 'ohneAkte' => $ohneAkte];
     }
 
     /** @return ?list<string> null = alle */

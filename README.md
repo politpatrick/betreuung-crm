@@ -13,9 +13,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.62.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.63.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.62.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.63.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -81,11 +81,21 @@ Rollen, Team und die Bezeichnungen „Institution“ und „Vorgang“ bleiben d
 
 ### Fristen-Cockpit
 
-Oben auf der Startseite zeigt das **Fristen-Cockpit** auf einen Blick, was ansteht: **Überfällig**, **Nächste 14 Tage**,
-**Berichte** (je aktiver Person die nächste Frist für Vermögensverzeichnis, Anfangs-, Jahresbericht oder
-Rechnungslegung – rot, wenn überfällig oder wenn gar keine Berichtsfrist angelegt ist) und **Ohne Kontakt** (kein
-persönlicher Kontakt seit der Warnfrist, Vorgabe 3 Monate). Oben umschalten zwischen **Meine**, **Team** und **Alle**;
-es erscheint nur, was du sehen darfst. Das Dashlet lässt sich wie jedes andere verschieben oder entfernen.
+Die Startseite ist das **Fristen-Cockpit** – alles Wichtige auf einer Bildschirmseite, ohne Scrollen:
+
+| Kachel | Inhalt |
+|---|---|
+| **Überfällig** | offene Aufgaben mit abgelaufener Frist |
+| **Nächste 14 Tage** | was demnächst fällig wird |
+| **Termine (7 Tage)** | geplante Termine von heute bis in einer Woche, mit Uhrzeit, Person und Ort |
+| **Berichte** | je aktiver Person die nächste Frist für Vermögensverzeichnis, Anfangs-, Jahresbericht oder Rechnungslegung – rot, wenn überfällig oder wenn gar keine Berichtsfrist angelegt ist |
+| **Ohne Kontakt** | kein persönlicher Kontakt seit der Warnfrist (Vorgabe 3 Monate) |
+| **E-Mails ungelesen** | die neuesten ungelesenen Mails im eigenen Posteingang, dazu „… eingegangene ohne Akte zuordnen“ |
+
+Je Kachel stehen höchstens fünf Einträge, der Rest über „und N weitere“. Oben umschalten zwischen **Meine**, **Team**
+und **Alle**; es erscheint nur, was du sehen darfst (E-Mails immer deine eigenen). Die früheren Kacheln Aufgaben,
+Vorgänge, Kalender und E-Mails sind damit entfallen; eigene Kacheln lassen sich weiter über das Menü des Dashboards
+ergänzen.
 
 ### Fristen-Automatik
 

@@ -80,6 +80,10 @@ Fristen-Regeln PHP-Hooks.
    Umfang Meine/Team/Alle, nur Lesbares. Bestand: einmal oben in den Standard und in Dashboards der Erweiterung
    (Migration `Cockpit`, Merker `betreuungCockpitDashlet`). Geprüft: `tests/cockpit-test.php`; im Browser hell/dunkel,
    Desktop/Handy.
+   **1.63.0 (Wunsch des Nutzers):** Cockpit allein auf der Startseite und ohne Scrollen – dazu **Termine** (heute bis
+   7 Tage) und **E-Mails** (ungelesen, ohne Akte); sechs Kacheln in drei Spalten, je höchstens fünf Einträge. Die
+   Standardkacheln Aufgaben, Vorgänge, Kalender, E-Mails entfallen (Merker `betreuungCockpitAllein`, eigene Kacheln
+   bleiben darunter). Höhe 3,75 (EspoCRM rechnet eine Einheit als vier Rasterzeilen à ca. 46 px).
 6. **Berichte vorbefüllen** (M): Neue Platzhalter `{{berichtszeitraum}}`, `{{betreuter.aufgabenkreise}}`,
    `{{betreuter.einwilligungsvorbehalt}}`, `{{betreuter.bestelltAm}}` und Listen-Platzhalter (Kontakte im Zeitraum,
    offene/abgeschlossene Vorgänge, erledigte Aufgaben, Ziele aus dem letzten Bericht); Berichtszeitraum aus letzter

@@ -12,14 +12,18 @@ use Espo\Core\Utils\Config\ConfigWriter;
 use Espo\ORM\EntityManager;
 
 /**
- * Fristen-Cockpit (Plan 5) einmalig oben ins Dashboard: in den Standard für neue Benutzer und in die Dashboards der
- * Benutzer, die noch das Dashboard der Erweiterung haben (Kachel „bt-aufgaben“). Merker betreuungCockpitDashlet –
- * wer das Cockpit danach entfernt, bekommt es nicht wieder.
+ * Fristen-Cockpit (Plan 5) im Dashboard, je einmal (Merker, damit eigene Änderungen danach bleiben):
+ * 1. betreuungCockpitDashlet – oben einsetzen, in den Standard und in Dashboards mit den Kacheln der Erweiterung;
+ * 2. betreuungCockpitAllein – Wunsch des Nutzers (11.12.2026): nur noch das Cockpit, seitenfüllend; die vier
+ *    Standardkacheln (Aufgaben, Vorgänge, Kalender, E-Mails) fallen weg, selbst hinzugefügte rücken darunter.
  */
 class Cockpit implements Schritt
 {
     public const ID = 'bt-cockpit';
-    private const HOEHE = 5;
+    /** Dashlet-Höhe: EspoCRM rechnet eine Einheit als vier Rasterzeilen (je ca. 46 px); 3,75 ≈ 690 px passt mit
+     *  Kopfzeile auf eine Laptop-Bildschirmseite */
+    public const HOEHE = 3.75;
+    private const STANDARD = ['bt-aufgaben', 'bt-vorgaenge', 'bt-kalender', 'bt-emails'];
 
     public function __construct(
         private EntityManager $entityManager,
@@ -29,11 +33,21 @@ class Cockpit implements Schritt
 
     public function ausfuehren(string $dateien): void
     {
-        if ($this->config->get('betreuungCockpitDashlet')) {
-            return;
-        }
+        foreach (['betreuungCockpitDashlet' => [self::class, 'einfuegen'], 'betreuungCockpitAllein' => [self::class, 'allein']] as $merker => $schritt) {
+            if ($this->config->get($merker)) {
+                continue;
+            }
 
-        if ($neu = self::einfuegen($this->config->get('dashboardLayout') ?? [], $this->config->get('dashletsOptions') ?? (object) [])) {
+            $this->anwenden($schritt);
+            $this->configWriter->set($merker, true);
+            $this->configWriter->save();
+        }
+    }
+
+    /** Schritt auf den Standard und auf die Dashboards aller aktiven Benutzer anwenden. */
+    private function anwenden(callable $schritt): void
+    {
+        if ($neu = $schritt($this->config->get('dashboardLayout') ?? [], $this->config->get('dashletsOptions') ?? (object) [])) {
             $this->configWriter->set('dashboardLayout', $neu[0]);
             $this->configWriter->set('dashletsOptions', $neu[1]);
         }
@@ -41,14 +55,11 @@ class Cockpit implements Schritt
         foreach ($this->entityManager->getRDBRepository('User')->where(['type' => ['admin', 'regular'], 'isActive' => true])->find() as $u) {
             $p = $this->entityManager->getEntityById('Preferences', $u->getId());
 
-            if ($p && ($neu = self::einfuegen($p->get('dashboardLayout') ?? [], $p->get('dashletsOptions') ?? (object) []))) {
+            if ($p && ($neu = $schritt($p->get('dashboardLayout') ?? [], $p->get('dashletsOptions') ?? (object) []))) {
                 $p->set(['dashboardLayout' => $neu[0], 'dashletsOptions' => $neu[1]]);
                 $this->entityManager->saveEntity($p);
             }
         }
-
-        $this->configWriter->set('betreuungCockpitDashlet', true);
-        $this->configWriter->save();
     }
 
     /**
@@ -76,5 +87,50 @@ class Cockpit implements Schritt
         $optionen->{self::ID} = (object) ['title' => 'Fristen-Cockpit', 'umfang' => 'mein'];
 
         return [$layout, $optionen];
+    }
+
+    /**
+     * Nur noch das Cockpit: Standardkacheln der Erweiterung entfernen, Cockpit oben seitenfüllend, übrige darunter;
+     * null, wenn kein Cockpit im ersten Reiter ist oder nichts zu tun bleibt.
+     *
+     * @param list<object> $layout
+     * @return ?array{list<object>, object}
+     */
+    public static function allein(array $layout, object $optionen): ?array
+    {
+        $layout = json_decode(json_encode($layout));
+        $optionen = json_decode(json_encode($optionen)) ?: (object) [];
+        $kacheln = $layout[0]->layout ?? [];
+        $ids = array_column($kacheln, 'id');
+
+        if (!in_array(self::ID, $ids, true) || (!array_intersect(self::STANDARD, $ids) && (float) self::cockpit($kacheln)->height === self::HOEHE)) {
+            return null;
+        }
+
+        $uebrig = array_values(array_filter($kacheln, fn ($k) => $k->id !== self::ID && !in_array($k->id, self::STANDARD, true)));
+        $oben = min(array_merge([PHP_INT_MAX], array_map(fn ($k) => $k->y, $uebrig)));
+
+        foreach ($uebrig as $k) {
+            $k->y = $k->y - $oben + self::HOEHE;
+        }
+
+        $cockpit = self::cockpit($kacheln);
+        $cockpit->x = 0;
+        $cockpit->y = 0;
+        $cockpit->width = 4;
+        $cockpit->height = self::HOEHE;
+        $layout[0]->layout = [$cockpit, ...$uebrig];
+
+        foreach (self::STANDARD as $id) {
+            unset($optionen->$id);
+        }
+
+        return [$layout, $optionen];
+    }
+
+    /** @param list<object> $kacheln */
+    private static function cockpit(array $kacheln): object
+    {
+        return array_values(array_filter($kacheln, fn ($k) => $k->id === self::ID))[0];
     }
 }

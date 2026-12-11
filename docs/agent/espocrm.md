@@ -129,3 +129,7 @@ Jeder Punkt hat schon einmal Zeit gekostet. Neue Erkenntnisse hier ergänzen, ü
 - **Pocket ID startet nach dem Aufwachen des Macs neu** („host is not registered“): keine Störung, sondern die
   angehaltene VM. Zur Ursachensuche ausführliche Protokolle mit `POCKET_ID_LOG_LEVEL=debug docker compose … up -d
   --no-deps pocket-id`, Abgleich mit `pmset -g log | grep Wake`. Import einer Sicherung nur bei gestopptem Dienst.
+- **Dashlet-Höhe:** Eine Einheit von `height` im Dashboard-Layout sind vier Rasterzeilen (je ca. 46 px bei 14 px
+  Schrift), also rund 184 px – nicht die 40 px aus `dashboardCellHeight`. Viertelschritte (3,75) sind erlaubt.
+- **Namen von Bezügen in Listen:** `find()` lädt `parentName` bzw. `…Name` von Links nicht; `loadParentNameField('parent')`
+  bzw. `loadLinkField('betreuter')` aufrufen.
