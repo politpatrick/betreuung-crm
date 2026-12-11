@@ -67,7 +67,12 @@
     "dashlets": {
         "Cases": "Meine Vorgänge",
         "BetreuungVertretung": "Vertretung",
-        "BetreuungCockpit": "Fristen-Cockpit"
+        "BetreuungUeberfaellig": "Überfällig",
+        "BetreuungBald": "Nächste 14 Tage",
+        "BetreuungTermine": "Termine (7 Tage)",
+        "BetreuungBerichte": "Berichte",
+        "BetreuungOhneKontakt": "Ohne Kontakt",
+        "BetreuungEmails": "E-Mails ungelesen"
     },
     "themes": {
         "Betreuung": "Betreuung (hell/dunkel nach System)"

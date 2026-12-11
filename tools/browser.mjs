@@ -1,6 +1,6 @@
 // Browserprüfung echter Masken über das DevTools-Protokoll (ohne Abhängigkeiten): meldet sich mit dem Claude-Konto aus
 // dienste.env in EspoCRM an und arbeitet Schritte ab. Aufruf:
-//   node tools/browser.mjs <Ausgabeordner> 'geh:#Betreuter/view/<id>' 'klick:<css>[|Text]' 'tipp:<css>|Wert' 'warte:<ms>' 'js:<Ausdruck>' 'bild:<name>' 'handy:' 'schema:dark|light' 'medien:prefers-reduced-motion=reduce,…'
+//   node tools/browser.mjs <Ausgabeordner> 'geh:#Betreuter/view/<id>' 'klick:<css>[|Text]' 'tipp:<css>|Wert' 'warte:<ms>' 'js:<Ausdruck>' 'bild:<name>' 'handy:' 'fenster:1280x720' 'schema:dark|light' 'medien:prefers-reduced-motion=reduce,…'
 // Chromium aus dem Playwright-Cache (CHROME= überschreibt), EspoCRM unter ESPO_URL (Standard http://localhost:8090),
 // Browsersprache mit BROWSER_LANG (z. B. en-US).
 // Nur mit Beispielpersonen (Musterstadt) arbeiten; angelegte Testeinträge danach entfernen.
@@ -71,6 +71,7 @@ for (const s of schritte) {
       el.dispatchEvent(new Event('input', {bubbles: true})); el.dispatchEvent(new Event('change', {bubbles: true})); return true; })()`)); }
   if (art === 'medien') { await cdp('Emulation.setEmulatedMedia', {features: wert.split(',').map(x => ({name: x.split('=')[0], value: x.split('=')[1]}))}); await warte(800); console.log('medien', wert); }
   if (art === 'schema') { await cdp('Emulation.setEmulatedMedia', {features: [{name: 'prefers-color-scheme', value: wert}]}); await warte(800); console.log('schema', wert); }
+  if (art === 'fenster') { const [b, h] = wert.split('x').map(Number); await cdp('Emulation.setDeviceMetricsOverride', {width: b, height: h, deviceScaleFactor: 1, mobile: false}); await warte(800); console.log('fenster', wert); }
   if (art === 'handy') { await cdp('Emulation.setDeviceMetricsOverride', {width: 390, height: 844, deviceScaleFactor: 2, mobile: true}); await warte(800); console.log('handy', true); }
   if (art === 'warte') await warte(+wert);
   if (art === 'js') console.log('js:', JSON.stringify(await js(wert)));

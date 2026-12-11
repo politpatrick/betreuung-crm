@@ -14,5 +14,6 @@
                 "view": "betreuung:views/vertretung/panels/aufgaben"
             }
         ]
-    }
+    },
+    "color": "#8E8E93"
 }

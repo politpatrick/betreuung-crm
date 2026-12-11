@@ -1,4 +1,5 @@
 {
     "controller": "controllers/record",
-    "iconClass": "fas fa-file-signature"
+    "iconClass": "fas fa-file-signature",
+    "color": "#FF2D55"
 }

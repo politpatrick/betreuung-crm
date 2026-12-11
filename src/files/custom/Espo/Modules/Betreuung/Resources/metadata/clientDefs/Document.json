@@ -69,5 +69,6 @@
             "checkVisibilityFunction": "darfFax",
             "iconClass": "fas fa-fax"
         }
-    ]
+    ],
+    "color": "#A2845E"
 }

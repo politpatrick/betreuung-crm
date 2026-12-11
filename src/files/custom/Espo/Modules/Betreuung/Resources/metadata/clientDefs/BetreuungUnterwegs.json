@@ -1,4 +1,5 @@
 {
     "controller": "betreuung:controllers/unterwegs",
-    "iconClass": "fas fa-person-walking"
+    "iconClass": "fas fa-person-walking",
+    "color": "#00C7BE"
 }

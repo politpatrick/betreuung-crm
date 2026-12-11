@@ -15,7 +15,9 @@ use Espo\ORM\EntityManager;
  * Fristen-Cockpit (Plan 5) im Dashboard, je einmal (Merker, damit eigene Änderungen danach bleiben):
  * 1. betreuungCockpitDashlet – oben einsetzen, in den Standard und in Dashboards mit den Kacheln der Erweiterung;
  * 2. betreuungCockpitAllein – Wunsch des Nutzers (11.12.2026): nur noch das Cockpit, seitenfüllend; die vier
- *    Standardkacheln (Aufgaben, Vorgänge, Kalender, E-Mails) fallen weg, selbst hinzugefügte rücken darunter.
+ *    Standardkacheln (Aufgaben, Vorgänge, Kalender, E-Mails) fallen weg, selbst hinzugefügte rücken darunter;
+ * 3. betreuungCockpitPanels – Wunsch des Nutzers (11.12.2026): statt des einen Cockpits sechs flache Panels, je zwei
+ *    nebeneinander in drei Reihen (Höhe 1), damit die Startseite ohne Scrollen passt.
  */
 class Cockpit implements Schritt
 {
@@ -24,6 +26,17 @@ class Cockpit implements Schritt
      *  Kopfzeile auf eine Laptop-Bildschirmseite */
     public const HOEHE = 3.75;
     private const STANDARD = ['bt-aufgaben', 'bt-vorgaenge', 'bt-kalender', 'bt-emails'];
+    /** Panels: Dashlet-Name => [Kachel-ID, Titel], in Lesereihenfolge */
+    public const PANELS = ['BetreuungUeberfaellig', 'BetreuungBald', 'BetreuungTermine', 'BetreuungBerichte', 'BetreuungOhneKontakt',
+        'BetreuungEmails'];
+    private const PANEL_DATEN = [
+        'BetreuungUeberfaellig' => ['bt-ueberfaellig', 'Überfällig'],
+        'BetreuungBald' => ['bt-bald', 'Nächste 14 Tage'],
+        'BetreuungTermine' => ['bt-termine', 'Termine (7 Tage)'],
+        'BetreuungBerichte' => ['bt-berichte', 'Berichte'],
+        'BetreuungOhneKontakt' => ['bt-ohne-kontakt', 'Ohne Kontakt'],
+        'BetreuungEmails' => ['bt-mails-ungelesen', 'E-Mails ungelesen'],
+    ];
 
     public function __construct(
         private EntityManager $entityManager,
@@ -33,7 +46,10 @@ class Cockpit implements Schritt
 
     public function ausfuehren(string $dateien): void
     {
-        foreach (['betreuungCockpitDashlet' => [self::class, 'einfuegen'], 'betreuungCockpitAllein' => [self::class, 'allein']] as $merker => $schritt) {
+        $schritte = ['betreuungCockpitDashlet' => [self::class, 'einfuegen'], 'betreuungCockpitAllein' => [self::class, 'allein'],
+            'betreuungCockpitPanels' => [self::class, 'panels']];
+
+        foreach ($schritte as $merker => $schritt) {
             if ($this->config->get($merker)) {
                 continue;
             }
@@ -132,5 +148,43 @@ class Cockpit implements Schritt
     private static function cockpit(array $kacheln): object
     {
         return array_values(array_filter($kacheln, fn ($k) => $k->id === self::ID))[0];
+    }
+
+    /**
+     * Sechs Panels statt des Cockpits: je zwei nebeneinander in drei Reihen (Höhe 1), übrige Kacheln darunter; der
+     * Umfang des Cockpits geht auf alle Panels über. null, wenn kein Cockpit im ersten Reiter ist.
+     *
+     * @param list<object> $layout
+     * @return ?array{list<object>, object}
+     */
+    public static function panels(array $layout, object $optionen): ?array
+    {
+        $layout = json_decode(json_encode($layout));
+        $optionen = json_decode(json_encode($optionen)) ?: (object) [];
+        $kacheln = $layout[0]->layout ?? [];
+
+        if (!in_array(self::ID, array_column($kacheln, 'id'), true)) {
+            return null;
+        }
+
+        $umfang = $optionen->{self::ID}->umfang ?? 'mein';
+        $uebrig = array_values(array_filter($kacheln, fn ($k) => $k->id !== self::ID));
+        $oben = min(array_merge([PHP_INT_MAX], array_map(fn ($k) => $k->y, $uebrig)));
+        $neu = [];
+
+        foreach (self::PANELS as $i => $name) {
+            [$id, $titel] = self::PANEL_DATEN[$name];
+            $neu[] = (object) ['id' => $id, 'name' => $name, 'x' => ($i % 2) * 2, 'y' => intdiv($i, 2), 'width' => 2, 'height' => 1];
+            $optionen->$id = (object) ['title' => $titel, 'umfang' => $umfang];
+        }
+
+        foreach ($uebrig as $k) {
+            $k->y = $k->y - $oben + 3;
+        }
+
+        $layout[0]->layout = [...$neu, ...$uebrig];
+        unset($optionen->{self::ID});
+
+        return [$layout, $optionen];
     }
 }

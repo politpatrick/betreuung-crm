@@ -32,5 +32,6 @@
             "scope": "BetreuungVertretung",
             "liste": true
         }
-    ]
+    ],
+    "color": "#8E8E93"
 }

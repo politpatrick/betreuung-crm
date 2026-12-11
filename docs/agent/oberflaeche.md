@@ -69,6 +69,8 @@ Gesammelt aus der Zusammenarbeit; beim Bauen neuer Masken gilt alles hier. Neue 
   Variable (früher `--danger`) greift sonst still auf die feste Farbe zurück. Test `tests/js/farben-test.cjs`;
   Ausnahme nur Druckansichten im eigenen Fenster.
 - Gestaltung gehört ins Thema (`css/thema.css`, Variablen überschreiben), nicht in einzelne Masken.
+- **Farbschema je Bereich:** Farbe steht nur in `clientDefs.<Bereich>.color` (Apples Systemfarben, Liste in
+  `tests/farbschema-test.php`); Symbole über `betreuung:symbol`. Neuer Bereich → Farbe des passenden Aspekts.
 - Tippflächen auf dem Handy ab 44 px; Bewegung, Transparenz und Kontrast folgen den Systemeinstellungen
   (`prefers-reduced-motion`, `prefers-reduced-transparency`, `prefers-contrast`).
 - Prüfen hell und dunkel, Desktop und Handy: `tools/browser.mjs` mit `schema:dark`, `handy:`,

@@ -1,6 +1,6 @@
 {
-    "view": "betreuung:views/dashlets/cockpit",
-    "aclScope": "Task",
+    "view": "betreuung:views/dashlets/cockpit-teil",
+    "aclScope": "Betreuter",
     "options": {
         "fields": {
             "title": {
@@ -17,7 +17,7 @@
             }
         },
         "defaults": {
-            "title": "Fristen-Cockpit",
+            "title": "Ohne Kontakt",
             "umfang": "mein"
         },
         "layout": [
@@ -34,5 +34,6 @@
                 ]
             }
         ]
-    }
+    },
+    "bereich": "Meeting"
 }

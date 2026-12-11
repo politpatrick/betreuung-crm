@@ -7,5 +7,6 @@
             "select": true,
             "layout": "listSmall"
         }
-    }
+    },
+    "color": "#007AFF"
 }

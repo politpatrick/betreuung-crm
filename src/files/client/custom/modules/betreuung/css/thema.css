@@ -413,6 +413,12 @@ small, .small, .help-block, .text-muted.small {
 .field > input.form-checkbox[type="checkbox"]:checked {
   background-color: var(--bt-switch-on);
   background-position: var(--16px) 0;
+  border: 0;
+}
+/* EspoCRM zeichnet in angehakte Kästchen ein Häkchen (::before) – im Umschalter irritiert es */
+.field > input.form-checkbox[type="checkbox"]::before,
+.field > input.form-checkbox[type="checkbox"]:checked::before {
+  content: none;
 }
 .field > input.form-checkbox[type="checkbox"]:focus-visible {
   outline: none;

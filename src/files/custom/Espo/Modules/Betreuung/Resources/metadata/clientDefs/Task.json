@@ -13,5 +13,6 @@
                 "view": "betreuung:views/task/panels/akte"
             }
         ]
-    }
+    },
+    "color": "#FF9500"
 }

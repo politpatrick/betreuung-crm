@@ -20,7 +20,8 @@ use Espo\Entities\User;
 use Espo\Modules\Betreuung\Tools\Cockpit\Cockpit as Werkzeug;
 
 /**
- * GET Betreuung/cockpit?umfang=mein|team|alle – Fristen-Cockpit (Plan 5) für den angemeldeten Benutzer.
+ * GET Betreuung/cockpit?umfang=mein|team|alle[&teil=…] – Fristen-Cockpit (Plan 5) für den angemeldeten Benutzer; mit teil
+ * nur dieser Teil (ein Panel).
  */
 class Cockpit implements Action
 {
@@ -40,6 +41,9 @@ class Cockpit implements Action
         $umfang = in_array($request->getQueryParam('umfang'), ['mein', 'team', 'alle'], true) ? $request->getQueryParam('umfang') : 'mein';
         $heute = (new DateTimeImmutable('now', new DateTimeZone($this->config->get('timeZone') ?: 'Europe/Berlin')))->format('Y-m-d');
 
-        return ResponseComposer::json($this->cockpit->daten($this->user, $umfang, $heute));
+        $teil = $request->getQueryParam('teil');
+        $teile = in_array($teil, ['ueberfaellig', 'bald', 'termine', 'berichte', 'ohneKontakt', 'emails'], true) ? [$teil] : null;
+
+        return ResponseComposer::json($this->cockpit->daten($this->user, $umfang, $heute, $teile));
     }
 }

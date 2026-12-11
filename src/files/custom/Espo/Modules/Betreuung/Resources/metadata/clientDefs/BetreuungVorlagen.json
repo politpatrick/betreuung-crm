@@ -26,5 +26,6 @@
             "scope": "BetreuungAbrechnungsvorlage",
             "text": "Vorlagen für Vergütungsanträge nach dem VBVG."
         }
-    ]
+    ],
+    "color": "#FF2D55"
 }

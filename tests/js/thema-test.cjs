@@ -71,7 +71,8 @@ check('Bedienelemente: Segment-Reiter, Umschalter, Blatt-Dialog auf dem Handy', 
     /\.tabs\.btn-group > \.btn\.active/.test(css),
     /\.field > input\.form-checkbox\[type="checkbox"\]:checked/.test(css),
     /@media \(max-width: 767px\)[\s\S]*\.modal-content/.test(css),
-], [true, true, true]);
+    /\.field > input\.form-checkbox\[type="checkbox"\](?::checked)?::before\s*\{[^}]*content:\s*none/.test(css),
+], [true, true, true, true]);
 
 check('Grundthema je Systemeinstellung', [
     /@import url\("[^"]*\/css\/espo\/light\.css"\) \(prefers-color-scheme: light\);/.test(css),

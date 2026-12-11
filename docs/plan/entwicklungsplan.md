@@ -93,6 +93,11 @@ Fristen-Regeln PHP-Hooks.
    7 Tage) und **E-Mails** (ungelesen, ohne Akte); sechs Kacheln in drei Spalten, je höchstens fünf Einträge. Die
    Standardkacheln Aufgaben, Vorgänge, Kalender, E-Mails entfallen (Merker `betreuungCockpitAllein`, eigene Kacheln
    bleiben darunter). Höhe 3,75 (EspoCRM rechnet eine Einheit als vier Rasterzeilen à ca. 46 px).
+   **1.65.0 (Rückmeldung des Nutzers, scrollte auf seinem Bildschirm noch):** sechs eigene flache Panels
+   (Dashlets `BetreuungUeberfaellig` … `BetreuungEmails`, Höhe 1, je zwei nebeneinander), jedes zeigt so viele
+   Einträge, wie hineinpassen; geprüft bei 1280×700 und 1440×900 ohne Scrollen. Migration Schritt 3
+   (`betreuungCockpitPanels`). Dazu **Farbschema** je Bereich aus Apples Systemfarben in den Metadaten
+   (`clientDefs.<Bereich>.color`, Test `farbschema-test`) und Umschalter ohne Häkchen.
 6. **Berichte vorbefüllen** (M): Neue Platzhalter `{{berichtszeitraum}}`, `{{betreuter.aufgabenkreise}}`,
    `{{betreuter.einwilligungsvorbehalt}}`, `{{betreuter.bestelltAm}}` und Listen-Platzhalter (Kontakte im Zeitraum,
    offene/abgeschlossene Vorgänge, erledigte Aufgaben, Ziele aus dem letzten Bericht); Berichtszeitraum aus letzter

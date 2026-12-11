@@ -1,4 +1,5 @@
 {
     "controller": "controllers/record",
-    "iconClass": "fas fa-stamp"
+    "iconClass": "fas fa-stamp",
+    "color": "#FF2D55"
 }

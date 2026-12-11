@@ -1,4 +1,5 @@
 {
     "controller": "controllers/record",
-    "iconClass": "fas fa-paper-plane"
+    "iconClass": "fas fa-paper-plane",
+    "color": "#8E8E93"
 }

@@ -119,7 +119,7 @@
             }
         ]
     },
-    "color": "#4a7ab5",
+    "color": "#007AFF",
     "iconClass": "fas fa-user-shield",
     "relationshipPanels": {
         "betreuungsgericht": {

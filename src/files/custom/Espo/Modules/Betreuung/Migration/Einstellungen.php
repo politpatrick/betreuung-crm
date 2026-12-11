@@ -141,12 +141,12 @@ class Einstellungen implements Schritt
      */
     private function dashboard(): array
     {
-        // Nur das Fristen-Cockpit (Plan 5, Wunsch des Nutzers): Aufgaben, Fristen, Termine, Berichte, Kontakte und E-Mails
-        $layout = [(object) ['name' => 'My Espo', 'layout' => [
+        // Sechs Panels des Fristen-Cockpits (Plan 5, Wunsch des Nutzers): Überfällig, Nächste 14 Tage, Termine, Berichte,
+        // Ohne Kontakt, E-Mails – auf einer Seite ohne Scrollen
+        $cockpit = [(object) ['name' => 'My Espo', 'layout' => [
             (object) ['id' => Cockpit::ID, 'name' => 'BetreuungCockpit', 'x' => 0, 'y' => 0, 'width' => 4, 'height' => Cockpit::HOEHE],
         ]]];
-        $optionen = (object) [Cockpit::ID => (object) ['title' => 'Fristen-Cockpit', 'umfang' => 'mein']];
 
-        return [$layout, $optionen];
+        return Cockpit::panels($cockpit, (object) [Cockpit::ID => (object) ['umfang' => 'mein']]);
     }
 }

@@ -10,5 +10,6 @@
             "select": false,
             "layout": "listSmall"
         }
-    }
+    },
+    "color": "#5856D6"
 }

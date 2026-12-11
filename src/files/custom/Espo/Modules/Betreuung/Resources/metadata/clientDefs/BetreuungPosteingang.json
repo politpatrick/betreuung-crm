@@ -1,5 +1,5 @@
 {
     "controller": "betreuung:controllers/posteingang",
     "iconClass": "fas fa-inbox",
-    "color": "#e5534b"
+    "color": "#FF3B30"
 }

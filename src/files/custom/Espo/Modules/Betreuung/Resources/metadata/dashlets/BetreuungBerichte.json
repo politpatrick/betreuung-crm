@@ -1,0 +1,39 @@
+{
+    "view": "betreuung:views/dashlets/cockpit-teil",
+    "aclScope": "Task",
+    "options": {
+        "fields": {
+            "title": {
+                "type": "varchar",
+                "required": true
+            },
+            "umfang": {
+                "type": "enum",
+                "options": [
+                    "mein",
+                    "team",
+                    "alle"
+                ]
+            }
+        },
+        "defaults": {
+            "title": "Berichte",
+            "umfang": "mein"
+        },
+        "layout": [
+            {
+                "rows": [
+                    [
+                        {
+                            "name": "title"
+                        },
+                        {
+                            "name": "umfang"
+                        }
+                    ]
+                ]
+            }
+        ]
+    },
+    "bereich": "Betreuter"
+}

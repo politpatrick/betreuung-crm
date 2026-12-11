@@ -1,4 +1,5 @@
 {
     "controller": "controllers/record",
-    "iconClass": "fas fa-notes-medical"
+    "iconClass": "fas fa-notes-medical",
+    "color": "#007AFF"
 }

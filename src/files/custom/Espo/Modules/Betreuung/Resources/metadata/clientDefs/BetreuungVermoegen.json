@@ -30,5 +30,6 @@
                 "view": "betreuung:views/vermoegen/panels/buchungen"
             }
         ]
-    }
+    },
+    "color": "#32ADE6"
 }

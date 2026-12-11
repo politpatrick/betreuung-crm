@@ -42,33 +42,33 @@ class Cockpit
     /**
      * @param 'mein'|'team'|'alle' $umfang
      * @param string $heute JJJJ-MM-TT (Ortszeit)
+     * @param ?list<string> $teile nur diese Teile berechnen (Panels); null = alle
      * @return array<string, mixed>
      */
-    public function daten(User $fuer, string $umfang, string $heute): array
+    public function daten(User $fuer, string $umfang, string $heute, ?array $teile = null): array
     {
+        $will = fn (string $teil) => $teile === null || in_array($teil, $teile, true);
         $benutzer = $this->benutzer($fuer, $umfang);
         $bis = (new DateTimeImmutable($heute))->modify('+' . self::TAGE . ' days')->format('Y-m-d');
-        $ueberfaellig = [];
-        $bald = [];
+        $monate = (int) ($this->config->get('betreuungKontaktWarnungMonate') ?: LetzterKontakt::WARNUNG_MONATE);
+        $daten = ['umfang' => $umfang, 'heute' => $heute, 'kontaktMonate' => $monate];
 
-        foreach ($this->aufgaben($fuer, $benutzer, ['OR' => [['dateEndDate<=' => $bis], ['dateEnd<=' => $bis . ' 23:59:59']]]) as $z) {
-            $z['faellig'] < $heute ? $ueberfaellig[] = $z : ($z['faellig'] <= $bis && $bald[] = $z);
+        if ($will('ueberfaellig') || $will('bald')) {
+            $daten['ueberfaellig'] = [];
+            $daten['bald'] = [];
+
+            foreach ($this->aufgaben($fuer, $benutzer, ['OR' => [['dateEndDate<=' => $bis], ['dateEnd<=' => $bis . ' 23:59:59']]]) as $z) {
+                $z['faellig'] < $heute ? $daten['ueberfaellig'][] = $z : ($z['faellig'] <= $bis && $daten['bald'][] = $z);
+            }
         }
 
-        $monate = (int) ($this->config->get('betreuungKontaktWarnungMonate') ?: LetzterKontakt::WARNUNG_MONATE);
-        $personen = $this->personen($fuer, $benutzer);
+        $personen = $will('berichte') || $will('ohneKontakt') ? $this->personen($fuer, $benutzer) : [];
+        $will('berichte') && $daten['berichte'] = $this->berichte($fuer, $personen, $heute, $bis);
+        $will('ohneKontakt') && $daten['ohneKontakt'] = $this->ohneKontakt($personen, $heute, $monate);
+        $will('termine') && $daten['termine'] = $this->termine($fuer, $umfang, $benutzer, $heute);
+        $will('emails') && $daten['emails'] = $this->emails($fuer);
 
-        return [
-            'umfang' => $umfang,
-            'heute' => $heute,
-            'ueberfaellig' => $ueberfaellig,
-            'bald' => $bald,
-            'berichte' => $this->berichte($fuer, $personen, $heute, $bis),
-            'ohneKontakt' => $this->ohneKontakt($personen, $heute, $monate),
-            'termine' => $this->termine($fuer, $umfang, $benutzer, $heute),
-            'emails' => $this->emails($fuer),
-            'kontaktMonate' => $monate,
-        ];
+        return $daten;
     }
 
     /**

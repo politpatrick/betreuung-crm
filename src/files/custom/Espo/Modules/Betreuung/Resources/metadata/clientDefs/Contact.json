@@ -61,5 +61,6 @@
             "actionFunction": "anordnen",
             "iconClass": "fas fa-sort"
         }
-    ]
+    ],
+    "color": "#5AC8FA"
 }

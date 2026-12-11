@@ -40,6 +40,7 @@ $aufgabe('Jahresbericht Zwei', '2027-03-01', ['fristart' => 'Jahresbericht', 'pa
 $aufgabe('Rechnungslegung Drei', '2026-11-30', ['fristart' => 'Rechnungslegung', 'parentId' => $p3->getId(), 'assignedUserId' => $kollegin->getId()]);
 
 $c = $t->create(Cockpit::class);
+$md2 = (new ReflectionProperty($t, 'app'))->getValue($t)->getContainer()->get('metadata');
 $nur = fn (array $liste, string $schluessel = 'personId') => array_values(array_filter($liste, fn ($z) => in_array($z[$schluessel] ?? null, $meine, true)));
 
 $mein = $c->daten($ich, 'mein', $heute);
@@ -121,6 +122,17 @@ check('nur Cockpit: Standardkacheln weg, eigene bleibt darunter', array_map(fn (
 check('nur Cockpit: Optionen der entfernten Kacheln weg', [isset($optAllein->{'bt-emails'}), isset($optAllein->{'bt-cockpit'})], [false, true]);
 check('nur Cockpit: ohne Cockpit oder schon erledigt unverändert', [CockpitMigration::allein($standard, (object) []),
     CockpitMigration::allein($allein, $optAllein)], [null, null]);
+
+// Wunsch des Nutzers (2): sechs flache Panels statt eines Cockpits – je zwei nebeneinander in drei Reihen
+[$panels, $optPanels] = CockpitMigration::panels($allein, $optAllein);
+check('Panels: sechs Kacheln in drei Reihen zu zwei, eigene darunter', array_map(fn ($k) => [$k->name, $k->x, $k->y, $k->width], $panels[0]->layout), [
+    ['BetreuungUeberfaellig', 0, 0, 2], ['BetreuungBald', 2, 0, 2], ['BetreuungTermine', 0, 1, 2], ['BetreuungBerichte', 2, 1, 2],
+    ['BetreuungOhneKontakt', 0, 2, 2], ['BetreuungEmails', 2, 2, 2], ['Stream', 0, 3, 2]]);
+check('Panels: Optionen mit Titel und Umfang, Cockpit-Optionen weg', [$optPanels->{'bt-ueberfaellig'}->title ?? null,
+    $optPanels->{'bt-ueberfaellig'}->umfang ?? null, isset($optPanels->{'bt-cockpit'})], ['Überfällig', 'mein', false]);
+check('Panels: ohne Cockpit unverändert', CockpitMigration::panels($standard, (object) []), null);
+check('Panels: Dashlets angemeldet', array_map(fn ($n) => (bool) $md2->get(['dashlets', $n, 'view']), CockpitMigration::PANELS),
+    array_fill(0, 6, true));
 
 $t->ende();
 fertig();
