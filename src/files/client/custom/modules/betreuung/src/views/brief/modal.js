@@ -40,6 +40,8 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
             this.buttonList = [
                 {name: 'erstellen', label: 'Erstellen und öffnen', style: 'primary', disabled: true},
                 {name: 'alsEmail', label: 'Als E-Mail senden', disabled: true, hidden: !this.getAcl().check('Email', 'create')},
+                {name: 'alsFax', label: 'Als Fax senden', disabled: true,
+                    hidden: !this.getAcl().check('Email', 'create') || !this.getConfig().get('betreuungFaxVersand')},
                 {name: 'cancel', label: 'Abbrechen'},
             ];
             this.dropdownItemList = [{name: 'platzhalter', label: 'Platzhalter anzeigen'}];
@@ -72,6 +74,7 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
             const $box = this.$el.find('.bt-brief');
             this.disableButton('erstellen');
             this.disableButton('alsEmail');
+            this.disableButton('alsFax');
 
             if (!this.betreuterId) {
                 $box.html('');
@@ -153,6 +156,7 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
 
             this.enableButton('erstellen');
             this.enableButton('alsEmail');
+            this.enableButton('alsFax');
             $box.find('[name="betreff"]').trigger('focus');
         }
 
@@ -245,11 +249,22 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
                 vorgewaehlt: empfaenger ? [empfaenger] : []}));
         }
 
+        /** Brief erzeugen und als Fax senden (Plan 34): Mail-zu-Fax mit PDF, Empfänger des Briefs vorgewählt. */
+        actionAlsFax() {
+            const empfaenger = this.$el.find('[name="empfaenger"]').val();
+            const ansicht = this.getParentView();
+            const personId = this.betreuterId;
+
+            this.erstellen(r => Versand.oeffnen(ansicht, {personId, fax: true, dokument: {id: r.id, name: (r.name || 'Brief') + '.docx'},
+                vorgewaehlt: empfaenger ? [empfaenger] : []}));
+        }
+
         erstellen(danach) {
             const $box = this.$el.find('.bt-brief');
 
             this.disableButton('erstellen');
             this.disableButton('alsEmail');
+            this.disableButton('alsFax');
             Espo.Ui.notify('Erstelle Dokument …');
 
             Espo.Ajax.postRequest('Betreuung/brief', {
@@ -271,6 +286,7 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
                 Espo.Ui.notify(false);
                 this.enableButton('erstellen');
             this.enableButton('alsEmail');
+            this.enableButton('alsFax');
                 this.fehler(xhr);
             });
         }

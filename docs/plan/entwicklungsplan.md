@@ -756,17 +756,31 @@ Reihenfolge:
       Absenderregeln (Adresse oder Muster → Typ Fax/eBO) und die Mail-zu-Fax-Adresse stehen in den Einstellungen, nicht
       im Code. Geprüft wird mit simulierten Mails. Bei der Wahl des Anbieters auf Fax-zu-Mail mit PDF achten, und beim
       eBO-Programm auf Weiterleitung per Mail oder einen Ablageordner.
-    - **Mail:** Möglich sind Gmail, Outlook.com, Microsoft 365 und selbst gehostetes IMAP. EspoCRM 10 kann das mit
-      Bordmitteln: OAuth-Anbieter (Administration) und Anmeldeart XOAUTH2 für IMAP und SMTP am Postfach.
+    - **Mail:** Möglich sind Gmail, Outlook.com, Microsoft 365 und selbst gehostetes IMAP.
+      **Korrektur 11.12.2026:** EspoCRM 10 hat OAuth-Anbieter, OAuth-Konten mit Token-Erneuerung (`Tools\OAuth`) und
+      im Mail-Kern XOAUTH2 – aber **keine Verbindung zwischen Postfach und OAuth-Konto**. Die Felder `imapHandler`/
+      `smtpHandler` am Postfach sind nur für Handler-Klassen von Erweiterungen (bei EspoCRM die kostenpflichtigen
+      Google- bzw. Outlook-Integrationen). Für Gmail, Outlook.com und Microsoft 365 braucht es also einen eigenen
+      kleinen Baustein: Handler für IMAP und SMTP, die das Token aus einem OAuth-Konto holen, und die Auswahl des
+      OAuth-Kontos am Postfach. Gebaut wird er, sobald der Anbieter feststeht (Entscheidung des Nutzers 11.12.2026:
+      Add-in und OAuth erst dann); bis dahin keine Anleitung, die nicht funktioniert.
       - Gmail, Outlook.com und Microsoft 365 brauchen je eine App-Registrierung beim Anbieter (Google Cloud bzw. Microsoft
         Entra). Dafür kommt eine Schritt-für-Schritt-Anleitung in `docs/`.
-      - Selbst gehostetes IMAP läuft mit Passwort.
-      - Kein Eigenbau nötig; Prüfung mit einem Testpostfach je Art, soweit vorhanden.
+      - Selbst gehostetes IMAP läuft schon heute mit Passwort.
     - **Outlook-Add-in:** Es geht nur mit Outlook.com und Microsoft 365. Dafür braucht das CRM eine HTTPS-Adresse, die von
       Outlook aus erreichbar ist. Darum baue ich es nach 31, wenn der Zugang von außen geklärt ist; vorher reicht
       Drag-and-Drop (35).
     *Prüfkriterium:* Test-Fax und Test-Nachricht des eBO-Programms erscheinen mit richtigem Typ in der richtigen Akte;
     eine Mail aus Outlook landet per Add-in in der Akte.
+    **Fax senden erledigt in 1.61.0** (anbieterneutral):
+    - Einstellung **Mail-zu-Fax-Adresse** unter Administration → E-Mail → Eingangswege, Muster mit `{nummer}`
+      (international ohne +) oder `{national}`; leer blendet alles aus.
+    - „Als Fax senden“ im Briefdialog und „Per Fax senden“ am Dokument: Empfänger sind die aktiven Beteiligten mit einer
+      Telefonnummer der Art „Fax“; das Schreibfenster öffnet sich mit Mail-zu-Fax-Adresse, Aktenzeichen im Betreff und
+      dem Dokument als PDF. Gesendet wird wie jede Mail aus der Akte.
+    - Geprüft: `tests/fax-test.php`; im Browser an Erika bis zum Schreibfenster (Testmuster und Test-Faxnummer danach
+      entfernt). Nicht geprüft: echter Versand und Sendebericht (kein Anbieter).
+    *Offen:* Outlook-Add-in und OAuth-Postfächer, sobald der Mail-Anbieter feststeht.
 35. **E-Mails per Drag-and-Drop in die Akte** (M).
     *Ist:* Mails kommen nur über das abgeholte Postfach in die Akte. Ablegen von Hand geht nur als Datei-Upload eines
     Dokuments, ohne Zuordnung von Absender und Datum.

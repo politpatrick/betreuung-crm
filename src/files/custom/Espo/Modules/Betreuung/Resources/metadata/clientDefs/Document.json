@@ -60,6 +60,14 @@
             "actionFunction": "dokumentSenden",
             "checkVisibilityFunction": "darfDokumentSenden",
             "iconClass": "fas fa-envelope"
+        },
+        {
+            "name": "perFax",
+            "label": "Per Fax senden",
+            "handler": "betreuung:handlers/email",
+            "actionFunction": "faxSenden",
+            "checkVisibilityFunction": "darfFax",
+            "iconClass": "fas fa-fax"
         }
     ]
 }

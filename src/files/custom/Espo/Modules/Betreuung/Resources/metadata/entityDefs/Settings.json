@@ -9,6 +9,11 @@
             "type": "array",
             "tooltip": true,
             "noEmptyString": true
+        },
+        "betreuungFaxVersand": {
+            "type": "varchar",
+            "maxLength": 150,
+            "tooltip": true
         }
     }
 }

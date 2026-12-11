@@ -375,5 +375,10 @@
         "route": "/Betreuung/email/ablegen",
         "method": "post",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\PostEmailAblegen"
+    },
+    {
+        "route": "/Betreuung/person/:id/faxversand",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Email"
     }
 ]

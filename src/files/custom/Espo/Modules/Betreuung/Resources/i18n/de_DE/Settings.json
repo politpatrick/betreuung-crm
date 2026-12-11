@@ -1,10 +1,12 @@
 {
     "fields": {
         "betreuungFaxAbsender": "Absender von Faxen",
-        "betreuungEboAbsender": "Absender von eBO-Nachrichten"
+        "betreuungEboAbsender": "Absender von eBO-Nachrichten",
+        "betreuungFaxVersand": "Mail-zu-Fax-Adresse"
     },
     "tooltips": {
         "betreuungFaxAbsender": "Absenderadressen des Fax-zu-Mail-Dienstes: genaue Adresse (fax@anbieter.de) oder ganze Domain (@anbieter.de). Mails von dort werden in paperless als Dokumenttyp „Fax“ abgelegt, ihre Anhänge ebenso.",
-        "betreuungEboAbsender": "Absender, mit denen das eBO-Programm Nachrichten weiterleitet: genaue Adresse oder @domain. Dokumenttyp „eBO“ für Mail und Anhänge."
+        "betreuungEboAbsender": "Absender, mit denen das eBO-Programm Nachrichten weiterleitet: genaue Adresse oder @domain. Dokumenttyp „eBO“ für Mail und Anhänge.",
+        "betreuungFaxVersand": "Muster der Adresse, an die der Fax-Anbieter Mails als Fax weiterschickt, z. B. {nummer}@fax.anbieter.de. {nummer} ist die Faxnummer international ohne „+“ (4930123456), {national} mit führender 0 (030123456). Leer: „Als Fax senden“ ist ausgeblendet."
     }
 }

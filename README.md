@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.60.1.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.61.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.60.1.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.61.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -427,6 +427,12 @@ einzelnen Mail geht das auch über Menü ▾ **Akte zuordnen**.
 mit Personen-Tag, Absender bzw. Empfänger als Korrespondent und Vorgang. Tika und Gotenberg machen sie durchsuchbar.
 Anhänge eingehender Mails (PDF, Office, Bilder ab 100 KB) kommen zusätzlich einzeln in den **Posteingang**, mit der
 Person vorbelegt. Dort werden Bescheide wie Scans auf Widerspruchsfristen geprüft.
+
+**Faxe senden:** Mit einem Fax-Anbieter, der Mails als Fax weiterschickt (Mail-zu-Fax), trägst du unter
+*Administration → E-Mail → Eingangswege* die **Mail-zu-Fax-Adresse** als Muster ein, z. B. `{nummer}@fax.anbieter.de`
+(`{nummer}` = Faxnummer international ohne „+“, `{national}` = mit führender 0). Dann gibt es im Briefdialog **Als Fax
+senden** und am Dokument **Per Fax senden**: Du wählst einen Beteiligten mit Faxnummer (Telefonnummer der Art „Fax“ an
+Institution oder Kontakt), und das Schreibfenster öffnet sich mit der richtigen Adresse und dem Dokument als PDF.
 
 **E-Mails per Drag-and-Drop:** Eine Mail aus Apple Mail, Outlook für Mac oder Thunderbird (in Outlook im Web:
 „Herunterladen“) ziehst du auf das Panel **Schriftstücke** einer Person oder eines Vorgangs. Sie wird wie eine

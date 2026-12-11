@@ -15,8 +15,10 @@ use Espo\Core\Api\ResponseComposer;
 use Espo\Core\Exceptions\BadRequest;
 use Espo\Core\Exceptions\Forbidden;
 use Espo\Core\Exceptions\NotFound;
+use Espo\Core\Utils\Config;
 use Espo\Entities\Attachment;
 use Espo\Entities\Email as EmailEntity;
+use Espo\Modules\Betreuung\Tools\Email\Fax;
 use Espo\Modules\Betreuung\Tools\Email\Zuordnung;
 use Espo\Modules\Betreuung\Tools\Onlyoffice\OnlyofficeService;
 use Espo\ORM\EntityManager;
@@ -27,6 +29,7 @@ use Espo\ORM\EntityManager;
  * GET  Betreuung/email/:id/vorschlaege – Vorschläge für eine Mail
  * POST Betreuung/email/:id/zuordnen {betreuterId, vorgangId} – Akte (und Vorgang) zuordnen
  * GET  Betreuung/person/:id/versand – Betreff und Empfänger für „E-Mail schreiben“
+ * GET  Betreuung/person/:id/faxversand – dasselbe für „Als Fax senden“ (Mail-zu-Fax-Adressen, Plan 34)
  * POST Betreuung/dokument/:id/mailanhang {pdf} – Kopie der Datei als Anhang für eine neue Mail (Office auf Wunsch als PDF)
  */
 class Email implements Action
@@ -38,6 +41,8 @@ class Email implements Action
         private EntityManager $entityManager,
         private Acl $acl,
         private OnlyofficeService $onlyoffice,
+        private Fax $fax,
+        private Config $config,
     ) {}
 
     public function process(Request $request): Response
@@ -49,6 +54,7 @@ class Email implements Action
             str_ends_with($pfad, '/offen') => $this->offen(),
             str_ends_with($pfad, '/vorschlaege') => ['vorschlaege' => $this->zuordnung->vorschlaege($this->email($id))],
             str_ends_with($pfad, '/zuordnen') => $this->zuordnen($id, $request->getParsedBody()),
+            str_ends_with($pfad, '/faxversand') => $this->faxversand($id),
             str_ends_with($pfad, '/versand') => $this->versand($id),
             str_ends_with($pfad, '/mailanhang') => $this->anhang($id, !empty($request->getParsedBody()->pdf)),
             default => throw new NotFound(),
@@ -109,6 +115,24 @@ class Email implements Action
     }
 
     /** @return array{id: string, name: string, personId: ?string} */
+    /** @return array<string, mixed> */
+    private function faxversand(string $personId): array
+    {
+        $muster = trim((string) $this->config->get('betreuungFaxVersand'));
+
+        if ($muster === '') {
+            throw new BadRequest('Für „Als Fax senden“ fehlt die Mail-zu-Fax-Adresse (Administration → E-Mail → Eingangswege).');
+        }
+
+        $p = $this->entityManager->getEntityById('Betreuter', $personId) ?? throw new NotFound();
+
+        if (!$this->acl->checkEntityRead($p) || !$this->acl->checkScope('Email', Acl\Table::ACTION_CREATE)) {
+            throw new Forbidden();
+        }
+
+        return $this->fax->versand($personId, $muster) + ['personId' => $p->getId(), 'name' => (string) $p->get('name')];
+    }
+
     private function anhang(string $dokumentId, bool $pdf): array
     {
         $doc = $this->entityManager->getEntityById('Document', $dokumentId) ?? throw new NotFound();
