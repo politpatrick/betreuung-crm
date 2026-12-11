@@ -34,6 +34,7 @@ const bis = async (expr, ms = 15000) => { for (let t = 0; t < ms; t += 250) { if
 await cdp('Runtime.enable'); await cdp('Page.enable');
 await cdp('Page.navigate', {url: basis + '/'});
 await bis(`!!document.querySelector('#field-userName')`);
+await js(`document.querySelector('[data-action="showFallback"]')?.click()`); // Anmeldung über Pocket ID: Passwortformular für Admins aufklappen
 await js(`(() => { const s = (q, v) => { const el = document.querySelector(q); el.value = v; el.dispatchEvent(new Event('input', {bubbles: true})); };
   s('#field-userName', ${JSON.stringify(env.CLAUDE_BENUTZER)}); s('#field-password', ${JSON.stringify(env.CLAUDE_PASSWORT)}); document.querySelector('#btn-login').click(); })()`);
 console.log('angemeldet:', await bis(`!!document.querySelector('#navbar')`));

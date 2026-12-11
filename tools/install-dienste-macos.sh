@@ -72,6 +72,9 @@ HOST_GID=$(id -g)
 ENV
   )
 fi
+# Später hinzugekommene Werte in bestehenden Einrichtungen ergänzen (vorhandene bleiben unverändert)
+ergaenze() { grep -q "^$1=" "$ENV_FILE" || (umask 077; printf '%s=%s\n' "$1" "$2" >> "$ENV_FILE"); }
+ergaenze POCKET_ID_ENCRYPTION_KEY "$(openssl rand -base64 32)"
 echo "gespeichert in: $ENV_FILE"
 # shellcheck disable=SC1090
 source "$ENV_FILE"
@@ -90,6 +93,7 @@ warte() { # $1 Name, $2 URL, $3 Prüfung (grep -E)
 }
 warte paperless "http://localhost:8000/api/" '^(200|302|401|403) '
 warte ONLYOFFICE "http://localhost:8091/healthcheck" '^200 '
+warte "Pocket ID" "http://localhost:1411/.well-known/openid-configuration" '^200 '
 
 log "API-Token für EspoCRM"
 TOKEN="$(curl -s -X POST -d "username=$PAPERLESS_ADMIN_USER&password=$PAPERLESS_ADMIN_PASSWORD" http://localhost:8000/api/token/ \
@@ -116,6 +120,7 @@ Fertig.
 paperless-ngx   http://localhost:8000   Benutzer $PAPERLESS_ADMIN_USER, Passwort $PAPERLESS_ADMIN_PASSWORD
                 Eingangsordner für Scans: $DIENSTE/paperless-eingang
 ONLYOFFICE      http://localhost:8091
+Pocket ID       http://localhost:1411   eine Anmeldung für CRM und paperless: tools/anmeldung-einrichten.sh
 
 In EspoCRM unter Administration → Integrationen eintragen:
 

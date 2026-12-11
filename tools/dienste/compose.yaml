@@ -1,4 +1,5 @@
-# Dienste neben EspoCRM: paperless-ngx (Dokumentenarchiv, Texterkennung) und ONLYOFFICE Docs (Editor).
+# Dienste neben EspoCRM: paperless-ngx (Dokumentenarchiv, Texterkennung), ONLYOFFICE Docs (Editor) und Pocket ID
+# (eine Anmeldung für CRM und paperless, ADR 0020).
 # Start über tools/install-dienste-macos.sh; Geheimnisse kommen aus der dort erzeugten env-Datei.
 # SPDX-License-Identifier: AGPL-3.0-or-later
 name: betreuung
@@ -52,6 +53,13 @@ services:
       PAPERLESS_TIKA_ENABLED: "1"
       PAPERLESS_TIKA_ENDPOINT: http://tika:9998
       PAPERLESS_TIKA_GOTENBERG_ENDPOINT: http://gotenberg:3000
+      # Anmeldung über Pocket ID (ADR 0020): aktiv, sobald tools/anmeldung-einrichten.sh die Werte in der env-Datei setzt.
+      # Konten entstehen bei der ersten Anmeldung; die Pocket-ID-Gruppe betreuung-admin wird Superuser.
+      PAPERLESS_APPS: ${PAPERLESS_APPS:-}
+      PAPERLESS_SOCIALACCOUNT_PROVIDERS: ${PAPERLESS_SOCIALACCOUNT_PROVIDERS:-{}}
+      PAPERLESS_SOCIAL_AUTO_SIGNUP: "true"
+      PAPERLESS_SOCIAL_ACCOUNT_SYNC_GROUPS: "true"
+      PAPERLESS_SOCIAL_ACCOUNT_SYNC_SUPERUSER_GROUP: betreuung-admin
 
   # Versionen wie in der Beispielkonfiguration von paperless-ngx 3.5.1 (docker-compose.postgres-tika.yml)
   gotenberg:
@@ -82,7 +90,32 @@ services:
       - onlyoffice-data:/var/www/onlyoffice/Data
       - onlyoffice-logs:/var/log/onlyoffice
 
+  # Eine Anmeldung (Passkey) für CRM und paperless – ADR 0020. Browser und EspoCRM nutzen localhost:1411, paperless im
+  # Docker-Netz pocket-id:1411 (INTERNAL_APP_URL nennt diese Adresse für Token, Benutzerinfo und Schlüssel).
+  pocket-id:
+    image: ghcr.io/pocket-id/pocket-id:${POCKET_ID_VERSION:-v3.0.0}   # dasselbe Image wie auf Docker Hub; ghcr.io war hier verlässlicher
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${POCKET_ID_PORT:-1411}:1411"
+    environment:
+      APP_URL: ${POCKET_ID_URL:-http://localhost:1411}
+      INTERNAL_APP_URL: http://pocket-id:1411
+      ENCRYPTION_KEY: ${POCKET_ID_ENCRYPTION_KEY:?Schlüssel für Pocket ID fehlt – tools/install-dienste-macos.sh ausführen}
+      ALLOW_INSECURE_CALLBACK_URLS: "false"
+      ANALYTICS_DISABLED: "true"
+    volumes:
+      - pocket-id-data:/app/data
+      - pocket-id-cache:/app/cache
+    healthcheck:
+      test: ["CMD", "/app/pocket-id", "healthcheck"]
+      interval: 90s
+      timeout: 5s
+      retries: 2
+      start_period: 10s
+
 volumes:
+  pocket-id-data:
+  pocket-id-cache:
   paperless-redis:
   paperless-db:
   paperless-data:

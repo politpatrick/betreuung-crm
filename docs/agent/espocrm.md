@@ -115,3 +115,11 @@ Jeder Punkt hat schon einmal Zeit gekostet. Neue Erkenntnisse hier ergänzen, ü
   und kommen dann nie als `window.cv` an: beim Laden per `<script>` kurz `define.amd` ausblenden (`betreuung:scanner`).
   Emscripten-Module haben ein eigenes `then()` – nie direkt damit ein Promise auflösen (Endlosschleife, Seite friert
   ein); vorher `delete modul.then`.
+- **Anmeldung über OIDC (Pocket ID, ADR 0020):** Die Anmeldeseite zeigt dann einen Knopf (Popup zum Anmeldedienst);
+  das Passwortformular für Admins (`oidcFallback`) klappt erst `[data-action="showFallback"]` auf – `tools/browser.mjs`
+  klickt es. Admins brauchen `oidcAllowAdminUser`, sonst lehnt EspoCRM die OIDC-Anmeldung ab.
+- **Dienste im Docker-Netz und auf dem Rechner:** paperless (Container) und EspoCRM (Rechner) erreichen Pocket ID unter
+  verschiedenen Adressen. `INTERNAL_APP_URL` setzt Token/Benutzerinfo/Schlüssel im Discovery-Dokument auf
+  `pocket-id:1411`; `Oidc::einstellungen` setzt sie für EspoCRM auf die Adresse des Ausstellers zurück.
+- **Docker Hub** lief hier beim Abholen der Berechtigung wiederholt in Zeitüberschreitungen; dasselbe Image von ghcr.io
+  ging sofort.

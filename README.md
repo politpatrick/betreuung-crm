@@ -12,9 +12,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.59.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.60.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.59.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.60.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -534,6 +534,21 @@ Administrator:innen, an der Person über Menü ▾ **Zur Löschung freigeben**:
 - Als Nachweis bleibt ein **Löschprotokoll** ohne Namen (`#BetreuungLoeschung`, nur für Admins).
 
 In Datensicherungen bleiben die Daten, bis die jeweilige Sicherung abläuft.
+
+### Eine Anmeldung für CRM und paperless (Pocket ID)
+
+Mit **Pocket ID** meldest du dich einmal per Passkey an (Touch ID/Face ID, kein Passwort) und bist danach in CRM und
+paperless drin. Pocket ID läuft als weiterer Dienst neben paperless (`http://localhost:1411`). Einrichten:
+
+```bash
+bash tools/anmeldung-einrichten.sh
+```
+
+Das Skript führt durch die Schritte, die nur du machen kannst (Konto mit Passkey, Gruppe `betreuung-admin`, die Apps
+„Betreuung CRM“ und „paperless“), und trägt danach alles ein. Admins können sich im CRM weiter mit Benutzername und
+Passwort anmelden – der Notausgang, falls Pocket ID einmal nicht läuft. `--zurueck` stellt alles wieder auf die
+eigenen Passwörter. Sichere das Docker-Volume `pocket-id-data` mit, sonst sind Passkeys und Apps weg. Hintergrund:
+[ADR 0020](docs/adr/0020-eine-anmeldung-mit-pocket-id.md).
 
 ### Thema „Betreuung“
 
