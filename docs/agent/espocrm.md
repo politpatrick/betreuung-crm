@@ -123,3 +123,6 @@ Jeder Punkt hat schon einmal Zeit gekostet. Neue Erkenntnisse hier ergänzen, ü
   `pocket-id:1411`; `Oidc::einstellungen` setzt sie für EspoCRM auf die Adresse des Ausstellers zurück.
 - **Docker Hub** lief hier beim Abholen der Berechtigung wiederholt in Zeitüberschreitungen; dasselbe Image von ghcr.io
   ging sofort.
+- **OIDC-Abmelden (`oidcLogoutUrl`)** mit Pocket ID leer lassen: EspoCRM kennt nur `{clientId}` und `{siteUrl}`, ohne
+  `id_token_hint` leitet Pocket ID nicht zurück. **paperless/allauth** mit OIDC: `PAPERLESS_ACCOUNT_DEFAULT_HTTP_PROTOCOL`
+  (sonst `https://`-Rücksprung), `oauth_pkce_enabled` in den App-Einstellungen, `SCOPE` mit `groups` auf Provider-Ebene.

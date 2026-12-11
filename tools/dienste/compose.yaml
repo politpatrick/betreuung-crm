@@ -54,12 +54,15 @@ services:
       PAPERLESS_TIKA_ENDPOINT: http://tika:9998
       PAPERLESS_TIKA_GOTENBERG_ENDPOINT: http://gotenberg:3000
       # Anmeldung über Pocket ID (ADR 0020): aktiv, sobald tools/anmeldung-einrichten.sh die Werte in der env-Datei setzt.
-      # Konten entstehen bei der ersten Anmeldung; die Pocket-ID-Gruppe betreuung-admin wird Superuser.
+      # Konten entstehen bei der ersten Anmeldung; die Pocket-ID-Gruppe betreuung_admin wird Superuser.
       PAPERLESS_APPS: ${PAPERLESS_APPS:-}
       PAPERLESS_SOCIALACCOUNT_PROVIDERS: ${PAPERLESS_SOCIALACCOUNT_PROVIDERS:-{}}
+      # Rücksprung-Adressen wie PAPERLESS_URL (paperless baut sie sonst immer mit https://, Pocket ID lehnt sie dann ab)
+      PAPERLESS_ACCOUNT_DEFAULT_HTTP_PROTOCOL: ${PAPERLESS_ACCOUNT_DEFAULT_HTTP_PROTOCOL:-http}
       PAPERLESS_SOCIAL_AUTO_SIGNUP: "true"
       PAPERLESS_SOCIAL_ACCOUNT_SYNC_GROUPS: "true"
-      PAPERLESS_SOCIAL_ACCOUNT_SYNC_SUPERUSER_GROUP: betreuung-admin
+      # Pocket ID führt Gruppen intern mit Unterstrich (Anzeige „betreuung-admin“, im Token „betreuung_admin“)
+      PAPERLESS_SOCIAL_ACCOUNT_SYNC_SUPERUSER_GROUP: ${PAPERLESS_SUPERUSER_GROUP:-betreuung_admin}
 
   # Versionen wie in der Beispielkonfiguration von paperless-ngx 3.5.1 (docker-compose.postgres-tika.yml)
   gotenberg:

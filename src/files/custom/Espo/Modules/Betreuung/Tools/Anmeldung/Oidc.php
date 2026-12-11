@@ -37,8 +37,6 @@ class Oidc
         $hier = fn (string $url): string => $extern && !str_starts_with($url, $extern . '/')
             ? $extern . (parse_url($url, PHP_URL_PATH) ?? '') : $url;
         $algorithmen = array_values(array_intersect(self::ALGORITHMEN, (array) ($discovery['id_token_signing_alg_values_supported'] ?? ['RS256'])));
-        $abmelden = !empty($discovery['end_session_endpoint'])
-            ? $discovery['end_session_endpoint'] . '?client_id={clientId}&post_logout_redirect_uri={siteUrl}' : null;
 
         return [
             'authenticationMethod' => 'Oidc',
@@ -58,7 +56,9 @@ class Oidc
             'oidcAllowRegularUserFallback' => false,
             'oidcAuthorizationPkce' => true,
             'oidcAuthorizationPrompt' => 'login',
-            'oidcLogoutUrl' => $abmelden,
+            // Abmelden nur im CRM: Pocket ID leitet ohne id_token_hint (gibt EspoCRM nicht mit) nicht zurück; die nächste
+            // Anmeldung verlangt trotzdem den Passkey (prompt=login)
+            'oidcLogoutUrl' => null,
         ];
     }
 

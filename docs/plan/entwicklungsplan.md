@@ -667,14 +667,18 @@ Reihenfolge:
     **Entschieden 11.12.2026: Pocket ID** (ADR 0020). **Gebaut in 1.60.0, Einrichtung durch den Nutzer offen:**
     - Dienst `pocket-id` (v3.0.0, ghcr.io) in `tools/dienste/compose.yaml`, nur `127.0.0.1:1411`; `INTERNAL_APP_URL`
       gibt paperless die Adresse im Docker-Netz, Schlüssel ergänzt das Installationsskript in `dienste.env`.
-    - paperless: allauth `openid_connect`, Konten bei der ersten Anmeldung, Gruppe `betreuung-admin` → Superuser; ohne
+    - paperless: allauth `openid_connect`, Konten bei der ersten Anmeldung, Gruppe `betreuung-admin` (intern `betreuung_admin`) → Superuser; ohne
       Einrichtung leere Werte, paperless läuft wie bisher.
     - EspoCRM: `Tools/Anmeldung/Oidc` (Einstellungen aus dem Discovery-Dokument, interne Adressen auf die des
       Ausstellers umgesetzt), `tools/anmeldung.php einschalten|zurueck`.
     - `tools/anmeldung-einrichten.sh` führt durch Passkey, Gruppe und die beiden Apps; `--zurueck` stellt beides zurück.
     - Geprüft: `tests/anmeldung-test.php`; Pocket ID läuft, paperless erreicht `pocket-id:1411`, EspoCRM die
       Schlüssel unter `localhost:1411`. `tools/browser.mjs` klappt bei OIDC das Passwortformular für Admins auf.
-    - Offen: Einrichtung und Durchgang mit echtem Passkey (Nutzer), danach Prüfkriterium.
+    - **1.60.1 – vom Nutzer eingerichtet (11.12.2026):** Anmeldung per Passkey in paperless (vorhandenes Konto `admin`
+      verbunden, Superuser) und im CRM (`kunze`) gelingt. Beim Einrichten behoben: Rücksprung mit `https://` aus
+      paperless, PKCE, Bereich `groups`, Gruppenname mit Unterstrich, Adresse der Ersteinrichtung; Abmelden im CRM
+      bleibt im CRM (sonst hing man in Pocket ID fest).
+    - Offen: Sperren eines Benutzers in Pocket ID im Alltag prüfen (Prüfkriterium „sperrt beide“).
 33. **Menüpunkt „Organisation“ mit Reitern** (M).
     *Ist:* Im Menü stehen Vergütungsabrechnungen, Registrierung, Vertretungen und Auswertungen einzeln. Die
     Bestandsliste (halbjährliche Meldung an die Stammbehörde) ist nur ein Knopf in der Personenliste. Die Registrierung

@@ -15,13 +15,13 @@ Anmeldedienste: Pocket ID (BSD-2), Authelia (Apache-2.0), Keycloak (Apache-2.0).
 ## Entscheidung
 
 - **Pocket ID** als weiterer Docker-Dienst neben paperless und ONLYOFFICE (`tools/dienste/compose.yaml`), nur auf
-  `127.0.0.1:1411`. Anmeldung **nur mit Passkey** (Touch ID/Face ID), kein Passwort. Version fest auf **v3.0.0**: für
+  `127.0.0.1:1411`. Anmeldung **nur mit Passkey** (Touch ID/Face ID), kein Passwort. Version fest auf **v3.0.0**; die Ersteinrichtung beginnt auf der Startseite (`/signup/setup`), nicht unter `/setup`: für
   eine neue Einrichtung, damit kein späterer Umzug von v2 nötig ist; v3 erlaubt `http://`-Rücksprünge zu `localhost`.
 - **EspoCRM:** Anmeldemethode OIDC mit Pocket ID. Benutzer werden über den Benutzernamen (`preferred_username`)
   zugeordnet, nicht neu angelegt. **Admins dürfen zusätzlich mit Passwort anmelden** (`oidcFallback`) – Notausgang,
   falls Pocket ID nicht läuft, und Zugang für das Prüfkonto. Normale Benutzer nur über Pocket ID.
 - **paperless:** Anmeldung über Pocket ID (allauth `openid_connect`), Konten entstehen bei der ersten Anmeldung; wer in
-  der Pocket-ID-Gruppe **`betreuung-admin`** ist, wird Superuser. Die normale paperless-Anmeldung bleibt für `admin`
+  der Pocket-ID-Gruppe **`betreuung-admin`** (intern `betreuung_admin`) ist, wird Superuser. Die normale paperless-Anmeldung bleibt für `admin`
   und den API-Zugang des CRM.
 - paperless erreicht Pocket ID im Container unter derselben Adresse wie der Browser (`http://localhost:1411`) über
   einen kleinen Weiterleitungsdienst (socat) im Netz von paperless; sonst stimmen Aussteller und Endpunkte nicht.
@@ -30,6 +30,14 @@ Anmeldedienste: Pocket ID (BSD-2), Authelia (Apache-2.0), Keycloak (Apache-2.0).
   EspoCRM-Konfiguration, nie im Repository. `--zurueck` stellt EspoCRM wieder auf Passwort-Anmeldung.
 
 ## Folgen
+
+- **Abmelden im CRM meldet nur das CRM ab.** Pocket ID leitet nach dem Abmelden nur mit `id_token_hint` zurück, den
+  EspoCRM nicht mitgibt – man bliebe in der Pocket-ID-Oberfläche. Die nächste CRM-Anmeldung verlangt trotzdem den
+  Passkey (`prompt=login`).
+- Einrichtung am 11.12.2026 gezeigt: paperless baut Rücksprünge sonst mit `https://`
+  (`PAPERLESS_ACCOUNT_DEFAULT_HTTP_PROTOCOL=http`), Pocket ID verlangt PKCE (`oauth_pkce_enabled`), paperless fragt
+  `groups` nur mit eigenem `SCOPE` an, Gruppen heißen intern mit Unterstrich (`betreuung_admin`). Die vorhandene
+  paperless-Anmeldung des Nutzers (`admin`) wurde mit Pocket ID verbunden statt ein neues Konto anzulegen.
 
 - Sperren eines Benutzers in Pocket ID verhindert neue Anmeldungen in CRM und paperless; laufende Sitzungen enden mit
   ihrem Ablauf. Admins können sich in EspoCRM weiter mit Passwort anmelden (bewusst, s. o.).

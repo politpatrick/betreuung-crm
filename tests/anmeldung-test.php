@@ -31,8 +31,9 @@ check('nur Algorithmen, die EspoCRM kennt', $e['oidcJwtSignatureAlgorithmList'],
 check('Benutzer zuordnen statt anlegen; Admins mit Passwort, normale Benutzer nicht', [$e['oidcUsernameClaim'], $e['oidcCreateUser'],
     $e['oidcSync'], $e['oidcAllowAdminUser'], $e['oidcFallback'], $e['oidcAllowRegularUserFallback'], $e['oidcAuthorizationPkce']],
     ['preferred_username', false, false, true, true, false, true]);
-check('Abmelden auch bei Pocket ID, zurück ins CRM', str_starts_with($e['oidcLogoutUrl'], 'http://localhost:1411/api/oidc/end-session?')
-    && str_contains($e['oidcLogoutUrl'], 'post_logout_redirect_uri={siteUrl}'), true);
+// Abmelden nur im CRM: Pocket ID leitet ohne id_token_hint (den EspoCRM nicht mitgibt) nicht zurück, man bliebe in
+// der Pocket-ID-Oberfläche hängen. Die nächste Anmeldung verlangt trotzdem den Passkey (prompt=login).
+check('Abmelden nur im CRM, nächste Anmeldung mit Passkey', [$e['oidcLogoutUrl'], $e['oidcAuthorizationPrompt']], [null, 'login']);
 
 // Pocket ID mit INTERNAL_APP_URL nennt für Token, Benutzerinfo und Schlüssel die Adresse im Docker-Netz (für paperless);
 // EspoCRM läuft auf dem Rechner und braucht dort die Adresse des Ausstellers

@@ -56,18 +56,18 @@ BENUTZER="$(cd "$ESPO_DIR" && php -r 'require "bootstrap.php"; $a = new Espo\Cor
 
 schritt "2/5: Dein Konto mit Passkey anlegen"
 cat <<TEXT
-    Öffne $POCKET_ID_URL/setup im Browser (Safari oder Chrome).
+    Öffne $POCKET_ID_URL im Browser (Safari oder Chrome) – es erscheint „Pocket ID einrichten“.
     - Benutzername: genau wie im CRM – dort gibt es: ${BENUTZER:-(nicht ermittelt)}
-    - Vorname, Nachname, E-Mail ausfüllen.
-    - „Passkey hinzufügen“: mit Touch ID bestätigen. Ein Passwort gibt es nicht.
+    - Vorname, Nachname, E-Mail ausfüllen, „Administratorkonto erstellen“.
+    - Danach den Passkey mit Touch ID bestätigen (am besten im iCloud-Schlüsselbund). Ein Passwort gibt es nicht.
 TEXT
 weiter
 
 schritt "3/5: Gruppe für Admins"
 cat <<TEXT
     In Pocket ID: Verwaltung → Gruppen → „Gruppe hinzufügen“
-    - Name: betreuung-admin
-    - dich selbst als Mitglied hinzufügen.
+    - Name: betreuung-admin (Pocket ID führt sie intern als betreuung_admin)
+    - dich selbst als Mitglied hinzufügen; beide Apps auf diese Gruppe beschränken ist gut.
     Wer in dieser Gruppe ist, wird in paperless Superuser.
 TEXT
 weiter
@@ -90,7 +90,7 @@ cat <<TEXT
     Noch einmal „Client hinzufügen“
     - Name: paperless
     - Callback-URL: $PAPERLESS_URL/accounts/oidc/pocketid/login/callback/
-    - PKCE: aus
+    - PKCE: an
     Speichern, dann Client-ID und Client-Secret hierher kopieren.
 TEXT
 read -r -p "    Client-ID: " PL_ID
@@ -98,8 +98,8 @@ read -r -s -p "    Client-Secret (wird nicht angezeigt): " PL_SECRET; echo
 [[ -n "$PL_ID" && -n "$PL_SECRET" ]] || die "Client-ID und Secret werden gebraucht."
 
 printf '\n\033[1;34m==> Trage ein\033[0m\n'
-PROVIDERS="$(python3 -c 'import json, sys; print(json.dumps({"openid_connect": {"APPS": [{"provider_id": "pocketid", "name": "Pocket ID",
-  "client_id": sys.argv[1], "secret": sys.argv[2], "settings": {"server_url": "http://pocket-id:1411"}}]}}))' "$PL_ID" "$PL_SECRET")"
+PROVIDERS="$(python3 -c 'import json, sys; print(json.dumps({"openid_connect": {"SCOPE": ["openid", "profile", "email", "groups"], "APPS": [{"provider_id": "pocketid", "name": "Pocket ID",
+  "client_id": sys.argv[1], "secret": sys.argv[2], "settings": {"server_url": "http://pocket-id:1411", "oauth_pkce_enabled": True}}]}}))' "$PL_ID" "$PL_SECRET")"
 setze PAPERLESS_APPS "allauth.socialaccount.providers.openid_connect"
 setze PAPERLESS_SOCIALACCOUNT_PROVIDERS "$PROVIDERS"
 dc up -d paperless
