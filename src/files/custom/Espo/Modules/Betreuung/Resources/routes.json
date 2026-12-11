@@ -385,5 +385,10 @@
         "route": "/Betreuung/cockpit",
         "method": "get",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\Cockpit"
+    },
+    {
+        "route": "/Betreuung/dokumente/volltext",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\GetDokumenteVolltext"
     }
 ]

@@ -13,9 +13,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.65.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.66.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.65.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.66.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -78,6 +78,18 @@ Rollen, Team und die Bezeichnungen „Institution“ und „Vorgang“ bleiben d
 | **Schriftstücke** (neu in 1.2) | Panel an der betreuten Person: alle ihr zugeordneten paperless-Dokumente, Volltextsuche, PDF-Vorschau |
 | **Posteingang** (neu in 1.1) | Scans aus paperless-ngx nacheinander einer Person zuordnen, mit Vorgang und Frist (siehe unten) |
 | Navigation | Auf Betreuung zugeschnitten. Wird nur bei der Erstinstallation gesetzt. Steht die Zeitzone dabei noch auf UTC, wird Europe/Berlin eingestellt, und der Wochenbeginn wird Montag. |
+
+### Listen sortieren und filtern
+
+In jeder Liste (Dokumente, Institutionen, Kontakte, Aufgaben, Vorgänge, betreute Personen …) sortiert ein Klick auf den
+Spaltenkopf. Darunter steht eine **Filterzeile**: Text und Namen in Teilen eintippen („erika“, „Kasse“), Datum in Teilen
+(`2026`, `12.2026`, `10.12.2026`, auch `> 1.10.2026`), Zahlen mit Vergleich (`> 100`), Auswahllisten und Ja/Nein über
+die Auswahl. Mehrere Spaltenfilter wirken zusammen und zusätzlich zur normalen Suche.
+
+**Volltextsuche:** Auf der Seite **Dokumente** sucht „Im Inhalt aller Dokumente suchen“ im erkannten Text aus paperless
+– auch in Wortteilen („Zuzahlung“ findet „Zuzahlungsbefreiung“); mehrere Wörter müssen alle vorkommen, eine genaue
+Wortgruppe steht in Anführungszeichen. Treffer zeigen Person, Datum, Absender und einen Textausschnitt; du siehst nur
+Dokumente der Akten, die du lesen darfst.
 
 ### Fristen-Cockpit
 
@@ -1088,6 +1100,20 @@ Unten in der Detailansicht jeder betreuten Person zeigt das Panel **Schriftstüc
 Gib deshalb paperless-Konten nur an Personen, die alle Schriftstücke sehen dürfen, oder richte dort Besitzer und Berechtigungen ein.
 
 Die PDF-Vorschau braucht einen Browser mit PDF-Anzeige. Safari, Chrome und Firefox können das.
+
+### Scannen direkt in den Posteingang (NAPS2)
+
+Ein Browser kann Scanner nicht selbst ansprechen. Am einfachsten scannst du mit **NAPS2** (kostenlos, Open Source)
+direkt in den Eingangsordner von paperless – von dort kommen die Seiten nach der Texterkennung in den Posteingang:
+
+1. Installieren: `brew install --cask naps2` (oder von naps2.com).
+2. In NAPS2 **Profile → Neu**: Name „In den Posteingang“, Scanner wählen (auf dem Mac über Apples Scannertreiber bzw.
+   AirScan/eSCL, unter Windows TWAIN oder WIA), 300 dpi, Graustufen, Papierquelle Einzug oder Glas.
+3. Im Profil **Automatisch speichern** einschalten: Ordner `~/Betreuung-Dienste/paperless-eingang`, Dateiname
+   `$(YYYY)-$(MM)-$(DD)_$(hh)$(mm)$(ss).pdf`, Dateityp PDF. Texterkennung in NAPS2 aus lassen – die macht paperless.
+4. Scannen mit diesem Profil: Ein Knopfdruck, und das PDF erscheint nach ca. einer Minute im **Posteingang**.
+
+Mehrere Schreiben in einem Stapel trennst du mit Trennblättern (siehe Massenscans unten).
 
 ### Massenscans
 

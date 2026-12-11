@@ -139,3 +139,8 @@ Jeder Punkt hat schon einmal Zeit gekostet. Neue Erkenntnisse hier ergänzen, ü
   (`CLAUDE_TOTP_SECRET` in `dienste.env`); `tools/browser.mjs` rechnet den Code aus und bestätigt den zweiten Schritt.
 - **nginx nur lokal:** EspoCRM lauscht auf `127.0.0.1:8090`/`[::1]:8090`. Container erreichen es über
   `host.docker.internal` (Colima leitet auf den Rechner um).
+- **Filtern über verknüpfte Namen** (`betreuter.name`, `assignedUser.name`) lehnt EspoCRM ab („Complex expressions are
+  forbidden in where“), `parentName` gibt es nicht als Spalte. Erst die IDs passender Datensätze holen, dann
+  `in <link>Id` bzw. `linkedWith <link>`. Zusätzliche Bedingungen einer Liste gehören in `collection.whereAdditional`.
+- **paperless-Volltext** findet nur ganze Wörter; Wortteile mit `*`. Bei Suchen mit `*` liefert `__search_hit__` keinen
+  Ausschnitt.

@@ -906,6 +906,16 @@ Reihenfolge:
     - Im Browser hell/dunkel, Handy, ohne Transparenz (Leiste deckend); Scan-Ecke folgt beim Ziehen um genau die
       Fingerbewegung.
     - Nicht geprüft: echtes iPhone (Sicherheitsbereich unten, Tippgefühl).
+38. **Rückmeldungen 11.12.2026 (2):**
+    - **Startseite** als sechs flache Panels und **Farbschema** je Bereich, Umschalter ohne Häkchen – erledigt in 1.65.0.
+    - **Listen sortier- und filterbar** – erledigt in 1.66.0: alle Spalten der eigenen Listen sortierbar; Filterzeile in
+      jeder Hauptliste (`betreuung:spaltenfilter`, eingehängt über `lib/spaltenfilter-start.js` an die Listenansicht
+      von EspoCRM) mit Text in Teilen, Datum in Teilen, Zahlen mit Vergleich, Auswahl, Ja/Nein; Verknüpfungen über die
+      IDs der passenden Datensätze (EspoCRM filtert nicht über `link.name`). Test `tests/js/spaltenfilter-test.cjs`.
+    - **Volltextsuche** auf der Seite Dokumente über paperless – erledigt in 1.66.0 (`Dokumente\Volltext`, Wortteile
+      per Sternchen, Ausschnitt notfalls aus dem Text, Zugriff wie im Panel Schriftstücke). Test `tests/volltext-test.php`.
+    - **Scannen per TWAIN** – Entscheidung des Nutzers: NAPS2 mit Profil „In den Posteingang“ in den Eingangsordner
+      (Anleitung im README), kein Eigenbau im Browser.
 37. **Wissensgraph und README** (S): nach Abschluss der Phase aktualisieren.
     **Erledigt 11.12.2026:**
     - Code-Teil des Wissensgraphen aktualisiert (`graphify update .`, 3698 Knoten, 328 Gruppen); die inhaltliche

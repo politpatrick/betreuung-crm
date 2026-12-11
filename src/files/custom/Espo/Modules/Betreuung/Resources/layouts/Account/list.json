@@ -13,7 +13,6 @@
     },
     {
         "name": "website",
-        "notSortable": true,
         "width": 25
     },
     {

@@ -70,5 +70,8 @@
             "iconClass": "fas fa-fax"
         }
     ],
-    "color": "#A2845E"
+    "color": "#A2845E",
+    "views": {
+        "list": "betreuung:views/document/list"
+    }
 }

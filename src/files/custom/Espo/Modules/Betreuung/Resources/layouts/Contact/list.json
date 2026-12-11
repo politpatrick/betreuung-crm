@@ -13,12 +13,10 @@
     },
     {
         "name": "emailAddress",
-        "notSortable": true,
         "width": 20
     },
     {
         "name": "phoneNumber",
-        "notSortable": true,
         "width": 18
     }
 ]
