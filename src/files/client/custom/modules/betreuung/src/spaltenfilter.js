@@ -18,6 +18,7 @@ define('betreuung:spaltenfilter', ['betreuung:spaltenfilter-bedingung'], functio
         .bt-sf th { padding: 2px 4px 6px !important; font-weight: normal; border-top: 0 !important; }
         .bt-sf .form-control { height: var(--28px); padding: 2px 6px; font-size: var(--12px); min-width: 0; width: 100%; }
         .bt-sf .form-control.bt-sf-aktiv { border-color: var(--input-border-focus); }
+        .bt-sf-leer td { padding: 14px 8px !important; }
         </style>`;
 
     /** Hauptliste einer Seite? (nicht in Panels, Dialogen oder Dashlets) */
@@ -83,6 +84,26 @@ define('betreuung:spaltenfilter', ['betreuung:spaltenfilter-bedingung'], functio
             }
 
             $kopf.after(`<tr class="bt-sf">${zellen.join('')}</tr>`);
+
+            if (!view.collection.length && B.aktiv(zustand)) {
+                const $leer = $(`<tr class="bt-sf-leer"><td colspan="${zellen.length}" class="text-muted">Keine Treffer für diese Filter.
+                    <a role="button" tabindex="0" data-action="btSfLeeren">Filter leeren</a></td></tr>`);
+
+                view.$el.find('table tbody').first().length ? view.$el.find('table tbody').first().append($leer)
+                    : view.$el.find('table').first().append($('<tbody>').append($leer));
+                $leer.find('[data-action="btSfLeeren"]').on('click keydown', e => {
+                    if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') {
+                        return;
+                    }
+
+                    e.preventDefault();
+                    Object.keys(zustand).forEach(k => delete zustand[k]);
+                    view.collection.btFokus = null;
+                    view.collection.whereAdditional = null;
+                    view.collection.offset = 0;
+                    view.collection.fetch();
+                });
+            }
 
             let warte;
             const $zeile = view.$el.find('tr.bt-sf');

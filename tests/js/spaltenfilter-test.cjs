@@ -49,6 +49,9 @@ check('Verknüpfungen über IDs, keine Treffer = leere Liste', [
     {type: 'linkedWith', attribute: 'betreute', value: ['a1']},
     {type: 'in', attribute: 'parentId', value: ['a1']},
     {type: 'in', attribute: 'id', value: ['--keiner--']}]);
+// Aktive Filter: die Tabelle bleibt auch ohne Treffer stehen, sonst verschwindet mit ihr die Filterzeile (Fehlerbericht)
+check('Filter aktiv?', [B.aktiv({}), B.aktiv({name: '', status: '  '}), B.aktiv({zeitraumVon: '01.01.2020'}), B.aktiv(undefined)],
+    [false, false, true, false]);
 check('leere Eingabe: keine Bedingung', [B.bedingung('text', 'name', '  '), B.bedingung('auswahl', 'status', '')], [null, null]);
 
 // Eigene Listenlayouts: keine Spalte gesperrt

@@ -21,7 +21,7 @@ define('betreuung:views/vorlagen', ['view', 'betreuung:seitenkopf'], function (V
                     <span class="bt-anlegen-text"></span></button>
                 <span class="text-muted bt-vorlagen-text"></span></div>
             <div class="bt-vorlagen-liste"></div>
-            <style>.bt-vorlagen-liste .page-header { display: none; }</style>`
+            <style>.bt-vorlagen-liste .page-header, .bt-vorlagen-liste .search-container { display: none; }</style>`
 
         data() {
             return {kopf: Seitenkopf.html(this, 'BetreuungVorlagen', 'Vorlagen', {knoepfe: `<button type="button" class="btn btn-default"

@@ -17,7 +17,8 @@ define('betreuung:views/organisation', ['view', 'betreuung:seitenkopf'], functio
         templateContent = `
             {{{kopf}}}
             <div class="btn-group bt-segment bt-org-reiter" style="margin-bottom: 14px"></div>
-            <div class="bt-org-inhalt"></div>`
+            <div class="bt-org-inhalt"></div>
+            <style>.bt-org-inhalt > .page-header, .bt-org-inhalt .search-container { display: none; }</style>`
 
         data() {
             return {kopf: Seitenkopf.html(this, 'BetreuungOrganisation', 'Organisation')};

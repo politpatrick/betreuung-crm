@@ -52,6 +52,11 @@ define('betreuung:spaltenfilter-bedingung', [], function () {
     };
 
     return {
+        /** Ist mindestens ein Spaltenfilter ausgefüllt? (Zustand: Feld → Eingabe) */
+        aktiv(zustand) {
+            return Object.values(zustand || {}).some(w => String(w ?? '').trim() !== '');
+        },
+
         /** Filterart je Feldart; null = nicht filterbar */
         art(defs) {
             const t = (defs || {}).type;
