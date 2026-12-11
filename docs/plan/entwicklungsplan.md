@@ -819,8 +819,27 @@ Reihenfolge:
     - höhere Eingabefelder, Menüs mit eingerückter Auswahl, Dialoge mit runden Ecken (auf dem Handy von unten);
     - klebende Knopfleiste beim Bearbeiten durchscheinend wie die Seitenleiste.
     Kontrasttest um Nebenknopf auf Seitengrund und gewähltes Segment erweitert.
-    *Offen (nach Abnahme):* feste Farben in den eigenen Masken auf Variablen umstellen (mit Test), Unterwegs mit
-    Tippflächen ab 44 pt und unterer Leiste; danach ggf. als Standardthema für alle.
+    *Weitere Quellen (geprüft 11.12.2026):*
+    | Quelle | Inhalt | Lizenz | Nutzen |
+    |---|---|---|---|
+    | `emilkowalski/skills` → `apple-design` | Bewegung und Gesten nach WWDC (Federn, Schwung, Unterbrechbarkeit), Materialien, Typografie, Barrierefreiheit | MIT | Regeln für Rückmeldung, Barrierefreiheit, Typografie |
+    | `bowen31337/apple-design` | Glas-Materialien als CSS (Glanzkante, Haarlinie, Sättigung), Typo-Tabellen, Bausteine (Bottom Sheet, Segment, Toast, Popover) mit Motion/GSAP | **keine** – nichts kopieren | nur Anregung; Techniken selbst umsetzen |
+    Nicht übernommen: Federanimationen und Gesten-Blätter (bräuchten Motion oder GSAP als neue Abhängigkeit, im
+    Büroalltag mit Formularen kaum Nutzen), SVG-Lichtbrechung (nur Chromium, teuer).
+    *Schritt 2 (Bedienelemente bis Ende abgenommen, offen):*
+    - **Barrierefreiheit:** `prefers-reduced-motion` (Blatt blendet ein statt zu gleiten), `prefers-reduced-transparency`
+      (Leisten deckend), `prefers-contrast: more` (echte Ränder); Ausweich-Hintergrund ohne `backdrop-filter`.
+    - **Glas richtig:** Seitenleiste, klebende Knopfleiste und Kopfzeile mit heller Glanzkante oben, Haarlinie und
+      weichem Schatten statt nur Unschärfe; Übergang zum Inhalt als Verlauf statt Trennlinie.
+    - **Rückmeldung beim Drücken:** Knöpfe geben bei `:active` leicht nach (`scale(0.97)`), Tippverzögerung aus.
+    - **Menüs aus ihrem Knopf heraus:** Dropdowns wachsen kurz vom auslösenden Knopf (`transform-origin`,
+      `@starting-style`), ohne JavaScript.
+    - **Typografie:** Laufweite je Größe (große Titel enger, kleine Schrift minimal weiter), Zeilenabstand umgekehrt
+      zur Größe, `font-optical-sizing: auto`, Gewichte 400/500/600.
+    - **Eigene Masken:** feste Farben auf Variablen umstellen (Test sucht `#hex` außerhalb des Themas).
+    - **Unterwegs:** Tippflächen ab 44 pt, großer Titel, untere Leiste; Scan-Ecken behalten den Griffpunkt.
+    *Prüfkriterium Schritt 2:* Kontrasttest grün; Aufnahmen hell/dunkel, Desktop/Handy, zusätzlich mit reduzierter
+    Bewegung und Transparenz; Nutzer nimmt ab.
 37. **Wissensgraph und README** (S): nach Abschluss der Phase aktualisieren.
 
 ## 3. Architektur-Review (codebase-design, Wissensgraph)
