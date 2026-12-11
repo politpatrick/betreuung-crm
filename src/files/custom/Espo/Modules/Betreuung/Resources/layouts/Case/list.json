@@ -5,30 +5,31 @@
     },
     {
         "name": "betreuter",
-        "width": 16
+        "width": 14
     },
     {
         "name": "vorgangsart",
-        "width": 14
+        "width": 12
     },
     {
         "name": "number",
-        "widthPx": 100
+        "widthPx": 100,
+        "width": 6
     },
     {
         "name": "status",
-        "width": 11
+        "width": 9
     },
     {
         "name": "priority",
-        "width": 11
+        "width": 8
     },
     {
         "name": "account",
-        "width": 18
+        "width": 14
     },
     {
         "name": "assignedUser",
-        "width": 14
+        "width": 11
     }
 ]

@@ -7,29 +7,15 @@
  * Blättern und Admin-Aktionen; das Formular steht in posteingang/formular.js, Hilfen in posteingang/hilfen.js.
  */
 define('betreuung:views/posteingang', ['view', 'betreuung:views/posteingang/hilfen', 'betreuung:views/posteingang/formular',
-    'betreuung:datum-eingabe'],
-    function (View, Hilfen, Formular, Datum) {
+    'betreuung:datum-eingabe', 'betreuung:seitenkopf'],
+    function (View, Hilfen, Formular, Datum, Seitenkopf) {
 
     const {esc, fmtDate, reason} = Hilfen;
 
     class Posteingang extends View {
 
         templateContent = `
-            <div class="page-header bt-header">
-                <h3>Posteingang <span class="bt-count text-muted"></span></h3>
-                <div class="bt-actions">
-                    <button class="btn btn-default btn-sm" data-action="reload" title="Neu laden">
-                        <span class="fas fa-sync-alt"></span> Aktualisieren</button>
-                    {{#if isAdmin}}<button class="btn btn-default btn-sm" data-action="syncTags"
-                        title="Personen-Tags und Adressbuch (Institutionen, Kontakte ↔ Korrespondenten) mit paperless abgleichen">
-                        <span class="fas fa-tags"></span> Mit paperless abgleichen</button>
-                    <button class="btn btn-default btn-sm" data-action="setupWebhook"
-                        title="Legt in paperless einen Workflow an, der für Bescheide mit Rechtsbehelfsbelehrung sofort eine Widerspruchsfrist erzeugt">
-                        <span class="fas fa-bolt"></span> Fristen-Webhook einrichten</button>{{/if}}
-                    <a class="btn btn-default btn-sm bt-paperless-link hidden" target="_blank" rel="noopener">
-                        <span class="fas fa-external-link-alt"></span> paperless</a>
-                </div>
-            </div>
+            {{{kopf}}}
             <div class="bt-layout">
                 <div class="bt-list panel panel-default"><div class="list-group"></div></div>
                 <div class="bt-main">
@@ -43,10 +29,9 @@ define('betreuung:views/posteingang', ['view', 'betreuung:views/posteingang/hilf
                 </div>
             </div>
             <style>
-                .bt-header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
-                .bt-header h3 { margin:0; }
-                .bt-actions { display:flex; gap:6px; flex-wrap:wrap; }
                 .bt-layout { display:grid; grid-template-columns: 260px 1fr; gap:12px; }
+                .bt-layout:has(.bt-list .list-group:empty) { grid-template-columns: 1fr; }
+                .bt-layout:has(.bt-list .list-group:empty) .bt-list { display: none; }
                 .bt-list { max-height: calc(100vh - 160px); overflow-y:auto; margin:0; }
                 .bt-list .list-group { margin:0; }
                 .bt-list .list-group-item { cursor:pointer; border-left:3px solid transparent; color:inherit; }
@@ -83,7 +68,18 @@ define('betreuung:views/posteingang', ['view', 'betreuung:views/posteingang/hilf
         `
 
         data() {
-            return {isAdmin: this.getUser().isAdmin()};
+            const admin = this.getUser().isAdmin();
+            const knoepfe = `<button class="btn btn-default" data-action="reload" title="Neu laden"><span class="fas fa-sync-alt fa-sm"></span>
+                    <span>Aktualisieren</span></button>${admin ? `<button class="btn btn-default" data-action="syncTags"
+                    title="Personen-Tags und Adressbuch (Institutionen, Kontakte ↔ Korrespondenten) mit paperless abgleichen">
+                    <span class="fas fa-tags fa-sm"></span> <span>Mit paperless abgleichen</span></button>
+                <button class="btn btn-default" data-action="setupWebhook"
+                    title="Legt in paperless einen Workflow an, der für Bescheide mit Rechtsbehelfsbelehrung sofort eine Widerspruchsfrist erzeugt">
+                    <span class="fas fa-bolt fa-sm"></span> <span>Fristen-Webhook einrichten</span></button>` : ''}<a class="btn btn-default bt-paperless-link hidden"
+                    target="_blank" rel="noopener"><span class="fas fa-external-link-alt fa-sm"></span> <span>paperless</span></a>`;
+
+            return {isAdmin: admin, kopf: Seitenkopf.html(this, 'BetreuungPosteingang', 'Posteingang',
+                {zusatz: ' <span class="bt-count text-muted"></span>', knoepfe})};
         }
 
         setup() {

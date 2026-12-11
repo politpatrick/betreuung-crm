@@ -434,9 +434,86 @@ small, .small, .help-block, .text-muted.small {
   box-shadow: 0 0 0 3px var(--input-border-focus-rgba);
 }
 
-/* Panels gruppiert wie in den iPhone-Einstellungen, Listen mit feinen Trennlinien */
+/* Panels gruppiert wie in den iPhone-Einstellungen, Listen mit feinen Trennlinien. Kopf mit demselben seitlichen
+   Abstand wie der Inhalt, damit Titel und Felder bündig stehen */
 .panel > .panel-heading {
   border-bottom: 0;
+  padding-left: var(--panel-padding);
+  padding-right: var(--panel-padding);
+}
+
+/* Status- und Kennzeichen-Labels überall gleich: kleine, getönte Kapsel mit kontraststarker Schrift (wie bei Apple) –
+   statt teils kräftig gefüllt, teils getönt */
+.label-default { color: var(--state-default-text); background-color: var(--state-default-bg); }
+.label-primary { color: var(--state-primary-text); background-color: var(--state-primary-bg); }
+.label-success { color: var(--state-success-text); background-color: var(--state-success-bg); }
+.label-info { color: var(--state-info-text); background-color: var(--state-info-bg); }
+.label-warning { color: var(--state-warning-text); background-color: var(--state-warning-bg); }
+.label-danger { color: var(--state-danger-text); background-color: var(--state-danger-bg); }
+.label {
+  display: inline-block;
+  font-size: var(--12px);
+  font-weight: 500;
+  line-height: 1.4;
+  padding: var(--1px) var(--8px);
+  border-radius: 999px;
+  vertical-align: baseline;
+}
+
+/* Globale Suche als Suchfeld wie in macOS: gefüllt, rund, mit Luft zum Rand */
+/* EspoCRM hängt das Feld in der Seitenleisten-Ansicht als Lasche an die Oberkante (Höhe und Radius mit !important) –
+   hier freistehend und rundum rund, darum ebenfalls !important */
+#navbar .global-search-container .input-group .form-control.global-search-input {
+  height: var(--28px);
+  min-height: var(--28px) !important;
+  max-height: var(--28px) !important;
+  margin-top: var(--2px) !important;
+  border: 0;
+  border-radius: var(--8px) 0 0 var(--8px) !important;
+  background-color: var(--bt-segment-track);
+  box-shadow: none;
+}
+#navbar .global-search-container .input-group .form-control.global-search-input:focus {
+  box-shadow: 0 0 0 3px var(--input-border-focus-rgba);
+}
+#navbar .global-search-container a.global-search-button {
+  height: var(--28px) !important;
+  min-height: 0 !important;
+  line-height: var(--18px);
+  margin-top: var(--2px) !important;
+  vertical-align: top;
+}
+#navbar .global-search-container .input-group-btn {
+  vertical-align: top;
+  border-radius: 0 var(--8px) var(--8px) 0;
+  background-color: var(--bt-segment-track);
+}
+
+/* Knöpfe im Kopf eigener Seiten: auf schmalen Bildschirmen einzeln umbrechen statt als zerrissene Gruppe */
+@media (max-width: 767px) {
+  .page-header .bt-kopfknoepfe {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--6px);
+    float: none !important;
+    margin-top: var(--8px);
+  }
+  .page-header .bt-kopfknoepfe > .btn,
+  .page-header .bt-kopfknoepfe > .btn > span {
+    border-radius: var(--8px) !important;
+    margin: 0 !important;
+    max-width: none !important;
+    overflow: visible;
+    text-overflow: clip;
+    white-space: nowrap;
+  }
+}
+
+/* Kleine Knöpfe (in Panelköpfen, Listen) einheitlich 30 px hoch, mit und ohne Symbol */
+.btn-sm,
+.panel-heading .btn-group > .btn-sm {
+  height: var(--30px);
+  line-height: var(--18px);
 }
 .list-group-item.list-row,
 .table > tbody > tr > td {

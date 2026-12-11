@@ -8,16 +8,20 @@
  * EspoCRM-Liste seines Objekts (liste). Angezeigt werden nur Reiter, deren Bereich der Benutzer lesen darf; der gewählte
  * Reiter bleibt in der Sitzung erhalten und steht in der Adresse.
  */
-define('betreuung:views/organisation', ['view'], function (View) {
+define('betreuung:views/organisation', ['view', 'betreuung:seitenkopf'], function (View, Seitenkopf) {
 
     const SCHLUESSEL = 'betreuungOrganisationReiter';
 
     return class extends View {
 
         templateContent = `
-            <div class="page-header"><h3><span class="fas fa-building-user"></span> Organisation</h3></div>
-            <div class="tabs btn-group bt-org-reiter" style="display: flex; flex-wrap: wrap; margin-bottom: 12px"></div>
+            {{{kopf}}}
+            <div class="btn-group bt-segment bt-org-reiter" style="margin-bottom: 14px"></div>
             <div class="bt-org-inhalt"></div>`
+
+        data() {
+            return {kopf: Seitenkopf.html(this, 'BetreuungOrganisation', 'Organisation')};
+        }
 
         setup() {
             this.reiter = (this.getMetadata().get(['clientDefs', 'BetreuungOrganisation', 'reiter']) || [])

@@ -93,6 +93,19 @@ check('Glanzkante, Drücken, Menüs aus dem Knopf, Typografie', [
     /font-optical-sizing: auto/.test(css),
     /letter-spacing: -0\.022em/.test(css),
 ], [true, true, true, true, true]);
+const fs2 = require('fs'), pfad2 = require('path');
+const views = pfad2.join(__dirname, '../../src/files/client/custom/modules/betreuung/src/views');
+check('Einheitliche Formen: Labels als getönte Kapsel, Panelkopf bündig, Suche rund, kleine Knöpfe gleich hoch', [
+    /\.label \{[^}]*border-radius: 999px/.test(css) && /\.label-warning \{ color: var\(--state-warning-text\)/.test(css),
+    /\.panel > \.panel-heading \{[^}]*padding-left: var\(--panel-padding\)/.test(css),
+    /global-search-input \{[^}]*border-radius: var\(--8px\) 0 0 var\(--8px\) !important/.test(css),
+    /\.btn-sm,[^{]*\{[^}]*height: var\(--30px\)/.test(css),
+], [true, true, true, true]);
+check('Eigene Seiten mit Seitenkopf wie EspoCRM und Reitern als Segment', ['posteingang.js', 'organisation.js', 'vorlagen.js'].map(f => {
+    const q = fs2.readFileSync(pfad2.join(views, f), 'utf8');
+    return /Seitenkopf\.html\(/.test(q) && !/btn-sm/.test(q.slice(0, q.indexOf('setup()') > 0 ? q.indexOf('setup()') : q.length))
+        && (f === 'posteingang.js' || /bt-segment/.test(q));
+}), [true, true, true]);
 check('Thema eingetragen', [meta.stylesheet, typeof meta.stylesheetIframe], ['client/custom/modules/betreuung/css/thema.css', 'string']);
 
 console.log(fehler ? `\n${fehler} Test(s) fehlgeschlagen.` : '\nAlle Tests bestanden.');

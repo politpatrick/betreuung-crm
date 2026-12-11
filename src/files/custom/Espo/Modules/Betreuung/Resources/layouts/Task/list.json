@@ -5,35 +5,35 @@
     },
     {
         "name": "betreuter",
-        "width": 16
-    },
-    {
-        "name": "parent",
-        "width": 18
-    },
-    {
-        "name": "fristart",
-        "width": 14
-    },
-    {
-        "name": "status",
-        "width": 14
-    },
-    {
-        "name": "priority",
         "width": 12
     },
     {
+        "name": "parent",
+        "width": 11
+    },
+    {
+        "name": "fristart",
+        "width": 10
+    },
+    {
+        "name": "status",
+        "width": 11
+    },
+    {
+        "name": "priority",
+        "width": 7
+    },
+    {
         "name": "dateEnd",
-        "width": 15
+        "width": 9
     },
     {
         "name": "assignedUser",
-        "width": 15
+        "width": 10
     },
     {
         "name": "createdAt",
-        "width": 15,
+        "width": 9,
         "hidden": true
     }
 ]

@@ -5,30 +5,30 @@
     },
     {
         "name": "rechnungsnummer",
-        "width": 12
+        "width": 11
     },
     {
         "name": "betreuter",
-        "width": 18
+        "width": 16
     },
     {
         "name": "zeitraumVon",
-        "width": 11
+        "width": 10
     },
     {
         "name": "zeitraumBis",
-        "width": 11
+        "width": 10
     },
     {
         "name": "summe",
-        "width": 11
+        "width": 10
     },
     {
         "name": "status",
-        "width": 11
+        "width": 10
     },
     {
         "name": "ausschlussfrist",
-        "width": 11
+        "width": 10
     }
 ]

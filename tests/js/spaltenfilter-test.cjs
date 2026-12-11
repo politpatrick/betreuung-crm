@@ -56,6 +56,10 @@ const layouts = path.join(basis, 'custom/Espo/Modules/Betreuung/Resources/layout
 const gesperrt = fs.readdirSync(layouts).flatMap(e => ['list.json'].filter(f => fs.existsSync(path.join(layouts, e, f)))
     .flatMap(f => JSON.parse(fs.readFileSync(path.join(layouts, e, f), 'utf8')).filter(s => s.notSortable).map(s => `${e}.${s.name}`)));
 check('eigene Listen: alle Spalten sortierbar', gesperrt, []);
+// Die Name-Spalte (ohne feste Breite) bekommt mindestens ein Fünftel: übrige Spalten zusammen höchstens 80 %
+const zuBreit = fs.readdirSync(layouts).filter(e => fs.existsSync(path.join(layouts, e, 'list.json'))).map(e => [e,
+    JSON.parse(fs.readFileSync(path.join(layouts, e, 'list.json'), 'utf8')).reduce((n, s) => n + (s.width || 0), 0)]).filter(([, n]) => n > 80);
+check('eigene Listen: Platz für die Name-Spalte', zuBreit, []);
 
 console.log(fehler ? `\n${fehler} Fehler` : '\nAlle Tests bestanden.');
 process.exit(fehler ? 1 : 0);

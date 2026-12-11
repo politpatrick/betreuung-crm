@@ -7,23 +7,27 @@
  * clientDefs.BetreuungVorlagen.reiter; angezeigt werden nur die, die der Benutzer lesen darf. Der gewählte Reiter bleibt
  * in der Sitzung erhalten.
  */
-define('betreuung:views/vorlagen', ['view'], function (View) {
+define('betreuung:views/vorlagen', ['view', 'betreuung:seitenkopf'], function (View, Seitenkopf) {
 
     const SCHLUESSEL = 'betreuungVorlagenReiter';
 
     return class extends View {
 
         templateContent = `
-            <div class="page-header" style="display: flex; align-items: center; justify-content: space-between">
-                <h3><span class="fas fa-layer-group"></span> Vorlagen</h3>
-                <button type="button" class="btn btn-default btn-sm" data-name="platzhalter" title="Alle Platzhalter mit den Werten einer Beispielperson">
-                    <span class="fas fa-code fa-sm"></span> Platzhalter</button></div>
-            <div class="tabs btn-group bt-vorlagen-reiter" style="display: flex; flex-wrap: wrap; margin-bottom: 8px"></div>
-            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px">
-                <button type="button" class="btn btn-default btn-sm hidden" data-name="anlegen"><span class="fas fa-plus fa-sm"></span>
+            {{{kopf}}}
+            <div class="btn-group bt-segment bt-vorlagen-reiter" style="margin-bottom: 14px"></div>
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px">
+                <button type="button" class="btn btn-default hidden" data-name="anlegen"><span class="fas fa-plus fa-sm"></span>
                     <span class="bt-anlegen-text"></span></button>
                 <span class="text-muted bt-vorlagen-text"></span></div>
-            <div class="bt-vorlagen-liste"></div>`
+            <div class="bt-vorlagen-liste"></div>
+            <style>.bt-vorlagen-liste .page-header { display: none; }</style>`
+
+        data() {
+            return {kopf: Seitenkopf.html(this, 'BetreuungVorlagen', 'Vorlagen', {knoepfe: `<button type="button" class="btn btn-default"
+                data-name="platzhalter" title="Alle Platzhalter mit den Werten einer Beispielperson"><span class="fas fa-code fa-sm"></span>
+                <span>Platzhalter</span></button>`})};
+        }
 
         setup() {
             this.reiter = (this.getMetadata().get(['clientDefs', 'BetreuungVorlagen', 'reiter']) || [])

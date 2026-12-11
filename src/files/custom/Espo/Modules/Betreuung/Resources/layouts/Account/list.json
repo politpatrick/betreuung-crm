@@ -5,22 +5,22 @@
     },
     {
         "name": "institutionsart",
-        "width": 16
+        "width": 14
     },
     {
         "name": "uebergeordnet",
-        "width": 18
-    },
-    {
-        "name": "website",
-        "width": 25
-    },
-    {
-        "name": "type",
         "width": 16
     },
     {
-        "name": "billingAddressCountry",
+        "name": "website",
         "width": 18
+    },
+    {
+        "name": "type",
+        "width": 12
+    },
+    {
+        "name": "billingAddressCountry",
+        "width": 12
     }
 ]
