@@ -126,3 +126,6 @@ Jeder Punkt hat schon einmal Zeit gekostet. Neue Erkenntnisse hier ergänzen, ü
 - **OIDC-Abmelden (`oidcLogoutUrl`)** mit Pocket ID leer lassen: EspoCRM kennt nur `{clientId}` und `{siteUrl}`, ohne
   `id_token_hint` leitet Pocket ID nicht zurück. **paperless/allauth** mit OIDC: `PAPERLESS_ACCOUNT_DEFAULT_HTTP_PROTOCOL`
   (sonst `https://`-Rücksprung), `oauth_pkce_enabled` in den App-Einstellungen, `SCOPE` mit `groups` auf Provider-Ebene.
+- **Pocket ID startet nach dem Aufwachen des Macs neu** („host is not registered“): keine Störung, sondern die
+  angehaltene VM. Zur Ursachensuche ausführliche Protokolle mit `POCKET_ID_LOG_LEVEL=debug docker compose … up -d
+  --no-deps pocket-id`, Abgleich mit `pmset -g log | grep Wake`. Import einer Sicherung nur bei gestopptem Dienst.

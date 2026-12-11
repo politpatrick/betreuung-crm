@@ -43,5 +43,9 @@ Anmeldedienste: Pocket ID (BSD-2), Authelia (Apache-2.0), Keycloak (Apache-2.0).
   ihrem Ablauf. Admins können sich in EspoCRM weiter mit Passwort anmelden (bewusst, s. o.).
 - Zugriff vom Handy unterwegs braucht für Passkeys HTTPS und einen Namen statt `localhost` – erst mit dem Fernzugang
   (eigener Plan), dann `APP_URL` und Rücksprung-Adressen umstellen.
+- **Neustart nach dem Ruhezustand:** Schläft der Mac, hält die Docker-VM an; Pocket ID 3.0.0 hält danach seine
+  interne Lebendmeldung für abgelaufen, beendet sich und wird von Docker sofort neu gestartet (am 11.12.2026 zehnmal,
+  jedes Mal kurz nach dem Aufwachen). Folge nur: eine Anmeldung in genau dieser Sekunde schlägt fehl. Dauerhaft löst
+  das erst ein Rechner, der nicht schläft (eigener Plan Server/Fernzugang).
 - Ein Dienst mehr: Pocket ID sichern (Volume `pocket-id-data`), sonst sind Passkeys und Apps weg; die Passwort-Anmeldung
   der Admins bleibt als Rückweg.
