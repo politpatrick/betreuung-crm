@@ -106,6 +106,7 @@ services:
       ENCRYPTION_KEY: ${POCKET_ID_ENCRYPTION_KEY:?Schlüssel für Pocket ID fehlt – tools/install-dienste-macos.sh ausführen}
       ALLOW_INSECURE_CALLBACK_URLS: "false"
       ANALYTICS_DISABLED: "true"
+      LOG_LEVEL: ${POCKET_ID_LOG_LEVEL:-info}
     volumes:
       - pocket-id-data:/app/data
       - pocket-id-cache:/app/cache

@@ -9,3 +9,6 @@ graphify-out/.graphify_*
 
 # Arbeitsbereich der Umsetzungspläne (superpowers)
 .superpowers/
+
+# Sicherungskopien von graphify update (lokal)
+graphify-out/20??-??-??/

@@ -4,7 +4,8 @@
 
 Akten und Fristen für die rechtliche Betreuung, für Büros mit mehreren Mitarbeitenden.
 
-Im Einsatz und getestet mit EspoCRM 10.1.4 (installierbar ab 9.0), paperless-ngx 3.5.1 und ONLYOFFICE Docs 10.0.0.
+Im Einsatz und getestet mit EspoCRM 10.1.4 (installierbar ab 9.0), paperless-ngx 3.5.1, ONLYOFFICE Docs 10.0.0 und
+Pocket ID 3.0.0.
 
 ## Installieren
 
@@ -62,7 +63,7 @@ Rollen, Team und die Bezeichnungen „Institution“ und „Vorgang“ bleiben d
 | Bereich | Was |
 |---|---|
 | **Betreute Personen** (neu) | Geburtsdatum, Aktenzeichen, Status, Bestellt am, Überprüfung spätestens bis, Aufgabenkreise, Einwilligungsvorbehalt (+ Umfang), Wohnform, Vergütung |
-| Verknüpfungen | Betreuungsgericht, Institutionen, Kontaktpersonen, Vorgänge, Dokumente; Aufgaben, Termine, Anrufe und E-Mails können der Person zugeordnet werden |
+| Verknüpfungen | Betreuungsgericht, Institutionen, Kontaktpersonen, Vorgänge, Dokumente; Aufgaben, Kontaktnachweise und E-Mails können der Person zugeordnet werden |
 | Institution (= Firma) | Feld *Art der Institution* (Gericht, Jobcenter, Krankenkasse …) |
 | Kontakt | Feld *Rolle* (Angehörige/r, Arzt/Ärztin, Sachbearbeiter/in …) |
 | Vorgang | Ein **Thema der Akte** (Aktenregister), z. B. „AOK – Pflegegrad“ oder „Haftpflichtversicherung“. Feld *Vorgangsart* als Thema (Gesundheitssorge, Versicherungen, Wohnen …). Status *Offen*, *Ruhend*, *Abgeschlossen*. Was abzuarbeiten ist – Antrag, Widerspruch, Klage, Genehmigung, Schriftverkehr, Berichte – ist eine **Aufgabe** im Vorgang. Panel *Schriftstücke* mit allen zugeordneten paperless-Dokumenten. Jeder Vorgang gehört zu einer betreuten Person (Pflichtfeld *Betreute Person*; ältere Vorgänge ohne Person verlangen es beim nächsten Speichern) und erscheint dort in der Liste *Vorgänge*, offene wie abgeschlossene |
@@ -650,6 +651,7 @@ Bereiche ergänzen. Sonst haben nicht geregelte Bereiche (z. B. Leads) vollen Zu
 | `espocrm.sql.gz` | EspoCRM-Datenbank |
 | `espocrm-dateien.tar.gz` | Anhänge (`data/upload`), eigene Anpassungen (`custom`, `client/custom`), Konfiguration |
 | `paperless.zip` | paperless-Export: Originale, Archiv-PDFs, Tags, Korrespondenten, Einstellungen, Papierkorb |
+| `pocket-id.zip` | Pocket ID: Konten, Passkeys, Apps (nur mit dem Schlüssel aus `dienste.env` lesbar) |
 | `dienste.env` | Zugangsdaten und Geheimnisse der Dienste |
 
 Die Sicherung enthält Gesundheitsdaten und Passwörter. Bewahre sie verschlüsselt auf (z. B. verschlüsseltes
@@ -657,7 +659,7 @@ APFS-Laufwerk).
 
 - **Prüfen:** `bash tools/sicherung.sh --pruefen` spielt die neueste Sicherung in eine Prüf-Datenbank ein, vergleicht
   die Zahl der Personen, Vorgänge, Aufgaben, Dokumente und Abrechnungen, prüft jede Anhangsdatei und zählt die
-  paperless-Dokumente.
+  paperless-Dokumente sowie Konten, Apps und Passkeys in Pocket ID.
 - **Täglich:** `bash tools/sicherung.sh --einrichten` (12:30, nachgeholt nach dem Ruhezustand; ältere Sicherungen als
   30 Tage werden gelöscht). Abschalten mit `--entfernen`.
 
@@ -676,6 +678,16 @@ docker compose -f tools/dienste/compose.yaml --env-file ~/Library/Application\ S
 ```
 
 `document_importer` braucht eine leere paperless-Instanz. Danach in EspoCRM unter Administration → Cache leeren.
+
+Pocket ID (Konten, Passkeys, Apps) – der Import läuft bei gestopptem Dienst, sonst beendet er ihn mitten im Container:
+
+```bash
+E=~/Library/Application\ Support/Betreuung/dienste.env
+docker compose -f tools/dienste/compose.yaml --env-file "$E" stop pocket-id
+docker compose -f tools/dienste/compose.yaml --env-file "$E" run --rm --no-deps -T pocket-id \
+    /app/pocket-id import --path - --yes < $S/pocket-id.zip
+docker compose -f tools/dienste/compose.yaml --env-file "$E" start pocket-id
+```
 
 ## Deinstallieren
 

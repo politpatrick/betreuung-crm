@@ -883,6 +883,12 @@ Reihenfolge:
       Fingerbewegung.
     - Nicht geprüft: echtes iPhone (Sicherheitsbereich unten, Tippgefühl).
 37. **Wissensgraph und README** (S): nach Abschluss der Phase aktualisieren.
+    **Erledigt 11.12.2026:**
+    - Code-Teil des Wissensgraphen aktualisiert (`graphify update .`, 3698 Knoten, 328 Gruppen); die inhaltliche
+      Auswertung der 9 geänderten Dokumente (Plan, README, ADRs …) braucht Hilfsagenten und wartet auf den Nutzer.
+    - README: Versionen (Pocket ID), Kontaktnachweise statt Anrufe, Sicherung und Wiederherstellung von Pocket ID.
+    - `tools/sicherung.sh` sichert Pocket ID (eigener Export) und prüft Konten, Apps und Passkeys; Wiederherstellung im
+      Wegwerf-Container geprüft (Import nur bei gestopptem Dienst).
 
 ## 3. Architektur-Review (codebase-design, Wissensgraph)
 

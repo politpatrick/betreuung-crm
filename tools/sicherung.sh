@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Sicherung von EspoCRM (Datenbank, Anhänge, eigene Anpassungen, Konfiguration) und paperless-ngx (document_exporter:
-# Dokumente, Archiv-PDFs, Tags, Korrespondenten, Einstellungen). ONLYOFFICE hält keine Daten – Fassungen liegen in
-# EspoCRM bzw. paperless.
+# Dokumente, Archiv-PDFs, Tags, Korrespondenten, Einstellungen) und Pocket ID (Konten, Passkeys, Apps). ONLYOFFICE hält
+# keine Daten – Fassungen liegen in EspoCRM bzw. paperless.
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #
 # Aufruf:
 #   bash tools/sicherung.sh                    # jetzt sichern nach $SICHERUNG_ZIEL (Standard ~/Betreuung-Sicherung)
 #   bash tools/sicherung.sh --pruefen [ORDNER] # Sicherung prüfen (Standard: die neueste): Datenbank in eine
-#                                              # Prüf-Datenbank einspielen und zählen, paperless-Export zählen
+#                                              # Prüf-Datenbank einspielen und zählen, paperless- und Pocket-ID-Export zählen
 #   bash tools/sicherung.sh --einrichten       # täglich um 12:30 per launchd (nachgeholt, wenn der Mac schlief)
 #   bash tools/sicherung.sh --entfernen        # tägliche Sicherung abschalten (vorhandene Sicherungen bleiben)
 #
@@ -58,6 +58,13 @@ sichern() {
     dc cp paperless:/usr/src/paperless/export/paperless.zip "$ordner/paperless.zip"
     dc exec -T paperless sh -c 'rm -rf /usr/src/paperless/export/*'
 
+    # Pocket ID (ADR 0020): Konten, Passkeys, Apps – ohne sie geht die Anmeldung nur noch über das Admin-Passwort.
+    # Der Export läuft im laufenden Dienst; entschlüsseln lässt er sich nur mit POCKET_ID_ENCRYPTION_KEY aus dienste.env.
+    if dc ps --status running --services 2>/dev/null | grep -qx pocket-id; then
+        log "Pocket ID (Export)"
+        dc exec -T pocket-id /app/pocket-id export --path - > "$ordner/pocket-id.zip"
+    fi
+
     # Geheimnisse der Dienste (JWT, paperless-Zugang) – nötig, um die Dienste wiederherzustellen
     [[ -f "$ENV_FILE" ]] && cp "$ENV_FILE" "$ordner/dienste.env"
     chmod -R go-rwx "$ordner"
@@ -104,6 +111,15 @@ pruefen() {
     lauf=$(dc exec -T paperless python3 manage.py shell -c 'from documents.models import Document; print(Document.objects.count())' 2>/dev/null | tail -1)
     printf '  %-22s Sicherung %5s   laufend %5s\n' "paperless-Dokumente" "$exp" "$lauf"
     [[ "$exp" == "$lauf" ]] || fehler=1
+
+    # Pocket ID: Konten und Apps im Export gegen die laufende Instanz (über deren eigenen Export, ohne Datenbankzugriff)
+    if [[ -f "$ordner/pocket-id.zip" ]]; then
+        local zaehle='import json,sys; t=json.load(sys.stdin)["tables"]; print(len(t.get("users",[])), len(t.get("clients",[])), len(t.get("webauthn_credentials",[])))'
+        exp=$(unzip -p "$ordner/pocket-id.zip" database.json | python3 -c "$zaehle")
+        lauf=$(dc exec -T pocket-id /app/pocket-id export --path - 2>/dev/null | python3 -c 'import sys,zipfile,io; sys.stdout.write(zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read())).read("database.json").decode())' | python3 -c "$zaehle")
+        printf '  %-22s Sicherung %5s   laufend %5s   (Konten Apps Passkeys)\n' "Pocket ID" "$exp" "$lauf"
+        [[ "$exp" == "$lauf" ]] || fehler=1
+    fi
 
     [[ $fehler == 0 ]] && echo "Prüfung bestanden (Unterschiede bei EspoCRM-Zahlen = Änderungen seit der Sicherung)." \
         || die "Prüfung mit Abweichungen – siehe oben."
