@@ -1,4 +1,4 @@
-# Entwicklungsplan Betreuung-CRM (Stand 1.10.1, Dezember 2026)
+# Entwicklungsplan Betreuung-CRM (Stand 1.71.0, 14.12.2026)
 
 Review des Setups auf Funktionalität und Produktivität für rechtliche Betreuer:innen. Grundlage: Funktionsumfang laut
 README und Wissensgraph (`graphify-out/`), Pflichten aus §§ 1821, 1831, 1835, 1863–1872 BGB, §§ 329 ff. FamFG, BtOG
@@ -916,6 +916,33 @@ Reihenfolge:
       per Sternchen, Ausschnitt notfalls aus dem Text, Zugriff wie im Panel Schriftstücke). Test `tests/volltext-test.php`.
     - **Scannen per TWAIN** – Entscheidung des Nutzers: NAPS2 mit Profil „In den Posteingang“ in den Eingangsordner
       (Anleitung im README), kein Eigenbau im Browser.
+39. **Rückmeldungen 11.–14.12.2026 (Gestaltung, Menüs, Dokumenttyp)** – erledigt in 1.67.0–1.71.0:
+    - 1.67.0 Abstände und Formen vereinheitlicht (Seitenkopf `betreuung:seitenkopf` für eigene Seiten, Reiter als
+      Segment, Labels als Kapsel, Suchfeld rund, kleine Knöpfe 30 px, Name-Spalte ≥ 20 %).
+    - 1.68.0 Spaltenfilter ohne Treffer: Tabelle und Filterzeile bleiben stehen („Filter leeren“); eingebettete Listen
+      unter Organisation/Vorlagen ohne eigene Überschrift und Suchleiste.
+    - 1.69.0 **Designvorgabe des Nutzers** (refero „Apple — Style Reference“, angepasst; Regeln in
+      `docs/agent/oberflaeche.md`); ONLYOFFICE-Themen „Betreuung hell/dunkel“ (`tools/onlyoffice-thema.py`, einmal im
+      Editor unter Anzeigen → Thema der Benutzeroberfläche wählen); paperless Titel/Logo/Akzentfarbe
+      (`tools/paperless-gestaltung.sh`). `tools/browser.mjs` kann `maus:x,y` und `paperless:/pfad`.
+    - 1.70.0 **Dokumenttyp** mit paperless in beide Richtungen (`Tools/Paperless/DokumenttypAbgleich`, Hook, Webhook
+      „EspoCRM: Dokumenttyp“, nächtlicher Job); Filterzeile gleich hoch; „Institution anlegen“.
+    - 1.71.0 **Funktionen aus „…“ sichtbar** (`clientDefs.<Bereich>.aktionen`, `betreuung:aktionsleiste`): Panel-Aktionen
+      im Panelkopf, Gruppen Kontakt/Akte; „Neues Schreiben“ / „Datei hochladen“; „Firma“ → Institution überall.
+    **Offen, wartet auf den Nutzer:**
+    - NAPS2 installieren und mit echtem Scanner testen; Tests auf dem iPhone (Sicherheitsbereich, Tippgefühl).
+    - Fernzugriff (Tailscale) und externes Sicherungsziel.
+    - Postfach: eigener IMAP-Server als dienstliche Adresse und Absender (Entscheidung 14.12.2026; Nutzer richtet es
+      unter Persönliche E-Mail-Konten ein, primäre Adresse im Profil). Gmail noch aktiv – Nutzer entscheidet, ob es
+      raus soll. Outlook.com/iCloud/OAuth entfallen. Danach: Zuordnung und Cockpit mit einer Test-Mail prüfen.
+    - Fax und eBO: noch kein Anbieter.
+    - Zwei-Faktor für das paperless-Konto `admin` (Schritt des Nutzers).
+    - ONLYOFFICE-Thema im eigenen Browser einmal wählen (siehe 1.69.0).
+    - Wissensgraph: inhaltliche Auswertung geänderter Dokumente braucht Hilfsagenten (Kosten) – nur auf Zuruf.
+    **Offen, technisch:**
+    - Gelegentlicher JS-Fehler im Browserwerkzeug bei langen Schrittfolgen, nicht nachstellbar (12/2026 dreimal
+      gesehen, Meldung leer bzw. abgeschnitten) – bei erneutem Auftreten Meldung vollständig ausgeben lassen.
+    - „…“-Revision auf weitere Bereiche ausdehnen, sobald dort eigene Aktionen dazukommen (Muster s. oberflaeche.md).
 37. **Wissensgraph und README** (S): nach Abschluss der Phase aktualisieren.
     **Erledigt 11.12.2026:**
     - Code-Teil des Wissensgraphen aktualisiert (`graphify update .`, 3698 Knoten, 328 Gruppen); die inhaltliche
