@@ -1,33 +1,62 @@
 #!/usr/bin/env bash
-# Sicherung von EspoCRM (Datenbank, Anhänge, eigene Anpassungen, Konfiguration) und paperless-ngx (document_exporter:
-# Dokumente, Archiv-PDFs, Tags, Korrespondenten, Einstellungen) und Pocket ID (Konten, Passkeys, Apps). ONLYOFFICE hält
-# keine Daten – Fassungen liegen in EspoCRM bzw. paperless.
+# Verschlüsselte Sicherung von EspoCRM (Datenbank, Anhänge, eigene Anpassungen, Konfiguration), paperless-ngx
+# (document_exporter: Dokumente, Archiv-PDFs, Tags, Korrespondenten, Einstellungen), Pocket ID (Konten, Passkeys, Apps)
+# und den Geheimnissen der Dienste (dienste.env). ONLYOFFICE hält keine Daten. Jeder Teil geht per Pipe verschlüsselt
+# (age, ADR 0021) ins Ziel – auf der Platte entsteht kein Klartext. Auf diesem Rechner liegt nur der öffentliche
+# Schlüssel; entschlüsseln kann nur der private Schlüssel, der getrennt aufbewahrt wird (README „Sichern“).
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #
-# Aufruf:
-#   bash tools/sicherung.sh                    # jetzt sichern nach $SICHERUNG_ZIEL (Standard ~/Betreuung-Sicherung)
-#   bash tools/sicherung.sh --pruefen [ORDNER] # Sicherung prüfen (Standard: die neueste): Datenbank in eine
-#                                              # Prüf-Datenbank einspielen und zählen, paperless- und Pocket-ID-Export zählen
-#   bash tools/sicherung.sh --einrichten       # täglich um 12:30 per launchd (nachgeholt, wenn der Mac schlief)
-#   bash tools/sicherung.sh --entfernen        # tägliche Sicherung abschalten (vorhandene Sicherungen bleiben)
+# Aufruf (Ziel außerhalb dieses Rechners: externes Laufwerk oder NAS, eingehängt):
+#   bash tools/sicherung.sh --schluessel /Volumes/STICK/betreuung-sicherung.age
+#                                              # einmalig: Schlüsselpaar erzeugen; privater Schlüssel mit Passphrase
+#                                              # auf den Stick, öffentlicher nach $SICHERUNG_EMPFAENGER
+#   SICHERUNG_ZIEL=/Volumes/Sicherung bash tools/sicherung.sh
+#                                              # jetzt sichern; letzte Ausgabezeile = Ordner der Sicherung
+#   bash tools/sicherung.sh --pruefen [ORDNER] # Prüfsummen der neuesten (oder angegebenen) Sicherung, ohne Schlüssel;
+#                                              # Probelauf mit Schlüssel: tools/wiederherstellung.sh --test
+#   bash tools/sicherung.sh --automatisch      # wie oben, aber nur wenn die letzte Sicherung älter als 20 h ist
+#   SICHERUNG_ZIEL=… bash tools/sicherung.sh --einrichten
+#                                              # täglich 12:30 und beim Einhängen eines Laufwerks (launchd, macOS)
+#   bash tools/sicherung.sh --entfernen        # automatische Sicherung abschalten (vorhandene Sicherungen bleiben)
 #
-# Anpassbar: SICHERUNG_ZIEL (am besten ein externes Laufwerk oder NAS – eine Sicherung auf derselben Platte schützt
-# nicht vor deren Ausfall), SICHERUNG_TAGE=30 (ältere Sicherungen werden gelöscht), ESPO_DIR=~/Sites/espocrm
+# Anpassbar: SICHERUNG_ZIEL (Pflicht), SICHERUNG_TAGE=30 (ältere Sicherungen im Ziel werden gelöscht),
+# SICHERUNG_EMPFAENGER (öffentliche Schlüssel, ein age-Empfänger je Zeile), ESPO_DIR=~/Sites/espocrm,
+# SICHERUNG_MELDEN=aus (keine Mitteilung bei Fehlern)
 set -euo pipefail
 
 HIER="$(cd "$(dirname "$0")" && pwd)"
 COMPOSE_FILE="$HIER/dienste/compose.yaml"
-ENV_FILE="$HOME/Library/Application Support/Betreuung/dienste.env"
+KONFIG="$HOME/Library/Application Support/Betreuung"
+ENV_FILE="$KONFIG/dienste.env"
 ESPO="${ESPO_DIR:-$HOME/Sites/espocrm}"
-ZIEL="${SICHERUNG_ZIEL:-$HOME/Betreuung-Sicherung}"
+ZIEL="${SICHERUNG_ZIEL:-}"
 TAGE="${SICHERUNG_TAGE:-30}"
+EMPFAENGER="${SICHERUNG_EMPFAENGER:-$KONFIG/sicherung-empfaenger.txt}"
+STAND="${SICHERUNG_STAND:-$KONFIG/sicherung-stand}"   # Zeitpunkt der letzten gelungenen Sicherung (für --automatisch)
+PROTOKOLL="$HOME/Library/Logs/Betreuung/sicherung.log"
 PLIST="$HOME/Library/LaunchAgents/de.betreuung.sicherung.plist"
-PRUEF_DB="espocrm_sicherung_pruefung"
-ADMIN="${SICHERUNG_DB_ADMIN:-mariadb}"   # Konto, das eine Prüf-Datenbank anlegen darf (Homebrew: eigener Mac-Benutzer)
+TEILE=(espocrm.sql.gz espocrm-dateien.tar.gz paperless.zip pocket-id.zip dienste.env)
+EXPORT=/usr/src/paperless/export
 
 if [[ -t 1 ]]; then log() { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }; else log() { printf '\n%s ==> %s\n' "$(date '+%F %T')" "$*"; }; fi
-die()  { printf '\033[1;31mFehler: %s\033[0m\n' "$*" >&2; exit 1; }
+# Ohne Terminal (launchd) sieht niemand die Ausgabe: Fehler zusätzlich als Mitteilung
+melden() {
+    [[ -t 2 || "${SICHERUNG_MELDEN:-}" == aus ]] && return 0
+    command -v osascript >/dev/null && osascript -e "display notification \"$1\" with title \"Betreuung: Sicherung fehlgeschlagen\"" 2>/dev/null || true
+}
+GEMELDET=""
+die()  { printf '\033[1;31mFehler: %s\033[0m\n' "$*" >&2; GEMELDET=1; melden "$*"; exit 1; }
 dc()   { docker compose -f "$COMPOSE_FILE" --env-file "$ENV_FILE" "$@"; }
+pruefsumme() { if command -v sha256sum >/dev/null; then sha256sum "$@"; else shasum -a 256 "$@"; fi; }
+einhaengepunkt() { df -P "$1" | awk 'NR == 2 { for (i = 6; i <= NF; i++) printf "%s%s", $i, (i < NF ? " " : "") }'; }
+verschluesseln() { age -R "$EMPFAENGER" -o "$1"; }
+
+ziel_pruefen() {
+    [[ -n "$ZIEL" ]] || die "SICHERUNG_ZIEL ist nicht gesetzt – ein Ziel außerhalb dieses Rechners angeben (externes Laufwerk oder NAS)."
+    [[ -d "$ZIEL" && -w "$ZIEL" ]] || die "Sicherungsziel $ZIEL ist nicht erreichbar – Laufwerk oder Netzlaufwerk eingehängt?"
+    [[ "$(einhaengepunkt "$ZIEL")" != "$(einhaengepunkt "$HOME")" ]] \
+        || die "Sicherungsziel $ZIEL liegt auf derselben Platte wie die Daten – das schützt nicht vor deren Ausfall oder Verlust."
+}
 
 # Zugangsdaten der EspoCRM-Datenbank als Optionsdatei (nicht in der Prozessliste sichtbar)
 db_optionen() {
@@ -36,103 +65,125 @@ db_optionen() {
             !empty($d["port"]) ? "port=" . $d["port"] . "\n" : "");' "$ESPO/data/config-internal.php"
 }
 db_name() { php -r 'echo (include $argv[1])["database"]["dbname"];' "$ESPO/data/config-internal.php"; }
+# Der einzige Teil, der vom Betrieb von EspoCRM abhängt (heute nativ, ADR 0006)
+db_dump() {
+    mariadb-dump --defaults-extra-file="$OPT" --single-transaction --routines --triggers --default-character-set=utf8mb4 "$(db_name)"
+}
+
+export_leeren() { dc exec -T paperless sh -c "rm -rf $EXPORT/*" >/dev/null 2>&1 || true; }
+
+# Bei jedem Ende ohne Erfolg: halbe Sicherung und Exportrest entfernen
+TEIL="" OPT=""
+abbruch() {
+    local rc=$?
+    trap - EXIT
+    [[ -n "$OPT" ]] && rm -f "$OPT"
+    if [[ $rc != 0 ]]; then
+        [[ -n "$TEIL" ]] && rm -rf "$TEIL"
+        export_leeren
+        [[ -n "$GEMELDET" ]] || { printf '\033[1;31mFehler: Sicherung abgebrochen (siehe oben).\033[0m\n' >&2; melden "Sicherung abgebrochen"; }
+        exit 1
+    fi
+}
 
 sichern() {
+    ziel_pruefen
+    [[ -s "$EMPFAENGER" ]] || die "Kein öffentlicher Schlüssel in $EMPFAENGER – einmal: bash tools/sicherung.sh --schluessel /Volumes/STICK/betreuung-sicherung.age"
     [[ -f "$ESPO/data/config-internal.php" ]] || die "EspoCRM nicht gefunden unter $ESPO (ESPO_DIR setzen)."
-    local ordner="$ZIEL/$(date +%Y-%m-%d_%H%M)" opt
-    mkdir -p "$ordner"; chmod 700 "$ZIEL" "$ordner"
-    opt="$(mktemp)"; chmod 600 "$opt"; trap 'rm -f "$opt"' RETURN
-    db_optionen > "$opt"
+    local name; name="$(date +%Y-%m-%d_%H%M)"
+    local ordner="$ZIEL/$name"
+    [[ ! -e "$ordner" ]] || die "$ordner gibt es schon – eine Minute warten."
+    trap abbruch EXIT
+    TEIL="$ZIEL/.$name.teil"
+    mkdir -m 700 "$TEIL"
+    OPT="$(mktemp)"; chmod 600 "$OPT"
+    db_optionen > "$OPT"
 
     log "EspoCRM-Datenbank"
-    mariadb-dump --defaults-extra-file="$opt" --single-transaction --routines --triggers --default-character-set=utf8mb4 \
-        "$(db_name)" | gzip > "$ordner/espocrm.sql.gz"
+    db_dump | gzip | verschluesseln "$TEIL/espocrm.sql.gz.age"
 
     log "EspoCRM-Dateien (Anhänge, eigene Anpassungen, Konfiguration)"
-    tar -czf "$ordner/espocrm-dateien.tar.gz" -C "$ESPO" data/upload custom client/custom data/config.php data/config-internal.php
+    # data/ ohne Zwischenspeicher und Protokolle: Anhänge, Konfiguration, state.php, Zuordnung der Beispieldaten
+    tar -czf - -C "$ESPO" --exclude data/cache --exclude data/tmp --exclude data/logs data custom client/custom \
+        | verschluesseln "$TEIL/espocrm-dateien.tar.gz.age"
 
     log "paperless-ngx (document_exporter)"
-    # Exportordner des Images (gehört dem Benutzer „paperless“, unter dem der Exporter läuft)
-    dc exec -T paperless sh -c 'rm -rf /usr/src/paperless/export/*'
-    dc exec -T paperless document_exporter /usr/src/paperless/export --zip --zip-name paperless --no-progress-bar
-    dc cp paperless:/usr/src/paperless/export/paperless.zip "$ordner/paperless.zip"
-    dc exec -T paperless sh -c 'rm -rf /usr/src/paperless/export/*'
+    # Der Export entsteht im Export-Volume des Containers (Benutzer „paperless“) und wird von dort verschlüsselt gelesen
+    export_leeren
+    dc exec -T paperless document_exporter "$EXPORT" --zip --zip-name paperless --no-progress-bar
+    dc exec -T paperless cat "$EXPORT/paperless.zip" | verschluesseln "$TEIL/paperless.zip.age"
+    export_leeren
 
-    # Pocket ID (ADR 0020): Konten, Passkeys, Apps – ohne sie geht die Anmeldung nur noch über das Admin-Passwort.
-    # Der Export läuft im laufenden Dienst; entschlüsseln lässt er sich nur mit POCKET_ID_ENCRYPTION_KEY aus dienste.env.
-    if dc ps --status running --services 2>/dev/null | grep -qx pocket-id; then
-        log "Pocket ID (Export)"
-        dc exec -T pocket-id /app/pocket-id export --path - > "$ordner/pocket-id.zip"
-    fi
+    # Pocket ID (ADR 0020): ohne Konten, Passkeys und Apps geht die Anmeldung nur noch über das Admin-Passwort
+    log "Pocket ID (Export)"
+    dc ps --status running --services | grep -qx pocket-id || die "Pocket ID läuft nicht – Dienste starten."
+    dc exec -T pocket-id /app/pocket-id export --path - | verschluesseln "$TEIL/pocket-id.zip.age"
 
-    # Geheimnisse der Dienste (JWT, paperless-Zugang) – nötig, um die Dienste wiederherzustellen
-    [[ -f "$ENV_FILE" ]] && cp "$ENV_FILE" "$ordner/dienste.env"
-    chmod -R go-rwx "$ordner"
+    # Geheimnisse der Dienste – nötig, um paperless und Pocket ID wiederherzustellen
+    verschluesseln "$TEIL/dienste.env.age" < "$ENV_FILE"
+
+    (cd "$TEIL" && pruefsumme *.age > pruefsummen.sha256)
+    mv "$TEIL" "$ordner"; TEIL=""
+    date '+%F %T' > "$STAND"
 
     log "Alte Sicherungen (älter als $TAGE Tage) entfernen"
     find "$ZIEL" -mindepth 1 -maxdepth 1 -type d -name '20??-??-??_????' -mtime +"$TAGE" -print -exec rm -rf {} +
+    find "$ZIEL" -mindepth 1 -maxdepth 1 -type d -name '.20??-??-??_????.teil' -mtime +1 -exec rm -rf {} +
+    local alt=0 d
+    for d in "$HOME"/Betreuung-Sicherung/20??-??-??_???? "$ZIEL"/20??-??-??_????; do
+        [[ -f "$d/espocrm.sql.gz" ]] && alt=$((alt + 1))
+    done
+    [[ $alt == 0 ]] || echo "Hinweis: $alt unverschlüsselte alte Sicherung(en) (~/Betreuung-Sicherung bzw. im Ziel) – nach bestandenem Probelauf löschen."
 
     du -sh "$ordner"
-    echo "Sicherung fertig: $ordner"
+    echo "$ordner"
 }
 
 pruefen() {
-    local ordner="${1:-$(ls -d "$ZIEL"/20??-??-??_???? 2>/dev/null | sort | tail -1)}" opt
-    [[ -n "$ordner" && -f "$ordner/espocrm.sql.gz" ]] || die "Keine Sicherung gefunden (${ordner:-$ZIEL})."
-    opt="$(mktemp)"; chmod 600 "$opt"; trap 'rm -f "$opt"' RETURN
-    db_optionen > "$opt"
-    log "Prüfe $ordner"
-
-    # Datenbank in eine eigene Prüf-Datenbank einspielen und mit der laufenden vergleichen
-    $ADMIN -e "DROP DATABASE IF EXISTS \`$PRUEF_DB\`; CREATE DATABASE \`$PRUEF_DB\`;" \
-        || die "Prüf-Datenbank lässt sich nicht anlegen (SICHERUNG_DB_ADMIN, z. B. \"mariadb -u root -p\")."
-    gunzip -c "$ordner/espocrm.sql.gz" | $ADMIN "$PRUEF_DB"
-    local fehler=0 t a b
-    for t in betreuter account contact \`case\` task document attachment betreuung_abrechnung; do
-        a=$($ADMIN -N -e "SELECT COUNT(*) FROM $t WHERE deleted = 0" "$PRUEF_DB")
-        b=$(mariadb --defaults-extra-file="$opt" -N -e "SELECT COUNT(*) FROM $t WHERE deleted = 0" "$(db_name)")
-        printf '  %-22s Sicherung %5s   laufend %5s\n' "$t" "$a" "$b"
-    done
-    # Anhänge: jede Datei, auf die die gesicherte Datenbank verweist, muss im Archiv liegen
-    # (Kopien verweisen über source_id auf die Datei des Originals)
-    local fehlend
-    fehlend=$(comm -23 \
-        <($ADMIN -N -e "SELECT DISTINCT COALESCE(source_id, id) FROM attachment
-            WHERE deleted = 0 AND (storage IS NULL OR storage = 'EspoUploadDir')" "$PRUEF_DB" | sort) \
-        <(tar -tzf "$ordner/espocrm-dateien.tar.gz" | sed -n 's#^data/upload/##p' | sort) | wc -l | tr -d ' ')
-    printf '  %-22s %s\n' "Anhänge ohne Datei" "$fehlend"
-    [[ "$fehlend" == 0 ]] || fehler=1
-    $ADMIN -e "DROP DATABASE \`$PRUEF_DB\`;"
-
-    # paperless: Dokumente im Export gegen die laufende Instanz (der Export enthält auch den Papierkorb; gezählt werden
-    # die nicht gelöschten)
-    local exp lauf
-    exp=$(unzip -p "$ordner/paperless.zip" manifest.json | python3 -c 'import json,sys; print(sum(1 for o in json.load(sys.stdin) if o.get("model") == "documents.document" and not o["fields"].get("deleted_at")))')
-    lauf=$(dc exec -T paperless python3 manage.py shell -c 'from documents.models import Document; print(Document.objects.count())' 2>/dev/null | tail -1)
-    printf '  %-22s Sicherung %5s   laufend %5s\n' "paperless-Dokumente" "$exp" "$lauf"
-    [[ "$exp" == "$lauf" ]] || fehler=1
-
-    # Pocket ID: Konten und Apps im Export gegen die laufende Instanz (über deren eigenen Export, ohne Datenbankzugriff)
-    if [[ -f "$ordner/pocket-id.zip" ]]; then
-        local zaehle='import json,sys; t=json.load(sys.stdin)["tables"]; print(len(t.get("users",[])), len(t.get("clients",[])), len(t.get("webauthn_credentials",[])))'
-        exp=$(unzip -p "$ordner/pocket-id.zip" database.json | python3 -c "$zaehle")
-        lauf=$(dc exec -T pocket-id /app/pocket-id export --path - 2>/dev/null | python3 -c 'import sys,zipfile,io; sys.stdout.write(zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read())).read("database.json").decode())' | python3 -c "$zaehle")
-        printf '  %-22s Sicherung %5s   laufend %5s   (Konten Apps Passkeys)\n' "Pocket ID" "$exp" "$lauf"
-        [[ "$exp" == "$lauf" ]] || fehler=1
+    local ordner="${1:-}"
+    if [[ -z "$ordner" ]]; then
+        [[ -n "$ZIEL" && -d "$ZIEL" ]] || die "Sicherungsziel nicht erreichbar (SICHERUNG_ZIEL) – oder den Ordner angeben."
+        ordner="$(ls -d "$ZIEL"/20??-??-??_???? 2>/dev/null | sort | tail -1)"
     fi
+    [[ -n "$ordner" && -f "$ordner/pruefsummen.sha256" ]] || die "Keine verschlüsselte Sicherung gefunden (${ordner:-$ZIEL})."
+    local t
+    for t in "${TEILE[@]}"; do [[ -s "$ordner/$t.age" ]] || die "$ordner: $t.age fehlt."; done
+    (cd "$ordner" && pruefsumme -c pruefsummen.sha256) || die "$ordner ist beschädigt (Prüfsumme weicht ab)."
+    echo "Prüfsummen in Ordnung: $ordner"
+    echo "Ob sie sich wiederherstellen lässt, zeigt erst der Probelauf: bash tools/wiederherstellung.sh --test $ordner --schluessel …"
+}
 
-    [[ $fehler == 0 ]] && echo "Prüfung bestanden (Unterschiede bei EspoCRM-Zahlen = Änderungen seit der Sicherung)." \
-        || die "Prüfung mit Abweichungen – siehe oben."
+schluessel() {
+    local datei="${1:-}"
+    [[ -n "$datei" ]] || die "Aufruf: bash tools/sicherung.sh --schluessel /Volumes/STICK/betreuung-sicherung.age"
+    [[ ! -e "$datei" ]] || die "$datei gibt es schon – nicht überschreiben."
+    local ordner; ordner="$(cd "$(dirname "$datei")" 2>/dev/null && pwd)" || die "Ordner für $datei fehlt (Stick eingesteckt?)."
+    [[ "$(einhaengepunkt "$ordner")" != "$(einhaengepunkt "$HOME")" ]] \
+        || die "Den privaten Schlüssel nicht auf diesem Rechner ablegen – auf einen Stick schreiben (siehe README)."
+    if [[ -n "$ZIEL" && -d "$ZIEL" && "$(einhaengepunkt "$ordner")" == "$(einhaengepunkt "$ZIEL")" ]]; then
+        die "Den privaten Schlüssel nicht auf das Laufwerk der Sicherungen legen."
+    fi
+    command -v age-keygen >/dev/null || die "age fehlt: brew install age"
+    mkdir -p "$(dirname "$EMPFAENGER")"
+    local id; id="$(age-keygen 2>/dev/null)"
+    echo "Passphrase für den privaten Schlüssel wählen (gut merken oder im Passwortmanager ablegen):"
+    printf '%s\n' "$id" | age -p -a -o "$datei"   # als Text (-a), damit er sich auch ausdrucken lässt
+    printf '%s\n' "$id" | age-keygen -y >> "$EMPFAENGER"
+    id=""
+    echo "Privater Schlüssel (mit Passphrase): $datei"
+    echo "Öffentlicher Schlüssel eingetragen: $EMPFAENGER"
 }
 
 einrichten() {
-    mkdir -p "$(dirname "$PLIST")" "$ZIEL"
+    [[ -n "$ZIEL" ]] || die "SICHERUNG_ZIEL angeben, z. B. SICHERUNG_ZIEL=/Volumes/Sicherung bash tools/sicherung.sh --einrichten"
+    [[ -s "$EMPFAENGER" ]] || die "Erst den Schlüssel erzeugen: bash tools/sicherung.sh --schluessel /Volumes/STICK/betreuung-sicherung.age"
+    mkdir -p "$(dirname "$PLIST")" "$(dirname "$PROTOKOLL")"
     cat > "$PLIST" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
   <key>Label</key><string>de.betreuung.sicherung</string>
-  <key>ProgramArguments</key><array><string>/bin/bash</string><string>$HIER/sicherung.sh</string></array>
+  <key>ProgramArguments</key><array><string>/bin/bash</string><string>$HIER/sicherung.sh</string><string>--automatisch</string></array>
   <key>EnvironmentVariables</key><dict>
     <key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
     <key>SICHERUNG_ZIEL</key><string>$ZIEL</string>
@@ -140,20 +191,24 @@ einrichten() {
     <key>ESPO_DIR</key><string>$ESPO</string>
   </dict>
   <key>StartCalendarInterval</key><dict><key>Hour</key><integer>12</integer><key>Minute</key><integer>30</integer></dict>
-  <key>StandardOutPath</key><string>$ZIEL/sicherung.log</string>
-  <key>StandardErrorPath</key><string>$ZIEL/sicherung.log</string>
+  <key>StartOnMount</key><true/>
+  <key>StandardOutPath</key><string>$PROTOKOLL</string>
+  <key>StandardErrorPath</key><string>$PROTOKOLL</string>
 </dict></plist>
 EOF
     launchctl bootout "gui/$(id -u)/de.betreuung.sicherung" 2>/dev/null || true
     launchctl bootstrap "gui/$(id -u)" "$PLIST"
-    echo "Täglich um 12:30 nach $ZIEL (Protokoll: $ZIEL/sicherung.log)."
+    echo "Täglich um 12:30 und beim Einhängen eines Laufwerks (wenn die letzte Sicherung älter als 20 h ist) nach $ZIEL."
+    echo "Protokoll: $PROTOKOLL – Fehler erscheinen zusätzlich als Mitteilung."
 }
 
 case "${1:-}" in
-    --pruefen)    pruefen "${2:-}" ;;
-    --einrichten) einrichten ;;
-    --entfernen)  launchctl bootout "gui/$(id -u)/de.betreuung.sicherung" 2>/dev/null || true; rm -f "$PLIST"
-                  echo "Tägliche Sicherung abgeschaltet. Vorhandene Sicherungen liegen weiter in $ZIEL." ;;
-    "")           sichern ;;
-    *)            sed -n '2,16p' "$0"; exit 1 ;;
+    --pruefen)     pruefen "${2:-}" ;;
+    --schluessel)  schluessel "${2:-}" ;;
+    --automatisch) [[ -f "$STAND" && -n "$(find "$STAND" -mmin -1200)" ]] && exit 0; sichern ;;
+    --einrichten)  einrichten ;;
+    --entfernen)   launchctl bootout "gui/$(id -u)/de.betreuung.sicherung" 2>/dev/null || true; rm -f "$PLIST"
+                   echo "Automatische Sicherung abgeschaltet. Vorhandene Sicherungen bleiben im Ziel." ;;
+    "")            sichern ;;
+    *)             sed -n '2,25p' "$0"; exit 1 ;;
 esac

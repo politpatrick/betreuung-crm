@@ -1,0 +1,15 @@
+# Testinstanz für den Probelauf der Wiederherstellung (tools/wiederherstellung.sh --test), zusammen mit compose.yaml im
+# eigenen Compose-Projekt „betreuung-test“: eigene Volumes, Ports und Eingangsordner aus der Test-env-Datei.
+# Es schreibt immer nur eine Instanz: Die Testinstanz ruft keine Mails ab, startet keine geplanten Workflows, erreicht
+# das CRM auf dem Rechner nicht und meldet nicht über Pocket ID an. paperless legt keinen Admin an – der Import bringt
+# die Konten mit, und document_importer verlangt eine leere Instanz.
+# SPDX-License-Identifier: AGPL-3.0-or-later
+services:
+  paperless:
+    extra_hosts: !reset []
+    environment:
+      PAPERLESS_ADMIN_USER: ""
+      PAPERLESS_EMAIL_TASK_CRON: disable
+      PAPERLESS_WORKFLOW_SCHEDULED_TASK_CRON: disable
+      PAPERLESS_APPS: ""
+      PAPERLESS_SOCIALACCOUNT_PROVIDERS: "{}"

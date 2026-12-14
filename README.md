@@ -686,51 +686,92 @@ ONLYOFFICE und Pocket ID ebenso. Für Handy und unterwegs braucht es einen Fernz
 
 ## Sichern und Wiederherstellen
 
-`bash tools/sicherung.sh` sichert in einen Ordner mit Datum unter `~/Betreuung-Sicherung` (anderes Ziel:
-`SICHERUNG_ZIEL=/Volumes/Sicherung bash tools/sicherung.sh`). Am besten liegt das Ziel auf einem externen Laufwerk oder NAS.
+`tools/sicherung.sh` sichert EspoCRM (Datenbank, `data/` samt Anhängen und Konfiguration, eigene Anpassungen),
+paperless, Pocket ID und die Geheimnisse der Dienste (`dienste.env`) – **jeden Teil verschlüsselt mit
+[age](https://age-encryption.org)** direkt ins Ziel; unverschlüsselt landet nichts auf einer Platte (ADR 0021).
+Das Ziel muss außerhalb dieses Rechners liegen: externes Laufwerk oder NAS, eingehängt unter `/Volumes/…`. Fehlt es oder
+liegt es auf derselben Platte, bricht die Sicherung mit einem Fehler ab.
 
-| Datei | Inhalt |
+**Einmalig: Schlüssel erzeugen** (`brew install age`, dann im eigenen Terminal, weil age die Passphrase abfragt):
+
+```bash
+bash tools/sicherung.sh --schluessel /Volumes/STICK/betreuung-sicherung.age
+```
+
+Das erzeugt ein Schlüsselpaar. Der **öffentliche** Schlüssel kommt nach
+`~/Library/Application Support/Betreuung/sicherung-empfaenger.txt` – damit verschlüsselt der Rechner jede Sicherung,
+entschlüsseln kann er sie nicht. Der **private** Schlüssel landet, mit einer Passphrase geschützt, auf dem Stick (das
+Skript verweigert die eigene Platte und das Sicherungslaufwerk). So bewahrst du ihn auf:
+
+- **Getrennt von den Sicherungen und vom Rechner**: Stick nicht am Rechner oder NAS stecken lassen. Wer Rechner oder
+  NAS stiehlt, kann die Sicherungen dann nicht lesen.
+- **Zweite Kopie**: Die Datei ist Text – ausdrucken oder auf einen zweiten Stick an einem anderen Ort.
+- **Passphrase** im Passwortmanager oder versiegelt bei den Unterlagen, nicht auf dem Stick.
+- **Ohne Schlüssel und Passphrase sind alle Sicherungen wertlos.** Für eine Vertretung kann ein zweiter öffentlicher
+  Schlüssel als weitere Zeile in `sicherung-empfaenger.txt` stehen; dann kann jeder der beiden Schlüssel entschlüsseln.
+
+**Sichern:**
+
+```bash
+SICHERUNG_ZIEL=/Volumes/Sicherung bash tools/sicherung.sh            # jetzt; letzte Zeile = Ordner der Sicherung
+SICHERUNG_ZIEL=/Volumes/Sicherung bash tools/sicherung.sh --einrichten
+```
+
+`--einrichten` sichert täglich um 12:30 und zusätzlich, sobald ein Laufwerk eingehängt wird – jeweils nur, wenn die
+letzte Sicherung älter als 20 Stunden ist. Ist das Ziel nicht da, erscheint eine Mitteilung; Protokoll in
+`~/Library/Logs/Betreuung/sicherung.log`. Ältere Sicherungen als 30 Tage (`SICHERUNG_TAGE`) werden im Ziel gelöscht.
+Abschalten mit `--entfernen`.
+
+| Datei im Ordner der Sicherung | Inhalt |
 |---|---|
-| `espocrm.sql.gz` | EspoCRM-Datenbank |
-| `espocrm-dateien.tar.gz` | Anhänge (`data/upload`), eigene Anpassungen (`custom`, `client/custom`), Konfiguration |
-| `paperless.zip` | paperless-Export: Originale, Archiv-PDFs, Tags, Korrespondenten, Einstellungen, Papierkorb |
-| `pocket-id.zip` | Pocket ID: Konten, Passkeys, Apps (nur mit dem Schlüssel aus `dienste.env` lesbar) |
-| `dienste.env` | Zugangsdaten und Geheimnisse der Dienste |
+| `espocrm.sql.gz.age` | EspoCRM-Datenbank |
+| `espocrm-dateien.tar.gz.age` | `data/` ohne Zwischenspeicher und Protokolle (Anhänge, Konfiguration), `custom`, `client/custom` |
+| `paperless.zip.age` | paperless-Export: Originale, Archiv-PDFs, Tags, Korrespondenten, Einstellungen, Papierkorb |
+| `pocket-id.zip.age` | Pocket ID: Konten, Passkeys, Apps |
+| `dienste.env.age` | Zugangsdaten und Geheimnisse der Dienste |
+| `pruefsummen.sha256` | Prüfsummen der verschlüsselten Dateien |
 
-Die Sicherung enthält Gesundheitsdaten und Passwörter. Bewahre sie verschlüsselt auf (z. B. verschlüsseltes
-APFS-Laufwerk).
+**Prüfen:**
 
-- **Prüfen:** `bash tools/sicherung.sh --pruefen` spielt die neueste Sicherung in eine Prüf-Datenbank ein, vergleicht
-  die Zahl der Personen, Vorgänge, Aufgaben, Dokumente und Abrechnungen, prüft jede Anhangsdatei und zählt die
-  paperless-Dokumente sowie Konten, Apps und Passkeys in Pocket ID.
-- **Täglich:** `bash tools/sicherung.sh --einrichten` (12:30, nachgeholt nach dem Ruhezustand; ältere Sicherungen als
-  30 Tage werden gelöscht). Abschalten mit `--entfernen`.
+- `bash tools/sicherung.sh --pruefen [ORDNER]` – Prüfsummen der neuesten Sicherung, ohne Schlüssel. Zeigt
+  Beschädigung, nicht ob die Wiederherstellung gelingt.
+- **Probelauf** (etwa monatlich und nach jedem Update, mit dem Stick):
+  `bash tools/wiederherstellung.sh --test /Volumes/Sicherung/2026-12-14_1230 --schluessel /Volumes/STICK/betreuung-sicherung.age`
+  spielt die Sicherung in eine leere, getrennte Testinstanz ein – EspoCRM unter http://localhost:8092 (eigener Ordner
+  `~/Sites/espocrm-test`, eigene Datenbank), paperless und Pocket ID im Compose-Projekt `betreuung-test` (Ports 18000
+  und 11411, eigene Volumes). Sie ruft keine Mails ab, schickt keine paperless-Webhooks und spricht nur mit den
+  Testdiensten. Geprüft werden Zahlen und Anhangsdateien, Anmeldung über die API, paperless-Dokumente, der Abruf eines
+  Originals aus dem Test-paperless durch das Test-CRM (Prüfsumme) sowie Konten, Apps und Passkeys in Pocket ID. Danach
+  wird die Testinstanz abgebaut; mit `--behalten` bleibt sie zum Ansehen stehen, `--abbauen` entfernt sie.
 
-**Wiederherstellen** (EspoCRM und Dienste installiert, Dienste laufen):
-
-```bash
-S=~/Betreuung-Sicherung/2026-12-02_1303          # gewünschte Sicherung
-gunzip -c $S/espocrm.sql.gz | mariadb espocrm      # Datenbank (vorher leer anlegen)
-tar -xzf $S/espocrm-dateien.tar.gz -C ~/Sites/espocrm
-cp $S/dienste.env ~/Library/Application\ Support/Betreuung/dienste.env
-unzip $S/paperless.zip -d /tmp/paperless-import
-docker compose -f tools/dienste/compose.yaml --env-file ~/Library/Application\ Support/Betreuung/dienste.env \
-    cp /tmp/paperless-import/. paperless:/usr/src/paperless/export/
-docker compose -f tools/dienste/compose.yaml --env-file ~/Library/Application\ Support/Betreuung/dienste.env \
-    exec paperless document_importer /usr/src/paperless/export
-```
-
-`document_importer` braucht eine leere paperless-Instanz. Danach in EspoCRM unter Administration → Cache leeren.
-
-Pocket ID (Konten, Passkeys, Apps) – der Import läuft bei gestopptem Dienst, sonst beendet er ihn mitten im Container:
+**Wiederherstellen** auf einem neuen Rechner (oder beim Umzug) – dieselben Schritte wie der Probelauf, mit den
+eigenen Pfaden; EspoCRM installiert (`tools/install-espocrm-macos.sh`) mit **leerer** Datenbank, Dienste installiert:
 
 ```bash
+S=/Volumes/Sicherung/2026-12-14_1230
+ID="$(age -d /Volumes/STICK/betreuung-sicherung.age)"          # fragt die Passphrase; Schlüssel nur im Speicher
+ent() { age -d -i <(printf '%s\n' "$ID") "$S/$1.age"; }
 E=~/Library/Application\ Support/Betreuung/dienste.env
-docker compose -f tools/dienste/compose.yaml --env-file "$E" stop pocket-id
-docker compose -f tools/dienste/compose.yaml --env-file "$E" run --rm --no-deps -T pocket-id \
-    /app/pocket-id import --path - --yes < $S/pocket-id.zip
-docker compose -f tools/dienste/compose.yaml --env-file "$E" start pocket-id
+dc() { docker compose -f tools/dienste/compose.yaml --env-file "$E" "$@"; }
+
+ent dienste.env > "$E"; chmod 600 "$E"
+ent espocrm.sql.gz | gunzip | mariadb espocrm
+ent espocrm-dateien.tar.gz | tar -xzf - -C ~/Sites/espocrm
+# Pocket ID: Import nur bei gestopptem Dienst (sonst beendet er ihn mitten im Container)
+dc stop pocket-id
+ent pocket-id.zip | dc run --rm --no-deps -T pocket-id /app/pocket-id import --path - --yes
+dc start pocket-id
+# paperless: document_importer braucht eine leere Instanz (beim ersten Start PAPERLESS_ADMIN_USER leer lassen –
+# der Import bringt die Konten mit)
+ent paperless.zip | dc exec -T paperless sh -c 'cat > /usr/src/paperless/export/paperless.zip'
+dc exec -T paperless document_importer /usr/src/paperless/export/paperless.zip
+dc exec -T paperless sh -c 'rm -rf /usr/src/paperless/export/*'
+unset ID
 ```
+
+Danach in EspoCRM unter Administration → Cache leeren. **paperless exportiert keine API-Tokens:** in paperless unter
+Profil → API-Auth-Token ein neues Token erzeugen und in EspoCRM unter Administration → Integrationen → paperless-ngx
+eintragen (der Probelauf hinterlegt stattdessen das gesicherte Token neu).
 
 ## Deinstallieren
 

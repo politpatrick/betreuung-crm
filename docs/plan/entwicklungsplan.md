@@ -52,6 +52,15 @@ Fristen-Regeln PHP-Hooks.
    **Stand 2026-12-02:** `tools/sicherung.sh` mit `--pruefen` (Prüf-Datenbank, Anhangsdateien, paperless-Zählung) und
    täglich per launchd eingerichtet. Offen: externes Ziel (vorerst `~/Betreuung-Sicherung` auf derselben Platte) und
    eine vollständige Wiederherstellung von paperless in eine leere Instanz (`document_importer`).
+   **Stand 2026-12-14 (ADR 0021):** jede Sicherung mit age verschlüsselt (nur öffentlicher Schlüssel auf dem Rechner,
+   privater mit Passphrase auf dem Stick), kein Klartext auf der Platte, Ziel Pflicht und außerhalb des Rechners
+   (Fehler und Mitteilung, sonst nachgeholt beim Einhängen). `tools/wiederherstellung.sh --test` spielt eine Sicherung in
+   eine leere, getrennte Testinstanz (EspoCRM samt Uploads und Konfiguration, paperless, Pocket ID) und prüft sie –
+   bestanden am 14.12.2026 mit Wegwerfschlüssel und mit Passphrase-Schlüssel auf einem Plattenabbild; im Browser
+   geprüft (Anmeldung, Beispielperson, Dokumente). Dabei gefunden: paperless exportiert keine API-Tokens.
+   Test `tests/sicherung-test.sh`. **Offen, wartet auf den Nutzer:** echtes Ziel (USB-SSD oder NAS) und
+   `--schluessel`/`--einrichten`; bis dahin meldet die alte tägliche Sicherung (Ziel `~/Betreuung-Sicherung`) jeden
+   Tag „dieselbe Platte“. Danach die 14 unverschlüsselten Sicherungen in `~/Betreuung-Sicherung` löschen.
 2. **Zugang absichern** (S, nur Einstellungen): 2-Faktor-Anmeldung (TOTP, in EspoCRM eingebaut) für alle, strenger ACL-Modus, Rollen um
    die übrigen Bereiche ergänzt; paperless-Konten mit Besitzerrechten oder nur für Vollzugriff.
    *Prüfkriterium:* Rolle „Nur lesen“ sieht keine fremden Teams, Anmeldung ohne zweiten Faktor scheitert.
@@ -931,7 +940,7 @@ Reihenfolge:
       im Panelkopf, Gruppen Kontakt/Akte; „Neues Schreiben“ / „Datei hochladen“; „Firma“ → Institution überall.
     **Offen, wartet auf den Nutzer:**
     - NAPS2 installieren und mit echtem Scanner testen; Tests auf dem iPhone (Sicherheitsbereich, Tippgefühl).
-    - Fernzugriff (Tailscale) und externes Sicherungsziel.
+    - Fernzugriff (Tailscale). Externes Sicherungsziel: siehe Punkt 1 (Stand 14.12.2026).
     - Postfach: eigener IMAP-Server als dienstliche Adresse und Absender (Entscheidung 14.12.2026; Nutzer richtet es
       unter Persönliche E-Mail-Konten ein, primäre Adresse im Profil). Gmail noch aktiv – Nutzer entscheidet, ob es
       raus soll. Outlook.com/iCloud/OAuth entfallen. Danach: Zuordnung und Cockpit mit einer Test-Mail prüfen.
