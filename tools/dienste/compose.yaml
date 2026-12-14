@@ -92,6 +92,10 @@ services:
     volumes:
       - onlyoffice-data:/var/www/onlyoffice/Data
       - onlyoffice-logs:/var/log/onlyoffice
+      # Farbthema „Betreuung“ hell/dunkel nach der Designvorgabe des CRM (erzeugt mit tools/onlyoffice-thema.py)
+      # Auf dem Mac liegt sie in ~/Betreuung-Dienste/onlyoffice-thema (nur dieser Ordner ist für Colima freigegeben)
+      - ${ONLYOFFICE_THEMA:-./onlyoffice}/betreuung-hell.json:/var/www/onlyoffice/documentserver/web-apps/apps/common/main/resources/themes/betreuung-hell.json:ro
+      - ${ONLYOFFICE_THEMA:-./onlyoffice}/betreuung-dunkel.json:/var/www/onlyoffice/documentserver/web-apps/apps/common/main/resources/themes/betreuung-dunkel.json:ro
 
   # Eine Anmeldung (Passkey) für CRM und paperless – ADR 0020. Browser und EspoCRM nutzen localhost:1411, paperless im
   # Docker-Netz pocket-id:1411 (INTERNAL_APP_URL nennt diese Adresse für Token, Benutzerinfo und Schlüssel).

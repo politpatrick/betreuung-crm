@@ -86,8 +86,8 @@ check('Barrierefreiheit: weniger Bewegung, weniger Transparenz, mehr Kontrast, o
     /@media \(prefers-contrast: more\)/.test(css),
     /@supports not \(\(backdrop-filter: blur\(1px\)\) or \(-webkit-backdrop-filter: blur\(1px\)\)\)/.test(css),
 ], [true, true, true, true]);
-check('Glanzkante, Drücken, Menüs aus dem Knopf, Typografie', [
-    /inset 0 1px 0 var\(--bt-glas-kante\)/.test(css) && /--bt-glas-kante: rgba\(255, 255, 255/.test(css),
+check('Ohne Glanzkante (Vorgabe: keine Schatten an Leisten), Drücken, Menüs aus dem Knopf, Typografie', [
+    !/inset 0 1px 0 var\(--bt-glas-kante\)/.test(css),
     /\.btn:active[^{]*\{[^}]*scale\(0\.97\)/.test(css),
     /@starting-style\s*\{[^}]*\.dropdown-menu/.test(css),
     /font-optical-sizing: auto/.test(css),
@@ -106,6 +106,20 @@ check('Eigene Seiten mit Seitenkopf wie EspoCRM und Reitern als Segment', ['post
     return /Seitenkopf\.html\(/.test(q) && !/btn-sm/.test(q.slice(0, q.indexOf('setup()') > 0 ? q.indexOf('setup()') : q.length))
         && (f === 'posteingang.js' || /bt-segment/.test(q));
 }), [true, true, true]);
+// Designvorgabe des Nutzers (refero „Apple — Style Reference“, 12/2026): weißer Raum, ein Blau, Haarlinien, keine Schatten
+check('Vorgabe Farben hell', [hell['body-bg'], hell['text-color'], hell['brand-primary'], hell['btn-primary-bg'], hell['link-color'],
+    hell['default-border-color'], hell['input-border'], hell['input-border-focus']],
+    ['#f5f5f7', '#1d1d1f', '#0071e3', '#0071e3', '#0066cc', '#d2d2d7', '#d2d2d7', '#0071e3']);
+check('Vorgabe Farben dunkel abgeleitet', [dunkel['body-bg'], dunkel['panel-bg'], dunkel['text-color'], dunkel['link-color'],
+    dunkel['btn-primary-bg']], ['#000000', '#1d1d1f', '#f5f5f7', '#2997ff', '#0071e3']);
+check('Vorgabe Formen: Karten und Felder 8 px, Knöpfe als Pille, Fokusring 2 px Blau', [hell['panel-border-radius'], hell['border-radius'],
+    /\n\.btn \{[^}]*border-radius: 980px/.test(css), /\.form-control:focus \{[^}]*box-shadow: 0 0 0 1px var\(--input-border-focus\)/.test(css)],
+    ['var(--8px)', 'var(--8px)', true, true]);
+check('Vorgabe: keine Schatten an Karten, Knöpfen und Leisten', [/\n\.panel \{[^}]*box-shadow: none/.test(css),
+    /#navbar \.navbar-inverse \{[^}]*box-shadow: 0\.5px 0 0 var\(--bt-glas-rand\);/.test(css),
+    /\.stick-sub\.button-container \{[^}]*box-shadow: 0 0\.5px 0 var\(--bt-glas-rand\);/.test(css)], [true, true, true]);
+check('Vorgabe Schrift: Text 15 px, Tabellen dicht 14 px', [hell['font-size-base'], /\.table \{[^}]*font-size: var\(--14px\)/.test(css)],
+    ['var(--15px)', true]);
 check('Thema eingetragen', [meta.stylesheet, typeof meta.stylesheetIframe], ['client/custom/modules/betreuung/css/thema.css', 'string']);
 
 console.log(fehler ? `\n${fehler} Test(s) fehlgeschlagen.` : '\nAlle Tests bestanden.');

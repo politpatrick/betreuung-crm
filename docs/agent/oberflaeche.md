@@ -69,6 +69,15 @@ Gesammelt aus der Zusammenarbeit; beim Bauen neuer Masken gilt alles hier. Neue 
   Variable (früher `--danger`) greift sonst still auf die feste Farbe zurück. Test `tests/js/farben-test.cjs`;
   Ausnahme nur Druckansichten im eigenen Fenster.
 - Gestaltung gehört ins Thema (`css/thema.css`, Variablen überschreiben), nicht in einzelne Masken.
+- **Designvorgabe des Nutzers (12/2026):** Apple-Stil nach refero „Apple — Style Reference“, für die Arbeit angepasst:
+  Grund `#f5f5f7`, Text `#1d1d1f`, nur ein Blau `#0071e3` für gefüllte Knöpfe und Auswahl, Links `#0066cc`, Haarlinien
+  `#d2d2d7`; **keine Schatten** an Karten, Knöpfen und Leisten (Tiefe über Flächenwechsel); Knöpfe als Pille, Karten und
+  Felder 8 px; Fokusring 2 px Blau; Text 15 px, Tabellen 14 px (Cockpit muss ohne Scrollen passen). Dunkel ist
+  abgeleitet. Eigene Seiten nutzen den Seitenkopf `betreuung:seitenkopf` und Reiter als `.bt-segment`.
+- **Dienste im selben Stil, nur über offizielle Wege:** ONLYOFFICE-Farbthemen „Betreuung hell/dunkel“
+  (`tools/onlyoffice-thema.py`, im Editor einmal unter Anzeigen → Thema der Benutzeroberfläche wählen – ONLYOFFICE 10
+  wendet ein eigenes Thema beim Öffnen nicht von selbst an); paperless Titel, Logo, Akzentfarbe
+  (`tools/paperless-gestaltung.sh`). Kein eingeschobenes CSS in paperless (bricht bei Updates).
 - **Farbschema je Bereich:** Farbe steht nur in `clientDefs.<Bereich>.color` (Apples Systemfarben, Liste in
   `tests/farbschema-test.php`); Symbole über `betreuung:symbol`. Neuer Bereich → Farbe des passenden Aspekts.
 - Tippflächen auf dem Handy ab 44 px; Bewegung, Transparenz und Kontrast folgen den Systemeinstellungen

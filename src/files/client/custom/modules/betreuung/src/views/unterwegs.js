@@ -38,7 +38,7 @@ define('betreuung:views/unterwegs', ['view', 'betreuung:suchauswahl', 'betreuung
                     .bt-uw .bt-uw-aktionen { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid;
                         grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
                         background: var(--navbar-bg); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
-                        box-shadow: inset 0 1px 0 var(--bt-glas-kante, transparent), 0 -0.5px 0 var(--default-border-color); }
+                        box-shadow: 0 -0.5px 0 var(--default-border-color); }
                     .bt-uw .bt-uw-aktionen > .btn { width: auto; margin: 0; padding: 6px 2px; display: flex; flex-direction: column;
                         align-items: center; justify-content: center; gap: 3px; font-size: 11px; line-height: 1.2; white-space: normal;
                         background: transparent; border: 0; box-shadow: none; color: var(--link-color); }

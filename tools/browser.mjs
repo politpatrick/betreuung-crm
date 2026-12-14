@@ -1,6 +1,6 @@
 // Browserprüfung echter Masken über das DevTools-Protokoll (ohne Abhängigkeiten): meldet sich mit dem Claude-Konto aus
 // dienste.env in EspoCRM an und arbeitet Schritte ab. Aufruf:
-//   node tools/browser.mjs <Ausgabeordner> 'geh:#Betreuter/view/<id>' 'klick:<css>[|Text]' 'tipp:<css>|Wert' 'warte:<ms>' 'js:<Ausdruck>' 'bild:<name>' 'handy:' 'fenster:1280x720' 'schema:dark|light' 'medien:prefers-reduced-motion=reduce,…'
+//   node tools/browser.mjs <Ausgabeordner> 'geh:#Betreuter/view/<id>' 'klick:<css>[|Text]' 'maus:<x>,<y>' 'paperless:/<pfad>' 'tipp:<css>|Wert' 'warte:<ms>' 'js:<Ausdruck>' 'bild:<name>' 'handy:' 'fenster:1280x720' 'schema:dark|light' 'medien:prefers-reduced-motion=reduce,…'
 // Chromium aus dem Playwright-Cache (CHROME= überschreibt), EspoCRM unter ESPO_URL (Standard http://localhost:8090),
 // Browsersprache mit BROWSER_LANG (z. B. en-US).
 // Nur mit Beispielpersonen (Musterstadt) arbeiten; angelegte Testeinträge danach entfernen.
@@ -72,6 +72,22 @@ for (const s of schritte) {
   if (art === 'medien') { await cdp('Emulation.setEmulatedMedia', {features: wert.split(',').map(x => ({name: x.split('=')[0], value: x.split('=')[1]}))}); await warte(800); console.log('medien', wert); }
   if (art === 'schema') { await cdp('Emulation.setEmulatedMedia', {features: [{name: 'prefers-color-scheme', value: wert}]}); await warte(800); console.log('schema', wert); }
   if (art === 'fenster') { const [b, h] = wert.split('x').map(Number); await cdp('Emulation.setDeviceMetricsOverride', {width: b, height: h, deviceScaleFactor: 1, mobile: false}); await warte(800); console.log('fenster', wert); }
+  if (art === 'paperless') { // paperless-Seite öffnen (PAPERLESS_URL, Standard http://localhost:8000), bei Bedarf mit dem Claude-Konto anmelden
+    await cdp('Page.navigate', {url: (process.env.PAPERLESS_URL || 'http://localhost:8000') + (wert || '/')});
+    await bis(`document.readyState === 'complete' && !!document.querySelector('input[name="login"], app-root')`);
+    if (await js(`!!document.querySelector('input[name="login"]')`)) {
+      await js(`(() => { document.querySelector('input[name="login"]').value = ${JSON.stringify(env.CLAUDE_BENUTZER)};
+        document.querySelector('input[name="password"]').value = ${JSON.stringify(env.CLAUDE_PASSWORT)};
+        document.querySelector('input[name="password"]').form.submit(); })()`);
+      await warte(1500); await bis(`!!document.querySelector('app-root *')`);
+    }
+    await warte(3000); console.log('paperless', wert || '/');
+  }
+  if (art === 'maus') { // Klick auf Koordinaten – auch in fremden Frames (ONLYOFFICE-Editor), wo klick: nicht hinkommt
+    const [x, y] = wert.split(',').map(Number);
+    for (const type of ['mousePressed', 'mouseReleased']) await cdp('Input.dispatchMouseEvent', {type, x, y, button: 'left', clickCount: 1});
+    await warte(500); console.log('maus', wert);
+  }
   if (art === 'handy') { await cdp('Emulation.setDeviceMetricsOverride', {width: 390, height: 844, deviceScaleFactor: 2, mobile: true}); await warte(800); console.log('handy', true); }
   if (art === 'warte') await warte(+wert);
   if (art === 'js') console.log('js:', JSON.stringify(await js(wert)));

@@ -48,8 +48,10 @@ for p in colima docker docker-compose; do brew list "$p" >/dev/null 2>&1 || brew
 mkdir -p "$HOME/.docker/cli-plugins"
 ln -sfn "$(brew --prefix)/opt/docker-compose/bin/docker-compose" "$HOME/.docker/cli-plugins/docker-compose"
 
-log "Ordner $DIENSTE (Eingangsordner für Scans)"
-mkdir -p "$DIENSTE/paperless-eingang"
+log "Ordner $DIENSTE (Eingangsordner für Scans, Farbthema für ONLYOFFICE)"
+mkdir -p "$DIENSTE/paperless-eingang" "$DIENSTE/onlyoffice-thema"
+# Colima gibt nur $DIENSTE an die Container frei – darum liegt die Themen-Datei dort (Quelle: tools/onlyoffice-thema.py)
+cp "$HIER"/dienste/onlyoffice/betreuung-*.json "$DIENSTE/onlyoffice-thema/"
 
 log "Starte Colima (4 CPU, 8 GB RAM) mit Zugriff auf $DIENSTE"
 if ! colima status >/dev/null 2>&1; then
@@ -75,6 +77,7 @@ fi
 # Später hinzugekommene Werte in bestehenden Einrichtungen ergänzen (vorhandene bleiben unverändert)
 ergaenze() { grep -q "^$1=" "$ENV_FILE" || (umask 077; printf '%s=%s\n' "$1" "$2" >> "$ENV_FILE"); }
 ergaenze POCKET_ID_ENCRYPTION_KEY "$(openssl rand -base64 32)"
+ergaenze ONLYOFFICE_THEMA "$DIENSTE/onlyoffice-thema"
 echo "gespeichert in: $ENV_FILE"
 # shellcheck disable=SC1090
 source "$ENV_FILE"
