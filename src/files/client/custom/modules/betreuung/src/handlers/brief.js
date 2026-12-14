@@ -3,7 +3,7 @@
  * Copyright (c) 2026 Patrick
  * SPDX-License-Identifier: AGPL-3.0-or-later
  *
- * Aktion „Neues Dokument“ (leer oder aus Briefvorlage) an Person, Vorgang und in der Dokumentliste.
+ * Aktion „Neues Schreiben“ (leer oder aus Briefvorlage) an Person, Vorgang und in der Dokumentliste.
  */
 define('betreuung:handlers/brief', ['action-handler'], function (ActionHandler) {
 
@@ -17,7 +17,7 @@ define('betreuung:handlers/brief', ['action-handler'], function (ActionHandler) 
         }
 
         neuesDokument() {
-            this.oeffne({titel: 'Neues Dokument'});
+            this.oeffne({titel: 'Neues Schreiben'});
         }
 
         /** Dokumentliste: ohne Person, sie wird im Formular gewählt. */
@@ -26,7 +26,7 @@ define('betreuung:handlers/brief', ['action-handler'], function (ActionHandler) 
         }
 
         neuesDokumentListe() {
-            this.view.createView('briefModal', 'betreuung:views/brief/modal', {titel: 'Neues Dokument'},
+            this.view.createView('briefModal', 'betreuung:views/brief/modal', {titel: 'Neues Schreiben'},
                 view => view.render());
         }
 

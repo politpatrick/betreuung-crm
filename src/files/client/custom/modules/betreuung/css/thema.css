@@ -521,6 +521,30 @@ small, .small, .help-block, .text-muted.small {
   }
 }
 
+/* Funktionen aus dem „…“-Menü (betreuung:aktionsleiste): Gruppen nach Zweck neben „Bearbeiten“, Panel-Aktionen
+   beschriftet im Panelkopf; die Originale bleiben unsichtbar im Menü */
+.dropdown-menu > li.bt-verschoben {
+  display: none !important;
+}
+.detail-button-container .bt-aktion-gruppe {
+  margin-left: var(--8px);
+}
+.detail-button-container .bt-aktion-gruppe .caret {
+  margin-left: var(--2px);
+  opacity: 0.6;
+}
+.panel > .panel-heading .panel-actions-container > .btn.bt-panel-aktion {
+  margin-right: var(--6px);
+  padding: 0 var(--10px);
+  border-radius: 980px !important;
+  color: var(--btn-default-color);
+  background-color: var(--btn-default-bg);
+  font-weight: 500;
+}
+.panel > .panel-heading .panel-actions-container > .btn.bt-panel-aktion:hover {
+  background-color: var(--btn-default-hover-bg);
+}
+
 /* Kleine Knöpfe (in Panelköpfen, Listen) einheitlich 30 px hoch, mit und ohne Symbol */
 .btn-sm,
 .panel-heading .btn-group > .btn-sm {

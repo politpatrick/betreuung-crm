@@ -50,7 +50,16 @@ Gesammelt aus der Zusammenarbeit; beim Bauen neuer Masken gilt alles hier. Neue 
   in noch leere Anschriften. Anschriften für Briefe und Anträge immer über `Tools/Adressbuch/Anschrift` (`block()`,
   `teile()`), damit Brief und Vergütungsantrag gleich aussehen.
 - **Dokument**: „In ONLYOFFICE bearbeiten“, „In paperless ablegen“, „In paperless öffnen“ als eigene Knöpfe neben
-  „Bearbeiten“. „Neues Dokument“ (leer oder aus Vorlage) an Person, Vorgang und in der Dokumentliste.
+  „Bearbeiten“. „Neues Schreiben“ (leer oder aus Briefvorlage, ONLYOFFICE) an Person, Vorgang und in der Dokumentliste;
+  „Datei hochladen“ ist das Anlegen von EspoCRM. **Dokumenttyp** wie in paperless (Suchfeld, paperless führt, Abgleich in
+  beide Richtungen: `Tools/Paperless/DokumenttypAbgleich`).
+- **Keine Funktionen im „…“ verstecken** (Wunsch des Nutzers): Was ein Panel betrifft, steht beschriftet in dessen Kopf;
+  übrige eigene Aktionen in Gruppen nach Zweck neben „Bearbeiten“ (Person: Kontakt, Akte); im „…“ bleibt nur Seltenes
+  (Panels anordnen, Löschung, Standardfunktionen von EspoCRM). Verteilung über `clientDefs.<Bereich>.aktionen`
+  (`gruppen`, `panels`), umgesetzt von `betreuung:aktionsleiste`; neue Aktion → dort einordnen, Test
+  `tests/js/aktionsleiste-test.cjs`.
+- **Begriffe**: Bezeichnungen von EspoCRM mit „Firma“ in genutzten Bereichen überschreiben (Institution);
+  `tests/js/beschriftung-test.cjs`.
 - **Dashboard**: zwei Spalten (Aufgaben, Kalender | offene Vorgänge, E-Mails).
 - Listen zeigen standardmäßig Organisationen bzw. Privatpersonen; Einheiten und Ansprechpartner über Filter.
 

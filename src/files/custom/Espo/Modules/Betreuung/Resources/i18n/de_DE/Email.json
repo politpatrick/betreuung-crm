@@ -6,7 +6,8 @@
         "betreuter": "Akte",
         "vorgang": "Vorgang",
         "paperlessId": "paperless-Nr.",
-        "paperlessArchiviertAm": "In paperless abgelegt am"
+        "paperlessArchiviertAm": "In paperless abgelegt am",
+        "account": "Institution"
     },
     "tooltips": {
         "betreuter": "Betreute Person, zu der die Mail gehört – automatisch über Aktenzeichen im Betreff oder Absenderadresse, sonst über „Akte zuordnen“."

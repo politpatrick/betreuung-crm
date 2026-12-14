@@ -185,7 +185,7 @@
         },
         {
             "name": "neuesDokument",
-            "label": "Neues Dokument",
+            "label": "Neues Schreiben",
             "handler": "betreuung:handlers/brief",
             "actionFunction": "neuesDokument",
             "checkVisibilityFunction": "isVerfuegbar",
@@ -391,5 +391,45 @@
                 "dokumente"
             ]
         }
-    ]
+    ],
+    "aktionen": {
+        "gruppen": [
+            {
+                "label": "Kontakt",
+                "icon": "fas fa-comments fa-sm",
+                "namen": [
+                    "erstgespraech",
+                    "jahresberichtGespraech",
+                    "stammdatenGespraech",
+                    "emailSchreiben"
+                ]
+            },
+            {
+                "label": "Akte",
+                "icon": "fas fa-folder-open fa-sm",
+                "namen": [
+                    "akteDrucken",
+                    "aktenpaket",
+                    "vcard"
+                ]
+            }
+        ],
+        "panels": [
+            {
+                "name": "neuesDokument",
+                "panel": "dokumente",
+                "label": "Neues Schreiben"
+            },
+            {
+                "name": "vorgaengeAusStammdaten",
+                "panel": "vorgaenge",
+                "label": "Aus Stammdaten"
+            },
+            {
+                "name": "aufgabenAusVorlage",
+                "panel": "tasks",
+                "label": "Aus Vorlage"
+            }
+        ]
+    }
 }

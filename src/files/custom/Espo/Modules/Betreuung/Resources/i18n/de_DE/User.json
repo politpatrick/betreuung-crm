@@ -1,7 +1,8 @@
 {
     "fields": {
         "betreuungKalenderHash": "Kalender-Abo (Schlüssel)",
-        "betreuungKalenderAnzeige": "Kalender-Abo: Person anzeigen als"
+        "betreuungKalenderAnzeige": "Kalender-Abo: Person anzeigen als",
+        "accounts": "Institutionen"
     },
     "options": {
         "betreuungKalenderAnzeige": {
@@ -9,5 +10,8 @@
             "initialen": "Initialen und Aktenzeichen",
             "name": "Name"
         }
+    },
+    "links": {
+        "accounts": "Institutionen"
     }
 }

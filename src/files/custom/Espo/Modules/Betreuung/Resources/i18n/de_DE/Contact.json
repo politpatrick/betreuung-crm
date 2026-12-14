@@ -10,7 +10,11 @@
         "betreuterRolle": "Rolle",
         "betreuterZusatz": "Zusatz",
         "betreuterBis": "Rolle bis",
-        "ibans": "IBANs"
+        "ibans": "IBANs",
+        "account": "Institution",
+        "accounts": "Institutionen",
+        "accountType": "Art der Institution",
+        "title": "Funktion"
     },
     "options": {
         "rolle": {
@@ -29,7 +33,9 @@
         "cases": "Vorgänge",
         "casesPrimary": "Vorgänge (primär)",
         "betreuungAufgaben": "Aufgaben",
-        "betreuungMerkmale": "Stammblatt-Merkmale"
+        "betreuungMerkmale": "Stammblatt-Merkmale",
+        "account": "Institution (Haupt)",
+        "accounts": "Institutionen"
     },
     "presetFilters": {
         "privatpersonen": "Privatpersonen",

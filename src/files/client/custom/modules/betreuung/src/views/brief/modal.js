@@ -3,7 +3,7 @@
  * Copyright (c) 2026 Patrick
  * SPDX-License-Identifier: AGPL-3.0-or-later
  *
- * Formular „Neues Dokument“: Vorlage (oder leeres Dokument), Absender, Empfänger und Titel wählen; das
+ * Formular „Neues Schreiben“: Vorlage (oder leeres Dokument), Absender, Empfänger und Titel wählen; das
  * Dokument entsteht bei der betreuten Person und öffnet sich in ONLYOFFICE. Empfänger-Vorschlag folgt der
  * Vorlage: leer → „Ich (intern)“, Briefvorlage → Gericht (solange der Empfänger nicht selbst gewählt wurde).
  * Ohne betreute Person (Aufruf aus der Dokumentliste) wird sie im Formular gewählt. Empfänger: zuerst die der Person,
@@ -35,7 +35,7 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
 
         setup() {
             Datum.einrichten(this);
-            this.headerText = this.options.titel || 'Neues Dokument';
+            this.headerText = this.options.titel || 'Neues Schreiben';
             this.betreuterId = this.options.betreuterId || null;
             this.buttonList = [
                 {name: 'erstellen', label: 'Erstellen und öffnen', style: 'primary', disabled: true},

@@ -6,6 +6,7 @@
         "client/custom/modules/betreuung/lib/fehlertexte.js",
         "client/custom/modules/betreuung/lib/datum-kurz.js",
         "client/custom/modules/betreuung/lib/kalender-abo.js",
-        "client/custom/modules/betreuung/lib/spaltenfilter-start.js"
+        "client/custom/modules/betreuung/lib/spaltenfilter-start.js",
+        "client/custom/modules/betreuung/lib/aktionsleiste-start.js"
     ]
 }

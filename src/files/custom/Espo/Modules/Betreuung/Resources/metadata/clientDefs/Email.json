@@ -25,5 +25,15 @@
             ]
         }
     },
-    "color": "#AF52DE"
+    "color": "#AF52DE",
+    "aktionen": {
+        "gruppen": [
+            {
+                "label": "Akte zuordnen",
+                "namen": [
+                    "aktenZuordnung"
+                ]
+            }
+        ]
+    }
 }

@@ -13,7 +13,8 @@
         "merkmale": "Stammblatt-Merkmale",
         "betreuungAufgaben": "Aufgaben",
         "formular": "Formular",
-        "dokumenttyp": "Dokumenttyp"
+        "dokumenttyp": "Dokumenttyp",
+        "accounts": "Institutionen"
     },
     "links": {
         "betreute": "Betreute Personen",
@@ -24,7 +25,8 @@
         "merkmale": "Stammblatt-Merkmale",
         "betreuungAufgaben": "Aufgaben",
         "formular": "Formular",
-        "registrierungen": "Registrierungen"
+        "registrierungen": "Registrierungen",
+        "accounts": "Institutionen"
     },
     "options": {
         "richtung": {
@@ -40,5 +42,8 @@
         "ansprechpartner": "Wer bei der Institution zuständig ist bzw. unterschrieben hat (Kontakt der Institution). Bei Briefen: „z. Hd.“.",
         "formular": "Aus diesem PDF-Formular erzeugt – lässt sich in ONLYOFFICE weiter ausfüllen.",
         "dokumenttyp": "Wie in paperless. Änderungen hier gehen sofort nach paperless; Änderungen in paperless kommen zurück. Ein neu getippter Typ wird in paperless angelegt."
+    },
+    "labels": {
+        "Create Document": "Datei hochladen"
     }
 }

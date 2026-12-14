@@ -9,7 +9,7 @@
         "list": {
             "buttons": [
                 {
-                    "label": "Neues Dokument",
+                    "label": "Neues Schreiben",
                     "name": "neuesDokument",
                     "iconHtml": "<span class=\"fas fa-file-alt fa-sm\"></span>",
                     "acl": "create",
@@ -65,7 +65,7 @@
             "name": "perFax",
             "label": "Per Fax senden",
             "handler": "betreuung:handlers/email",
-            "actionFunction": "faxSenden",
+            "actionFunction": "perFax",
             "checkVisibilityFunction": "darfFax",
             "iconClass": "fas fa-fax"
         }
@@ -73,5 +73,17 @@
     "color": "#A2845E",
     "views": {
         "list": "betreuung:views/document/list"
+    },
+    "aktionen": {
+        "gruppen": [
+            {
+                "label": "Senden",
+                "icon": "fas fa-paper-plane fa-sm",
+                "namen": [
+                    "perEmail",
+                    "perFax"
+                ]
+            }
+        ]
     }
 }

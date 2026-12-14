@@ -33,6 +33,15 @@ const offen = Object.keys(namen).flatMap(scope => {
         .filter(k => k.startsWith('Create ') && !(k in unsere)).map(k => `${scope}: ${k}`));
 });
 check('„… erstellen“ umbenannter Bereiche übersetzt', offen, []);
+// Felder und Verknüpfungen der genutzten Bereiche: kein „Firma“/„Firmen“ von EspoCRM mehr (Panel „Firmen“ am Dokument)
+const GENUTZT = ['Call', 'Case', 'Contact', 'Document', 'Email', 'Global', 'Meeting', 'Task', 'User'];
+const firma = GENUTZT.flatMap(scope => {
+    const unsere = lies(path.join(eigen, scope + '.json'));
+    return kernDateien(scope).flatMap(f => ['fields', 'links'].flatMap(teil => Object.entries(lies(f)[teil] || {})
+        .filter(([k, v]) => typeof v === 'string' && /Firm/.test(v) && !((unsere[teil] || {})[k]))
+        .map(([k]) => `${scope}.${teil}.${k}`)));
+});
+check('genutzte Bereiche ohne „Firma“', firma, []);
 check('Institution anlegen', (lies(path.join(eigen, 'Account.json')).labels || {})['Create Account'], 'Institution anlegen');
 
 console.log(fehler ? `\n${fehler} Test(s) fehlgeschlagen.` : '\nAlle Tests bestanden.');

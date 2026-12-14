@@ -27,7 +27,7 @@ use Espo\ORM\EntityManager;
 use stdClass;
 
 /**
- * Briefe aus Vorlagen: Auswahl für den Dialog „Neues Dokument“ (Vorlagen, Absender, Empfänger) und das Erzeugen
+ * Briefe aus Vorlagen: Auswahl für den Dialog „Neues Schreiben“ (Vorlagen, Absender, Empfänger) und das Erzeugen
  * des Dokuments – Word-Vorlage mit Platzhaltern + Daten der betreuten Person bzw. leeres Dokument. Bearbeitet wird
  * es danach in ONLYOFFICE (OnlyofficeService).
  */
@@ -191,7 +191,7 @@ class BriefService
             $titel = $betreff !== '' ? $betreff : $formular->get('name');
         } elseif ($leer) {
             $docx = $this->leeresDocx();
-            $titel = $betreff !== '' ? $betreff : 'Neues Dokument';
+            $titel = $betreff !== '' ? $betreff : 'Neues Schreiben';
         } else {
             $vorlage = $this->lesbar(self::VORLAGE, (string) $data->vorlageId);
             $datei = $vorlage->get('dateiId') ? $this->entityManager->getEntityById('Attachment', $vorlage->get('dateiId')) : null;

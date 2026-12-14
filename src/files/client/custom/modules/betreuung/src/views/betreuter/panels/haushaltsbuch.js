@@ -85,7 +85,7 @@ define('betreuung:views/betreuter/panels/haushaltsbuch', ['views/record/panels/b
                     <span class="small text-muted">– am Konto im Panel „Kontobewegungen“ zuordnen.</span></p>` : ''}
                 <div class="bt-spalten">${gruppe('Einnahmen', r.einnahmen, r.summeEinnahmen)}${gruppe('Ausgaben', r.ausgaben, r.summeAusgaben)}</div>
                 <p class="small text-muted">Umbuchungen zwischen eigenen Konten und der Barkasse zählen nicht als Einnahme oder Ausgabe.
-                    Rechnungslegung fürs Gericht: Menü ▾ › Neues Dokument › „Rechnungslegung (§ 1865 BGB)“ mit dem letzten Tag als Stichtag.</p>`);
+                    Rechnungslegung fürs Gericht: Panel „Dokumente“ › Neues Schreiben › „Rechnungslegung (§ 1865 BGB)“ mit dem letzten Tag als Stichtag.</p>`);
         }
     };
 });

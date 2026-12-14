@@ -48,7 +48,7 @@
         "__APPEND__",
         {
             "name": "neuesDokument",
-            "label": "Neues Dokument",
+            "label": "Neues Schreiben",
             "handler": "betreuung:handlers/brief",
             "actionFunction": "neuesDokument",
             "checkVisibilityFunction": "isVerfuegbar",
@@ -79,5 +79,19 @@
             "name": "ruhend"
         }
     ],
-    "color": "#5856D6"
+    "color": "#5856D6",
+    "aktionen": {
+        "panels": [
+            {
+                "name": "neuesDokument",
+                "panel": "dokumente",
+                "label": "Neues Schreiben"
+            },
+            {
+                "name": "aufgabenAusVorlage",
+                "panel": "tasks",
+                "label": "Aus Vorlage"
+            }
+        ]
+    }
 }
