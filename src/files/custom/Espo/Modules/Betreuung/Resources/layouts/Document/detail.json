@@ -18,10 +18,10 @@
             ],
             [
                 {
-                    "name": "richtung"
+                    "name": "dokumenttyp"
                 },
                 {
-                    "name": "dokumentDatum"
+                    "name": "richtung"
                 }
             ],
             [
@@ -36,7 +36,9 @@
                 {
                     "name": "ansprechpartner"
                 },
-                false
+                {
+                    "name": "dokumentDatum"
+                }
             ],
             [
                 {

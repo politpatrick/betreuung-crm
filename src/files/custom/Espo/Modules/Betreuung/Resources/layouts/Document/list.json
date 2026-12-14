@@ -8,16 +8,20 @@
         "width": 15
     },
     {
+        "name": "dokumenttyp",
+        "width": 12
+    },
+    {
         "name": "richtung",
         "width": 9
     },
     {
         "name": "absender",
-        "width": 15
+        "width": 13
     },
     {
         "name": "empfaenger",
-        "width": 15
+        "width": 13
     },
     {
         "name": "dokumentDatum",

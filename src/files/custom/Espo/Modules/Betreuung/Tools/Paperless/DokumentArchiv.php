@@ -37,6 +37,7 @@ class DokumentArchiv
         private KorrespondentSync $korrespondenten,
         private OnlyofficeService $onlyoffice,
         private Kennzeichen $kennzeichen,
+        private DokumenttypAbgleich $dokumenttyp,
     ) {}
 
     /**
@@ -86,6 +87,11 @@ class DokumentArchiv
             'tags' => array_values(array_unique(array_filter($tags))),
         ];
         $korrespondent = $this->gegenseite($doc);
+        $typ = $this->dokumenttyp->typId($doc->get('dokumenttyp'));
+
+        if ($typ) {
+            $felder['document_type'] = $typ;
+        }
 
         if ($korrespondent) {
             $felder['correspondent'] = $korrespondent;

@@ -63,6 +63,9 @@ check('eigene Listen: alle Spalten sortierbar', gesperrt, []);
 const zuBreit = fs.readdirSync(layouts).filter(e => fs.existsSync(path.join(layouts, e, 'list.json'))).map(e => [e,
     JSON.parse(fs.readFileSync(path.join(layouts, e, 'list.json'), 'utf8')).reduce((n, s) => n + (s.width || 0), 0)]).filter(([, n]) => n > 80);
 check('eigene Listen: Platz für die Name-Spalte', zuBreit, []);
+// Filterzeile: Eingabe- und Auswahlfelder gleich hoch (Hinweis des Nutzers: Auswahl war schmaler als die Suchfelder)
+const sfStil = fs.readFileSync(path.join(basis, 'client/custom/modules/betreuung/src/spaltenfilter.js'), 'utf8');
+check('Filterzeile: Text und Auswahl gleich hoch', /\.bt-sf \.form-control \{[^}]*height: var\(--30px\) !important;[^}]*min-height: var\(--30px\) !important/.test(sfStil), true);
 
 console.log(fehler ? `\n${fehler} Fehler` : '\nAlle Tests bestanden.');
 process.exit(fehler ? 1 : 0);

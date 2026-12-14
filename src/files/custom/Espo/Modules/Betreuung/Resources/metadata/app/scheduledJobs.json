@@ -18,5 +18,9 @@
     "BetreuungEmailArchiv": {
         "name": "Betreuung: E-Mails in paperless ablegen",
         "jobClassName": "Espo\\Modules\\Betreuung\\Jobs\\EmailArchiv"
+    },
+    "BetreuungDokumenttypAbgleich": {
+        "name": "Betreuung: Dokumenttypen mit paperless abgleichen",
+        "jobClassName": "Espo\\Modules\\Betreuung\\Jobs\\DokumenttypAbgleich"
     }
 }

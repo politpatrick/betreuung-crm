@@ -28,6 +28,7 @@ class Jobs implements Schritt
             'BetreuungLoeschfristen' => ['Betreuung: Aufbewahrungsfristen', '45 6 * * *'],
             'BetreuungVertretungen' => ['Betreuung: Vertretungen beginnen und beenden', '5 0 * * *'],
             'BetreuungEmailArchiv' => ['Betreuung: E-Mails in paperless ablegen', '*/5 * * * *'],
+            'BetreuungDokumenttypAbgleich' => ['Betreuung: Dokumenttypen mit paperless abgleichen', '20 2 * * *'],
         ];
 
         foreach ($jobs as $job => [$name, $scheduling]) {

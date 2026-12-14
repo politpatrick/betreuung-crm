@@ -63,6 +63,7 @@
         "einheiten": "Organisationseinheiten"
     },
     "labels": {
-        "Copy Billing": "Postanschrift übernehmen"
+        "Copy Billing": "Postanschrift übernehmen",
+        "Create Account": "Institution anlegen"
     }
 }

@@ -369,6 +369,8 @@ class Eingang
         // 5. Dokument in EspoCRM (Datei bleibt in paperless).
         $dokument = $this->entityManager->getRDBRepository('Document')->where(['paperlessId' => $id])->findOne()
             ?? $this->entityManager->getNewEntity('Document');
+        $typId = array_key_exists('document_type', $patch) ? $patch['document_type'] : null;
+        $typ = $typId ? ($this->client->json('GET', "document_types/$typId/", ['fields' => 'id,name'])['name'] ?? null) : null;
         $dokument->set([
             'name' => $title,
             'status' => 'Active',
@@ -382,11 +384,13 @@ class Eingang
             'empfaengerId' => $empfaenger->getId(),
             'ansprechpartnerId' => $ansprechpartner?->getId(),
             'dokumentDatum' => $patch['created'] ?? null,
+            'dokumenttyp' => $typ,
             'assignedUserId' => $this->user->getId(),
             'teamsIds' => $teamsIds,
             'description' => $docUrl,
         ]);
-        $this->entityManager->saveEntity($dokument);
+        // Typ steht schon in paperless (Patch oben) – nicht zurückschreiben
+        $this->entityManager->saveEntity($dokument, [\Espo\Modules\Betreuung\Tools\Paperless\DokumenttypAbgleich::OPTION => true]);
         $result->documentId = $dokument->getId();
 
         return $result;

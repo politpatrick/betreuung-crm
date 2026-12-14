@@ -85,6 +85,12 @@
             "type": "link",
             "readOnly": true,
             "tooltip": true
+        },
+        "dokumenttyp": {
+            "type": "varchar",
+            "maxLength": 128,
+            "view": "betreuung:views/fields/dokumenttyp",
+            "audited": true
         }
     },
     "links": {

@@ -37,6 +37,7 @@ class AfterInstall
         Migration\Ibans::class,
         Migration\OnlyofficeFreigabe::class,
         Migration\Dokumenttypen::class,
+        Migration\DokumenttypAbgleich::class,
         Migration\Cockpit::class,
     ];
 

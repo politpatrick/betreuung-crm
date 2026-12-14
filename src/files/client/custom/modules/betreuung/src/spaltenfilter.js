@@ -16,7 +16,8 @@ define('betreuung:spaltenfilter', ['betreuung:spaltenfilter-bedingung'], functio
         link: 'Name …', linkMultiple: 'Name …', linkParent: 'Name …'};
     const STIL = `<style id="bt-sf-stil">
         .bt-sf th { padding: 2px 4px 6px !important; font-weight: normal; border-top: 0 !important; }
-        .bt-sf .form-control { height: var(--28px); padding: 2px 6px; font-size: var(--12px); min-width: 0; width: 100%; }
+        .bt-sf .form-control { height: var(--30px) !important; min-height: var(--30px) !important; padding: 2px 8px; font-size: var(--12px);
+            line-height: 1.3; min-width: 0; width: 100%; }
         .bt-sf .form-control.bt-sf-aktiv { border-color: var(--input-border-focus); }
         .bt-sf-leer td { padding: 14px 8px !important; }
         </style>`;

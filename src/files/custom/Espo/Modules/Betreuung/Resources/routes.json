@@ -41,6 +41,22 @@
         "noAuth": true
     },
     {
+        "route": "/Betreuung/paperless/dokumentGeaendert",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\PostPaperlessDokumentGeaendert",
+        "noAuth": true
+    },
+    {
+        "route": "/Betreuung/paperless/dokumenttypen",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\GetPaperlessDokumenttypen"
+    },
+    {
+        "route": "/Betreuung/paperless/dokumenttypen",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\PostPaperlessDokumenttyp"
+    },
+    {
         "route": "/Betreuung/paperless/fristenWebhookEinrichten",
         "method": "post",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\PostFristenWebhookEinrichten"
