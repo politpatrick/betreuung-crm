@@ -949,9 +949,19 @@ Reihenfolge:
     - ONLYOFFICE-Thema im eigenen Browser einmal wählen (siehe 1.69.0).
     - Wissensgraph: inhaltliche Auswertung geänderter Dokumente braucht Hilfsagenten (Kosten) – nur auf Zuruf.
     **Offen, technisch:**
-    - Gelegentlicher JS-Fehler im Browserwerkzeug bei langen Schrittfolgen, nicht nachstellbar (12/2026 dreimal
-      gesehen, Meldung leer bzw. abgeschnitten) – bei erneutem Auftreten Meldung vollständig ausgeben lassen.
+    - ~~Gelegentlicher JS-Fehler im Browserwerkzeug~~ aufgeklärt 14.12.2026: EspoCRM schreibt bei abgebrochenen
+      Anfragen (Seitenwechsel) die ganze Antwort in die Konsole, bei `App/user` samt Sitzungs-Token. `browser.mjs`
+      kürzt Meldungen jetzt auf 300 Zeichen und schwärzt token/password/secret/key.
     - „…“-Revision auf weitere Bereiche ausdehnen, sobald dort eigene Aktionen dazukommen (Muster s. oberflaeche.md).
+40. **Mac-App, Machbarkeit** (M, ADR 0022) – Stand 14.12.2026: SwiftUI-App in `app-swiftui/` (CRM und paperless in
+    einem Fenster, Serveradresse wählbar), gebaut ohne Xcode. Passkeys gehen in WKWebView nur mit Associated Domain
+    (HTTPS-Domain und Developer-Konto); deshalb Anmeldung im Systemfenster (`ASWebAuthenticationSession`) mit Brücke über
+    `oauth-callback.php` (Entry Point `OauthCallback`, Test `tests/app-anmeldung-test.php`). Geprüft: Bauen, Start,
+    Laden von CRM und paperless (Protokoll), Weiterleitung von `oauth-callback.php` mit und ohne Kennzeichen, Testreihe.
+    paperless: Passkey ging in der App nicht (Rückmeldung 14.12.2026) – gelöst mit Vorschaltdienst `paperless-zugang`
+    (Caddy auf Port 8000), der den gekennzeichneten Rücksprung an die App gibt; M1-Probelauf angepasst und bestanden.
+    **Offen, wartet auf den Nutzer:** Anmeldung mit Passkey in der App (CRM und paperless) und Brief in ONLYOFFICE
+    bearbeiten und speichern.
 37. **Wissensgraph und README** (S): nach Abschluss der Phase aktualisieren.
     **Erledigt 11.12.2026:**
     - Code-Teil des Wissensgraphen aktualisiert (`graphify update .`, 3698 Knoten, 328 Gruppen); die inhaltliche

@@ -16,7 +16,7 @@ use Espo\Core\Exceptions\BadRequest;
 use Espo\Core\Exceptions\Forbidden;
 use Espo\Modules\Betreuung\Tools\Auswertung\Auswertung as Tool;
 
-/** GET Betreuung/auswertung?von&bis – Auswertungen (Plan 14a); Standard: laufendes Jahr bis heute. */
+/** GET Betreuung/auswertung?von&bis[&team&benutzer&gliederung=team] – Auswertungen (Plan 14a); Standard: laufendes Jahr bis heute. */
 class Auswertung implements Action
 {
     public function __construct(
@@ -42,6 +42,11 @@ class Auswertung implements Action
             throw new BadRequest('„bis“ liegt vor „von“.');
         }
 
-        return ResponseComposer::json($this->auswertung->daten($von, $bis));
+        // Eingrenzen und Gliedern (wirkt nur für Admins und Büro – das entscheidet die Auswertung)
+        return ResponseComposer::json($this->auswertung->daten($von, $bis, [
+            'team' => (string) $request->getQueryParam('team'),
+            'benutzer' => (string) $request->getQueryParam('benutzer'),
+            'gliederung' => (string) $request->getQueryParam('gliederung'),
+        ]));
     }
 }

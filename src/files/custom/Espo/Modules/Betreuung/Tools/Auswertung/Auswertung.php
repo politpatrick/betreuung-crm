@@ -27,6 +27,10 @@ use Espo\ORM\EntityManager;
  *   betreute Person am Bezahlten, offen zum Stichtag, mittlere Dauer Antrag bis Zahlung.
  * - Persönliche Kontakte je geführter Akte: Termine und Telefonate (gehalten) im Zeitraum, letzter Kontakt, ohne Kontakt
  *   seit mehr als drei Monaten.
+ *
+ * Admins und Büro können auf ein Team (Teams der Akte) und eine Mitarbeiter:in eingrenzen und je Team statt je
+ * Mitarbeiter:in gliedern (Wunsch des Nutzers, 15.12.2026): Eine Akte in mehreren Teams zählt in jedem, die Summe jede
+ * Akte einmal; Aufgaben und Vergütungen gehören zum Team ihrer Akte.
  */
 class Auswertung
 {
@@ -37,39 +41,146 @@ class Auswertung
     /** @var array<string, string> Kennung => Name der Mitarbeiter:in */
     private array $namen = [];
 
+    /** Zeilen je Team statt je Mitarbeiter:in */
+    private bool $jeTeam = false;
+    private ?string $team = null;
+
+    /** @var array<string, list<string>> Akte => Teams */
+    private array $aktenTeams = [];
+
+    /** @var array<string, string> Team => Name */
+    private array $teamNamen = [];
+
     public function __construct(
         private EntityManager $entityManager,
         private AclManager $aclManager,
         private User $user,
     ) {}
 
-    /** @return array<string, mixed> */
-    public function daten(string $von, string $bis): array
+    /**
+     * @param array{team?: ?string, benutzer?: ?string, gliederung?: ?string} $auswahl nur für Admins und Büro wirksam
+     * @return array<string, mixed>
+     */
+    public function daten(string $von, string $bis, array $auswahl = []): array
     {
         $alle = $this->user->isAdmin() || $this->aclManager->getLevel($this->user, 'Betreuter', 'read') === 'all';
-        $personen = $this->personen($alle);
+        $this->team = $alle ? ((string) ($auswahl['team'] ?? '') ?: null) : null;
+        $benutzer = $alle ? ((string) ($auswahl['benutzer'] ?? '') ?: null) : null;
+        $this->jeTeam = $alle && ($auswahl['gliederung'] ?? '') === 'team';
+        $this->aktenTeams = $this->aktenTeams();
+        $this->teamNamen = [];
+
+        foreach ($this->entityManager->getRDBRepository('Team')->order('name')->find() as $t) {
+            $this->teamNamen[$t->getId()] = (string) $t->get('name');
+        }
+
+        // Wer gezählt wird: eigene Zahlen, sonst alle – eingegrenzt auf eine Mitarbeiter:in und die Akten eines Teams
+        $filter = $alle ? [] : ['assignedUserId' => $this->user->getId()];
+        $benutzer && $filter['assignedUserId'] = $benutzer;
+
+        if ($this->team) {
+            $filter['betreuterId'] = array_keys(array_filter($this->aktenTeams, fn ($t) => in_array($this->team, $t, true))) ?: ['-'];
+        }
+
+        $personen = $this->personen($filter);
 
         return [
             'zeitraum' => ['von' => $von, 'bis' => $bis],
             'alle' => $alle,
+            'auswahl' => ['team' => $this->team, 'benutzer' => $benutzer, 'gliederung' => $this->jeTeam ? 'team' : 'mitarbeiter'],
+            'optionen' => $alle ? $this->optionen() : ['teams' => [], 'benutzer' => []],
             'fallbelastung' => $this->fallbelastung($personen, $von, $bis),
-            'fristen' => $this->fristen($alle, $von, $bis),
-            'verguetungen' => $this->verguetungen($alle, $von, $bis),
+            'fristen' => $this->fristen($filter, $von, $bis),
+            'verguetungen' => $this->verguetungen($filter, $von, $bis),
             'kontakte' => $this->kontakte($personen, $von, $bis),
         ];
     }
 
     /**
-     * Akten im Blick mit Beginn und Ende der Betreuung.
+     * Teams je Akte (Teams der betreuten Person).
      *
-     * @return list<array{p: Entity, beginn: ?string, ende: ?string}>
+     * @return array<string, list<string>>
      */
-    private function personen(bool $alle): array
+    private function aktenTeams(): array
     {
         $liste = [];
-        $repo = $this->entityManager->getRDBRepository('Betreuter');
+        $abfrage = $this->entityManager->getPDO()
+            ->query("SELECT entity_id, team_id FROM entity_team WHERE entity_type = 'Betreuter' AND deleted = 0");
 
-        foreach (($alle ? $repo : $repo->where(['assignedUserId' => $this->user->getId()]))->order('name')->find() as $p) {
+        foreach ($abfrage ?: [] as $zeile) {
+            $liste[(string) $zeile['entity_id']][] = (string) $zeile['team_id'];
+        }
+
+        return $liste;
+    }
+
+    /**
+     * Auswahl für die Filter: Teams und aktive Mitarbeiter:innen.
+     *
+     * @return array{teams: list<array{id: string, name: string}>, benutzer: list<array{id: string, name: string}>}
+     */
+    private function optionen(): array
+    {
+        $benutzer = [];
+
+        foreach ($this->entityManager->getRDBRepository('User')->where(['isActive' => true, 'type' => ['regular', 'admin']])
+            ->order('name')->find() as $u) {
+            $benutzer[] = ['id' => $u->getId(), 'name' => (string) $u->get('name')];
+        }
+
+        return [
+            'teams' => array_map(fn ($id, $name) => ['id' => (string) $id, 'name' => $name], array_keys($this->teamNamen), $this->teamNamen),
+            'benutzer' => $benutzer,
+        ];
+    }
+
+    /**
+     * Zeilen, in die ein Eintrag zählt: seine Mitarbeiter:in bzw. die Teams seiner Akte (bei Filter nur dieses Team).
+     *
+     * @return list<string>
+     */
+    private function schluessel(?string $userId, ?string $betreuterId): array
+    {
+        if (!$this->jeTeam) {
+            return [(string) $userId];
+        }
+
+        $teams = $this->aktenTeams[(string) $betreuterId] ?? [];
+        $this->team && $teams = array_values(array_intersect($teams, [$this->team]));
+
+        return $teams ?: [''];
+    }
+
+    /**
+     * Einen Eintrag zählen: in jede seiner Zeilen und einmal in die Summe.
+     *
+     * @param array<string, array<string, mixed>> $je
+     * @param array<string, mixed> $summe
+     * @param list<string> $schluessel
+     * @param array<string, mixed> $leer
+     */
+    private function zaehle(array &$je, array &$summe, array $schluessel, array $leer, callable $plus): void
+    {
+        foreach ($schluessel as $s) {
+            $je[$s] ??= $leer;
+            $plus($je[$s]);
+        }
+
+        $plus($summe);
+    }
+
+    /**
+     * Akten im Blick mit Beginn und Ende der Betreuung.
+     *
+     * @param array<string, mixed> $filter assignedUserId, betreuterId
+     * @return list<array{p: Entity, beginn: ?string, ende: ?string}>
+     */
+    private function personen(array $filter): array
+    {
+        $liste = [];
+        $wo = array_diff_key($filter, ['betreuterId' => 0]) + (isset($filter['betreuterId']) ? ['id' => $filter['betreuterId']] : []);
+
+        foreach ($this->entityManager->getRDBRepository('Betreuter')->where($wo)->order('name')->find() as $p) {
             $rb = $this->entityManager->getRDBRepository('Case')
                 ->where(['betreuterId' => $p->getId(), 'vorgangsart' => AbrechnungService::VORGANGSART])->findOne();
             $liste[] = ['p' => $p, 'beginn' => $rb?->get('abrechnungAb') ?: ($rb?->get('betreuungBeginn') ?: $p->get('bestellungsdatum')),
@@ -96,37 +207,46 @@ class Auswertung
         $leer = ['gefuehrt' => 0, 'mittellos' => 0, 'nichtMittellos' => 0, 'ohneAngabe' => 0, 'stationaer' => 0, 'ambulant' => 0,
             'neu' => 0, 'beendet' => 0];
         $je = [];
+        $summe = $leer;
 
         foreach ($personen as $a) {
             $p = $a['p'];
-            $z = &$je[(string) $p->get('assignedUserId')];
-            $z ??= $leer;
+            $gefuehrt = $this->gefuehrt($a, $bis);
 
-            if ($this->gefuehrt($a, $bis)) {
-                $z['gefuehrt']++;
-                $z[match ($p->get('verguetung')) { self::MITTELLOS => 'mittellos', self::NICHT_MITTELLOS => 'nichtMittellos', default => 'ohneAngabe' }]++;
-                $z[$p->get('wohnform') === self::STATIONAER ? 'stationaer' : 'ambulant']++;
-            }
+            $this->zaehle($je, $summe, $this->schluessel($p->get('assignedUserId'), $p->getId()), $leer,
+                function (array &$z) use ($a, $p, $gefuehrt, $von, $bis) {
+                    if ($gefuehrt) {
+                        $z['gefuehrt']++;
+                        $z[match ($p->get('verguetung')) {
+                            self::MITTELLOS => 'mittellos',
+                            self::NICHT_MITTELLOS => 'nichtMittellos',
+                            default => 'ohneAngabe',
+                        }]++;
+                        $z[$p->get('wohnform') === self::STATIONAER ? 'stationaer' : 'ambulant']++;
+                    }
 
-            $a['beginn'] && $a['beginn'] >= $von && $a['beginn'] <= $bis && $z['neu']++;
-            $a['ende'] && $a['ende'] >= $von && $a['ende'] <= $bis && $z['beendet']++;
-            unset($z);
+                    $a['beginn'] && $a['beginn'] >= $von && $a['beginn'] <= $bis && $z['neu']++;
+                    $a['ende'] && $a['ende'] >= $von && $a['ende'] <= $bis && $z['beendet']++;
+                });
         }
 
-        return $this->tabelle($je, $leer);
+        return $this->tabelle($je, $summe);
     }
 
-    /** @return array{zeilen: list<array<string, mixed>>, summe: array<string, mixed>, arten: list<array<string, mixed>>} */
-    private function fristen(bool $alle, string $von, string $bis): array
+    /**
+     * @param array<string, mixed> $filter assignedUserId, betreuterId
+     * @return array{zeilen: list<array<string, mixed>>, summe: array<string, mixed>, arten: list<array<string, mixed>>}
+     */
+    private function fristen(array $filter, string $von, string $bis): array
     {
         $heute = date('Y-m-d');
         $leer = ['faellig' => 0, 'rechtzeitig' => 0, 'verspaetet' => 0, 'ueberfaellig' => 0, 'offen' => 0];
-        $wo = ['status!=' => ['Canceled', 'Deferred'], 'OR' => [
+        $wo = $filter + ['status!=' => ['Canceled', 'Deferred'], 'OR' => [
             ['dateEndDate>=' => $von, 'dateEndDate<=' => $bis],
             ['dateEndDate' => null, 'dateEnd>=' => $von . ' 00:00:00', 'dateEnd<=' => $bis . ' 23:59:59'],
         ]];
-        $alle || $wo['assignedUserId'] = $this->user->getId();
         $je = [];
+        $summe = $leer;
         $arten = [];
 
         foreach ($this->entityManager->getRDBRepository('Task')->where($wo)->find() as $t) {
@@ -137,20 +257,21 @@ class Auswertung
                 $faellig < $heute => 'ueberfaellig',
                 default => 'offen',
             };
-
-            foreach ([&$je[(string) $t->get('assignedUserId')], &$arten[(string) $t->get('fristart') ?: 'ohne Fristart']] as &$z) {
-                $z ??= $leer;
+            $zaehlen = function (array &$z) use ($ergebnis) {
                 $z['faellig']++;
                 $z[$ergebnis]++;
-            }
+            };
 
-            unset($z);
+            $this->zaehle($je, $summe, $this->schluessel($t->get('assignedUserId'), $t->get('betreuterId')), $leer, $zaehlen);
+            $art = (string) $t->get('fristart') ?: 'ohne Fristart';
+            $arten[$art] ??= $leer;
+            $zaehlen($arten[$art]);
         }
 
         ksort($arten);
         $quote = fn (array $z) => $z + ['quote' => ($n = $z['rechtzeitig'] + $z['verspaetet'] + $z['ueberfaellig'])
             ? (int) round($z['rechtzeitig'] / $n * 100) : null];
-        $tabelle = $this->tabelle($je, $leer);
+        $tabelle = $this->tabelle($je, $summe);
 
         return [
             'zeilen' => array_map($quote, $tabelle['zeilen']),
@@ -159,39 +280,42 @@ class Auswertung
         ];
     }
 
-    /** @return array{zeilen: list<array<string, mixed>>, summe: array<string, mixed>} */
-    private function verguetungen(bool $alle, string $von, string $bis): array
+    /**
+     * @param array<string, mixed> $filter assignedUserId, betreuterId
+     * @return array{zeilen: list<array<string, mixed>>, summe: array<string, mixed>}
+     */
+    private function verguetungen(array $filter, string $von, string $bis): array
     {
         $leer = ['beantragt' => 0.0, 'festgesetzt' => 0.0, 'bezahlt' => 0.0, 'staatskasse' => 0.0, 'betreuter' => 0.0, 'offen' => 0.0, 'tage' => []];
         $im = fn (?string $d) => $d && $d >= $von && $d <= $bis;
-        $repo = $this->entityManager->getRDBRepository('BetreuungAbrechnung');
         $je = [];
+        $gesamt = $leer;
 
-        foreach (($alle ? $repo : $repo->where(['assignedUserId' => $this->user->getId()]))->find() as $a) {
-            $z = &$je[(string) $a->get('assignedUserId')];
-            $z ??= $leer;
+        foreach ($this->entityManager->getRDBRepository('BetreuungAbrechnung')->where($filter)->find() as $a) {
             $summe = (float) $a->get('summe');
             $abgelehnt = $a->get('status') === 'Abgelehnt';
 
-            $im($a->get('antragAm')) && $z['beantragt'] += $summe;
-            !$abgelehnt && $im($a->get('festgesetztAm')) && $z['festgesetzt'] += $summe;
+            $this->zaehle($je, $gesamt, $this->schluessel($a->get('assignedUserId'), $a->get('betreuterId')), $leer,
+                function (array &$z) use ($a, $summe, $abgelehnt, $im, $bis) {
+                    $im($a->get('antragAm')) && $z['beantragt'] += $summe;
+                    !$abgelehnt && $im($a->get('festgesetztAm')) && $z['festgesetzt'] += $summe;
 
-            if (!$abgelehnt && $im($a->get('bezahltAm'))) {
-                $z['bezahlt'] += $summe;
-                $z['staatskasse'] += (float) $a->get('summeStaatskasse');
-                $z['betreuter'] += (float) $a->get('summeBetreuter');
-                $a->get('antragAm') && $z['tage'][] = (strtotime($a->get('bezahltAm')) - strtotime($a->get('antragAm'))) / 86400;
-            }
+                    if (!$abgelehnt && $im($a->get('bezahltAm'))) {
+                        $z['bezahlt'] += $summe;
+                        $z['staatskasse'] += (float) $a->get('summeStaatskasse');
+                        $z['betreuter'] += (float) $a->get('summeBetreuter');
+                        $a->get('antragAm') && $z['tage'][] = (strtotime($a->get('bezahltAm')) - strtotime($a->get('antragAm'))) / 86400;
+                    }
 
-            if (!$abgelehnt && $a->get('festgesetztAm') && $a->get('festgesetztAm') <= $bis && (!$a->get('bezahltAm') || $a->get('bezahltAm') > $bis)) {
-                $z['offen'] += $summe;
-            }
-
-            unset($z);
+                    if (!$abgelehnt && $a->get('festgesetztAm') && $a->get('festgesetztAm') <= $bis
+                        && (!$a->get('bezahltAm') || $a->get('bezahltAm') > $bis)) {
+                        $z['offen'] += $summe;
+                    }
+                });
         }
 
         $dauer = fn (array $z) => array_diff_key($z, ['tage' => 0]) + ['dauerTage' => $z['tage'] ? (int) round(array_sum($z['tage']) / count($z['tage'])) : null];
-        $tabelle = $this->tabelle($je, $leer, fn ($a, $b) => is_array($a) ? [...$a, ...$b] : $a + $b);
+        $tabelle = $this->tabelle($je, $gesamt);
 
         return ['zeilen' => array_map($dauer, $tabelle['zeilen']), 'summe' => $dauer($tabelle['summe'])];
     }
@@ -233,24 +357,21 @@ class Auswertung
     }
 
     /**
-     * Zeilen je Mitarbeiter:in (nach Name) und Summe.
+     * Zeilen je Mitarbeiter:in bzw. Team (nach Name) und die Summe (jeder Eintrag einmal).
      *
      * @param array<string, array<string, mixed>> $je
-     * @param array<string, mixed> $leer
+     * @param array<string, mixed> $summe
      * @return array{zeilen: list<array<string, mixed>>, summe: array<string, mixed>}
      */
-    private function tabelle(array $je, array $leer, ?callable $plus = null): array
+    private function tabelle(array $je, array $summe): array
     {
-        $plus ??= fn ($a, $b) => $a + $b;
-        $summe = $leer;
         $zeilen = [];
 
-        foreach ($je as $userId => $z) {
-            $zeilen[] = ['userId' => $userId ?: null, 'name' => $userId ? $this->name($userId) : 'ohne Zuständigkeit'] + $z;
-
-            foreach ($z as $k => $v) {
-                $summe[$k] = $plus($summe[$k], $v);
-            }
+        foreach ($je as $schluessel => $z) {
+            $schluessel = (string) $schluessel;
+            $zeilen[] = ($this->jeTeam
+                ? ['teamId' => $schluessel ?: null, 'name' => $schluessel ? ($this->teamNamen[$schluessel] ?? '–') : 'ohne Team']
+                : ['userId' => $schluessel ?: null, 'name' => $schluessel ? $this->name($schluessel) : 'ohne Zuständigkeit']) + $z;
         }
 
         usort($zeilen, fn ($x, $y) => strcmp($x['name'], $y['name']));

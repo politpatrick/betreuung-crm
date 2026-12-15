@@ -94,7 +94,7 @@ define('betreuung:views/modals/erstgespraech', ['views/modal', 'betreuung:datum-
                     ${zeile('Mein persönlicher Eindruck (Beobachtung, getrennt von Deutung)', ta('eindruck', '', 3))}
                 </div>
                 <div class="checkbox" style="margin-top: 12px"><label><input type="checkbox" name="stammdatenDanach" checked>
-                    Danach die Stammdaten erfassen (Schritt für Schritt; hängt am Kontaktnachweis des Erstgesprächs)</label></div></div>`;
+                    Danach die Stammdaten erfassen (Schritt für Schritt; hängt am Kontakt des Erstgesprächs)</label></div></div>`;
         }
 
         afterRender() {

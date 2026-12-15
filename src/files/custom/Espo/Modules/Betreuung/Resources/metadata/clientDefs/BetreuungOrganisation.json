@@ -17,8 +17,7 @@
         {
             "name": "verguetung",
             "label": "Vergütungsabrechnungen",
-            "scope": "BetreuungAbrechnung",
-            "liste": true
+            "scope": "BetreuungAbrechnung"
         },
         {
             "name": "auswertung",
@@ -29,8 +28,7 @@
         {
             "name": "vertretung",
             "label": "Vertretung",
-            "scope": "BetreuungVertretung",
-            "liste": true
+            "scope": "BetreuungVertretung"
         }
     ],
     "color": "#8E8E93"

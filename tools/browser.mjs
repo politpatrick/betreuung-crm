@@ -26,9 +26,12 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
 let ws, id = 0; const offen = new Map(); const fehler = [];
 for (let i = 0; i < 50 && !ws; i++) { await warte(200); try { const t = await (await fetch('http://127.0.0.1:9333/json/list')).json(); const p = t.find(x => x.type === 'page'); if (p) ws = new WebSocket(p.webSocketDebuggerUrl); } catch {} }
 await new Promise(r => ws.onopen = r);
+// Fehlermeldungen der Seite gekürzt und ohne Geheimnisse: EspoCRM schreibt bei abgebrochenen Anfragen die ganze Antwort
+// in die Konsole, bei App/user samt Sitzungs-Token (so kam es zu den „abgeschnittenen“ JS-Fehlern, Plan 39)
+const meldung = t => String(t ?? '').replace(/"([A-Za-z]*(token|password|passwort|secret|key)[A-Za-z]*)"\s*:\s*"[^"]*"/gi, '"$1":"…"').slice(0, 300);
 ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && offen.has(m.id)) { offen.get(m.id)(m); offen.delete(m.id); }
-  if (m.method === 'Runtime.exceptionThrown') fehler.push(m.params.exceptionDetails.exception?.description?.split('\n')[0] || m.params.exceptionDetails.text);
-  if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') fehler.push(m.params.args.map(a => a.value ?? a.description).join(' ')); };
+  if (m.method === 'Runtime.exceptionThrown') fehler.push(meldung(m.params.exceptionDetails.exception?.description?.split('\n')[0] || m.params.exceptionDetails.text));
+  if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') fehler.push(meldung(m.params.args.map(a => a.value ?? a.description).join(' '))); };
 const cdp = (method, params = {}) => new Promise(r => { const n = ++id; offen.set(n, r); ws.send(JSON.stringify({id: n, method, params})); });
 const js = async expr => (await cdp('Runtime.evaluate', {expression: expr, awaitPromise: true, returnByValue: true})).result?.result?.value;
 const bis = async (expr, ms = 15000) => { for (let t = 0; t < ms; t += 250) { if (await js(expr)) return true; await warte(250); } return false; };

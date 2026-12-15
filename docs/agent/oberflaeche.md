@@ -37,13 +37,40 @@ Gesammelt aus der Zusammenarbeit; beim Bauen neuer Masken gilt alles hier. Neue 
 
 - **Beide Spalten nutzbar**, Anordnung je Benutzer und Maskenart über „Panels anordnen“ (Person, Vorgang, Institution,
   Kontakt); neue Panels müssen darin auftauchen.
+- **Begriffe (Wunsch 15.12.2026):** `Contact` heißt **Person** (Personen), `Meeting` **Kontakt** (Kontakte, früher
+  Kontaktnachweis). „Kontakte“ als vCard/Adressbuch des Handys und feste Wendungen („letzter Kontakt“) bleiben.
+- **Symbole:** ein Begriff, ein Symbol – und kein Symbol für zwei Dinge. Home = Haus (`fa-house`), Unterwegs = offene Tür
+  (`fa-door-open`), Verzeichnis = Lupe (`fa-magnifying-glass`), Kontakt = Handschlag (`fa-handshake`, auch Gruppe
+  „Kontakt“, Unterwegs, Übergabe), Gespräche = Sprechblasen, Registrierung = Stempel (`fa-stamp`), Bestandsliste =
+  `fa-clipboard-list`, betreute Person = `fa-user-shield`. Bereichssymbole kommen aus `clientDefs.<Bereich>.iconClass`
+  (im Code `betreuung:symbol`), nicht fest eintragen.
+- **Seiten mit Reitern** (Verzeichnis, Organisation) erben von `betreuung:views/reiter-seite`: Listen mit Suchfeldern
+  und Knöpfen, eigene Ansichten ohne eigene Überschrift. Kein „Liste öffnen“ neben einer Seite, die die Einträge schon
+  zeigt.
+- **Zurück** (Wunsch 14./15.12.2026): nur wenn die vorige Ansicht eine **Detailseite** war, als Knopf „‹ Zurück“ links
+  neben „Bearbeiten“ (Browserverlauf); Detailseiten von betreuter Person, Vorgang, Institution, Person, Aufgabe, Kontakt
+  und Dokument (`clientDefs.<Bereich>.betreuungZurueck`, `lib/zurueck-start.js`).
+- **Verzeichnis** (Wunsch 14.12.2026): Vorgänge, Aufgaben, Kontakte, Dokumente, Institutionen, Personen auf einer
+  Seite mit Reitern (`clientDefs.BetreuungVerzeichnis.reiter`), darunter Suchfelder, Knöpfe, Liste; ersetzt die sechs
+  Menüpunkte (Migration `Menue`), die alten Listenadressen führen auf den Reiter (`lib/verzeichnis-start.js`).
+- **Suchfeld über Listen = alle Spalten** (Wunsch 14.12.2026): `Classes/Select/AlleSpalten` (selectDefs
+  `textFilterClassName`) sucht über die Spalten des Listen-Layouts und `textFilterFields`, jedes Wort muss vorkommen;
+  Auswahlfelder über die Bezeichnung, Absender/Empfänger/„Bezieht sich auf“ über Unterabfragen, Datum als 24.11.2026,
+  11.2026, 2026. Neue Hauptliste → dort eintragen.
+- **Registerleisten überall wie an der Person** (Wunsch 14.12.2026): Segment-Steuerung über die volle Breite,
+  umbrechend (auf dem Handy einzeilig zum Wischen, gewählter Reiter sichtbar), ohne Unterstrich, 12 px Abstand – im
+  Thema für `.record .tabs` und `.bt-segment`; keine eigenen Abstände
+  oder Breiten in einzelnen Seiten. „Panels anordnen“ zeigt die Panels getrennt nach Reitern (gleiche Leiste oben).
 - **Thematische Reiter über der ganzen Seite** (Person: Allgemein · Vorgänge & Aufgaben · Dokumente · Finanzen); sie
   schalten Feldbereiche und Panels beider Spalten um. Neue Panels in `clientDefs.<Entität>.betreuungReiter` einem
   Reiter zuordnen, sonst landen sie unter „Weitere“.
 - **Person**: Institutionen = Organisationen, Kontaktpersonen = Privatpersonen; „Offene Aufgaben“ (eigene und die ihrer
   Vorgänge, nach Fälligkeit, Überfälliges rot); Aufgaben-Panel ebenso nach Fälligkeit.
 - **Institution**: Ansprechpartner, Organisationseinheiten, Betreute Personen, Vorgänge, Aufgaben, Dokumente – eine
-  Organisation zählt mit Einheiten und Ansprechpartnern. Keine Reiter.
+  Organisation zählt mit Einheiten und Ansprechpartnern. Reiter (seit 14.12.2026): Allgemein · Betreute & Vorgänge ·
+  Dokumente · Verlauf.
+- **Vorgang**: Reiter Überblick · Aufgaben & Verlauf · Dokumente; Dokumente als eine Liste wie an der Person (ersetzt
+  „Schriftstücke“, Volltext über das paperless-Feld „Vorgang“). Kontakt, Aufgabe und Dokument ohne Reiter (zu kurz).
 - **Kontakt**: Betreute Personen, Vorgänge, Aufgaben, Dokumente.
 - **Anschriften der Institution**: Postanschrift (Feld `billingAddress`, maßgeblich für Briefe, sonst Hausanschrift) und
   Hausanschrift (`shippingAddress`). Neue Einheit über „Gehört zu“: beide Anschriften der Organisation als Vorschlag, nur
@@ -53,6 +80,15 @@ Gesammelt aus der Zusammenarbeit; beim Bauen neuer Masken gilt alles hier. Neue 
   „Bearbeiten“. „Neues Schreiben“ (leer oder aus Briefvorlage, ONLYOFFICE) an Person, Vorgang und in der Dokumentliste;
   „Datei hochladen“ ist das Anlegen von EspoCRM. **Dokumenttyp** wie in paperless (Suchfeld, paperless führt, Abgleich in
   beide Richtungen: `Tools/Paperless/DokumenttypAbgleich`).
+- **Detailseite Dokument** (Wunsch 14.12.2026): links (3/4) das Dokument selbst (Archiv-PDF aus paperless über
+  `betreuungPaperlessVorschau`, sonst PDF-Anhang, sonst Hinweis), **so lang wie die rechte Spalte**; rechts (1/4)
+  untereinander Felder (einspaltig), Institutionen, Zuständig (`betreuung:views/document/record/detail`, Quelle in
+  `dokument-vorschau.js`). Schmal: Felder zuerst; Handy: Link statt eingebettetem PDF.
+- **Dokumente an Person und Vorgang** (Wunsch 14.12.2026): eine Liste wie die Seite Dokumente, nur für den Bezug
+  (Spalten, Filterzeile, Volltext nur in seinen Dokumenten, Hinweis auf Schriftstücke nur in paperless); ersetzt
+  „Schriftstücke“ (`betreuung:views/panels/dokumente-liste`). Spaltenfilter in Panels nur mit Klasse `bt-spaltenfilter`.
+- **Seite Dokumente:** Die Volltextsuche ist eine zweite Suchzeile mit denselben Klassen und Maßen wie die Listensuche
+  (Lupe `btn-icon-x-wide`, „×“ zum Leeren) – eigene Suchfelder immer an die Form der Suchzeile von EspoCRM angleichen.
 - **Keine Funktionen im „…“ verstecken** (Wunsch des Nutzers): Was ein Panel betrifft, steht beschriftet in dessen Kopf;
   übrige eigene Aktionen in Gruppen nach Zweck neben „Bearbeiten“ (Person: Kontakt, Akte); im „…“ bleibt nur Seltenes
   (Panels anordnen, Löschung, Standardfunktionen von EspoCRM). Verteilung über `clientDefs.<Bereich>.aktionen`

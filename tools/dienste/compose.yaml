@@ -25,8 +25,7 @@ services:
     image: docker.io/paperlessngx/paperless-ngx:${PAPERLESS_VERSION:-3.5.1}
     restart: unless-stopped
     depends_on: [paperless-db, paperless-redis, gotenberg, tika]
-    ports:
-      - "127.0.0.1:${PAPERLESS_PORT:-8000}:8000"
+    # Erreichbar über den Vorschaltdienst paperless-zugang (Port 8000), nicht direkt
     extra_hosts:
       - "host.docker.internal:host-gateway"   # Fristen-Webhook an EspoCRM auf dem Rechner
     volumes:
@@ -63,6 +62,19 @@ services:
       PAPERLESS_SOCIAL_ACCOUNT_SYNC_GROUPS: "true"
       # Pocket ID führt Gruppen intern mit Unterstrich (Anzeige „betreuung-admin“, im Token „betreuung_admin“)
       PAPERLESS_SOCIAL_ACCOUNT_SYNC_SUPERUSER_GROUP: ${PAPERLESS_SUPERUSER_GROUP:-betreuung_admin}
+
+  # Vorschaltdienst vor paperless (ADR 0022): reicht alles an paperless durch; nur den Rücksprung einer Anmeldung aus der
+  # Mac-App (state beginnt mit „betreuung-app.“) gibt er an die App weiter (betreuung://), die ihn mit dem ursprünglichen
+  # state in ihrer Webansicht lädt – Passkeys gehen nur im Systemfenster der App, nicht in deren Webansicht.
+  paperless-zugang:
+    image: docker.io/library/caddy:${CADDY_VERSION:-2.10.2}
+    restart: unless-stopped
+    depends_on: [paperless]
+    ports:
+      - "127.0.0.1:${PAPERLESS_PORT:-8000}:8000"
+    configs:
+      - source: paperless-zugang
+        target: /etc/caddy/Caddyfile
 
   # Versionen wie in der Beispielkonfiguration von paperless-ngx 3.5.1 (docker-compose.postgres-tika.yml)
   gotenberg:
@@ -130,3 +142,19 @@ volumes:
   paperless-media:
   onlyoffice-data:
   onlyoffice-logs:
+
+configs:
+  paperless-zugang:
+    content: |
+      {
+        admin off
+        auto_https off
+      }
+      :8000 {
+        @app_rueckkehr {
+          path /accounts/oidc/*/login/callback/
+          expression `{query.state}.startsWith("betreuung-app.")`
+        }
+        redir @app_rueckkehr betreuung://anmeldung?{query} 302
+        reverse_proxy paperless:8000
+      }

@@ -27,5 +27,36 @@ check('Ausschnitt: leer bleibt leer', Volltext::ausschnitt(null), '');
 $r = $t->create(Volltext::class)->suche('Bescheid', 1);
 check('ohne paperless: Hinweis statt Fehler', [$r['enabled'], $r['liste']], [false, []]);
 
+// Liste „Dokumente“ an der Person (Wunsch 14.12.2026): Volltext nur in ihren Dokumenten; was nur in paperless liegt
+// (Tag der Person, aber kein Dokument im CRM), zeigt ein Hinweis über der Liste
+check('nur in paperless: ohne Dokument im CRM, neueste zuerst', Volltext::ohneDokument([
+    ['id' => 3, 'title' => 'Alt', 'created' => '2026-10-01T00:00:00+02:00'],
+    ['id' => 30, 'title' => 'E-Mail Jobcenter', 'created' => '2026-12-12T09:00:00+01:00'],
+    ['id' => 14, 'title' => 'Bescheid', 'created' => '2026-11-24T00:00:00+01:00'],
+], [14]), [
+    ['id' => 30, 'titel' => 'E-Mail Jobcenter', 'datum' => '2026-12-12'],
+    ['id' => 3, 'titel' => 'Alt', 'datum' => '2026-10-01'],
+]);
+
+$abgelehnt = function (string $scope) use ($t): bool {
+    try {
+        $t->create(Volltext::class)->suche('Bescheid', 1, $scope, 'gibt-es-nicht');
+    } catch (Espo\Core\Exceptions\NotFound) {
+        return true;
+    }
+
+    return false;
+};
+check('Volltext an unbekannter Person bzw. unbekanntem Vorgang: abgelehnt', [$abgelehnt('Betreuter'), $abgelehnt('Case')], [true, true]);
+$p = $t->person();
+check('nur in paperless ohne Verbindung: leer', $t->create(Volltext::class)->nurInPaperless('Betreuter', $p->getId()), []);
+$falsch = false;
+try {
+    $t->create(Volltext::class)->nurInPaperless('Account', $p->getId());
+} catch (Espo\Core\Exceptions\BadRequest) {
+    $falsch = true;
+}
+check('nur Person und Vorgang als Bezug', $falsch, true);
+
 $t->ende();
 fertig();

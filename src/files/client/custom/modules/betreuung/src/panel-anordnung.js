@@ -138,6 +138,20 @@ define('betreuung:panel-anordnung', [], function () {
         },
 
         /**
+         * „Panels anordnen“ zeigt die Panels getrennt nach Reitern: Index des nächsten Panels desselben Reiters in
+         * Richtung (1 = unten, -1 = oben) innerhalb einer Spalte, sonst -1. Ohne Reiter (reiter = null) der direkte Nachbar.
+         */
+        nachbar(liste, i, richtung, reiter) {
+            for (let j = i + richtung; j >= 0 && j < liste.length; j += richtung) {
+                if (reiter === null || liste[j].reiter === reiter) {
+                    return j;
+                }
+            }
+
+            return -1;
+        },
+
+        /**
          * Für das Formular: beide Spalten in aktueller Anordnung, mit Bezeichnung und Sichtbarkeit.
          */
         uebersicht(haupt, seite) {

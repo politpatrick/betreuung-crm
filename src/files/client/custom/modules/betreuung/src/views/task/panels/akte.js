@@ -31,7 +31,7 @@ define('betreuung:views/task/panels/akte', ['views/record/panels/bottom', 'helpe
             const bereich = this.model.get('stammblattBereich');
             const merkmal = this.model.get('stammblattMerkmal');
             const $box = this.$el.find('.bt-aakte');
-            const link = person ? `<a href="#Betreuter/view/${esc(person)}"><span class="fas fa-user fa-sm"></span>
+            const link = person ? `<a href="#Betreuter/view/${esc(person)}"><span class="fas fa-user-shield fa-sm"></span>
                 ${esc(this.model.get('betreuterName'))}</a>` : '';
 
             if (!person || !bereich || !merkmal) {

@@ -81,7 +81,7 @@ class Uebergabe
                 ['parentType' => 'Case', 'parentId' => array_keys($vorgaenge) ?: ['-']]]])->find() as $m) {
                 $person = $m->get('parentType') === 'Case' ? ($vorgaenge[$m->get('parentId')] ?? null) : $m->get('parentId');
                 $art = $typ === 'Call' ? 'Telefonat' : ($m->get('kontaktart') ?: 'Termin');
-                $add($person, (string) $m->get('createdAt'), 'Kontaktnachweis', "$art: " . $m->get('name'), $m);
+                $add($person, (string) $m->get('createdAt'), 'Kontakt', "$art: " . $m->get('name'), $m);
             }
         }
 

@@ -22,6 +22,11 @@ Ein Thema der Akte (Aktenregister) einer betreuten Person, z. B. „Bürgergeld�
 Schriftverkehr und Aufgaben zu diesem Thema.
 _Avoid_: Fall, Case, Angelegenheit (als Objektname), Akte
 
+**Verzeichnis**:
+Die Seite mit den Listen aller Vorgänge, Aufgaben, Kontakte, Dokumente, Institutionen und Personen des Büros,
+getrennt durch Reiter; ersetzt deren einzelne Menüpunkte. Die Akte einer Person zeigt dieselben Bestände nur für sie.
+_Avoid_: Übersicht, Kartei, Listen (als Menüname)
+
 **Vorgangsart**:
 Das Themengebiet eines Vorgangs (Gesundheitssorge, Wohnen, Behörden und Sozialleistungen …). Nie ein Arbeitsschritt.
 _Avoid_: Typ, Kategorie
@@ -63,15 +68,15 @@ Die Betreuung geht an eine andere Betreuerin oder einen anderen Betreuer über (
 Schlussbericht.
 _Avoid_: Übergabe, Betreuerwechsel (als Status)
 
-**Kontaktnachweis**:
+**Kontakt** (bis 14.12.2026 „Kontaktnachweis“):
 Ein festgehaltener Termin, ein Telefonat oder eine Aktennotiz zur betreuten Person – mit Art, Datum, „mit wem“ (mit der
-Person oder für die Person mit Dritten) und Inhalt. Im Kalender als Termin sichtbar.
-_Avoid_: Termin (für Telefonate und Notizen), Anruf (gibt es nicht mehr als eigene Art), Kontakt (allein)
+Person oder für die Person mit Dritten) und Inhalt. Im Kalender als Termin sichtbar. Im Code der Bereich `Meeting`.
+_Avoid_: Termin (für Telefonate und Notizen), Anruf (gibt es nicht mehr als eigene Art), Kontaktnachweis (alter Name)
 
 **Persönlicher Kontakt**:
-Ein Kontaktnachweis *mit der betreuten Person* – Hausbesuch, im Büro, in Klinik oder Heim, per Telefon, Video oder
+Ein Kontakt *mit der betreuten Person* – Hausbesuch, im Büro, in Klinik oder Heim, per Telefon, Video oder
 schriftlich; keine Aktennotiz. Zählt für „Letzter persönlicher Kontakt“ und die Kontaktangaben im Jahresbericht (6.1).
-_Avoid_: Kontakt (allein, das ist ein Adressbucheintrag), Besuch, Termin
+_Avoid_: Besuch, Termin
 
 **Gesprächsführung**:
 Ein Gespräch nach einem Leitfaden, Schritt für Schritt (Stammdaten aktualisieren, Jahresbericht-Gespräch, Erstgespräch);
@@ -198,7 +203,7 @@ Alle Institutionen und Kontaktpersonen, die mit einer betreuten Person verknüpf
 Beteiligte Person, die im Notfall zu benachrichtigen ist; erscheint in der Notfallübersicht.
 
 **Adressbuch**:
-Alle Institutionen und Kontakte, mit denen das Büro schreibt; zugleich die Liste der Absender und Empfänger.
+Alle Institutionen und Personen, mit denen das Büro schreibt; zugleich die Liste der Absender und Empfänger.
 _Avoid_: Korrespondenten (außerhalb von paperless), Firmen, Accounts
 
 **Institution**:
@@ -218,12 +223,16 @@ Die zwei Anschriften einer Institution. Die Postanschrift (auch ein Postfach) gi
 gilt die Hausanschrift, der Sitz bzw. die Besucheranschrift.
 _Avoid_: Rechnungsadresse, Lieferadresse
 
+**Person** (Adressbuch; bis 14.12.2026 „Kontakt“):
+Ein Mensch im Adressbuch – Ansprechpartner einer Institution oder Privatperson. Im Code der Bereich `Contact`.
+_Avoid_: Kontakt (heißt jetzt der festgehaltene Termin, das Telefonat, die Notiz), betreute Person (eigener Bereich)
+
 **Ansprechpartner**:
-Ein Kontakt, der zu einer Institution gehört, z. B. die zuständige Sachbearbeiterin.
-_Avoid_: Kontakt (wenn die Zugehörigkeit gemeint ist), Mitarbeiter
+Eine Person, die zu einer Institution gehört, z. B. die zuständige Sachbearbeiterin.
+_Avoid_: Kontakt, Mitarbeiter
 
 **Privatperson**:
-Ein Kontakt ohne Institution, z. B. Vermieter oder Angehörige.
+Eine Person ohne Institution, z. B. Vermieter oder Angehörige.
 _Avoid_: Kontaktperson (als Objektname), Privatkontakt
 
 **Betreuungsgericht**:

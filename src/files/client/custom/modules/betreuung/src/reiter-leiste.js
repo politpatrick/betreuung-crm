@@ -25,10 +25,8 @@ define('betreuung:reiter-leiste', ['betreuung:panel-anordnung'], function (Panel
         stilDa = true;
         $('head').append(`<style>
             .${AUS} { display: none !important; }
-            .bt-reiter-leiste { margin-bottom: 12px; }
             .record-grid.bt-ohne-seite { display: block; }
             .record-grid.bt-ohne-seite > .side { display: none; }
-            .bt-reiter-leiste { display: flex; flex-wrap: wrap; }
             .record-grid.bt-bearbeiten { display: grid; }
             .record-grid.bt-bearbeiten > .side { display: block; }
             .record-grid.bt-bearbeiten > .side .panel[data-name="default"].${AUS} { display: block !important; }
@@ -118,6 +116,12 @@ define('betreuung:reiter-leiste', ['betreuung:panel-anordnung'], function (Panel
 
                 aktuell = i;
                 $leiste.find('button').removeClass('active').eq(i).addClass('active');
+                // Auf dem Handy ist die Leiste einzeilig zum Wischen: gewählten Reiter in den sichtbaren Bereich holen
+                if ($leiste[0].scrollWidth > $leiste[0].clientWidth) {
+                    const b = $leiste.find('button').get(i);
+
+                    $leiste[0].scrollLeft = Math.max(0, b.offsetLeft - ($leiste[0].clientWidth - b.offsetWidth) / 2);
+                }
                 aeussere($mitte).get().forEach(el => el.classList.toggle(AUS, !r.mitte.includes(el.dataset.name)));
                 $grid.find('> .left > .extra').toggleClass(AUS, !r.mitte.length);
                 aeussere($haupt).get().forEach(el => el.classList.toggle(AUS, !r.haupt.includes(el.dataset.name)));

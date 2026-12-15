@@ -32,5 +32,14 @@ check('Menü ohne diese Punkte: „Organisation“ ans Ende, nicht doppelt', Men
 check('Menü nach der Installation', [in_array('BetreuungOrganisation', $config->get('tabList'), true),
     array_values(array_intersect([...Menue::ORGANISATION, 'BetreuungAbrechnungsvorlage'], $config->get('tabList')))], [true, []]);
 
+// Verzeichnis (Wunsch 14.12.2026): Vorgänge, Aufgaben, Kontaktnachweise, Dokumente, Institutionen, Kontakte → ein Punkt
+check('Menü: sechs Listen → „Verzeichnis“ an der Stelle der ersten', Menue::zusammenfassen(['BetreuungPosteingang', 'Betreuter',
+    'BetreuungUnterwegs', 'Case', 'BetreuungOrganisation', 'Task', 'Calendar', 'Meeting', 'Email', 'Account', 'Contact', 'Document',
+    'BetreuungVorlagen'], Menue::VERZEICHNIS, 'BetreuungVerzeichnis'),
+    ['BetreuungPosteingang', 'Betreuter', 'BetreuungUnterwegs', 'BetreuungVerzeichnis', 'BetreuungOrganisation', 'Calendar', 'Email',
+        'BetreuungVorlagen']);
+check('Menü nach der Installation: Verzeichnis statt der sechs Listen', [in_array('BetreuungVerzeichnis', $config->get('tabList'), true),
+    array_values(array_intersect(Menue::VERZEICHNIS, $config->get('tabList')))], [true, []]);
+
 $t->ende();
 fertig();

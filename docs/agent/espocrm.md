@@ -46,6 +46,13 @@ Jeder Punkt hat schon einmal Zeit gekostet. Neue Erkenntnisse hier ergänzen, ü
 - Dienste: `getByClass(InjectableFactory::class)->create(Klasse::class)`; ACL-Manager über `$container->get('aclManager')`;
   `LayoutProvider` per `create`, nicht `getByClass`.
 - Datenbank-Zugang für Prüfungen: Passwort aus `data/config-internal.php`, Tabellen in snake_case (`` `case` `` quoten).
+- Entry Points des Kerns mit Eintrag in `app/entryPoints.json` (z. B. `oauthCallback`) ersetzt nur derselbe Eintrag im
+  Modul (`className`); eine gleichnamige Klasse unter `EntryPoints/` allein greift dort nicht (ClassFinder kommt erst ohne
+  `className` zum Zug). Prüfen über `Metadata->get(['app', 'entryPoints', …])`, nicht über den ClassFinder.
+- Beziehungs-Panel: `layout` in `clientDefs.<Entität>.relationshipPanels.<link>` darf eine Spaltenliste sein (statt eines
+  Layout-Namens); Zeilen je Seite über das Klassenfeld `recordsPerPage` einer eigenen Panel-Ansicht.
+- Kommandozeile mit Speichern von Datensätzen (Skripte außerhalb des Testgerüsts): vorher `$app->setupSystemUser()`, sonst
+  „Could not load 'user' service“ – nur im EspoCRM-Protokoll, nicht in der Ausgabe.
 
 ## Browser
 

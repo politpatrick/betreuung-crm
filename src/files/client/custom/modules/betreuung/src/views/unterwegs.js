@@ -62,7 +62,7 @@ define('betreuung:views/unterwegs', ['view', 'betreuung:suchauswahl', 'betreuung
         zeigeSuche(q) {
             const $b = this.$el.find('.bt-uw');
 
-            $b.removeClass('bt-uw-person').html(`<h3 class="bt-uw-gross"><span class="fas fa-person-walking"></span> Unterwegs</h3>
+            $b.removeClass('bt-uw-person').html(`<h3 class="bt-uw-gross"><span class="fas fa-door-open"></span> Unterwegs</h3>
                 <input class="form-control input-lg" name="q" placeholder="Name oder Aktenzeichen" value="${esc(q)}" autocomplete="off">
                 <div class="small text-muted" style="margin: 6px 0">Ohne Suchbegriff: deine Akten, längster Abstand zum letzten Kontakt zuerst.</div>
                 <div class="list-group bt-uw-liste"><div class="list-group-item text-muted">Lade …</div></div>`);

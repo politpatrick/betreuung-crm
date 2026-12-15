@@ -105,9 +105,9 @@ define('betreuung:views/modals/gespraech', ['views/modal', 'betreuung:suchauswah
                 ${l.vorjahrDatum ? `<div class="small text-muted">Vorbelegt aus dem Gespräch vom ${esc(l.vorjahrDatum.split('-').reverse().join('.'))}</div>` : ''}` : '';
             const abschluss = `<div class="bt-gs-schritt" data-schritt="${l.schritte.length}">
                 <h5>Zusammenfassung</h5><div class="bt-gs-zusammen small" style="margin-bottom: 12px"></div>${empfehlung}
-                ${this.options.kontaktnachweisId ? '<div class="text-muted small">Die Änderungen werden am Kontaktnachweis des Erstgesprächs vermerkt.</div>' : ''}
+                ${this.options.kontaktnachweisId ? '<div class="text-muted small">Die Änderungen werden am Kontakt des Erstgesprächs vermerkt.</div>' : ''}
                 <div class="checkbox${bericht || this.options.kontaktnachweisId ? ' hidden' : ''}"><label><input type="checkbox" name="kontakt"
-                    ${this.options.kontaktnachweisId ? '' : 'checked'}> Gespräch als Kontaktnachweis festhalten</label></div>
+                    ${this.options.kontaktnachweisId ? '' : 'checked'}> Gespräch als Kontakt festhalten</label></div>
                 <div class="row bt-gs-kontakt">
                     <div class="col-sm-4 form-group"><label class="control-label">Art</label><select class="form-control" name="kontaktart">
                         ${arten.map(a => `<option${a === 'Hausbesuch' ? ' selected' : ''}>${esc(a)}</option>`).join('')}</select></div>
@@ -289,7 +289,7 @@ define('betreuung:views/modals/gespraech', ['views/modal', 'betreuung:suchauswah
                 Espo.Ui.success(this.leitfaden.art === 'bericht'
                     ? `Gespräch gespeichert – ${r.abschnitte} Abschnitt${r.abschnitte === 1 ? '' : 'e'} beantwortet; sie füllen den Jahresbericht`
                     : `Gespräch gespeichert – ${r.felder} Angabe${r.felder === 1 ? '' : 'n'}, ${r.einschaetzungen} Einschätzung`
-                        + `${r.einschaetzungen === 1 ? '' : 'en'} geändert${r.kontaktnachweisId ? ', Kontaktnachweis angelegt' : ''}`);
+                        + `${r.einschaetzungen === 1 ? '' : 'en'} geändert${r.kontaktnachweisId ? ', Kontakt angelegt' : ''}`);
                 this.options.nachher && this.options.nachher(r);
                 this.close();
             }).catch(() => this.enableButton('speichern'));

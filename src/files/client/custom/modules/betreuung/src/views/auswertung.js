@@ -5,9 +5,11 @@
  *
  * Auswertungen (Plan 14a): Zeitraum (Schnellwahl Jahr, Vorjahr, Quartal, 12 Monate oder frei), Stichtag ist das Ende.
  * Fallbelastung, Fristeneinhaltung, Vergütungen und persönliche Kontakte als Tabellen, je mit CSV-Export.
- * Admins und Büro sehen alle Mitarbeiter:innen, Betreuer:innen nur sich selbst (entscheidet der Server).
+ * Admins und Büro sehen alle Mitarbeiter:innen, Betreuer:innen nur sich selbst (entscheidet der Server). Admins und Büro
+ * können auf ein Team und eine Mitarbeiter:in eingrenzen und je Team statt je Mitarbeiter:in gliedern (Wunsch des
+ * Nutzers, 15.12.2026; Suchfelder über betreuung:suchauswahl).
  */
-define('betreuung:views/auswertung', ['view', 'betreuung:datum-eingabe'], function (View, Datum) {
+define('betreuung:views/auswertung', ['view', 'betreuung:datum-eingabe', 'betreuung:suchauswahl'], function (View, Datum, Suche) {
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
     const datum = d => d ? d.split('-').reverse().join('.') : '';
@@ -49,22 +51,64 @@ define('betreuung:views/auswertung', ['view', 'betreuung:datum-eingabe'], functi
                 </div>
                 <span class="bt-aw-wer small text-muted"></span>
             </div>
+            <div class="bt-aw-filter" hidden>
+                <div class="btn-group bt-segment bt-aw-gliederung" role="tablist" aria-label="Gliederung">
+                    <button type="button" class="btn btn-text active" data-gliederung="mitarbeiter">je Mitarbeiter:in</button>
+                    <button type="button" class="btn btn-text" data-gliederung="team">je Team</button>
+                </div>
+                <select name="team" class="form-control input-sm" aria-label="Team"><option value="">alle Teams</option></select>
+                <select name="benutzer" class="form-control input-sm" aria-label="Mitarbeiter:in"><option value="">alle Mitarbeiter:innen</option></select>
+            </div>
             <div class="bt-aw"><span class="text-muted">Lade …</span></div>
             <style>.bt-aw .panel-body { overflow-x: auto; } .bt-aw td.zahl, .bt-aw th.zahl { text-align: right; white-space: nowrap; }
-                .bt-aw tfoot th { border-top: 2px solid var(--default-border-color); } .bt-aw .bt-aw-rot td { color: var(--state-danger-text); }</style>`
+                .bt-aw tfoot th { border-top: 2px solid var(--default-border-color); } .bt-aw .bt-aw-rot td { color: var(--state-danger-text); }
+                .bt-aw-filter:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+                .bt-aw-filter .bt-segment { margin-bottom: 0; } .bt-aw-filter .bt-such { width: 16rem; max-width: 100%; }</style>`
 
         setup() {
             Datum.einrichten(this);
             const jetzt = new Date();
             this.von = `${jetzt.getFullYear()}-01-01`;
             this.bis = tag(jetzt);
+            this.auswahl = {team: '', benutzer: '', gliederung: 'mitarbeiter'};
         }
 
         afterRender() {
             this.$el.find('[name="von"]').val(this.von).on('change', e => { this.von = e.currentTarget.value || this.von; this.laden(); });
             this.$el.find('[name="bis"]').val(this.bis).on('change', e => { this.bis = e.currentTarget.value || this.bis; this.laden(); });
             this.$el.find('[data-wahl]').on('click', e => this.waehle(e.currentTarget.dataset.wahl));
+            this.$el.find('[data-gliederung]').on('click', e => {
+                this.auswahl.gliederung = e.currentTarget.dataset.gliederung;
+                this.$el.find('[data-gliederung]').removeClass('active').filter(e.currentTarget).addClass('active');
+                this.laden();
+            });
+            this.$el.find('.bt-aw-filter select').on('change', e => {
+                this.auswahl[e.currentTarget.name] = e.currentTarget.value;
+                this.laden();
+            });
             this.laden();
+        }
+
+        /** Auswahl für Team und Mitarbeiter:in einmal füllen und zu Suchfeldern machen (nur Admins und Büro) */
+        filterEinrichten(optionen) {
+            if (this.filterBereit) {
+                return;
+            }
+
+            this.filterBereit = true;
+            [['team', optionen.teams], ['benutzer', optionen.benutzer]].forEach(([name, liste]) => {
+                const el = this.$el.find(`select[name="${name}"]`).get(0);
+
+                liste.forEach(o => el.add(new Option(o.name, o.id)));
+                Suche.init(el);
+            });
+            this.$el.find('.bt-aw-filter').prop('hidden', false);
+        }
+
+        /** Erste Spalte nach Gliederung: Mitarbeiter:in oder Team */
+        spalten(a) {
+            return this.daten?.auswahl?.gliederung === 'team' && a.spalten[0][1] === 'Mitarbeiter:in'
+                ? [['name', 'Team'], ...a.spalten.slice(1)] : a.spalten;
         }
 
         waehle(wahl) {
@@ -83,14 +127,18 @@ define('betreuung:views/auswertung', ['view', 'betreuung:datum-eingabe'], functi
         }
 
         laden() {
-            Espo.Ajax.getRequest('Betreuung/auswertung', {von: this.von, bis: this.bis})
+            Espo.Ajax.getRequest('Betreuung/auswertung', {von: this.von, bis: this.bis, ...this.auswahl})
                 .then(d => this.zeige(d))
                 .catch(() => this.$el.find('.bt-aw').html('<span class="text-danger">Auswertung konnte nicht geladen werden.</span>'));
         }
 
         zeige(d) {
             this.daten = d;
-            this.$el.find('.bt-aw-wer').text(d.alle ? 'alle Mitarbeiter:innen' : 'nur deine Akten und Aufgaben');
+            d.alle && this.filterEinrichten(d.optionen);
+            this.$el.find('.bt-aw-wer').text(d.alle ? (d.auswahl.team || d.auswahl.benutzer ? 'eingegrenzt' : 'alle Mitarbeiter:innen')
+                : 'nur deine Akten und Aufgaben');
+            const mehrfach = d.auswahl.gliederung === 'team'
+                ? ' Akten in mehreren Teams zählen in jedem Team; die Summe zählt jede Akte einmal.' : '';
             this.$el.find('.bt-aw').html(Object.entries(ABSCHNITTE).map(([k, a]) => {
                 const teil = d[k];
                 const summe = teil.summe ? {...teil.summe, name: 'Summe'} : null;
@@ -100,8 +148,8 @@ define('betreuung:views/auswertung', ['view', 'betreuung:datum-eingabe'], functi
                 return `<div class="panel panel-default"><div class="panel-heading" style="display: flex; justify-content: space-between; align-items: center">
                         <h4 class="panel-title">${esc(a.titel)}</h4>
                         <button type="button" class="btn btn-default btn-xs" data-csv="${k}"><span class="fas fa-file-csv"></span> CSV</button></div>
-                    <div class="panel-body"><p class="small text-muted">${esc(a.hinweis)}</p>${zusatz}
-                        ${this.tabelle(a.spalten, teil.zeilen, summe, k === 'kontakte')}${extra ? '<h5>Je Fristart</h5>' + extra : ''}</div></div>`;
+                    <div class="panel-body"><p class="small text-muted">${esc(a.hinweis + (k === 'kontakte' ? '' : mehrfach))}</p>${zusatz}
+                        ${this.tabelle(this.spalten(a), teil.zeilen, summe, k === 'kontakte')}${extra ? '<h5>Je Fristart</h5>' + extra : ''}</div></div>`;
             }).join(''));
             this.$el.find('[data-csv]').on('click', e => this.csv(e.currentTarget.dataset.csv));
         }
@@ -128,8 +176,9 @@ define('betreuung:views/auswertung', ['view', 'betreuung:datum-eingabe'], functi
             const teil = this.daten[k];
             const zahl = v => typeof v === 'number' ? String(v).replace('.', ',') : (v ?? '');
             const feld = v => /[;"\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
-            const zeilen = [a.spalten.map(s => s[1]), ...teil.zeilen.map(z => a.spalten.map(([s]) => zahl(z[s])))];
-            teil.summe && zeilen.push(a.spalten.map(([s], i) => i ? zahl(teil.summe[s]) : 'Summe'));
+            const spalten = this.spalten(a);
+            const zeilen = [spalten.map(s => s[1]), ...teil.zeilen.map(z => spalten.map(([s]) => zahl(z[s])))];
+            teil.summe && zeilen.push(spalten.map(([s], i) => i ? zahl(teil.summe[s]) : 'Summe'));
             k === 'fristen' && zeilen.push([], ['Fristart', ...a.spalten.slice(1).map(s => s[1])],
                 ...teil.arten.map(z => [z.fristart, ...a.spalten.slice(1).map(([s]) => zahl(z[s]))]));
             const blob = new Blob(['﻿' + zeilen.map(z => z.map(feld).join(';')).join('\r\n')], {type: 'text/csv;charset=utf-8'});

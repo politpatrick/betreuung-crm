@@ -35,7 +35,7 @@ class PostIbanZuordnen implements Action
         $typ = (string) ($d->typ ?? '');
 
         if (!in_array($typ, ['Account', 'Contact'], true)) {
-            throw new BadRequest('Nur Institutionen und Kontakte.');
+            throw new BadRequest('Nur Institutionen und Personen.');
         }
 
         $eintrag = $this->entityManager->getEntityById($typ, (string) ($d->id ?? '')) ?? throw new NotFound();

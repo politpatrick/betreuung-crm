@@ -70,5 +70,46 @@
             }
         ]
     },
-    "color": "#FFCC00"
+    "color": "#FFCC00",
+    "betreuungZurueck": true,
+    "betreuungReiter": [
+        {
+            "name": "allgemein",
+            "label": "Allgemein",
+            "felder": true,
+            "panels": [
+                "default",
+                "ansprechpartner",
+                "einheiten"
+            ]
+        },
+        {
+            "name": "bezug",
+            "label": "Betreute & Vorgänge",
+            "felder": [],
+            "panels": [
+                "betreute",
+                "bezugVorgaenge",
+                "bezugAufgaben"
+            ]
+        },
+        {
+            "name": "dokumente",
+            "label": "Dokumente",
+            "felder": [],
+            "panels": [
+                "bezugDokumente"
+            ]
+        },
+        {
+            "name": "verlauf",
+            "label": "Verlauf",
+            "felder": [],
+            "panels": [
+                "stream",
+                "activities",
+                "history"
+            ]
+        }
+    ]
 }

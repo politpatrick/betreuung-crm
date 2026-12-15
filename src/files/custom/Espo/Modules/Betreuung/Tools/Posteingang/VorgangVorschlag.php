@@ -57,7 +57,7 @@ class VorgangVorschlag
             : $this->entityManager->getRDBRepository('Case')->distinct()->join('contacts')
                 ->where($offen + ['contacts.id' => $absender->getId()])->order('createdAt', 'DESC')->findOne();
 
-        if ($t = $treffer($case, $familie ? 'Vorgang mit dieser Institution' : 'Vorgang mit diesem Kontakt')) {
+        if ($t = $treffer($case, $familie ? 'Vorgang mit dieser Institution' : 'Vorgang mit dieser Person')) {
             return $t;
         }
 

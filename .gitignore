@@ -12,3 +12,7 @@ graphify-out/.graphify_*
 
 # Sicherungskopien von graphify update (lokal)
 graphify-out/20??-??-??/
+
+# Mac-App: Zwischenstände von SwiftPM und gebautes App-Paket
+app-swiftui/.build/
+app-swiftui/build/

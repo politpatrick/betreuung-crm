@@ -367,14 +367,16 @@ small, .small, .help-block, .text-muted.small {
   box-shadow: 0 0 0 3px var(--input-border-focus-rgba);
 }
 
-/* Reiter an Person und Vorgang (und andere Umschalter mit .bt-segment) als Segment-Steuerung */
+/* Reiter (Person, eigene Seiten wie Organisation und Vorlagen, „Panels anordnen“, Feld-Reiter von EspoCRM) als
+   Segment-Steuerung – überall wie an der Person (Wunsch des Nutzers, 14.12.2026): Leiste über die volle Breite,
+   umbrechend, 12 px Abstand zum Inhalt */
 .record .tabs.btn-group,
 .btn-group.bt-segment {
-  display: inline-flex;
+  display: flex;
   flex-wrap: wrap;
-  width: fit-content;
   max-width: 100%;
   margin-left: 0;
+  margin-bottom: var(--12px);
   gap: 2px;
   padding: 2px;
   border-radius: 980px;
@@ -403,9 +405,33 @@ small, .small, .help-block, .text-muted.small {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 1px rgba(0, 0, 0, 0.04);
   font-weight: 600;
 }
+/* Handy: einzeilig und seitlich wischen statt in mehrere Zeilen umzubrechen (Wunsch des Nutzers, 14.12.2026; Apple
+   sieht Segment-Steuerungen für 2–5 Ansichten vor, die Person hat 9 Reiter). Der angeschnittene letzte Reiter zeigt,
+   dass es weitergeht; den gewählten holt betreuung:reiter-leiste in den sichtbaren Bereich. */
+@media screen and (max-width: 767px) {
+  .record .tabs.btn-group,
+  .btn-group.bt-segment {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .record .tabs.btn-group::-webkit-scrollbar,
+  .btn-group.bt-segment::-webkit-scrollbar {
+    display: none;
+  }
+  .record .tabs.btn-group > .btn,
+  .btn-group.bt-segment > .btn {
+    flex: none;
+    white-space: nowrap;
+    min-height: 2.75rem; /* Tippfläche 44 px */
+  }
+}
 .record .tabs.btn-group > .btn.active::after,
-.record .tabs.btn-group > .btn.active::before {
-  display: none;
+.record .tabs.btn-group > .btn.active::before,
+.btn-group.bt-segment > .btn.active::after,
+.btn-group.bt-segment > .btn.active::before {
+  display: none; /* Unterstrich von EspoCRM unter aktiven Knöpfen */
 }
 
 /* Ja/Nein-Felder als Umschalter (Kästchen in Listen bleiben Kästchen) */
@@ -675,4 +701,130 @@ button {
   img[src*="modules/betreuung/img/logo.png"] {
     content: url("../img/logo-dunkel.png");
   }
+}
+
+/* ---------- Seite Dokumente: Volltextsuche als zweite Suchzeile, Treffer als ruhige Liste ---------- */
+.bt-vt-ergebnis:not(:empty) {
+  margin: calc(-1 * var(--4px)) 0 var(--14px);
+}
+.bt-vt mark {
+  background-color: color-mix(in srgb, var(--brand-warning) 35%, transparent);
+  color: inherit;
+  padding: 0 1px;
+  border-radius: 2px;
+}
+.bt-vt-treffer {
+  padding: var(--8px) 0;
+  border-top: 1px solid var(--default-border-color);
+}
+.bt-vt-treffer:first-child {
+  border-top: 0;
+}
+.bt-vt-auszug {
+  color: var(--text-muted-color);
+  margin-top: var(--2px);
+}
+.bt-vt-vorschau {
+  margin-left: var(--6px);
+}
+
+/* Liste „Dokumente“ an Person und Vorgang: Hinweise auf Mail-Ablage und auf Schriftstücke, die nur in paperless liegen */
+.bt-mail-hinweis {
+  margin: calc(-1 * var(--4px)) 0 var(--8px);
+}
+.bt-nur-paperless {
+  margin-bottom: var(--12px);
+  color: var(--text-muted-color);
+}
+.bt-nur-paperless ul {
+  margin: var(--4px) 0 0;
+  padding-left: var(--20px);
+}
+
+/* ---------- Detailseite Dokument: links das PDF (3/4), rechts die Panels (1/4) (Wunsch des Nutzers,
+   14.12.2026). Der Viewer ist so lang wie die rechte Spalte: Grid-Zeilen sind gleich hoch, die linke Spalte wird zur
+   Flex-Spalte, der Viewer füllt sie (mindestens 30rem). ---------- */
+.record .record-grid.bt-dokument {
+  grid-template-columns: minmax(0, 75%) minmax(0, 25%);
+}
+.record .record-grid.bt-dokument > .left {
+  display: flex;
+  flex-direction: column;
+}
+/* In der schmalen rechten Spalte stehen die Felder untereinander statt zu zweit */
+.record .record-grid.bt-dokument > .side .middle .cell {
+  width: 100%;
+}
+.bt-dokument-vorschau {
+  overflow: hidden;
+}
+.bt-dokument-vorschau.bt-mit-pdf {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 30rem;
+}
+.bt-dokument-vorschau iframe {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  border: 0;
+}
+.bt-dokument-link {
+  display: none;
+}
+/* Schmal: eine Spalte, die Felder zuerst; auf dem Handy statt des eingebetteten PDF ein Link (iOS zeigt eingebettet nur
+   die erste Seite), Tippfläche 44 px */
+@media screen and (max-width: 991px) {
+  .record .record-grid.bt-dokument > .side {
+    order: -1;
+  }
+  .bt-dokument-vorschau.bt-mit-pdf {
+    flex: none;
+    height: 75vh;
+  }
+}
+@media screen and (max-width: 767px) {
+  .bt-dokument-vorschau.bt-mit-pdf {
+    height: auto;
+    min-height: 0;
+  }
+  .bt-dokument-vorschau iframe {
+    display: none;
+  }
+  .bt-dokument-link {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;   /* 44 px; EspoCRM hat keine Variable --44px */
+  }
+}
+
+/* ---------- Zurück (Detailseiten, lib/zurueck-start.js): eigener Knopf links neben „Bearbeiten“ ---------- */
+.detail-button-container .bt-zurueck-gruppe {
+  margin-right: var(--8px);
+}
+
+/* ---------- Seiten mit Reitern (views/reiter-seite.js: Verzeichnis, Organisation): unter den Reitern die Liste des
+   Bereichs in der Reihenfolge Suchfelder, Knöpfe, Liste; Überschriften des Inhalts entfallen, die nennt der Reiter ---------- */
+.bt-rs-inhalt {
+  display: flex;
+  flex-direction: column;
+}
+.bt-rs-inhalt > * {
+  order: 4;
+}
+.bt-rs-inhalt > .search-container {
+  order: 1;
+}
+.bt-rs-inhalt > .bt-vt {
+  order: 2;
+}
+.bt-rs-inhalt > .page-header {
+  order: 3;
+  margin-top: 0;
+}
+.bt-rs-inhalt > .page-header .header-title,
+.bt-rs-inhalt > .page-header > h3,
+.bt-rs-inhalt > .page-header:has(> h3:only-child) {
+  display: none;
 }

@@ -44,7 +44,6 @@ define('betreuung:views/organisation/registrierung', ['view', 'helpers/record-mo
 
             acl.check('BetreuungRegistrierung', 'create') && $kopf.append($('<button type="button" class="btn btn-default">')
                 .html('<span class="fas fa-plus fa-sm"></span> Registrierung anlegen').on('click', () => this.neu('BetreuungRegistrierung', {})));
-            $kopf.append(`<a class="btn btn-default" href="#BetreuungRegistrierung">Liste öffnen</a>`);
 
             if (!reg.list.length) {
                 this.$el.find('.bt-reg').html('<p class="text-muted">Noch keine Registrierung erfasst. Die Registrierung als berufliche '

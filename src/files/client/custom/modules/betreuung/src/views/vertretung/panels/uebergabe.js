@@ -10,7 +10,7 @@
 define('betreuung:views/vertretung/panels/uebergabe', ['views/record/panels/bottom'], function (BottomPanel) {
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-    const SYMBOL = {'Aufgabe angelegt': 'plus', 'Aufgabe erledigt': 'check', Kontaktnachweis: 'handshake', Dokument: 'file-alt',
+    const SYMBOL = {'Aufgabe angelegt': 'plus', 'Aufgabe erledigt': 'check', Kontakt: 'handshake', Dokument: 'file-alt',
         'E-Mail gesendet': 'envelope', Einschätzung: 'clipboard-check', 'Akte geändert': 'pen'};
 
     return class extends BottomPanel {

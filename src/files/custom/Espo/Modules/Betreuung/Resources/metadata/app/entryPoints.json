@@ -1,0 +1,5 @@
+{
+    "oauthCallback": {
+        "className": "Espo\\Modules\\Betreuung\\EntryPoints\\OauthCallback"
+    }
+}

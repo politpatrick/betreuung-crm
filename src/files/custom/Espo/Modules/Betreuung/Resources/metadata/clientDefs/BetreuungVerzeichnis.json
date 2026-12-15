@@ -1,0 +1,37 @@
+{
+    "controller": "betreuung:controllers/verzeichnis",
+    "iconClass": "fas fa-magnifying-glass",
+    "reiter": [
+        {
+            "name": "vorgaenge",
+            "label": "Vorgänge",
+            "scope": "Case"
+        },
+        {
+            "name": "aufgaben",
+            "label": "Aufgaben",
+            "scope": "Task"
+        },
+        {
+            "name": "kontakte",
+            "label": "Kontakte",
+            "scope": "Meeting"
+        },
+        {
+            "name": "dokumente",
+            "label": "Dokumente",
+            "scope": "Document"
+        },
+        {
+            "name": "institutionen",
+            "label": "Institutionen",
+            "scope": "Account"
+        },
+        {
+            "name": "personen",
+            "label": "Personen",
+            "scope": "Contact"
+        }
+    ],
+    "color": "#8E8E93"
+}

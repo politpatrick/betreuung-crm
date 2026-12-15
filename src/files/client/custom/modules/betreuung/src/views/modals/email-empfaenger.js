@@ -34,7 +34,7 @@ define('betreuung:views/modals/email-empfaenger', ['views/modal'], function (Mod
                 ${v.empfaenger.length ? v.empfaenger.map((e, i) => `<div class="checkbox"><label>
                     <input type="checkbox" name="an" value="${i}" ${vor.includes(e.email.toLowerCase()) || vor.includes((e.eintrag || '').toLowerCase()) ? 'checked' : ''}>
                     ${esc(e.name)} <span class="text-muted">${esc(e.rolle)} · ${esc(e.email)}</span></label></div>`).join('')
-                    : this.fax ? '<p class="text-muted">Keine Beteiligten mit Faxnummer – an Institution oder Kontakt eine Telefonnummer der Art „Fax“ eintragen.</p>'
+                    : this.fax ? '<p class="text-muted">Keine Beteiligten mit Faxnummer – an Institution oder Person eine Telefonnummer der Art „Fax“ eintragen.</p>'
                     : '<p class="text-muted">Keine Beteiligten mit E-Mail-Adresse – Empfänger im nächsten Schritt eintragen.</p>'}`);
         }
 

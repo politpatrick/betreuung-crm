@@ -4,10 +4,11 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  *
  * „Panels anordnen“: Haupt- und Seitenspalte, Reihenfolge (Pfeile), Spalte wechseln, Sichtbarkeit (Häkchen), Reiter je
- * Panel (wo der Bereich Reiter hat),
- * für den angemeldeten Benutzer und diesen Bereich. „Zurücksetzen“ stellt die Anordnung des Büros wieder her.
+ * Panel (wo der Bereich Reiter hat), für den angemeldeten Benutzer und diesen Bereich. Mit Reitern getrennt nach Reitern
+ * (Wunsch des Nutzers, 14.12.2026): oben dieselbe Segment-Leiste wie auf der Seite, darunter nur die Panels des
+ * gewählten Reiters; die Pfeile tauschen innerhalb des Reiters. „Zurücksetzen“ stellt die Anordnung des Büros wieder her.
  */
-define('betreuung:views/modals/panels-anordnen', ['views/modal'], function (ModalView) {
+define('betreuung:views/modals/panels-anordnen', ['views/modal', 'betreuung:panel-anordnung'], function (ModalView, PanelAnordnung) {
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
         ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -19,6 +20,7 @@ define('betreuung:views/modals/panels-anordnen', ['views/modal'], function (Moda
         templateContent = `
             <p class="text-muted">Gilt nur für dich, für alle Einträge dieses Bereichs und auf allen Geräten.
                 Häkchen entfernen blendet ein Panel aus; die Auswahl rechts legt den Reiter fest.</p>
+            <div class="btn-group bt-segment bt-panels-reiter" role="tablist" aria-label="Reiter"></div>
             <div class="row">
                 <div class="col-sm-6"><h5>Hauptspalte</h5><ul class="list-group bt-panels" data-spalte="haupt"></ul></div>
                 <div class="col-sm-6"><h5>Seitenspalte</h5><ul class="list-group bt-panels" data-spalte="seite"></ul></div>
@@ -28,6 +30,20 @@ define('betreuung:views/modals/panels-anordnen', ['views/modal'], function (Moda
             this.headerText = 'Panels anordnen';
             this.className = 'dialog dialog-record';
             this.reiter = this.options.uebersicht.reiter;
+            this.aktiv = null;
+
+            if (this.reiter) {
+                // Mit dem Reiter beginnen, der auf der Seite offen ist (betreuung:reiter-leiste merkt ihn sich)
+                let offen = null;
+
+                try {
+                    offen = sessionStorage.getItem('betreuungReiter.' + this.options.scope);
+                } catch (e) {}
+
+                const mitPanels = this.reiter.filter(r => this.anzahl(r.name, this.options.uebersicht));
+
+                this.aktiv = (mitPanels.find(r => r.name === offen) || mitPanels[0] || this.reiter[0]).name;
+            }
             this.spalten = {
                 haupt: this.options.uebersicht.haupt.map(p => ({...p})),
                 seite: this.options.uebersicht.seite.map(p => ({...p})),
@@ -39,17 +55,44 @@ define('betreuung:views/modals/panels-anordnen', ['views/modal'], function (Moda
             ];
         }
 
+        anzahl(reiter, spalten = this.spalten) {
+            return [...spalten.haupt, ...spalten.seite].filter(p => p.reiter === reiter).length;
+        }
+
         afterRender() {
             this.zeige();
         }
 
+        zeigeReiter() {
+            const $leiste = this.$el.find('.bt-panels-reiter');
+
+            if (!this.reiter) {
+                $leiste.remove();
+
+                return;
+            }
+
+            // Reiter ohne Panels nur, solange sie gewählt sind („Weitere“ erscheint erst bei Bedarf)
+            $leiste.html(this.reiter.filter(r => r.name === this.aktiv || this.anzahl(r.name)).map(r => `
+                <button type="button" class="btn btn-text${r.name === this.aktiv ? ' active' : ''}" role="tab"
+                    aria-selected="${r.name === this.aktiv}" data-reiter="${esc(r.name)}">${esc(r.label)}</button>`).join(''));
+            $leiste.find('button').on('click', e => {
+                this.aktiv = e.currentTarget.dataset.reiter;
+                this.zeige();
+            });
+        }
+
         zeige(fokus = null) {
+            this.zeigeReiter();
+
             Object.keys(SPALTEN).forEach(spalte => {
                 const liste = this.spalten[spalte];
                 const ziel = spalte === 'haupt' ? 'seite' : 'haupt';
                 const $ul = this.$el.find(`.bt-panels[data-spalte="${spalte}"]`);
+                const sichtbar = liste.map((p, i) => ({p, i})).filter(({p}) => !this.reiter || p.reiter === this.aktiv);
+                const nachbar = (i, richtung) => PanelAnordnung.nachbar(liste, i, richtung, this.reiter ? this.aktiv : null);
 
-                $ul.html(liste.length ? liste.map((p, i) => `
+                $ul.html(sichtbar.length ? sichtbar.map(({p, i}) => `
                     <li class="list-group-item" data-index="${i}" data-name="${esc(p.name)}"
                         style="display:flex; align-items:center; gap:6px; padding:6px 10px">
                         <label style="flex:1; margin:0; font-weight:normal">
@@ -57,9 +100,9 @@ define('betreuung:views/modals/panels-anordnen', ['views/modal'], function (Moda
                         ${this.reiter ? `<select class="form-control input-sm" data-aktion="reiter"
                             style="width:auto" title="Reiter" aria-label="Reiter für ${esc(p.label)}">${this.reiter.map(r =>
                             `<option value="${esc(r.name)}"${r.name === p.reiter ? ' selected' : ''}>${esc(r.label)}</option>`).join('')}</select>` : ''}
-                        <button type="button" class="btn btn-default btn-sm" data-aktion="hoch" ${i === 0 ? 'disabled' : ''}
+                        <button type="button" class="btn btn-default btn-sm" data-aktion="hoch" ${nachbar(i, -1) < 0 ? 'disabled' : ''}
                             title="Nach oben" aria-label="${esc(p.label)} nach oben"><span class="fas fa-arrow-up"></span></button>
-                        <button type="button" class="btn btn-default btn-sm" data-aktion="runter" ${i === liste.length - 1 ? 'disabled' : ''}
+                        <button type="button" class="btn btn-default btn-sm" data-aktion="runter" ${nachbar(i, 1) < 0 ? 'disabled' : ''}
                             title="Nach unten" aria-label="${esc(p.label)} nach unten"><span class="fas fa-arrow-down"></span></button>
                         <button type="button" class="btn btn-default btn-sm" data-aktion="wechseln"
                             title="In die ${SPALTEN[ziel]}" aria-label="${esc(p.label)} in die ${SPALTEN[ziel]}">
@@ -90,12 +133,16 @@ define('betreuung:views/modals/panels-anordnen', ['views/modal'], function (Moda
 
                     return;
                 case 'reiter':
+                    // Das Panel wandert in den anderen Reiter und verschwindet hier aus der Ansicht
                     p.reiter = el.value;
-
-                    return;
+                    break;
                 case 'hoch':
                 case 'runter': {
-                    const j = el.dataset.aktion === 'hoch' ? i - 1 : i + 1;
+                    const j = PanelAnordnung.nachbar(liste, i, el.dataset.aktion === 'hoch' ? -1 : 1, this.reiter ? this.aktiv : null);
+
+                    if (j < 0) {
+                        return;
+                    }
 
                     [liste[i], liste[j]] = [liste[j], liste[i]];
                     break;

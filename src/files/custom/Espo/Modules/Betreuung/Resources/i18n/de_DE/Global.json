@@ -28,7 +28,9 @@
         "BetreuungAuswertung": "Auswertungen",
         "BetreuungMitteilung": "Mitteilung an die Stammbehörde",
         "BetreuungOrganisation": "Organisation",
-        "Meeting": "Kontaktnachweis"
+        "BetreuungVerzeichnis": "Verzeichnis",
+        "Contact": "Person",
+        "Meeting": "Kontakt"
     },
     "scopeNamesPlural": {
         "Account": "Institutionen",
@@ -59,12 +61,18 @@
         "BetreuungAuswertung": "Auswertungen",
         "BetreuungMitteilung": "Mitteilungen an die Stammbehörde",
         "BetreuungOrganisation": "Organisation",
-        "Meeting": "Kontaktnachweise"
+        "BetreuungVerzeichnis": "Verzeichnis",
+        "Contact": "Personen",
+        "Meeting": "Kontakte"
     },
     "links": {
         "cases": "Vorgänge",
         "accounts": "Institutionen",
-        "account": "Institution"
+        "account": "Institution",
+        "contacts": "Personen",
+        "contact": "Person",
+        "meetings": "Kontakte",
+        "meeting": "Kontakt"
     },
     "dashlets": {
         "Cases": "Meine Vorgänge",
@@ -78,5 +86,9 @@
     },
     "themes": {
         "Betreuung": "Betreuung (hell/dunkel nach System)"
+    },
+    "fields": {
+        "contacts": "Personen",
+        "contact": "Person"
     }
 }

@@ -11,7 +11,8 @@
         "gespraechspartner": "Gesprächspartner/in",
         "leitfaden": "Gesprächsführung",
         "gespraech": "Antworten der Gesprächsführung",
-        "account": "Institution"
+        "account": "Institution",
+        "contacts": "Personen"
     },
     "options": {
         "kontaktart": {
@@ -33,13 +34,14 @@
         "zusagen": "Zusagen aus dem Gespräch mit Termin.",
         "eindruck": "Beobachtung, getrennt von Deutung.",
         "mitWem": "„mit der betreuten Person“ zählt als persönlicher Kontakt (letzter Kontakt, Bericht 6.1). „Für die Person“: Telefonate und Gespräche mit Ämtern, Ärzten, Angehörigen – im Bericht unter Kooperation mit Dritten (6.2).",
-        "gespraechspartner": "Institution oder Kontakt aus dem Adressbuch, mit der bzw. dem gesprochen wurde.",
+        "gespraechspartner": "Institution oder Person aus dem Adressbuch, mit der bzw. dem gesprochen wurde.",
         "leitfaden": "Mit welchem Leitfaden das Gespräch geführt wurde (Person → Gespräch führen)."
     },
     "links": {
-        "gespraechspartner": "Gesprächspartner/in"
+        "gespraechspartner": "Gesprächspartner/in",
+        "contacts": "Personen"
     },
     "labels": {
-        "Create Meeting": "Kontaktnachweis erfassen"
+        "Create Meeting": "Kontakt erfassen"
     }
 }

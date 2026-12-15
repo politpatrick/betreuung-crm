@@ -108,7 +108,7 @@ define('betreuung:views/vermoegen/panels/buchungen', ['views/record/panels/botto
                             ${b.partnerId ? `<div class="bt-sub">${Symbole.html(this, b.partnerTyp)}<a href="#${esc(b.partnerTyp)}/view/${esc(b.partnerId)}">${esc(b.partnerName)}</a></div>`
                                 : b.iban && b.darf ? `<div class="bt-sub">${esc(b.iban.replace(/(.{4})/g, '$1 ').trim())} – zuordnen:
                                     <a role="button" data-iban="${esc(b.iban)}" data-typ="Account">Institution</a> ·
-                                    <a role="button" data-iban="${esc(b.iban)}" data-typ="Contact">Kontakt</a></div>` : ''}</td>
+                                    <a role="button" data-iban="${esc(b.iban)}" data-typ="Contact">Person</a></div>` : ''}</td>
                         <td class="bt-betrag ${b.betrag < 0 ? 'bt-minus' : ''}">${euro(b.betrag)} €</td>
                         <td class="bt-kat">${b.darf ? `<a role="button" data-kat="${esc(b.id)}" data-wert="${esc(b.kategorie)}">${b.kategorie
                             ? esc(b.kategorie) : '<span class="label label-warning">zuordnen</span>'}</a>` : esc(b.kategorie)}</td>
@@ -118,7 +118,7 @@ define('betreuung:views/vermoegen/panels/buchungen', ['views/record/panels/botto
                     </tbody></table>` : '<span class="text-muted">Keine Buchungen im Zeitraum.</span>'}`);
         }
 
-        /** Unbekannte IBAN an eine Institution bzw. einen Kontakt hängen; alle Buchungen mit dieser IBAN bekommen die Gegenseite. */
+        /** Unbekannte IBAN an eine Institution bzw. eine Person hängen; alle Buchungen mit dieser IBAN bekommen die Gegenseite. */
         ibanZuordnen(iban, typ) {
             this.createView('ibanZiel', 'views/modals/select-records', {
                 entityType: typ, multiple: false, createButton: false,

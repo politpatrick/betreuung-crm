@@ -16,7 +16,7 @@ const view = prefs => ({scope: 'Betreuter',
 let fehler = 0;
 const check = (l, a, b) => { const ok = JSON.stringify(a) === JSON.stringify(b); fehler += !ok; console.log((ok ? '✓ ' : '✗ ') + l + ' ' + JSON.stringify(a) + (ok ? '' : ' erwartet ' + JSON.stringify(b))); };
 
-const haupt = ['fristen', 'vorgaenge', 'schriftstuecke', 'dokumente', 'zahlungen', 'abrechnungen', 'stammblattBehoerden', 'genehmigungen', 'stream', 'meetings'];
+const haupt = ['fristen', 'vorgaenge', 'dokumente', 'zahlungen', 'abrechnungen', 'stammblattBehoerden', 'genehmigungen', 'stream', 'meetings'];
 const seite = ['default', 'activities', 'history', 'tasks'];
 
 let v = RL.verteilung(PA.reiter(view({})), haupt, seite);
@@ -29,7 +29,7 @@ check('Vorgänge & Aufgaben beidseitig', [r('vorgaenge').haupt, r('vorgaenge').s
 check('Finanzen ohne Seitenspalte', [r('finanzen').haupt, r('finanzen').seite], [['zahlungen', 'abrechnungen'], []]);
 check('Unbekanntes in Weitere', r('weitere').haupt, ['meetings']);
 
-v = RL.verteilung(PA.reiter(view({Betreuter: {reiter: {zahlungen: 'allgemein', history: 'dokumente'}}})), haupt.slice(0, 6), seite);
+v = RL.verteilung(PA.reiter(view({Betreuter: {reiter: {zahlungen: 'allgemein', history: 'dokumente'}}})), haupt.slice(0, 5), seite);
 check('eigene Zuordnung', [r('allgemein').haupt, r('dokumente').seite], [['zahlungen'], ['history']]);
 check('Reiter mit Inhalt bleiben, Reihenfolge aus den Metadaten', v.map(x => x.name), ['allgemein', 'vorgaenge', 'finanzen', 'dokumente']);
 
@@ -42,7 +42,7 @@ check('unbekannter gespeicherter Reiter → Standard', [v.find(r => r.name === '
 // Feldbereiche je Reiter: Namen aus den Metadaten, „*“ nimmt unbekannte Bereiche (z. B. aus dem Layout-Manager)
 // Gesundheit & Vorsorge, Wohnen, Biografie und Behörden haben keine Feldbereiche mehr (Themenkarten, ADR 0013)
 const mitte = ['person', 'betreuung', 'verfahren', 'notizen', 'verstaendigung', 'sicht', 'finanzen', 'panel-9'];
-v = RL.verteilung(PA.reiter(view({})), ['zahlungen', 'stammblattBehoerden', 'fristen', 'schriftstuecke'], ['default', 'history'], mitte);
+v = RL.verteilung(PA.reiter(view({})), ['zahlungen', 'stammblattBehoerden', 'fristen', 'dokumente'], ['default', 'history'], mitte);
 check('Reiter mit Feldbereichen', v.map(r => r.label), ['Allgemein', 'Vorgänge & Aufgaben', 'Person & Wünsche',
     'Finanzen', 'Rechtliches', 'Dokumente']);
 check('Allgemein: eigene Bereiche und unbekannte', v[0].mitte, ['person', 'betreuung', 'verfahren', 'notizen', 'panel-9']);
@@ -57,5 +57,11 @@ v = RL.verteilung(PA.reiter(view({})), [...haupt, 'stammblattGesundheit'], seite
 check('Reiter mit Karten im Bearbeiten anklickbar', v.filter(r => r.imBearbeiten).map(r => r.name), ['wuensche', 'gesundheit', 'behoerden']);
 
 check('Bereich ohne Reiter', PA.reiter({scope: 'X', getMetadata: () => ({get: () => null}), getPreferences: () => ({get: () => ({})})}), null);
+// „Panels anordnen“ getrennt nach Reitern: Pfeile tauschen mit dem nächsten Panel desselben Reiters in derselben Spalte
+const liste = [{name: 'a', reiter: 'x'}, {name: 'b', reiter: 'y'}, {name: 'c', reiter: 'x'}, {name: 'd', reiter: 'x'}];
+check('Nachbar nach unten überspringt andere Reiter', PA.nachbar(liste, 0, 1, 'x'), 2);
+check('Nachbar nach oben überspringt andere Reiter', PA.nachbar(liste, 2, -1, 'x'), 0);
+check('kein Nachbar am Ende des Reiters', PA.nachbar(liste, 3, 1, 'x'), -1);
+check('ohne Reiter: direkter Nachbar', PA.nachbar(liste, 1, -1, null), 0);
 console.log(fehler ? `\n${fehler} Fehler` : '\nAlle Tests bestanden.');
 process.exit(fehler ? 1 : 0);

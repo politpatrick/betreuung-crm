@@ -14,5 +14,6 @@
             }
         ]
     },
-    "color": "#FF9500"
+    "color": "#FF9500",
+    "betreuungZurueck": true
 }

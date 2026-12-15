@@ -119,13 +119,13 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
                                 title="Neu im Adressbuch anlegen"><span class="fas fa-plus"></span></button>
                             <ul class="dropdown-menu pull-right">
                                 <li><a role="button" data-neu="Account">Neue Institution</a></li>
-                                <li><a role="button" data-neu="Contact">Neuer Kontakt</a></li>
+                                <li><a role="button" data-neu="Contact">Neue Person</a></li>
                             </ul>
                         </span>
                     </div>
                     <div class="small text-muted">Zuerst Gericht, Institutionen und Kontaktpersonen der Person${this.options.vorgangId
-                        ? ' sowie Institution und Kontakte des Vorgangs' : ''}, dann das übrige Adressbuch; „Ich (intern)“ für
-                        interne Schreiben (Aktennotizen als Kontaktnachweis im Reiter „Persönliche Kontakte“). Der Brief verknüpft
+                        ? ' sowie Institution und Personen des Vorgangs' : ''}, dann das übrige Adressbuch; „Ich (intern)“ für
+                        interne Schreiben (Aktennotizen als Kontakt im Reiter „Persönliche Kontakte“). Der Brief verknüpft
                         den Empfänger mit der Person.</div></div>`);
 
             $box.find('[data-neu]').on('click', e => this.empfaengerAnlegen(e.currentTarget.dataset.neu));
@@ -225,7 +225,7 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
                 fullFormDisabled: true,
                 attributes: attribute,
                 afterSave: model => {
-                    const art = scope === 'Account' ? 'Institution' : (model.get('accountId') ? 'Ansprechpartner' : 'Kontakt');
+                    const art = scope === 'Account' ? 'Institution' : (model.get('accountId') ? 'Ansprechpartner' : 'Person');
                     const id = scope + ':' + model.id;
 
                     $(el).prepend($('<option>').val(id).text(art + ': ' + model.get('name')));

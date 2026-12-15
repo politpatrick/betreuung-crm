@@ -53,10 +53,11 @@ aufraeumen() {
     printf '\nDie Testinstanz bleibt zur Fehlersuche stehen. Entfernen: bash tools/wiederherstellung.sh --abbauen\n' >&2
 }
 
-warten_auf() {   # warten_auf URL SEKUNDEN – bis der Dienst antwortet (irgendein HTTP-Status)
-    local i
+warten_auf() {   # warten_auf URL SEKUNDEN – bis der Dienst selbst antwortet (5xx kommt vom Vorschaltdienst, solange er startet)
+    local i code
     for ((i = 0; i < $2; i += 3)); do
-        [[ "$(curl -s -o /dev/null -w '%{http_code}' "$1" || true)" != 000 ]] && return 0
+        code="$(curl -s -o /dev/null -w '%{http_code}' "$1" || true)"
+        [[ "$code" != 000 && "$code" != 5?? ]] && return 0
         sleep 3
     done
     die "$1 antwortet nicht nach $2 s."
@@ -122,7 +123,7 @@ EOF
     dct up -d pocket-id
 
     log "paperless-ngx"
-    dct up -d paperless
+    dct up -d paperless paperless-zugang   # paperless ist nur über den Vorschaltdienst erreichbar (ADR 0022)
     warten_auf "http://127.0.0.1:$PAPERLESS_TEST_PORT/api/" 300
     entschluesseln paperless.zip | dct exec -T paperless sh -c "cat > $EXPORT/paperless.zip"
     dct exec -T paperless document_importer "$EXPORT/paperless.zip" --no-progress-bar

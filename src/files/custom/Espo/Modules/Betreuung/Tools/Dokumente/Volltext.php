@@ -7,9 +7,12 @@
 
 namespace Espo\Modules\Betreuung\Tools\Dokumente;
 
+use Espo\Core\Exceptions\BadRequest;
 use Espo\Core\Exceptions\Error;
 use Espo\Core\Exceptions\Forbidden;
+use Espo\Core\Exceptions\NotFound;
 use Espo\Modules\Betreuung\Tools\Paperless\Client;
+use Espo\Modules\Betreuung\Tools\Paperless\Kennzeichen;
 use Espo\Modules\Betreuung\Tools\Posteingang\Zugriff;
 use Espo\Core\Acl;
 use Espo\ORM\EntityManager;
@@ -29,16 +32,24 @@ class Volltext
         private Zugriff $zugriff,
         private EntityManager $entityManager,
         private Acl $acl,
+        private Kennzeichen $kennzeichen,
     ) {}
 
     /**
      * @return array{enabled: bool, total?: int, seite?: int, liste: list<array<string, mixed>>, paperlessUrl?: string}
      * @throws Error
      */
-    public function suche(string $q, int $seite): array
+    public function suche(string $q, int $seite, ?string $scope = null, ?string $id = null): array
     {
+        // An Person oder Vorgang (Liste „Dokumente“ dort): nur deren Dokumente; Rechte vor allem anderen prüfen
+        $filter = $scope !== null ? $this->bezugFilter($scope, (string) $id) : [];
+
         if (!$this->client->isEnabled()) {
             return ['enabled' => false, 'liste' => []];
+        }
+
+        if ($filter === null) {
+            return ['enabled' => true, 'total' => 0, 'seite' => 1, 'liste' => []];
         }
 
         $q = mb_substr(trim($q), 0, 200);
@@ -49,7 +60,7 @@ class Volltext
 
         try {
             $daten = $this->client->json('GET', 'documents/', ['query' => self::abfrage($q), 'page' => max(1, $seite), 'page_size' => self::SEITE,
-                'fields' => 'id,title,created,tags,correspondent,document_type,__search_hit__']);
+                'fields' => 'id,title,created,tags,correspondent,document_type,__search_hit__'] + $filter);
         } catch (Error $e) {
             if ($seite > 1 && str_contains($e->getMessage(), 'nicht gefunden')) {
                 $daten = ['count' => 0, 'results' => []];
@@ -92,6 +103,80 @@ class Volltext
 
         return ['enabled' => true, 'total' => (int) ($daten['count'] ?? count($liste)), 'seite' => max(1, $seite), 'liste' => $liste,
             'paperlessUrl' => $this->client->getPublicUrl()];
+    }
+
+    /**
+     * Dokumente in paperless zur Person (Tag) bzw. zum Vorgang (Feld „Vorgang“), zu denen es im CRM kein Dokument gibt
+     * (z. B. noch im Posteingang).
+     *
+     * @return list<array{id: int, titel: string, datum: string}>
+     * @throws Error
+     */
+    public function nurInPaperless(string $scope, string $id): array
+    {
+        $filter = $this->bezugFilter($scope, $id);
+
+        if ($filter === null || !$this->client->isEnabled()) {
+            return [];
+        }
+
+        $dokumente = $this->client->all('documents/', $filter + ['fields' => 'id,title,created']);
+        $ids = array_map(fn ($d) => (int) $d['id'], $dokumente);
+        $vorhanden = $ids ? array_map(fn ($d) => (int) $d->get('paperlessId'), iterator_to_array(
+            $this->entityManager->getRDBRepository('Document')->select(['paperlessId'])->where(['paperlessId' => $ids])->find())) : [];
+
+        return self::ohneDokument($dokumente, $vorhanden);
+    }
+
+    /**
+     * @param list<array<string, mixed>> $dokumente paperless-Dokumente (id, title, created)
+     * @param list<int> $vorhanden paperless-Nummern, zu denen es ein Dokument im CRM gibt
+     * @return list<array{id: int, titel: string, datum: string}> neueste zuerst
+     */
+    public static function ohneDokument(array $dokumente, array $vorhanden): array
+    {
+        $liste = array_values(array_map(fn ($d) => ['id' => (int) $d['id'], 'titel' => (string) ($d['title'] ?? ''),
+            'datum' => substr((string) ($d['created'] ?? ''), 0, 10)],
+            array_filter($dokumente, fn ($d) => !in_array((int) $d['id'], $vorhanden, true))));
+        usort($liste, fn ($a, $b) => strcmp($b['datum'], $a['datum']));
+
+        return $liste;
+    }
+
+    /**
+     * paperless-Filter für die Dokumente einer Person (ihr Tag) oder eines Vorgangs (Feld „Vorgang“), wenn der Benutzer
+     * den Datensatz lesen darf (sonst Fehler); null, solange es in paperless noch nichts dazu geben kann.
+     *
+     * @return ?array<string, int|string>
+     * @throws BadRequest
+     * @throws Forbidden
+     * @throws NotFound
+     */
+    private function bezugFilter(string $scope, string $id): ?array
+    {
+        if (!in_array($scope, ['Betreuter', 'Case'], true)) {
+            throw new BadRequest('Bezug nur Person oder Vorgang.');
+        }
+
+        $bezug = $this->entityManager->getEntityById($scope, $id);
+
+        if (!$bezug) {
+            throw new NotFound();
+        }
+
+        if (!$this->acl->checkEntityRead($bezug)) {
+            throw new Forbidden();
+        }
+
+        if ($scope === 'Betreuter') {
+            $tag = (int) $bezug->get('paperlessTagId');
+
+            return $tag ? ['tags__id__all' => $tag] : null;
+        }
+
+        $feld = $this->client->isEnabled() ? $this->kennzeichen->vorgangFeldId(false) : null;
+
+        return $feld ? ['custom_field_query' => (string) json_encode([$feld, 'exact', $bezug->getId()])] : null;
     }
 
     /**

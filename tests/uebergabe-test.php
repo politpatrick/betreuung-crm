@@ -1,7 +1,7 @@
 <?php
 /*
  * Tests (Plan 29): Übergabebericht einer Vertretung – was die Vertreter:in im Zeitraum in den Akten der vertretenen
- * Person getan hat (Aufgaben angelegt/erledigt, Kontaktnachweise, Dokumente, Änderungen an der Akte), je Akte;
+ * Person getan hat (Aufgaben angelegt/erledigt, Kontakte, Dokumente, Änderungen an der Akte), je Akte;
  * nichts davor/danach, nichts von anderen, nichts aus fremden Akten. Beim Ende bekommt die vertretene Person eine
  * Benachrichtigung. Gegen EspoCRM, alles wird zurückgerollt. Aufruf: php tests/uebergabe-test.php
  * SPDX-License-Identifier: AGPL-3.0-or-later
@@ -58,7 +58,7 @@ check('Einträge der Vertreter:in im Zeitraum, älteste zuerst', array_map(fn ($
     ['Aufgabe angelegt', 'Rückruf Pflegekasse (fällig ' . date('d.m.Y', strtotime('4 days')) . ')'],
     ['Aufgabe erledigt', 'Miete überweisen – überwiesen'],
     ['Dokument', 'Bescheid Wohngeld'],
-    ['Kontaktnachweis', 'Hausbesuch: Hausbesuch'],
+    ['Kontakt', 'Hausbesuch: Hausbesuch'],
 ]);
 check('Zahl der Einträge', $b['anzahl'], 5);
 $html = $t->create(Uebergabe::class)->html($em->getEntityById('BetreuungVertretung', $v->getId()));

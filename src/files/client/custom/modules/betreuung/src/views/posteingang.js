@@ -71,7 +71,7 @@ define('betreuung:views/posteingang', ['view', 'betreuung:views/posteingang/hilf
             const admin = this.getUser().isAdmin();
             const knoepfe = `<button class="btn btn-default" data-action="reload" title="Neu laden"><span class="fas fa-sync-alt fa-sm"></span>
                     <span>Aktualisieren</span></button>${admin ? `<button class="btn btn-default" data-action="syncTags"
-                    title="Personen-Tags und Adressbuch (Institutionen, Kontakte ↔ Korrespondenten) mit paperless abgleichen">
+                    title="Personen-Tags und Adressbuch (Institutionen, Personen ↔ Korrespondenten) mit paperless abgleichen">
                     <span class="fas fa-tags fa-sm"></span> <span>Mit paperless abgleichen</span></button>
                 <button class="btn btn-default" data-action="setupWebhook"
                     title="Legt in paperless einen Workflow an, der für Bescheide mit Rechtsbehelfsbelehrung sofort eine Widerspruchsfrist erzeugt">

@@ -49,7 +49,7 @@
         "betrag": "Eingang positiv, Ausgang negativ.",
         "kategorie": "Gliederung der Rechnungslegung. Umbuchungen zwischen eigenen Konten und der Barkasse zählen nicht als Einnahme oder Ausgabe.",
         "zahlung": "Beim Import erkannte regelmäßige Zahlung, aus der die Kategorie stammt.",
-        "partner": "Beim Import über die IBAN erkannt (Institution, Kontakt oder betreute Person); von Hand änderbar."
+        "partner": "Beim Import über die IBAN erkannt (Institution, Person aus dem Adressbuch oder betreute Person); von Hand änderbar."
     },
     "labels": {
         "Create BetreuungBuchung": "Buchung erfassen"

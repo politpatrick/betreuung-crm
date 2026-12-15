@@ -1,3 +1,5 @@
 {
-    "color": "#34C759"
+    "color": "#34C759",
+    "betreuungZurueck": true,
+    "iconClass": "fas fa-handshake"
 }

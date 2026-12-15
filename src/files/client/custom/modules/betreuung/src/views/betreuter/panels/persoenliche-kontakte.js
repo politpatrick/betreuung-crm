@@ -60,7 +60,7 @@ define('betreuung:views/betreuter/panels/persoenliche-kontakte', ['views/record/
         laden() {
             Espo.Ajax.getRequest(`Betreuung/person/${this.model.id}/kontaktnachweise`, {filter: this.filter})
                 .then(r => this.zeigen(r.list))
-                .catch(() => this.$el.find('.bt-pk').html('<span class="text-muted">Keine Berechtigung für Kontaktnachweise.</span>'));
+                .catch(() => this.$el.find('.bt-pk').html('<span class="text-muted">Keine Berechtigung für Kontakte.</span>'));
         }
 
         zeigen(liste) {

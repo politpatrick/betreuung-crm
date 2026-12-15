@@ -12,7 +12,37 @@
             "rowActionsView": "views/record/row-actions/relationship-no-unlink"
         },
         "dokumente": {
-            "layout": "listSmall"
+            "view": "betreuung:views/panels/dokumente-liste",
+            "layout": [
+                {
+                    "name": "name",
+                    "link": true
+                },
+                {
+                    "name": "dokumenttyp",
+                    "width": 12
+                },
+                {
+                    "name": "richtung",
+                    "width": 9
+                },
+                {
+                    "name": "absender",
+                    "width": 15
+                },
+                {
+                    "name": "empfaenger",
+                    "width": 15
+                },
+                {
+                    "name": "dokumentDatum",
+                    "width": 11
+                },
+                {
+                    "name": "paperlessId",
+                    "width": 8
+                }
+            ]
         },
         "genehmigungen": {
             "layout": "listSmall",
@@ -26,11 +56,6 @@
                 "name": "vorgangStammdaten",
                 "label": "Stammdaten",
                 "view": "betreuung:views/case/panels/stammdaten"
-            },
-            {
-                "name": "schriftstuecke",
-                "label": "Schriftstücke",
-                "view": "betreuung:views/betreuter/panels/schriftstuecke"
             }
         ]
     },
@@ -93,5 +118,39 @@
                 "label": "Aus Vorlage"
             }
         ]
-    }
+    },
+    "betreuungZurueck": true,
+    "betreuungReiter": [
+        {
+            "name": "ueberblick",
+            "label": "Überblick",
+            "felder": true,
+            "panels": [
+                "default",
+                "betreuungsdaten",
+                "vorgangStammdaten"
+            ]
+        },
+        {
+            "name": "aufgaben",
+            "label": "Aufgaben & Verlauf",
+            "felder": [],
+            "panels": [
+                "tasks",
+                "activities",
+                "history",
+                "stream",
+                "genehmigungen",
+                "abrechnungen"
+            ]
+        },
+        {
+            "name": "dokumente",
+            "label": "Dokumente",
+            "felder": [],
+            "panels": [
+                "dokumente"
+            ]
+        }
+    ]
 }

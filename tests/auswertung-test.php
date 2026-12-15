@@ -95,5 +95,36 @@ $vc = $zeile($fuer($cara)->daten('2026-01-01', '2026-06-30')['verguetungen']['ze
 check('Vergütungen Cara', [$vc['beantragt'] ?? null, $vc['festgesetzt'] ?? null, $vc['bezahlt'] ?? null, $vc['staatskasse'] ?? null,
     $vc['betreuter'] ?? null, $vc['offen'] ?? null, $vc['dauerTage'] ?? null], [1800.0, 1500.0, 1800.0, 1000.0, 800.0, 500.0, 60]);
 
+// Nach Teams und Mitarbeiter:innen (Wunsch 15.12.2026): eine Akte in mehreren Teams zählt in jedem, die Summe einmal;
+// Filter auf ein Team bzw. eine Mitarbeiter:in nur für Admins und Büro – Betreuer:innen sehen weiter nur sich selbst
+$t1 = $em->createEntity('Team', ['name' => 'AW-Team Nord']);
+$t2 = $em->createEntity('Team', ['name' => 'AW-Team Süd']);
+foreach ([[$p1, [$t1]], [$p2, [$t1, $t2]], [$p4, [$t2]]] as [$p, $teams]) {
+    $p->set('teamsIds', array_map(fn ($x) => $x->getId(), $teams));
+    $em->saveEntity($p);
+}
+$admin = $t->em()->getEntityById('User', 'system');
+$teamZeile = fn (array $zeilen, $team) => array_values(array_filter($zeilen, fn ($z) => ($z['teamId'] ?? null) === $team->getId()))[0] ?? [];
+$jeTeam = $fuer($admin)->daten('2026-01-01', '2026-06-30', ['gliederung' => 'team']);
+check('je Team: Akte in zwei Teams zählt in beiden', [$teamZeile($jeTeam['fallbelastung']['zeilen'], $t1)['gefuehrt'] ?? null,
+    $teamZeile($jeTeam['fallbelastung']['zeilen'], $t2)['gefuehrt'] ?? null], [2, 2]);
+$jeMa = $fuer($admin)->daten('2026-01-01', '2026-06-30');
+check('je Team: Summe zählt jede Akte einmal (wie je Mitarbeiter:in)', [$jeTeam['fallbelastung']['summe']['gefuehrt'],
+    $jeTeam['fristen']['summe']['faellig'], $jeTeam['verguetungen']['summe']['beantragt']],
+    [$jeMa['fallbelastung']['summe']['gefuehrt'], $jeMa['fristen']['summe']['faellig'], $jeMa['verguetungen']['summe']['beantragt']]);
+$sued = $fuer($admin)->daten('2026-01-01', '2026-06-30', ['team' => $t2->getId()]);
+check('Filter Team Süd: Akten Zwei (Anna) und Vier (Bert)', [array_column($sued['fallbelastung']['zeilen'], 'gefuehrt', 'userId'),
+    array_column($sued['kontakte']['zeilen'], 'name')], [[$anna->getId() => 1, $bert->getId() => 1], ['AW Vier', 'AW Zwei']]);
+check('Filter Team Süd: Vergütungen der Akte Vier', $zeile($sued['verguetungen']['zeilen'], $cara)['beantragt'] ?? null, 1800.0);
+$suedTeam = $fuer($admin)->daten('2026-01-01', '2026-06-30', ['team' => $t2->getId(), 'gliederung' => 'team']);
+check('Filter Team Süd je Team: nur dieses Team', array_column($suedTeam['fallbelastung']['zeilen'], 'name'), ['AW-Team Süd']);
+$bertNur = $fuer($admin)->daten('2026-01-01', '2026-06-30', ['benutzer' => $bert->getId()]);
+check('Filter Mitarbeiter:in Bert', array_column($bertNur['fallbelastung']['zeilen'], 'userId'), [$bert->getId()]);
+check('Auswahl für den Filter: Teams und Mitarbeiter:innen', [in_array($t1->getId(), array_column($jeMa['optionen']['teams'], 'id'), true),
+    in_array($bert->getId(), array_column($jeMa['optionen']['benutzer'], 'id'), true)], [true, true]);
+$annaFilter = $fuer($anna)->daten('2026-01-01', '2026-06-30', ['benutzer' => $bert->getId(), 'gliederung' => 'team']);
+check('Betreuer:in: Filter und Gliederung wirken nicht, keine Auswahl', [array_column($annaFilter['fallbelastung']['zeilen'], 'userId'),
+    $annaFilter['optionen']], [[$anna->getId()], ['teams' => [], 'benutzer' => []]]);
+
 $t->ende();
 fertig();

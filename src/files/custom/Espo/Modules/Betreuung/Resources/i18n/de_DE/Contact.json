@@ -43,5 +43,8 @@
     },
     "tooltips": {
         "ibans": "Bankverbindungen dieser Stelle (mehrere möglich). Der Kontoimport erkennt daran die Gegenseite einer Buchung."
+    },
+    "labels": {
+        "Create Contact": "Person anlegen"
     }
 }

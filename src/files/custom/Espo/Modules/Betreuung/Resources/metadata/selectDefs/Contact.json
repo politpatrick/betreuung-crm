@@ -2,5 +2,6 @@
     "primaryFilterClassNameMap": {
         "privatpersonen": "Espo\\Modules\\Betreuung\\Classes\\Select\\Contact\\PrimaryFilters\\Privatpersonen",
         "ansprechpartner": "Espo\\Modules\\Betreuung\\Classes\\Select\\Contact\\PrimaryFilters\\Ansprechpartner"
-    }
+    },
+    "textFilterClassName": "Espo\\Modules\\Betreuung\\Classes\\Select\\AlleSpalten"
 }

@@ -26,6 +26,9 @@ class Menue implements Schritt
     /** Menüpunkte unter „Organisation“ */
     public const ORGANISATION = ['BetreuungAbrechnung', 'BetreuungRegistrierung', 'BetreuungVertretung', 'BetreuungAuswertung'];
 
+    /** Listen unter „Verzeichnis“ (Wunsch des Nutzers, 14.12.2026) */
+    public const VERZEICHNIS = ['Case', 'Task', 'Meeting', 'Document', 'Account', 'Contact'];
+
     /**
      * Die Organisations-Menüpunkte durch „Organisation“ an der Stelle des ersten ersetzen (sonst ans Ende).
      *
@@ -34,12 +37,24 @@ class Menue implements Schritt
      */
     public static function organisation(array $tabList): array
     {
-        $ist = fn ($t) => is_string($t) && in_array($t, self::ORGANISATION, true);
+        return self::zusammenfassen($tabList, self::ORGANISATION, 'BetreuungOrganisation');
+    }
+
+    /**
+     * Menüpunkte durch einen Punkt (Seite mit Reitern) an der Stelle des ersten ersetzen (sonst ans Ende), nicht doppelt.
+     *
+     * @param list<string|object> $tabList
+     * @param list<string> $punkte
+     * @return list<string|object>
+     */
+    public static function zusammenfassen(array $tabList, array $punkte, string $ziel): array
+    {
+        $ist = fn ($t) => is_string($t) && in_array($t, $punkte, true);
+        $bleibt = fn ($t) => !$ist($t) && $t !== $ziel;
         $stelle = array_key_first(array_filter($tabList, $ist));
-        $ohne = array_values(array_filter($tabList, fn ($t) => !$ist($t) && $t !== 'BetreuungOrganisation'));
-        $vorher = $stelle === null ? count($ohne) : count(array_filter(array_slice($tabList, 0, $stelle),
-            fn ($t) => !$ist($t) && $t !== 'BetreuungOrganisation'));
-        array_splice($ohne, $vorher, 0, ['BetreuungOrganisation']);
+        $ohne = array_values(array_filter($tabList, $bleibt));
+        $vorher = $stelle === null ? count($ohne) : count(array_filter(array_slice($tabList, 0, $stelle), $bleibt));
+        array_splice($ohne, $vorher, 0, [$ziel]);
 
         return $ohne;
     }
@@ -104,7 +119,15 @@ class Menue implements Schritt
             $configWriter->set('betreuungOrganisationsMenue', true);
         }
 
-        if ($neu !== $tabList || $menueNeu || $registrierungNeu || $unterwegsNeu || $organisationNeu) {
+        // Einmalig (Dezember 2026): Vorgänge, Aufgaben, Kontaktnachweise, Dokumente, Institutionen, Kontakte → „Verzeichnis“
+        $verzeichnisNeu = !$config->get('betreuungVerzeichnisMenue');
+
+        if ($verzeichnisNeu) {
+            $neu = self::zusammenfassen($neu, self::VERZEICHNIS, 'BetreuungVerzeichnis');
+            $configWriter->set('betreuungVerzeichnisMenue', true);
+        }
+
+        if ($neu !== $tabList || $menueNeu || $registrierungNeu || $unterwegsNeu || $organisationNeu || $verzeichnisNeu) {
             $configWriter->set('tabList', $neu);
             $configWriter->save();
         }

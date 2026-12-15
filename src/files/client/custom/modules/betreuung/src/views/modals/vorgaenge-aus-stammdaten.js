@@ -14,7 +14,7 @@ define('betreuung:views/modals/vorgaenge-aus-stammdaten', ['views/modal'], funct
     return class extends ModalView {
 
         templateContent = `<p class="text-muted">Vorgänge sind die Themen der Akte. Vorgeschlagen ist, was die Stammdaten nahelegen;
-            angelegt wird mit Institution und Kontakten aus den Beteiligten und einer Beschreibung aus der Akte.</p>
+            angelegt wird mit Institution und Personen aus den Beteiligten und einer Beschreibung aus der Akte.</p>
             <div class="bt-vs"><span class="text-muted">Lade …</span></div>
             <style>.bt-vs label { font-weight: normal; display: block; margin: 0; } .bt-vs .list-group-item { padding: 8px 12px; }
                 .bt-vs .bt-grund { font-size: 12px; opacity: .8; } .bt-vs details { margin-top: 10px; }</style>`

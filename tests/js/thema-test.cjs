@@ -101,7 +101,8 @@ check('Einheitliche Formen: Labels als getönte Kapsel, Panelkopf bündig, Suche
     /global-search-input \{[^}]*border-radius: var\(--8px\) 0 0 var\(--8px\) !important/.test(css),
     /\.btn-sm,[^{]*\{[^}]*height: var\(--30px\)/.test(css),
 ], [true, true, true, true]);
-check('Eigene Seiten mit Seitenkopf wie EspoCRM und Reitern als Segment', ['posteingang.js', 'organisation.js', 'vorlagen.js'].map(f => {
+// Organisation und Verzeichnis erben Seitenkopf und Reiter von reiter-seite.js
+check('Eigene Seiten mit Seitenkopf wie EspoCRM und Reitern als Segment', ['posteingang.js', 'reiter-seite.js', 'vorlagen.js'].map(f => {
     const q = fs2.readFileSync(pfad2.join(views, f), 'utf8');
     return /Seitenkopf\.html\(/.test(q) && !/btn-sm/.test(q.slice(0, q.indexOf('setup()') > 0 ? q.indexOf('setup()') : q.length))
         && (f === 'posteingang.js' || /bt-segment/.test(q));

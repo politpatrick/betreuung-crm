@@ -157,7 +157,7 @@ class Bezuege
         if ($contacts) {
             foreach ($this->entityManager->getRDBRepository('Case')->select(['id'])->distinct()->join('contacts')
                 ->where(['contacts.id' => $contacts])->find() as $c) {
-                $grund($c->getId(), 'Kontakt');
+                $grund($c->getId(), 'Person');
             }
         }
 

@@ -30,7 +30,7 @@
     },
     "tooltips": {
         "vorgangsart": "Thema der Aufgaben. Beim Anwenden wird ein offener Vorgang dieser Art an der Person vorgeschlagen; die Aufgaben kommen in diesen Vorgang.",
-        "rolle": "Rolle in der Akte: deren Institutionen und Kontakte werden an den Aufgaben als Beteiligte eingetragen (z. B. Pflegekasse).",
+        "rolle": "Rolle in der Akte: deren Institutionen und Personen werden an den Aufgaben als Beteiligte eingetragen (z. B. Pflegekasse).",
         "stammblattMerkmal": "Zeile im Stammblatt (genauer Wortlaut): dort erscheinen die Aufgaben, und ihr Ergebnis wird neuer Stand.",
         "beschreibung": "Kommt in die erste Aufgabe, gefüllt mit den Daten der Person – dieselben Platzhalter wie in Briefvorlagen.",
         "aufgaben": "Eine Aufgabe je Zeile: Name | Aufgabenart | Tage bis fällig, z. B. „Antrag stellen | Antrag | 3“.",

@@ -40,7 +40,7 @@ define('betreuung:views/posteingang/formular', ['betreuung:suchauswahl', 'betreu
                 <div class="input-group bt-new-option hidden" data-art="${art}">
                     ${art === 'correspondent' ? `<span class="input-group-btn" style="width:1%">
                         <select class="form-control input-sm" data-name="typ" style="width:auto">
-                            <option value="Account">Institution</option><option value="Contact">Kontakt</option></select></span>` : ''}
+                            <option value="Account">Institution</option><option value="Contact">Person</option></select></span>` : ''}
                     <input class="form-control input-sm" placeholder="Name" maxlength="128">
                     <span class="input-group-btn"><button type="button" class="btn btn-default btn-sm"
                         data-name="createOption">Anlegen</button></span>

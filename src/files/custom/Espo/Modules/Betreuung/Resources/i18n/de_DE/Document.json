@@ -37,9 +37,9 @@
     },
     "tooltips": {
         "betreute": "Jedes Dokument gehört zu mindestens einer betreuten Person.",
-        "absender": "Institution bzw. Organisationseinheit, bei Privatleuten der Kontakt; bei eigenen Briefen du (Benutzer).",
+        "absender": "Institution bzw. Organisationseinheit, bei Privatleuten die Person; bei eigenen Briefen du (Benutzer).",
         "paperlessId": "Nummer des Dokuments in paperless-ngx. Scans liegen dort; Briefe kommen mit „In paperless ablegen“ dorthin.",
-        "ansprechpartner": "Wer bei der Institution zuständig ist bzw. unterschrieben hat (Kontakt der Institution). Bei Briefen: „z. Hd.“.",
+        "ansprechpartner": "Wer bei der Institution zuständig ist bzw. unterschrieben hat (Person der Institution). Bei Briefen: „z. Hd.“.",
         "formular": "Aus diesem PDF-Formular erzeugt – lässt sich in ONLYOFFICE weiter ausfüllen.",
         "dokumenttyp": "Wie in paperless. Änderungen hier gehen sofort nach paperless; Änderungen in paperless kommen zurück. Ein neu getippter Typ wird in paperless angelegt."
     },

@@ -23,8 +23,10 @@ define('betreuung:spaltenfilter', ['betreuung:spaltenfilter-bedingung'], functio
         </style>`;
 
     /** Hauptliste einer Seite? (nicht in Panels, Dialogen oder Dashlets) */
+    // Hauptlisten; Listen in Panels nur auf Wunsch (Panel mit Klasse bt-spaltenfilter, z. B. Dokumente an der Person)
     const istHauptliste = view => view.collection && view.collection.entityType && view.$el && view.$el.closest('#main').length
-        && !view.$el.closest('.panel, .modal, .dashlet').length && view.$el.find('table thead').length;
+        && (!view.$el.closest('.panel, .modal, .dashlet').length || view.$el.closest('.bt-spaltenfilter').length)
+        && !view.$el.closest('.modal, .dashlet').length && view.$el.find('table thead').length;
 
     /** IDs der Datensätze, deren Name den Text enthält (für Verknüpfungen) */
     const passendeIds = async (typen, text) => {

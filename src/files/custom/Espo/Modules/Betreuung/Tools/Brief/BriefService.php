@@ -112,7 +112,7 @@ class BriefService
 
         foreach ($privat as $k) {
             if ($this->acl->checkEntityRead($k)) {
-                $empfaenger[] = $eintrag($k, 'Kontakt');
+                $empfaenger[] = $eintrag($k, 'Person');
             }
         }
 
@@ -148,7 +148,7 @@ class BriefService
         foreach ($repo('Contact')->order('lastName')->find() as $k) {
             if (!isset($eindeutig['Contact:' . $k->getId()]) && $this->acl->checkEntityRead($k)) {
                 $eindeutig['Contact:' . $k->getId()] = ['id' => 'Contact:' . $k->getId(), 'name' => ($k->get('accountId')
-                    ? 'Ansprechpartner: ' . $k->get('name') . ' (' . $k->get('accountName') . ')' : 'Kontakt: ' . $k->get('name')),
+                    ? 'Ansprechpartner: ' . $k->get('name') . ' (' . $k->get('accountName') . ')' : 'Person: ' . $k->get('name')),
                     'gruppe' => 'Adressbuch'];
             }
         }

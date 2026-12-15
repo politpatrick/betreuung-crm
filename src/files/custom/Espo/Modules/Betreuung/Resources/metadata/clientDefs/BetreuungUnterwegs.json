@@ -1,5 +1,5 @@
 {
     "controller": "betreuung:controllers/unterwegs",
-    "iconClass": "fas fa-person-walking",
+    "iconClass": "fas fa-door-open",
     "color": "#00C7BE"
 }

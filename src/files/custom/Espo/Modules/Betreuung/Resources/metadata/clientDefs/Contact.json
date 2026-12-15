@@ -62,5 +62,6 @@
             "iconClass": "fas fa-sort"
         }
     ],
-    "color": "#5AC8FA"
+    "color": "#5AC8FA",
+    "betreuungZurueck": true
 }

@@ -15,7 +15,7 @@ define('betreuung:views/vorlagen', ['view', 'betreuung:seitenkopf'], function (V
 
         templateContent = `
             {{{kopf}}}
-            <div class="btn-group bt-segment bt-vorlagen-reiter" style="margin-bottom: 14px"></div>
+            <div class="btn-group bt-segment bt-vorlagen-reiter"></div>
             <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px">
                 <button type="button" class="btn btn-default hidden" data-name="anlegen"><span class="fas fa-plus fa-sm"></span>
                     <span class="bt-anlegen-text"></span></button>

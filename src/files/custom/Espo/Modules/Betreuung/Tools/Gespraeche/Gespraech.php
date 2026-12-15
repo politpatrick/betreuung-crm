@@ -248,7 +248,7 @@ class Gespraech
         $m = $this->entityManager->getEntityById('Meeting', $id);
 
         if (!$m || $m->get('parentType') !== 'Betreuter' || $m->get('parentId') !== $person->getId()) {
-            throw new BadRequest('Der Kontaktnachweis gehört nicht zu dieser Person.');
+            throw new BadRequest('Der Kontakt gehört nicht zu dieser Person.');
         }
 
         $text = $zusammenfassung ? "Stammdaten:\n- " . implode("\n- ", $zusammenfassung) : 'Stammdaten: keine Änderungen.';

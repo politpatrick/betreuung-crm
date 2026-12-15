@@ -13,9 +13,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.71.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.72.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.71.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.72.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -63,7 +63,7 @@ Rollen, Team und die Bezeichnungen „Institution“ und „Vorgang“ bleiben d
 | Bereich | Was |
 |---|---|
 | **Betreute Personen** (neu) | Geburtsdatum, Aktenzeichen, Status, Bestellt am, Überprüfung spätestens bis, Aufgabenkreise, Einwilligungsvorbehalt (+ Umfang), Wohnform, Vergütung |
-| Verknüpfungen | Betreuungsgericht, Institutionen, Kontaktpersonen, Vorgänge, Dokumente; Aufgaben, Kontaktnachweise und E-Mails können der Person zugeordnet werden |
+| Verknüpfungen | Betreuungsgericht, Institutionen, Kontaktpersonen, Vorgänge, Dokumente; Aufgaben, Kontakte und E-Mails können der Person zugeordnet werden |
 | Institution (= Firma) | Feld *Art der Institution* (Gericht, Jobcenter, Krankenkasse …) |
 | Kontakt | Feld *Rolle* (Angehörige/r, Arzt/Ärztin, Sachbearbeiter/in …) |
 | Vorgang | Ein **Thema der Akte** (Aktenregister), z. B. „AOK – Pflegegrad“ oder „Haftpflichtversicherung“. Feld *Vorgangsart* als Thema (Gesundheitssorge, Versicherungen, Wohnen …). Status *Offen*, *Ruhend*, *Abgeschlossen*. Was abzuarbeiten ist – Antrag, Widerspruch, Klage, Genehmigung, Schriftverkehr, Berichte – ist eine **Aufgabe** im Vorgang. Panel *Schriftstücke* mit allen zugeordneten paperless-Dokumenten. Jeder Vorgang gehört zu einer betreuten Person (Pflichtfeld *Betreute Person*; ältere Vorgänge ohne Person verlangen es beim nächsten Speichern) und erscheint dort in der Liste *Vorgänge*, offene wie abgeschlossene |
@@ -75,9 +75,21 @@ Rollen, Team und die Bezeichnungen „Institution“ und „Vorgang“ bleiben d
 | **Vergütung** (neu in 1.6) | Vorgang *Rechtliche Betreuung* je Person, Abrechnungsvorlagen nach VBVG 2026 (Stufe 1 und 2, Verein) und § 1878 BGB, Vergütungsabrechnung je Quartal mit PDF-Antrag, Aufgaben vor dem Erlöschen (siehe unten) |
 | **Offene Aufgaben** (neu in 1.4) | Panel an der betreuten Person: alle offenen Aufgaben der Person **und ihrer Vorgänge**, nach Fälligkeit, Überfälliges rot |
 | **Fristen beim Einlesen** (neu in 1.3) | Bescheide mit Rechtsbehelfsbelehrung erzeugen sofort eine Widerspruchsfrist als Aufgabe (paperless-Webhook) |
-| **Schriftstücke** (neu in 1.2) | Panel an der betreuten Person: alle ihr zugeordneten paperless-Dokumente, Volltextsuche, PDF-Vorschau |
+| **Dokumente an Person und Vorgang** | Reiter *Dokumente*: Liste wie die Seite Dokumente mit Filterzeile, Volltextsuche in den eigenen Dokumenten, Hinweis auf Schriftstücke nur in paperless, E-Mails per Drag-and-Drop (früher Panel *Schriftstücke*) |
 | **Posteingang** (neu in 1.1) | Scans aus paperless-ngx nacheinander einer Person zuordnen, mit Vorgang und Frist (siehe unten) |
 | Navigation | Auf Betreuung zugeschnitten. Wird nur bei der Erstinstallation gesetzt. Steht die Zeitzone dabei noch auf UTC, wird Europe/Berlin eingestellt, und der Wochenbeginn wird Montag. |
+
+### Verzeichnis
+
+Der Menüpunkt **Verzeichnis** fasst die Listen von Vorgängen, Aufgaben, Kontakten, Dokumenten, Institutionen und
+Personen zusammen: oben die Reiter, darunter Suchfelder, Knöpfe (z. B. „Vorgang anlegen“, „Datei hochladen“) und die
+Liste. Der zuletzt gewählte Reiter bleibt erhalten. Links auf eine dieser Listen (Brotkrumen, Startseite) führen dorthin.
+
+Das **Suchfeld** über einer Liste sucht in allen Spalten: Namen, Personen, Institutionen, Absender und Empfänger, Status
+und Arten (über die Bezeichnung, z. B. „ruhend“), Datum als `24.11.2026`, `11.2026` oder `2026`. Mehrere Wörter grenzen
+ein – jedes muss irgendwo vorkommen („Jobcenter Eingang“).
+
+Detailseiten haben oben links **‹ Zurück** zur vorigen Ansicht.
 
 ### Listen sortieren und filtern
 
@@ -111,7 +123,7 @@ Panels lassen sich wie jedes Dashlet verschieben, entfernen oder über das Menü
 ### Farbschema
 
 Jeder Bereich hat eine feste Farbe aus Apples Systemfarben – in der Seitenleiste, in Kopfzeilen, Panels und an den
-Symbolen der Beteiligten: Posteingang rot, Aufgaben orange, Institutionen gelb, Termine/Kalender/Kontaktnachweise
+Symbolen der Beteiligten: Posteingang rot, Aufgaben orange, Institutionen gelb, Termine/Kalender/Kontakte
 grün, Unterwegs mint, Kontakte hellblau, Finanzen cyan, betreute Personen blau, Vorgänge und Genehmigungen indigo,
 E-Mails lila, Vorlagen pink, Dokumente braun, Organisation grau.
 
@@ -145,7 +157,7 @@ umdatieren. Die Standardzeiträume stehen in `Tools/Fristen/Berichtsfristen.php`
 | **Wohnen** | Wohnform, Schlüssel/Hausnotruf, zu versorgende Kinder, Angehörige, Haustiere |
 | **Finanzen** | Schuldnerberatung, Zahlungen, Vermögen, Vergütungsabrechnungen |
 | **Rechtliches** | Behörden und Rechtliches: Ausweisdokument, Verfahren, PKH, Strafverfahren, Bewährung, Verteidigung |
-| **Dokumente** | Schriftstücke, Dokumente |
+| **Dokumente** | Dokumente (Liste mit Volltextsuche und Mail-Ablage) |
 
 Beim **Bearbeiten** bleiben die Reiter nutzbar und schalten die Felder um (Reiter ohne Felder sind dann gesperrt);
 fehlt beim Speichern ein Pflichtfeld in einem anderen Reiter, wird dieser rot markiert und geöffnet. Der zuletzt
@@ -371,8 +383,8 @@ informieren, Konten sichern* und *Versicherungen und Verträge sichten*, mit Pos
 
 An der Person führen **▾ → Stammdaten aktualisieren** und **▾ → Jahresbericht-Gespräch** Schritt für Schritt durch ein
 Gespräch (Zurück/Weiter, Schrittleiste; ein abgebrochenes Gespräch bleibt als Entwurf im Browser und lässt sich
-fortsetzen). Zum Schluss wird es ein Kontaktnachweis. Nach dem **Erstgespräch** schließt sich auf Wunsch (Schalter am
-Ende, vorbelegt) „Stammdaten erfassen“ an; die Änderungen stehen dann am Kontaktnachweis des Erstgesprächs.
+fortsetzen). Zum Schluss wird es ein Kontakt. Nach dem **Erstgespräch** schließt sich auf Wunsch (Schalter am
+Ende, vorbelegt) „Stammdaten erfassen“ an; die Änderungen stehen dann am Kontakt des Erstgesprächs.
 - **Stammdaten aktualisieren:** je Bereich der Stammdaten die Felder der Person und die Einschätzung (Ist-Stand,
   Ressourcen, Wunsch). Geänderte Felder stehen im Änderungsprotokoll; eine geänderte Einschätzung wird ein neuer Stand
   ab heute, der alte bleibt im Verlauf.
@@ -472,7 +484,7 @@ senden** und am Dokument **Per Fax senden**: Du wählst einen Beteiligten mit Fa
 Institution oder Kontakt), und das Schreibfenster öffnet sich mit der richtigen Adresse und dem Dokument als PDF.
 
 **E-Mails per Drag-and-Drop:** Eine Mail aus Apple Mail, Outlook für Mac oder Thunderbird (in Outlook im Web:
-„Herunterladen“) ziehst du auf das Panel **Schriftstücke** einer Person oder eines Vorgangs. Sie wird wie eine
+„Herunterladen“) ziehst du auf die Liste im Reiter **Dokumente** einer Person oder eines Vorgangs. Sie wird wie eine
 abgerufene Mail eingelesen (Absender, Datum, Anhänge), der Akte zugeordnet und landet in wenigen Minuten in paperless.
 Dieselbe Mail ein zweites Mal ergibt kein Duplikat. Outlook für Windows (.msg) geht noch nicht – dort die Mail an das
 Postfach des CRM weiterleiten.
@@ -492,7 +504,7 @@ Akte werden ihre E-Mails mitgelöscht.
 
 ### Auswertungen
 
-Der Menüpunkt **Auswertungen** zeigt Kennzahlen für einen Zeitraum. Schnellwahl: laufendes Jahr, Vorjahr, letztes
+Der Reiter **Organisation → Auswertung** zeigt Kennzahlen für einen Zeitraum. Schnellwahl: laufendes Jahr, Vorjahr, letztes
 Quartal oder 12 Monate; frei wählbar über die Datumsfelder. Stichtag ist das Ende des Zeitraums.
 
 - **Fallbelastung:** zum Stichtag geführte Akten je zuständiger Person. Aufgeteilt nach mittellos und nicht mittellos
@@ -510,9 +522,13 @@ Quartal oder 12 Monate; frei wählbar über die Datumsfelder. Stichtag ist das E
 Jeder Abschnitt lässt sich als CSV herunterladen (Semikolon, für Excel). Admins und Büro/Verwaltung sehen alle
 Mitarbeiter:innen, Betreuer:innen nur ihre eigenen Akten, Aufgaben und Abrechnungen.
 
+Admins und Büro können außerdem **eingrenzen** (Suchfelder *Team* und *Mitarbeiter:in*) und **je Team** statt je
+Mitarbeiter:in gliedern. Maßgeblich sind die Teams der Akte; Aufgaben und Vergütungen zählen zum Team ihrer Akte. Eine
+Akte in mehreren Teams zählt in jedem Team, die Summe zählt sie einmal.
+
 ### Vertretung
 
-Unter **Vertretungen** trägst du ein, wer dich von wann bis wann vertritt, und den Anlass (Urlaub, Krankheit,
+Unter **Organisation → Vertretung** („Vertretung eintragen“) trägst du ein, wer dich von wann bis wann vertritt, und den Anlass (Urlaub, Krankheit,
 Fortbildung, Sonstiges). Ohne Admin-Recht geht das nur für die eigene Abwesenheit, Admins können es für alle.
 
 So läuft eine Vertretung ab:
@@ -530,7 +546,7 @@ Wenn jede:r Betreuer:in ein eigenes Team hat, sieht die Vertretung genau deren A
 sieht sie das ganze Team.
 
 **Übergabebericht:** Das Panel „Übergabebericht“ an der Vertretung zeigt je Akte, für die du zuständig bist, was die
-Vertreter:in im Zeitraum getan hat: Aufgaben angelegt und erledigt, Kontaktnachweise, Dokumente, gesendete E-Mails,
+Vertreter:in im Zeitraum getan hat: Aufgaben angelegt und erledigt, Kontakte, Dokumente, gesendete E-Mails,
 Einschätzungen und Änderungen an der Akte. Er wird aus den vorhandenen Daten gelesen, gilt also auch für frühere
 Vertretungen. **Als PDF ablegen** legt ihn als Dokument ab, verknüpft mit diesen Akten. Endet die Vertretung,
 bekommst du eine Benachrichtigung mit der Zahl der Einträge.
@@ -658,7 +674,7 @@ Adressbuch, mit Rolle und der Person (so wie im Kalender-Abo eingestellt) in der
 
 ### Persönliche Kontakte
 
-Termine, Telefonate und Aktennotizen sind **Kontaktnachweise** (ADR 0019): Feld *Kontaktart* (Hausbesuch, im Büro,
+Termine, Telefonate und Aktennotizen sind **Kontakte** (früher „Kontaktnachweise“, ADR 0019): Feld *Kontaktart* (Hausbesuch, im Büro,
 Klinik/Heim, Telefonat, Video, schriftlich, Begleitung, Fallkonferenz, Aktennotiz) und *mit wem* – **mit der betreuten
 Person** oder **für die Person** mit Dritten (dann mit Gesprächspartner/in aus dem Adressbuch). Der Reiter **Persönliche
 Kontakte** an der Person zeigt alle, mit Filtern und Schnellerfassung (Hausbesuch, Telefonat, Telefonat für die Person,
@@ -772,6 +788,25 @@ unset ID
 Danach in EspoCRM unter Administration → Cache leeren. **paperless exportiert keine API-Tokens:** in paperless unter
 Profil → API-Auth-Token ein neues Token erzeugen und in EspoCRM unter Administration → Integrationen → paperless-ngx
 eintragen (der Probelauf hinterlegt stattdessen das gesicherte Token neu).
+
+## Mac-App (Machbarkeitsstand)
+
+`app-swiftui/` bündelt CRM und paperless in einem Fenster mit Seitenleiste (ADR 0022); sie zeigt die Weboberflächen und
+baut nichts nach. Bauen ohne Xcode (Command Line Tools genügen) und starten:
+
+```bash
+bash app-swiftui/bauen.sh
+open app-swiftui/build/Betreuung.app
+```
+
+- **Serveradressen** unter Betreuung → Einstellungen (⌘,), Standard `http://localhost:8090` und `http://localhost:8000`.
+- **Anmeldung mit Passkey:** „Anmelden“ im CRM öffnet die Anmeldung bei Pocket ID im Systemfenster (dort gehen
+  Passkeys, in eingebetteten Webansichten nicht); ebenso „Pocket ID“ auf der Anmeldeseite von paperless. Der Passkey
+  muss in Safari bzw. dem Standardbrowser verfügbar sein. Für paperless steht dafür ein kleiner Vorschaltdienst
+  (`paperless-zugang`, Caddy) auf Port 8000 vor paperless.
+- Downloads landen im Download-Ordner, fremde Links öffnet der Standardbrowser.
+- Fehlersuche: `/usr/bin/log stream --predicate 'subsystem == "de.betreuung.app"'` oder Konsole; Webinspektor über
+  Safari → Entwickler.
 
 ## Deinstallieren
 
@@ -931,7 +966,7 @@ den Absender bei neuen Scans vor.
 getrennten Panels *Organisationseinheiten* und *Ansprechpartner* (an der Organisation auch die Ansprechpartner ihrer
 Einheiten, mit Spalte *Einheit*; **+** legt einen neuen an). An der betreuten Person zeigt *Institutionen* die
 Organisationen, *Kontaktpersonen* die Privatpersonen – automatisch aus Absender, Empfänger und Ansprechpartner ihrer
-Dokumente sowie Institution und Kontakten ihrer Vorgänge (Post von einer Einheit oder einem Ansprechpartner verknüpft
+Dokumente sowie Institution und Personen ihrer Vorgänge (Post von einer Einheit oder einem Ansprechpartner verknüpft
 die Organisation). Am Vorgang steht als Institution die Organisation, als Kontakte nur Privatpersonen.
 **Das Betreuungsverfahren ist der Vorgang „Rechtliche Betreuung“**, das Gericht seine Institution: Das Feld
 *Betreuungsgericht* an der Person (genaue Stelle, z. B. die Einheit „Betreuungsgericht (Amtsgericht Musterstadt)“, für
@@ -1049,7 +1084,7 @@ in EspoCRM zeigt alle Dokumente, die in paperless das Posteingangs-Tag tragen, u
 - **Vorschau:** Links steht die Liste, in der Mitte die PDF und rechts das Formular.
 - **Personenvorschlag:** paperless schlägt die Person vor, erkennbar an ★. Die Erkennung läuft über Aktenzeichen oder Namen im Text.
 - **Suchfelder:** Alle Auswahlfelder (Person, Absender, Dokumenttyp, Ansprechpartner, Empfänger, Vorgang, Vorgangs- und Aufgabenart; ebenso in „Neues Dokument“) sind Textfelder: tippen, die passenden Einträge erscheinen darunter (jedes Wort muss vorkommen, Umlaute egal), Auswahl per Klick oder Pfeiltasten und Enter, Escape verwirft. Empfänger kann neben „an mich“ und „an die betreute Person“ jeder Eintrag des Adressbuchs sein.
-- **Formular:** Absender, Dokumenttyp, Dokumentdatum und Titel. Den **Absender** liest der Posteingang aus dem Briefkopf: zuerst unter den Institutionen und Kontakten der erkannten Person und ihrer Vorgänge, sonst im ganzen Adressbuch (nennt der Brief auch eine Organisationseinheit, wird sie gewählt); erst ohne Treffer gilt der Vorschlag von paperless. Namen betreuter Personen und des Büros (Benutzer, Absender der Abrechnungsvorlagen) zählen dabei nicht als Absender (Angehörige gleichen Namens, Betreuer in der Anschrift). Heißt eine betreute Person wie das Büro, erkennt paperless sie nur über ihr Aktenzeichen. Erkennt paperless mehrere Personen (z. B. gleichnamige), entscheidet ein Aktenzeichen im Text. Gleichnamige Personen ohne Aktenzeichen bekommen in paperless getrennte Tags („Mustermann, Max (2)“). Aus Person und Absender wird der **Vorgang vorausgewählt** (★). Fehlt ein Absender oder Dokumenttyp, legst du ihn mit **+** direkt in paperless an. Optional legst du einen **neuen Vorgang** an oder wählst einen **bestehenden**, und optional eine **Aufgabe** mit Aufgabenart und Frist. Für Widerspruchsfristen gibt es Vorschläge aus dem Datum im Schreiben plus einen Monat.
+- **Formular:** Absender, Dokumenttyp, Dokumentdatum und Titel. Den **Absender** liest der Posteingang aus dem Briefkopf: zuerst unter den Institutionen und Personen der erkannten Person und ihrer Vorgänge, sonst im ganzen Adressbuch (nennt der Brief auch eine Organisationseinheit, wird sie gewählt); erst ohne Treffer gilt der Vorschlag von paperless. Namen betreuter Personen und des Büros (Benutzer, Absender der Abrechnungsvorlagen) zählen dabei nicht als Absender (Angehörige gleichen Namens, Betreuer in der Anschrift). Heißt eine betreute Person wie das Büro, erkennt paperless sie nur über ihr Aktenzeichen. Erkennt paperless mehrere Personen (z. B. gleichnamige), entscheidet ein Aktenzeichen im Text. Gleichnamige Personen ohne Aktenzeichen bekommen in paperless getrennte Tags („Mustermann, Max (2)“). Aus Person und Absender wird der **Vorgang vorausgewählt** (★). Fehlt ein Absender oder Dokumenttyp, legst du ihn mit **+** direkt in paperless an. Optional legst du einen **neuen Vorgang** an oder wählst einen **bestehenden**, und optional eine **Aufgabe** mit Aufgabenart und Frist. Für Widerspruchsfristen gibt es Vorschläge aus dem Datum im Schreiben plus einen Monat.
 - **Dokumentdatum:** wird aus dem Text gelesen. Vorrang haben „Datum: …“ und „Ort, den …“; Geburtsdaten, Bezüge wie „Ihr Schreiben vom …“ und künftige Daten zählen nicht. Ohne Treffer gilt das Datum aus paperless. Änderst du das Datum, wird die Widerspruchsfrist neu berechnet. Eine beim Einlesen schon angelegte Frist bleibt stehen; weicht sie ab, erscheint ein Hinweis mit dem neuen Fristende zum Anklicken.
 - **Titelvorschlag:** Der Titel entsteht aus Dokumenttyp, Absender, Angelegenheit des Vorgangs und Datum, z. B. „Beitragsrechnung HUK-Coburg – Haftpflichtversicherung vom 12.11.2026“. Ein neuer Vorgang beginnt mit dem Absender, dahinter tippst du die Angelegenheit, z. B. „HUK-Coburg – Haftpflichtversicherung“. Wechselst du den Absender, wird nur der vordere Teil ersetzt. Sobald du ein Feld selbst änderst, bleibt es so; „Vorschlag übernehmen“ setzt den Titel zurück.
 - **Angelegenheiten:** Wählst du einen bestehenden oder neuen Vorgang, wird das Schriftstück dort abgelegt und erscheint im Panel *Schriftstücke* des Vorgangs, weiterhin auch bei der Person. paperless merkt sich das im Dokumentfeld *EspoCRM-Vorgang*, das beim ersten Mal angelegt wird. Fehlt eine Vorgangsart oder Aufgabenart, legst du sie mit **+** für alle an. Umbenennen oder löschen kann sie nur ein Admin im Entity Manager (Vorgang → Vorgangsart bzw. Aufgabe → Aufgabenart); ab der ersten Ergänzung gilt die eigene Liste, auch bei späteren Updates.
@@ -1127,13 +1162,17 @@ Das Panel **Offene Aufgaben** steht ganz oben unter der Detailansicht der Person
 - **✓** hakt eine Aufgabe ab. Bei Jahresbericht und Rechnungslegung entsteht dabei wie gewohnt die Folgefrist.
 - **Rechte:** Die Rolle *Nur lesen* sieht die Fristen, kann aber nichts abhaken. Aufgaben, die jemand nicht lesen darf, werden nur gezählt, nicht gezeigt.
 
-### Schriftstücke an der betreuten Person
+### Dokumente an der betreuten Person
 
-Unten in der Detailansicht jeder betreuten Person zeigt das Panel **Schriftstücke** alle Dokumente, die in paperless ihr Tag tragen, das neueste zuerst. Zu jedem Dokument stehen Datum, Titel, Absender und Typ da.
+Der Reiter **Dokumente** der betreuten Person zeigt ihre Dokumente wie die Seite Dokumente, nur für diese Person:
+Spalten Name, Dokumenttyp, Richtung, Absender, Empfänger, Dokumentdatum und paperless, darunter eine Filterzeile je
+Spalte, 20 Einträge je Seite.
 
-- **Volltextsuche** über Titel und erkannten Text, nur in den Dokumenten dieser Person.
-- **Titel anklicken** öffnet die PDF in einem neuen Tab. Das Pfeil-Symbol öffnet das Dokument in paperless.
-- Dokumente, die noch im Posteingang liegen, sind entsprechend markiert.
+- **Volltextsuche** im erkannten Text, nur in den Dokumenten dieser Person (Lupe oder Enter, „×“ leert).
+- **Nur in paperless:** Trägt ein Dokument in paperless das Tag der Person, hat aber noch keinen Eintrag im CRM (etwa
+  noch im Posteingang), nennt ein Hinweis über der Liste es mit Link zur Vorschau.
+- Das frühere Panel *Schriftstücke* ist darin aufgegangen. Am **Vorgang** zeigt der Reiter *Dokumente* dieselbe Liste
+  für die Dokumente des Vorgangs.
 
 **Wer was sehen darf:** Das Panel und die PDF-Vorschau folgen den Team-Rechten der Person. Die Rolle *Nur lesen* sieht die Schriftstücke ihres Teams, den Posteingang aber nicht. Noch nicht zugeordnete Dokumente im Posteingang sieht jede Person mit Posteingangs-Recht. Hat paperless ein Dokument schon einer Person zugeordnet, sehen es nur Mitarbeitende, die diese Person auch sehen dürfen.
 

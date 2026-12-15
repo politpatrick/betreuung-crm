@@ -85,5 +85,9 @@
                 ]
             }
         ]
-    }
+    },
+    "recordViews": {
+        "detail": "betreuung:views/document/record/detail"
+    },
+    "betreuungZurueck": true
 }

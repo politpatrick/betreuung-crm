@@ -20,7 +20,7 @@ define('betreuung:views/organisation/meldepflichten', ['view'], function (View) 
                 der Stammbehörde (§ 25 Abs. 1 BtOG). Die Bestandsliste zeigt alle Betreuungen zum Stichtag bzw. im Zeitraum mit
                 Aktenzeichen, Gericht, Beginn und Ende.</p>
             <div style="margin-bottom: 12px"><button type="button" class="btn btn-default" data-name="liste">
-                <span class="fas fa-list-check"></span> Bestandsliste erstellen</button></div>
+                <span class="fas fa-clipboard-list"></span> Bestandsliste erstellen</button></div>
             <div class="row"><div class="col-sm-6"><h5>Offene Meldungen</h5><div class="bt-offen"><span class="text-muted">Lade …</span></div></div>
                 <div class="col-sm-6"><h5>Abgegebene Meldungen</h5><div class="bt-verlauf"><span class="text-muted">Lade …</span></div></div></div>`
 

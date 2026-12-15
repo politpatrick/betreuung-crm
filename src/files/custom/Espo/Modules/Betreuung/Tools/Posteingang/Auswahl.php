@@ -137,7 +137,7 @@ class Auswahl
         }
 
         if (!$this->acl->checkScope('Contact', Acl\Table::ACTION_CREATE)) {
-            throw new Forbidden('Keine Berechtigung, Kontakte anzulegen.');
+            throw new Forbidden('Keine Berechtigung, Personen anzulegen.');
         }
 
         $teile = preg_split('/\s+/u', $name);
