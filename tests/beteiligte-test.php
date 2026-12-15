@@ -61,7 +61,7 @@ $p = $b->platzhalter($a);
 check('Platzhalter je Rolle', [$p['rolle.hausarzt'], $p['rolle.krankenkasse']], ['Mia Test-Meier (seit 2020), Tel. 0123 456', 'Test-Krankenkasse (Az. KV-77)']);
 check('Notfallkontakte', $p['notfallkontakte.text'], 'Lea Test-Tochter (Angehörige/r, Tochter), Tel. 0170 1');
 check('Liste aller Beteiligten', count($p['beteiligte']), 5);
-// Listen Institutionen/Kontaktpersonen an der Person tragen die Rolle in der Akte (Spalte „Rolle in der Akte“)
+// Listen Institutionen/Personen an der Person tragen die Rolle in der Akte (Spalte „Rolle in der Akte“)
 $rollen = [];
 foreach (['institutionen', 'kontakte'] as $l) {
     foreach ($em->getRDBRepository('Betreuter')->getRelation($a, $l)->find() as $x) {

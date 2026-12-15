@@ -5,17 +5,20 @@
  *
  * Seite mit Reitern (Verzeichnis, Organisation): Seitenkopf, darunter die Reiter aus clientDefs.<Seite>.reiter und der
  * Inhalt des gewählten Reiters. Ein Reiter mit „view“ zeigt diese Ansicht, sonst die vollständige Listenansicht seines
- * Bereichs (dessen eigene, z. B. Dokumente mit Volltextsuche) in der Reihenfolge Suchfelder, Knöpfe, Liste; deren
+ * Bereichs (mit volltext = true samt Umschalter „Spalten | Volltext“ an der Suche) in der Reihenfolge Suchfelder, Knöpfe, Liste; deren
  * Überschrift entfällt, die nennt der Reiter. Nur Reiter, deren Bereich der Benutzer lesen darf; der gewählte bleibt in
  * der Sitzung und steht in der Adresse (#<Seite>/index/reiter=<name>). Unterklassen setzen seite und titel.
  */
-define('betreuung:views/reiter-seite', ['view', 'betreuung:seitenkopf'], function (View, Seitenkopf) {
+define('betreuung:views/reiter-seite', ['view', 'betreuung:seitenkopf', 'betreuung:volltext-liste'],
+    function (View, Seitenkopf, VolltextListe) {
 
     return class extends View {
 
         /** Bereich der Seite (clientDefs.<seite>.reiter) und Titel im Seitenkopf */
         seite = ''
         titel = ''
+        /** Umschalter „Spalten | Volltext“ an der Suche der Listen (betreuung:volltext-liste) */
+        volltext = false
 
         templateContent = `
             {{{kopf}}}
@@ -90,6 +93,7 @@ define('betreuung:views/reiter-seite', ['view', 'betreuung:seitenkopf'], functio
                         await v.createView('header', v.headerView, {collection: v.collection, scope: v.scope, isXsSingleRow: true,
                             fullSelector: '.bt-rs-inhalt > .page-header'});
                         await v.render();
+                        this.volltext && VolltextListe.einrichten(v);
                     });
             });
         }

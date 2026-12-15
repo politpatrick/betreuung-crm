@@ -3,7 +3,7 @@
  * Copyright (c) 2026 Patrick
  * SPDX-License-Identifier: AGPL-3.0-or-later
  *
- * Beteiligte/n einer Person erfassen oder ändern (Rolle in der Akte): Institution oder Kontaktperson wählen bzw. neu
+ * Beteiligte/n einer Person erfassen oder ändern (Rolle in der Akte): Institution oder Person wählen bzw. neu
  * anlegen, Rolle (Vorschläge passend zur Stammblatt-Zeile zuerst), Zusatz als Qualifier (z. B. „Neurologie“,
  * „Tochter“), Aktenzeichen, Notfallkontakt, informiert am, Rückmeldung am, seit/bis (Verlauf) und Nachweise (Dokumente).
  * Bei „Institution“ ist die Auswahl auf die Institutionsarten der Rolle vorgefiltert (Rollenkatalog: institutionsarten).
@@ -17,7 +17,7 @@ define('betreuung:views/modals/beteiligung', ['views/modal', 'betreuung:datum-ei
     return class extends ModalView {
 
         templateContent = `<div class="bt-beteiligung">
-            <div class="form-group"><label>Institution oder Kontaktperson</label>
+            <div class="form-group"><label>Institution oder Person</label>
                 <div class="bt-wer" style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"></div></div>
             <div class="row">
                 <div class="form-group col-sm-6"><label>Rolle in der Akte</label>
@@ -80,11 +80,11 @@ define('betreuung:views/modals/beteiligung', ['views/modal', 'betreuung:datum-ei
             const fest = !!(this.options.eintrag || {}).id;
 
             $wer.html((this.wahl ? `<strong>${esc(this.wahl.name)}</strong>
-                    <span class="text-muted small">${this.wahl.typ === 'Account' ? 'Institution' : 'Kontaktperson'}</span>` : '')
+                    <span class="text-muted small">${this.wahl.typ === 'Account' ? 'Institution' : 'Person'}</span>` : '')
                 + (fest ? '' : `<button type="button" class="btn btn-default btn-sm" data-typ="Account">
                         <span class="fas fa-building"></span> Institution wählen …</button>
                     <button type="button" class="btn btn-default btn-sm" data-typ="Contact">
-                        <span class="fas fa-id-badge"></span> Kontaktperson wählen …</button>`));
+                        <span class="fas fa-id-badge"></span> Person wählen …</button>`));
             $wer.find('[data-typ]').on('click', e => this.waehle(e.currentTarget.dataset.typ));
         }
 
@@ -158,7 +158,7 @@ define('betreuung:views/modals/beteiligung', ['views/modal', 'betreuung:datum-ei
 
         actionSpeichern() {
             if (!this.wahl) {
-                Espo.Ui.warning('Bitte eine Institution oder Kontaktperson wählen.');
+                Espo.Ui.warning('Bitte eine Institution oder Person wählen.');
 
                 return;
             }

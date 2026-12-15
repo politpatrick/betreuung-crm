@@ -83,7 +83,7 @@ class Beteiligte
         $ziel = isset(self::LINKS[$typ]) ? $this->entityManager->getEntityById($typ, $id) : null;
 
         if (!$ziel) {
-            throw new \InvalidArgumentException('Unbekannte Institution bzw. Kontaktperson.');
+            throw new \InvalidArgumentException('Unbekannte Institution bzw. Person.');
         }
 
         $spalten = [];

@@ -704,6 +704,9 @@ button {
 }
 
 /* ---------- Seite Dokumente: Volltextsuche als zweite Suchzeile, Treffer als ruhige Liste ---------- */
+.bt-vt-ergebnis {
+  clear: both; /* die Spalte der Suchzeile schwebt (Bootstrap) und schob die Trefferzeile sonst nach rechts */
+}
 .bt-vt-ergebnis:not(:empty) {
   margin: calc(-1 * var(--4px)) 0 var(--14px);
 }
@@ -726,6 +729,22 @@ button {
 }
 .bt-vt-vorschau {
   margin-left: var(--6px);
+}
+
+/* Verzeichnis: Umschalter „Spalten | Volltext“ neben dem Suchfeld, Fundstelle als Zeile unter dem Treffer */
+/* klein wie ein Segment-Schalter, nicht als Leiste über die volle Breite */
+.btn-group.bt-segment.bt-vt-modus {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  margin-top: var(--6px);
+  margin-bottom: 0;
+}
+.list tr.bt-vt-stelle > td {
+  border-top: 0;
+  padding-top: 0;
+}
+.list tr[data-id]:has(+ tr.bt-vt-stelle) > td {
+  border-bottom: 0;
 }
 
 /* Liste „Dokumente“ an Person und Vorgang: Hinweise auf Mail-Ablage und auf Schriftstücke, die nur in paperless liegen */

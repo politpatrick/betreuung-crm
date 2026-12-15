@@ -406,5 +406,10 @@
         "route": "/Betreuung/dokumente/volltext",
         "method": "get",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\GetDokumenteVolltext"
+    },
+    {
+        "route": "/Betreuung/verzeichnis/volltext",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\GetVerzeichnisVolltext"
     }
 ]

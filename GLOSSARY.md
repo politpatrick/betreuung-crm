@@ -27,6 +27,11 @@ Die Seite mit den Listen aller Vorgänge, Aufgaben, Kontakte, Dokumente, Institu
 getrennt durch Reiter; ersetzt deren einzelne Menüpunkte. Die Akte einer Person zeigt dieselben Bestände nur für sie.
 _Avoid_: Übersicht, Kartei, Listen (als Menüname)
 
+**Volltext**:
+Suche in allen Texten eines Eintrags und seinem Verlauf, bei Dokumenten im erkannten Text aus paperless; Gegenstück ist
+die Suche über die **Spalten** der Liste. Das Ergebnis grenzt die Liste ein, mit der Fundstelle unter dem Treffer.
+_Avoid_: Inhaltssuche, Tiefensuche
+
 **Vorgangsart**:
 Das Themengebiet eines Vorgangs (Gesundheitssorge, Wohnen, Behörden und Sozialleistungen …). Nie ein Arbeitsschritt.
 _Avoid_: Typ, Kategorie
@@ -192,12 +197,12 @@ Quelle (Person, Dokument, Dritte, eigene Beobachtung) und Status (bestätigt, of
 ## Adressbuch
 
 **Rolle in der Akte**:
-Was eine Institution oder Kontaktperson für eine bestimmte betreute Person ist (Hausärztin, Krankenkasse, Vermieter,
+Was eine Institution oder Person für eine bestimmte betreute Person ist (Hausärztin, Krankenkasse, Vermieter,
 Tochter …), mit Zusatz als Unterscheidung bei mehreren in derselben Rolle. Gilt nur für diese Akte.
 _Avoid_: Rolle (Kontaktfeld) – das ist die allgemeine Rolle der Person im Adressbuch
 
 **Beteiligte**:
-Alle Institutionen und Kontaktpersonen, die mit einer betreuten Person verknüpft sind, mit ihrer Rolle in der Akte.
+Alle Institutionen und Personen, die mit einer betreuten Person verknüpft sind, mit ihrer Rolle in der Akte.
 
 **Notfallkontakt**:
 Beteiligte Person, die im Notfall zu benachrichtigen ist; erscheint in der Notfallübersicht.

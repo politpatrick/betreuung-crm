@@ -123,7 +123,7 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
                             </ul>
                         </span>
                     </div>
-                    <div class="small text-muted">Zuerst Gericht, Institutionen und Kontaktpersonen der Person${this.options.vorgangId
+                    <div class="small text-muted">Zuerst Gericht, Institutionen und Personen der Person${this.options.vorgangId
                         ? ' sowie Institution und Personen des Vorgangs' : ''}, dann das übrige Adressbuch; „Ich (intern)“ für
                         interne Schreiben (Aktennotizen als Kontakt im Reiter „Persönliche Kontakte“). Der Brief verknüpft
                         den Empfänger mit der Person.</div></div>`);

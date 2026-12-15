@@ -64,7 +64,7 @@ Gesammelt aus der Zusammenarbeit; beim Bauen neuer Masken gilt alles hier. Neue 
 - **Thematische Reiter über der ganzen Seite** (Person: Allgemein · Vorgänge & Aufgaben · Dokumente · Finanzen); sie
   schalten Feldbereiche und Panels beider Spalten um. Neue Panels in `clientDefs.<Entität>.betreuungReiter` einem
   Reiter zuordnen, sonst landen sie unter „Weitere“.
-- **Person**: Institutionen = Organisationen, Kontaktpersonen = Privatpersonen; „Offene Aufgaben“ (eigene und die ihrer
+- **Person**: Institutionen = Organisationen, Personen = Privatpersonen; „Offene Aufgaben“ (eigene und die ihrer
   Vorgänge, nach Fälligkeit, Überfälliges rot); Aufgaben-Panel ebenso nach Fälligkeit.
 - **Institution**: Ansprechpartner, Organisationseinheiten, Betreute Personen, Vorgänge, Aufgaben, Dokumente – eine
   Organisation zählt mit Einheiten und Ansprechpartnern. Reiter (seit 14.12.2026): Allgemein · Betreute & Vorgänge ·
@@ -87,8 +87,11 @@ Gesammelt aus der Zusammenarbeit; beim Bauen neuer Masken gilt alles hier. Neue 
 - **Dokumente an Person und Vorgang** (Wunsch 14.12.2026): eine Liste wie die Seite Dokumente, nur für den Bezug
   (Spalten, Filterzeile, Volltext nur in seinen Dokumenten, Hinweis auf Schriftstücke nur in paperless); ersetzt
   „Schriftstücke“ (`betreuung:views/panels/dokumente-liste`). Spaltenfilter in Panels nur mit Klasse `bt-spaltenfilter`.
-- **Seite Dokumente:** Die Volltextsuche ist eine zweite Suchzeile mit denselben Klassen und Maßen wie die Listensuche
-  (Lupe `btn-icon-x-wide`, „×“ zum Leeren) – eigene Suchfelder immer an die Form der Suchzeile von EspoCRM angleichen.
+- **Volltext grenzt die Liste ein** (Wunsch 15.12.2026): Ergebnis einer Volltextsuche sind die Einträge der bestehenden
+  Liste (mit allen übrigen Filtern), keine eigene Trefferliste; höchstens eine Zeile unter dem Treffer mit der Fundstelle
+  (`<mark>`). Im Verzeichnis per Umschalter „Spalten | Volltext“ an der Listensuche (`betreuung:volltext-liste`), am
+  Reiter Dokumente als eigene Suchzeile in Form und Maßen der Listensuche (`betreuung:volltext`) – eigene Suchfelder
+  immer an die Suchzeile von EspoCRM angleichen.
 - **Keine Funktionen im „…“ verstecken** (Wunsch des Nutzers): Was ein Panel betrifft, steht beschriftet in dessen Kopf;
   übrige eigene Aktionen in Gruppen nach Zweck neben „Bearbeiten“ (Person: Kontakt, Akte); im „…“ bleibt nur Seltenes
   (Panels anordnen, Löschung, Standardfunktionen von EspoCRM). Verteilung über `clientDefs.<Bereich>.aktionen`

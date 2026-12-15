@@ -151,6 +151,11 @@ define('betreuung:views/dashlets/cockpit-teil', ['views/dashlets/abstract/base',
 
         /** Nur so viele Einträge, wie ins Panel passen; dann „alle N“ zeigen */
         einpassen() {
+            // Antwort kam erst nach dem Verlassen der Startseite: die Kachel ist schon entfernt
+            if (!this.el) {
+                return;
+            }
+
             const koerper = this.$el.closest('.dashlet-body').get(0) || this.el.parentElement;
             const $li = this.$el.find('.bt-pn li');
 

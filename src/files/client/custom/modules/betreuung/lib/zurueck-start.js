@@ -13,9 +13,9 @@
         const SCHLUESSEL = 'betreuungZurueck';
         const lesen = () => {
             try {
-                return JSON.parse(sessionStorage.getItem(SCHLUESSEL) || '[]');
+                return JSON.parse(sessionStorage.getItem(SCHLUESSEL) || 'null');
             } catch (e) {
-                return [];
+                return null;
             }
         };
         const schreiben = v => {
@@ -23,7 +23,17 @@
                 sessionStorage.setItem(SCHLUESSEL, JSON.stringify(v));
             } catch (e) {}
         };
-        const merken = () => schreiben(Verlauf.weiter(lesen(), location.hash || '#'));
+        // Position im Browserverlauf am Eintrag selbst merken; ein neuer Eintrag hat noch keine
+        const merken = () => {
+            const zustand = history.state && typeof history.state === 'object' ? history.state : {};
+            const stand = Verlauf.weiter(lesen(), location.hash || '#', zustand.btPosition ?? null);
+
+            if (zustand.btPosition !== stand.pos) {
+                history.replaceState({...zustand, btPosition: stand.pos}, '');
+            }
+
+            schreiben(stand);
+        };
 
         merken();
         window.addEventListener('hashchange', merken);
@@ -35,9 +45,13 @@
             const r = bisher.apply(this, arguments);
 
             try {
+                // Kommt der Datensatz schon aus der Liste mit, zeichnet EspoCRM vor unserem hashchange (Fehler
+                // 15.12.2026: zweites Dokument ohne Knopf) – daher hier zuerst den Verlauf nachziehen
+                merken();
+
                 const $knoepfe = this.$el.find('.detail-button-container.record-buttons .sub-container').first();
 
-                if (Verlauf.vorigeIstDetail(lesen()) && this.getMetadata().get(['clientDefs', this.scope, 'betreuungZurueck'])
+                if (Verlauf.vorigeIstDetail(lesen() || {verlauf: [], pos: 0}) && this.getMetadata().get(['clientDefs', this.scope, 'betreuungZurueck'])
                     && !this.$el.closest('.modal').length && $knoepfe.length && !$knoepfe.find('.bt-zurueck').length) {
                     $knoepfe.prepend(`<div class="btn-group bt-zurueck-gruppe"><button type="button" class="btn btn-default bt-zurueck"
                         title="Zurück zur vorigen Detailseite"><span class="fas fa-chevron-left" aria-hidden="true"></span> Zurück</button></div>`);

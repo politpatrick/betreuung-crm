@@ -37,7 +37,8 @@ class GetDokumenteVolltext implements Action
             return ResponseComposer::json(['liste' => $scope ? $this->volltext->nurInPaperless($scope, (string) $id) : []]);
         }
 
-        return ResponseComposer::json($this->volltext->suche((string) $request->getQueryParam('q'), (int) ($request->getQueryParam('seite') ?? 1),
-            $scope, $id));
+        // Reiter „Dokumente“ an Person bzw. Vorgang: Treffer grenzen die Liste ein
+        return ResponseComposer::json($scope ? $this->volltext->treffer((string) $request->getQueryParam('q'), $scope, (string) $id)
+            : ['enabled' => true, 'ids' => [], 'stellen' => [], 'nurPaperless' => []]);
     }
 }

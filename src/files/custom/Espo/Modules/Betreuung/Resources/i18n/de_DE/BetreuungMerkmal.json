@@ -15,7 +15,7 @@
         "vorgaenger": "Vorheriger Stand",
         "nachfolger": "Neuere Stände",
         "institutionen": "Institutionen",
-        "kontakte": "Kontaktpersonen",
+        "kontakte": "Personen",
         "aufgabenvorlage": "Aufgaben aus Vorlage anlegen",
         "vorgang": "Vorgang"
     },
@@ -25,7 +25,7 @@
         "vorgaenger": "Vorheriger Stand",
         "nachfolger": "Neuere Stände",
         "institutionen": "Institutionen",
-        "kontakte": "Kontaktpersonen",
+        "kontakte": "Personen",
         "aufgabenvorlage": "Aufgabenvorlage",
         "vorgang": "Vorgang"
     },
@@ -57,7 +57,7 @@
         "gueltigBis": "Wird bei einem neuen Stand automatisch gesetzt.",
         "nachweise": "Dokumente aus der Akte, die die Angabe belegen (Quelle D).",
         "institutionen": "Institutionen zu dieser Zeile; sie werden Beteiligte der Person (ohne Rolle bekommen sie die Rolle der Zeile, z. B. Hausarzt/-ärztin).",
-        "kontakte": "Kontaktpersonen zu dieser Zeile; sie werden Beteiligte der Person (ohne Rolle bekommen sie die Rolle der Zeile).",
+        "kontakte": "Personen zu dieser Zeile; sie werden Beteiligte der Person (ohne Rolle bekommen sie die Rolle der Zeile).",
         "aufgabenvorlage": "Beim Speichern legt die gewählte Vorlage ihre Aufgaben zu dieser Zeile an – im Themen-Vorgang der Zeile. Passende Vorlagen sind vorgefiltert.",
         "vorgang": "Vorgang (Thema der Akte), zu dem diese Zeile gehört – mit „+“ neu anlegen. Ohne Thema bekommt er beim Speichern den passenden Standardvorgang; Aufgaben aus einer gewählten Vorlage kommen in diesen Vorgang."
     },

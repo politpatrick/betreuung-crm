@@ -13,97 +13,22 @@ use Espo\Core\Exceptions\Forbidden;
 use Espo\Core\Exceptions\NotFound;
 use Espo\Modules\Betreuung\Tools\Paperless\Client;
 use Espo\Modules\Betreuung\Tools\Paperless\Kennzeichen;
-use Espo\Modules\Betreuung\Tools\Posteingang\Zugriff;
 use Espo\Core\Acl;
 use Espo\ORM\EntityManager;
 
 /**
- * Volltextsuche auf der Seite Dokumente (Wunsch des Nutzers): sucht im erkannten Text aller Dokumente in paperless
- * (Suchindex mit Wortformen) und liefert je Treffer Titel, Datum, Absender, Typ, einen Textausschnitt mit dem Suchwort,
- * die zugehörige Person und – falls vorhanden – das Dokument im CRM. Nur Treffer, die der Benutzer sehen darf (gleiche
- * Regel wie im Panel Schriftstücke: Person lesbar, oder ohne Person im Posteingang mit Zugriff auf den Posteingang).
+ * Volltextsuche in Dokumenten (Wunsch des Nutzers): sucht im erkannten Text der Dokumente in paperless (Suchindex mit
+ * Wortformen) und grenzt damit die Liste der Dokumente ein – im Verzeichnis alle, am Reiter „Dokumente“ von Person bzw.
+ * Vorgang deren; je Dokument die Fundstelle mit dem Suchwort.
  */
 class Volltext
 {
-    private const SEITE = 20;
-
     public function __construct(
         private Client $client,
-        private Zugriff $zugriff,
         private EntityManager $entityManager,
         private Acl $acl,
         private Kennzeichen $kennzeichen,
     ) {}
-
-    /**
-     * @return array{enabled: bool, total?: int, seite?: int, liste: list<array<string, mixed>>, paperlessUrl?: string}
-     * @throws Error
-     */
-    public function suche(string $q, int $seite, ?string $scope = null, ?string $id = null): array
-    {
-        // An Person oder Vorgang (Liste „Dokumente“ dort): nur deren Dokumente; Rechte vor allem anderen prüfen
-        $filter = $scope !== null ? $this->bezugFilter($scope, (string) $id) : [];
-
-        if (!$this->client->isEnabled()) {
-            return ['enabled' => false, 'liste' => []];
-        }
-
-        if ($filter === null) {
-            return ['enabled' => true, 'total' => 0, 'seite' => 1, 'liste' => []];
-        }
-
-        $q = mb_substr(trim($q), 0, 200);
-
-        if ($q === '') {
-            return ['enabled' => true, 'total' => 0, 'seite' => 1, 'liste' => []];
-        }
-
-        try {
-            $daten = $this->client->json('GET', 'documents/', ['query' => self::abfrage($q), 'page' => max(1, $seite), 'page_size' => self::SEITE,
-                'fields' => 'id,title,created,tags,correspondent,document_type,__search_hit__'] + $filter);
-        } catch (Error $e) {
-            if ($seite > 1 && str_contains($e->getMessage(), 'nicht gefunden')) {
-                $daten = ['count' => 0, 'results' => []];
-            } else {
-                throw $e;
-            }
-        }
-
-        $korrespondenten = array_column($this->client->all('correspondents/'), 'name', 'id');
-        $typen = array_column($this->client->all('document_types/'), 'name', 'id');
-        $darfDokumente = $this->acl->checkScope('Document', Acl\Table::ACTION_READ);
-        $liste = [];
-
-        $woerter = array_values(array_filter(array_map(fn ($w) => trim($w, '*"?.,;()'), explode(' ', self::abfrage($q))),
-            fn ($w) => mb_strlen($w) >= 2 && !in_array($w, ['AND', 'OR', 'NOT'], true)));
-
-        foreach ($daten['results'] ?? [] as $d) {
-            try {
-                $this->zugriff->dokumentPruefen($d['tags'] ?? []);
-            } catch (Forbidden) {
-                continue;
-            }
-
-            $person = array_values($this->zugriff->personen($d['tags'] ?? []))[0] ?? null;
-            $dokument = $darfDokumente ? $this->entityManager->getRDBRepository('Document')->where(['paperlessId' => (int) $d['id']])->findOne() : null;
-            $dokument = $dokument && $this->acl->checkEntityRead($dokument) ? $dokument : null;
-
-            $liste[] = [
-                'id' => (int) $d['id'],
-                'titel' => (string) $d['title'],
-                'datum' => substr((string) ($d['created'] ?? ''), 0, 10),
-                'absender' => $korrespondenten[$d['correspondent'] ?? 0] ?? null,
-                'typ' => $typen[$d['document_type'] ?? 0] ?? null,
-                'ausschnitt' => self::ausschnitt($d['__search_hit__']['highlights'] ?? null) ?: $this->auszugLaden((int) $d['id'], $woerter),
-                'personId' => $person?->getId(),
-                'person' => $person?->get('name'),
-                'dokumentId' => $dokument?->getId(),
-            ];
-        }
-
-        return ['enabled' => true, 'total' => (int) ($daten['count'] ?? count($liste)), 'seite' => max(1, $seite), 'liste' => $liste,
-            'paperlessUrl' => $this->client->getPublicUrl()];
-    }
 
     /**
      * Dokumente in paperless zur Person (Tag) bzw. zum Vorgang (Feld „Vorgang“), zu denen es im CRM kein Dokument gibt
@@ -126,6 +51,74 @@ class Volltext
             $this->entityManager->getRDBRepository('Document')->select(['paperlessId'])->where(['paperlessId' => $ids])->find())) : [];
 
         return self::ohneDokument($dokumente, $vorhanden);
+    }
+
+    /**
+     * Volltext als Eingrenzung der Liste: am Reiter „Dokumente“ von Person bzw. Vorgang (Wunsch des Nutzers, 15.12.2026)
+     * deren Treffer, ohne Bezug (Verzeichnis) alle. Die Dokumente im CRM grenzen die Liste ein (Rechte prüft die Liste
+     * selbst), je Dokument die Stelle aus dem Suchindex, nur für lesbare; was nur in paperless liegt, nur mit Bezug.
+     *
+     * @return array{enabled: bool, ids: list<string>, stellen: array<string, string>, nurPaperless: list<array{id: int, titel: string, datum: string}>}
+     * @throws Error
+     */
+    public function treffer(string $q, ?string $scope = null, ?string $id = null): array
+    {
+        $filter = $scope !== null ? $this->bezugFilter($scope, (string) $id) : [];
+        $leer = ['enabled' => true, 'ids' => [], 'stellen' => [], 'nurPaperless' => []];
+
+        if (!$this->client->isEnabled()) {
+            return ['enabled' => false] + $leer;
+        }
+
+        $q = mb_substr(trim($q), 0, 200);
+
+        if ($filter === null || $q === '') {
+            return $leer;
+        }
+
+        $dokumente = $this->client->all('documents/', $filter + ['query' => self::abfrage($q), 'fields' => 'id,title,created,__search_hit__']);
+        $nummern = array_map(fn ($d) => (int) $d['id'], $dokumente);
+        $zuordnung = [];
+        $stellen = [];
+        $nachladen = 20;
+        $woerter = array_values(array_filter(array_map(fn ($w) => trim($w, '*"?.,;()'), explode(' ', self::abfrage($q))),
+            fn ($w) => mb_strlen($w) >= 2 && !in_array($w, ['AND', 'OR', 'NOT'], true)));
+        $auszug = array_column(array_map(fn ($d) => [(int) $d['id'], self::ausschnitt($d['__search_hit__']['highlights'] ?? null)],
+            $dokumente), 1, 0);
+
+        foreach ($nummern ? $this->entityManager->getRDBRepository('Document')->where(['paperlessId' => $nummern])->find() : [] as $dokument) {
+            $nummer = (int) $dokument->get('paperlessId');
+            $zuordnung[$nummer] = $dokument->getId();
+
+            if (!$this->acl->checkEntityRead($dokument)) {
+                continue;
+            }
+
+            // Ohne Ausschnitt aus dem Suchindex: aus dem Text laden – je Suche nur für die ersten (eine Anfrage je Dokument)
+            if (($auszug[$nummer] ?? '') === '' && $nachladen-- > 0) {
+                $auszug[$nummer] = $this->auszugLaden($nummer, $woerter);
+            }
+
+            if (($auszug[$nummer] ?? '') !== '') {
+                $stellen[$dokument->getId()] = $auszug[$nummer];
+            }
+        }
+
+        $r = self::aufteilen($dokumente, $zuordnung);
+
+        return ['enabled' => true, 'ids' => $r['ids'], 'stellen' => $stellen, 'nurPaperless' => $scope !== null ? $r['nurPaperless'] : []];
+    }
+
+    /**
+     * @param list<array<string, mixed>> $dokumente paperless-Treffer (id, title, created)
+     * @param array<int, string> $zuordnung paperless-Nummer → Dokument im CRM
+     * @return array{ids: list<string>, nurPaperless: list<array{id: int, titel: string, datum: string}>}
+     */
+    public static function aufteilen(array $dokumente, array $zuordnung): array
+    {
+        $ids = array_values(array_unique(array_filter(array_map(fn ($d) => $zuordnung[(int) $d['id']] ?? null, $dokumente))));
+
+        return ['ids' => $ids, 'nurPaperless' => self::ohneDokument($dokumente, array_keys($zuordnung))];
     }
 
     /**

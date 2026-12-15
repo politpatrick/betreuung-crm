@@ -13,9 +13,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.72.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.73.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.72.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.73.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -63,7 +63,7 @@ Rollen, Team und die Bezeichnungen „Institution“ und „Vorgang“ bleiben d
 | Bereich | Was |
 |---|---|
 | **Betreute Personen** (neu) | Geburtsdatum, Aktenzeichen, Status, Bestellt am, Überprüfung spätestens bis, Aufgabenkreise, Einwilligungsvorbehalt (+ Umfang), Wohnform, Vergütung |
-| Verknüpfungen | Betreuungsgericht, Institutionen, Kontaktpersonen, Vorgänge, Dokumente; Aufgaben, Kontakte und E-Mails können der Person zugeordnet werden |
+| Verknüpfungen | Betreuungsgericht, Institutionen, Personen, Vorgänge, Dokumente; Aufgaben, Kontakte und E-Mails können der Person zugeordnet werden |
 | Institution (= Firma) | Feld *Art der Institution* (Gericht, Jobcenter, Krankenkasse …) |
 | Kontakt | Feld *Rolle* (Angehörige/r, Arzt/Ärztin, Sachbearbeiter/in …) |
 | Vorgang | Ein **Thema der Akte** (Aktenregister), z. B. „AOK – Pflegegrad“ oder „Haftpflichtversicherung“. Feld *Vorgangsart* als Thema (Gesundheitssorge, Versicherungen, Wohnen …). Status *Offen*, *Ruhend*, *Abgeschlossen*. Was abzuarbeiten ist – Antrag, Widerspruch, Klage, Genehmigung, Schriftverkehr, Berichte – ist eine **Aufgabe** im Vorgang. Panel *Schriftstücke* mit allen zugeordneten paperless-Dokumenten. Jeder Vorgang gehört zu einer betreuten Person (Pflichtfeld *Betreute Person*; ältere Vorgänge ohne Person verlangen es beim nächsten Speichern) und erscheint dort in der Liste *Vorgänge*, offene wie abgeschlossene |
@@ -89,7 +89,14 @@ Das **Suchfeld** über einer Liste sucht in allen Spalten: Namen, Personen, Inst
 und Arten (über die Bezeichnung, z. B. „ruhend“), Datum als `24.11.2026`, `11.2026` oder `2026`. Mehrere Wörter grenzen
 ein – jedes muss irgendwo vorkommen („Jobcenter Eingang“).
 
-Detailseiten haben oben links **‹ Zurück** zur vorigen Ansicht.
+**Spalten | Volltext:** Der Umschalter unter dem Suchfeld wechselt zur **Volltextsuche**. Sie sucht in allen Texten des
+Eintrags (Name, Beschreibung, Ergebnis, Eindruck …) und in seinem Verlauf, bei Dokumenten im erkannten Text aus
+paperless – auch in Wortteilen („Pflegekass“ findet „Pflegekasse“); jedes Wort muss vorkommen. Das Ergebnis ist dieselbe
+Liste, nur mit den Treffern und zusammen mit den übrigen Filtern; unter jedem Treffer steht die Fundstelle mit dem
+markierten Wort. Namen verknüpfter Einträge (die Institution am Vorgang) findet die Suche über die Spalten. Die Wahl
+gilt für alle Reiter. Du siehst nur Treffer, die du lesen darfst.
+
+Detailseiten haben neben **Bearbeiten** den Knopf **‹ Zurück**, wenn du von einer anderen Detailseite kommst.
 
 ### Listen sortieren und filtern
 
@@ -98,10 +105,11 @@ Spaltenkopf. Darunter steht eine **Filterzeile**: Text und Namen in Teilen einti
 (`2026`, `12.2026`, `10.12.2026`, auch `> 1.10.2026`), Zahlen mit Vergleich (`> 100`), Auswahllisten und Ja/Nein über
 die Auswahl. Mehrere Spaltenfilter wirken zusammen und zusätzlich zur normalen Suche.
 
-**Volltextsuche:** Auf der Seite **Dokumente** sucht „Im Inhalt aller Dokumente suchen“ im erkannten Text aus paperless
-– auch in Wortteilen („Zuzahlung“ findet „Zuzahlungsbefreiung“); mehrere Wörter müssen alle vorkommen, eine genaue
-Wortgruppe steht in Anführungszeichen. Treffer zeigen Person, Datum, Absender und einen Textausschnitt; du siehst nur
-Dokumente der Akten, die du lesen darfst.
+**Volltextsuche:** Im **Verzeichnis** unter *Dokumente* mit dem Umschalter **Volltext** (siehe Verzeichnis), am Reiter
+*Dokumente* von Person und Vorgang mit dem eigenen Suchfeld: Sie sucht im erkannten Text aus paperless – auch in
+Wortteilen („Zuzahlung“ findet „Zuzahlungsbefreiung“); mehrere Wörter müssen alle vorkommen, eine genaue Wortgruppe
+steht in Anführungszeichen. Die Liste zeigt dann nur die passenden Dokumente; du siehst nur Dokumente der Akten, die du
+lesen darfst.
 
 ### Fristen-Cockpit
 
@@ -150,14 +158,14 @@ umdatieren. Die Standardzeiträume stehen in `Tools/Fristen/Berichtsfristen.php`
 
 | Reiter | Inhalt |
 |---|---|
-| **Allgemein** | Person (auch Geburtsname/-ort, Kinder, tatsächlicher Aufenthalt, Versicherungs- und Steuernummern), Betreuung, Betreuungsverfahren (Richter/in, Rechtspfleger/in, Verfahrenspfleger/in, Gutachten, Betreuerausweis), Notizen; rechts Zuständig, **Institutionen** und **Kontaktpersonen** |
+| **Allgemein** | Person (auch Geburtsname/-ort, Kinder, tatsächlicher Aufenthalt, Versicherungs- und Steuernummern), Betreuung, Betreuungsverfahren (Richter/in, Rechtspfleger/in, Verfahrenspfleger/in, Gutachten, Betreuerausweis), Notizen; rechts Zuständig, **Institutionen** und **Personen** |
 | **Vorgänge & Aufgaben** | Offene Aufgaben, Vorgänge, Genehmigungen, Aufgaben, Termine, Verlauf, Ereignisse |
 | **Person & Wünsche** | Verständigung und Absprachen (Leichte Sprache, Dolmetschen …, Erreichbarkeit, Kontakthäufigkeit), Sicht der Person (§ 1821 Abs. 2 BGB, acht Fragen aus dem Erstgespräch), Biografie |
 | **Gesundheit & Vorsorge** | Pflegegrad, GdB, Diagnosen, Medikamente, Allergien, Hilfsmittel; Vorsorgevollmacht, Patientenverfügung, Testament, Bestattungswünsche, Organspende, Online-Konten (ohne Passwörter), Post |
 | **Wohnen** | Wohnform, Schlüssel/Hausnotruf, zu versorgende Kinder, Angehörige, Haustiere |
 | **Finanzen** | Schuldnerberatung, Zahlungen, Vermögen, Vergütungsabrechnungen |
 | **Rechtliches** | Behörden und Rechtliches: Ausweisdokument, Verfahren, PKH, Strafverfahren, Bewährung, Verteidigung |
-| **Dokumente** | Dokumente (Liste mit Volltextsuche und Mail-Ablage) |
+| **Dokumente** | Dokumente (Liste mit Volltextsuche, die die Liste eingrenzt, und Mail-Ablage) |
 
 Beim **Bearbeiten** bleiben die Reiter nutzbar und schalten die Felder um (Reiter ohne Felder sind dann gesperrt);
 fehlt beim Speichern ein Pflichtfeld in einem anderen Reiter, wird dieser rot markiert und geöffnet. Der zuletzt
@@ -241,7 +249,7 @@ Themas mit heutigem Stand, „seit“, Nachweisen und Wunsch/Ziel („Neuer Stan
 Felder der Person (z. B. Versichertennummer) und die Beteiligten in den zuständigen Rollen – immer aktuell.
 
 **Merkmal erfassen:** Im Dialog und im kompletten Formular eines Stammblatt-Merkmals wählst du **Institutionen** und
-**Kontaktpersonen** (mit „+“ auch neu; die Beteiligten in den Rollen der Zeile sind schon eingetragen, auch eine neue Rolle
+**Personen** (mit „+“ auch neu; die Beteiligten in den Rollen der Zeile sind schon eingetragen, auch eine neue Rolle
 in der Akte erscheint am Merkmal) – sie werden Beteiligte der Person, ohne Rolle mit der Rolle der Zeile –, den
 **Vorgang** (vorbelegt mit dem Themen-Vorgang der Zeile; Auswahl auf die Vorgänge der Person beschränkt, „+“ legt einen
 neuen an, der beim Speichern den Standardvorgang der Zeile bekommt) und **„Aufgaben aus Vorlage anlegen“** (passende
@@ -270,12 +278,12 @@ Erledigen automatisch ein neuer Stand der Stammblatt-Zeile angelegt (Dokumente d
 Stammblatt-Zeile zeigt ihre offenen Aufgaben und erledigte mit Ergebnis. **Fristen aus bis-Daten:** Hat ein
 Stammblatt-Stand oder eine Rolle in der Akte ein „bis“, legt „Frist“ per Klick eine Aufgabe vor dem Ablauf an.
 
-**Beteiligte (Rollen in der Akte):** Unter *Allgemein* stehen in den Listen **Institutionen** und **Kontaktpersonen** alle
+**Beteiligte (Rollen in der Akte):** Unter *Allgemein* stehen in den Listen **Institutionen** und **Personen** alle
 Beteiligten der Person mit ihrer **Rolle in dieser Akte**. Im Zeilenmenü öffnet **„Rolle in der Akte“** den Dialog mit
 allen Angaben, **„Frist vor Rollenende“** legt bei einer Rolle mit „bis“ eine Aufgabe vier Wochen vorher an, und „+“
 fügt Beteiligte gleich mit Rolle hinzu. Wählst du dabei eine Institution, ist die Auswahl auf die Arten der Rolle
 vorgefiltert (Krankenkasse → „Krankenkasse“, Hausarzt → „Arztpraxis/Klinik“, Vermieter → „Vermieter“ …; Filter
-entfernbar, Zuordnung im Rollenkatalog `institutionsarten`). **Löschsperre:** Institutionen und Kontaktpersonen mit
+entfernbar, Zuordnung im Rollenkatalog `institutionsarten`). **Löschsperre:** Institutionen und Personen mit
 einer Rolle in einer Akte (auch beendet) oder als Betreuungsgericht eingetragen lassen sich nicht löschen – die Meldung
 nennt die Akten. Doppelte Einträge führst du mit **Zusammenführen** zusammen: Rollen mit allen Angaben und das
 Betreuungsgericht wandern zum verbleibenden Eintrag. Zu jedem Eintrag gehören die Rolle (Hausarzt/-ärztin, Krankenkasse,
@@ -283,7 +291,7 @@ Vermieter/in, Angehörige/r …), ein **Zusatz** als
 Qualifier (z. B. „Neurologie“, „Tochter“ – wichtig, wenn mehrere in derselben Rolle stehen), Aktenzeichen bzw.
 Kundennummer, **Notfallkontakt** sowie *informiert am* und *Rückmeldung am*. Dieselbe Institution kann bei zwei Personen
 verschiedene Rollen haben. In den Stammblatt-Zeilen erscheinen die Beteiligten der passenden Rollen („Hausarzt/-ärztin
-(seit 2020): Dr. Meier“); **„+ Rolle“ in der Zeile** verknüpft eine Institution oder Kontaktperson – auch neu angelegt –
+(seit 2020): Dr. Meier“); **„+ Rolle“ in der Zeile** verknüpft eine Institution oder Person – auch neu angelegt –
 mit vorausgewählter Rolle. Rollenkatalog: `metadata/app/betreuungRollen.json`, Zuordnung zu den Zeilen in
 `betreuungStammblatt.json` (`rollen`). Platzhalter: `{{rolle.hausarzt}}`, `{{rolle.krankenkasse}}` … (Name, Zusatz,
 Telefon, Aktenzeichen), `{{notfallkontakte.text}}`, Tabellenzeile mit `{{beteiligte.rolleZusatz}}`, `{{beteiligte.name}}`,
@@ -463,7 +471,7 @@ werden einer Akte zugeordnet:
 **Automatisch,** wenn es eindeutig ist, in dieser Reihenfolge:
 1. das gerichtliche Aktenzeichen oder „Akte 12“ steht im Betreff;
 2. die Mail kommt von der Adresse der betreuten Person;
-3. die Mail kommt von einer Institution oder Kontaktperson, die nur in einer Akte beteiligt ist.
+3. die Mail kommt von einer Institution oder Person, die nur in einer Akte beteiligt ist.
 
 Antworten auf Mails aus dem CRM finden über das Aktenzeichen im Betreff zurück. Passt mehreres oder nichts, bleibt die
 Mail offen.
@@ -586,7 +594,7 @@ Ist die Frist abgelaufen, bekommt die zuständige Person die Aufgabe **Akte zur 
 Administrator:innen, an der Person über Menü ▾ **Zur Löschung freigeben**:
 - Der Dialog zeigt, was gelöscht wird, und bietet vorher das Übergabepaket an.
 - Gelöscht wird endgültig: die Akte mit allen Einträgen, Vorgängen, Aufgaben, Kontakten, Verlauf, Vergütungsabrechnungen
-  und Dokumenten, dazu Kontaktpersonen, die nur in dieser Akte vorkommen.
+  und Dokumenten, dazu Personen, die nur in dieser Akte vorkommen.
 - In paperless werden die Dokumente der Person gelöscht, auch aus dem Papierkorb, und danach ihr Tag. Gehört ein
   Dokument auch zu einer anderen Person, wird nur der Tag dieser Person entfernt.
 - Institutionen bleiben.
@@ -965,7 +973,7 @@ den Absender bei neuen Scans vor.
 **Wo was erscheint:** Organisationseinheiten und Ansprechpartner stehen nur in der Maske der Institution, in zwei
 getrennten Panels *Organisationseinheiten* und *Ansprechpartner* (an der Organisation auch die Ansprechpartner ihrer
 Einheiten, mit Spalte *Einheit*; **+** legt einen neuen an). An der betreuten Person zeigt *Institutionen* die
-Organisationen, *Kontaktpersonen* die Privatpersonen – automatisch aus Absender, Empfänger und Ansprechpartner ihrer
+Organisationen, *Personen* die Privatpersonen – automatisch aus Absender, Empfänger und Ansprechpartner ihrer
 Dokumente sowie Institution und Personen ihrer Vorgänge (Post von einer Einheit oder einem Ansprechpartner verknüpft
 die Organisation). Am Vorgang steht als Institution die Organisation, als Kontakte nur Privatpersonen.
 **Das Betreuungsverfahren ist der Vorgang „Rechtliche Betreuung“**, das Gericht seine Institution: Das Feld
@@ -1054,7 +1062,7 @@ wählst du die Person im Formular): Vorlage, Titel, Absender und Empfänger wäh
   Berichte, Richtung *Intern*.
 - *Briefvorlage* (z. B. Standardbrief): Platzhalter werden gefüllt, Empfänger springt aufs Gericht, solange du ihn
   nicht selbst geändert hast. Zur Wahl stehen betreute Person, Gericht, verknüpfte Institutionen und
-  Kontaktpersonen (am Vorgang auch dessen Institution und Kontakte).
+  Personen (am Vorgang auch dessen Institution und Kontakte).
 
 Das Dokument entsteht bei der Person und öffnet sich in ONLYOFFICE. Gespeichert wird automatisch; jede Speicherung
 hängt eine neue Fassung an das Dokument. Vorhandene Word-, Excel- und PowerPoint-Dateien öffnest du am Dokument mit
@@ -1168,7 +1176,8 @@ Der Reiter **Dokumente** der betreuten Person zeigt ihre Dokumente wie die Seite
 Spalten Name, Dokumenttyp, Richtung, Absender, Empfänger, Dokumentdatum und paperless, darunter eine Filterzeile je
 Spalte, 20 Einträge je Seite.
 
-- **Volltextsuche** im erkannten Text, nur in den Dokumenten dieser Person (Lupe oder Enter, „×“ leert).
+- **Volltextsuche** im erkannten Text, nur in den Dokumenten dieser Person: Die Liste zeigt dann nur die passenden
+  Dokumente, was nur in paperless liegt, steht darüber (Lupe oder Enter, „×“ zeigt wieder alle).
 - **Nur in paperless:** Trägt ein Dokument in paperless das Tag der Person, hat aber noch keinen Eintrag im CRM (etwa
   noch im Posteingang), nennt ein Hinweis über der Liste es mit Link zur Vorschau.
 - Das frühere Panel *Schriftstücke* ist darin aufgegangen. Am **Vorgang** zeigt der Reiter *Dokumente* dieselbe Liste

@@ -5,7 +5,7 @@
  *
  * Liste „Dokumente“ an Person und Vorgang wie die Seite Dokumente, nur für diesen Bezug (Wunsch des Nutzers, 14.12.2026;
  * ersetzt dort das Panel „Schriftstücke“): Volltextsuche in seinen Dokumenten, Spalten mit Filterzeile
- * (betreuung:spaltenfilter), 20 Einträge je Seite. Was nur in paperless liegt (Tag der Person bzw. Feld „Vorgang“, aber
+ * (betreuung:spaltenfilter), 20 Einträge je Seite; die Volltextsuche grenzt die Liste auf die passenden Dokumente ein. Was nur in paperless liegt (Tag der Person bzw. Feld „Vorgang“, aber
  * kein Dokument im CRM – etwa noch im Posteingang), nennt ein Hinweis über der Liste, damit nichts unbemerkt fehlt.
  * E-Mails (.eml) lassen sich wie bisher bei „Schriftstücke“ auf die Liste ziehen (betreuung:mail-ablage).
  */
@@ -37,9 +37,22 @@ define('betreuung:views/panels/dokumente-liste', ['views/record/panels/relations
             }
 
             Volltext.einbauen($liste, {...this.bezug(), platzhalter: this.model.entityType === 'Case'
-                ? 'Im Inhalt der Dokumente dieses Vorgangs suchen …' : 'Im Inhalt der Dokumente dieser Person suchen …'});
+                ? 'Im Inhalt der Dokumente dieses Vorgangs suchen …' : 'Im Inhalt der Dokumente dieser Person suchen …',
+                filtern: ids => this.eingrenzen(ids)});
             this.nurPaperlessZeigen($liste);
             this.mailAblageEinrichten($liste);
+        }
+
+        /** Treffer der Volltextsuche: nur diese Dokumente in der Liste (null: wieder alle) */
+        eingrenzen(ids) {
+            if (!this.collection) {
+                return;
+            }
+
+            // „in“ mit leerer Liste kennt EspoCRM nicht – ohne Treffer eine Id, die es nicht gibt
+            this.collection.whereAdditional = ids ? [{type: 'in', attribute: 'id', value: ids.length ? ids : ['-']}] : null;
+            this.collection.offset = 0;
+            this.collection.fetch();
         }
 
         mailAblageEinrichten($liste) {

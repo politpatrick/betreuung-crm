@@ -3,20 +3,22 @@
  * Copyright (c) 2026 Patrick
  * SPDX-License-Identifier: AGPL-3.0-or-later
  *
- * Volltextsuche im Inhalt der Dokumente (Text aus paperless) als Suchzeile in der Form der Listensuche von EspoCRM
- * (Klassen der Suchzeile: Breite, Höhe, Kapselform aus dem Thema; Lupe, „×“ zum Leeren). Auf der Seite Dokumente über
- * alle Dokumente, in der Liste „Dokumente“ an Person bzw. Vorgang nur über deren (betreuterId, vorgangId). Treffer mit
- * Datum, Absender, Typ,
- * Person und Textausschnitt; Klick öffnet das Dokument im CRM bzw. die Vorschau.
+ * Volltextsuche im Inhalt der Dokumente (Text aus paperless) am Reiter „Dokumente“ von Person bzw. Vorgang (betreuterId,
+ * vorgangId) als Suchzeile in der Form der Listensuche von EspoCRM (Lupe, „×“ zum Leeren). Die Treffer grenzen die Liste
+ * darunter ein (optionen.filtern, Wunsch 15.12.2026); was nur in paperless liegt, steht darüber. Im Verzeichnis sucht
+ * stattdessen der Umschalter „Volltext“ an der Listensuche (betreuung:volltext-liste).
  */
 define('betreuung:volltext', [], function () {
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
     const datum = d => d ? d.split('-').reverse().join('.') : '';
 
-    const suche = (q, seite, $e, optionen) => {
+    const ohnePaperless = '<span class="text-muted">Volltextsuche braucht die Verbindung zu paperless (Administration → Integrationen).</span>';
+
+    const eingrenzen = (q, $e, optionen) => {
         if (q.length < 2) {
             $e.empty();
+            optionen.filtern(null);
 
             return;
         }
@@ -24,24 +26,21 @@ define('betreuung:volltext', [], function () {
         $e.html('<span class="text-muted">Suche …</span>');
         const bezug = Object.fromEntries(['betreuterId', 'vorgangId'].filter(k => optionen[k]).map(k => [k, optionen[k]]));
 
-        Espo.Ajax.getRequest('Betreuung/dokumente/volltext', {q, seite, ...bezug}).then(r => {
+        Espo.Ajax.getRequest('Betreuung/dokumente/volltext', {art: 'treffer', q, ...bezug}).then(r => {
             if (!r.enabled) {
-                $e.html('<span class="text-muted">Volltextsuche braucht die Verbindung zu paperless (Administration → Integrationen).</span>');
+                $e.html(ohnePaperless);
 
                 return;
             }
 
-            const liste = r.liste.map(t => `<div class="bt-vt-treffer">
-                <a href="${t.dokumentId ? `#Document/view/${esc(t.dokumentId)}` : `?entryPoint=betreuungPaperlessVorschau&id=${t.id}`}"
-                    ${t.dokumentId ? '' : 'target="_blank"'}><strong>${esc(t.titel)}</strong></a>
-                <span class="text-muted small">${[datum(t.datum), t.absender, t.typ].filter(Boolean).map(esc).join(' · ')}</span>
-                ${t.personId && !optionen.betreuterId && !optionen.vorgangId ? ` · <a href="#Betreuter/view/${esc(t.personId)}">${esc(t.person)}</a>` : ''}
-                <a class="small bt-vt-vorschau" href="?entryPoint=betreuungPaperlessVorschau&id=${t.id}" target="_blank">Vorschau</a>
-                ${t.ausschnitt ? `<div class="bt-vt-auszug small">${t.ausschnitt}</div>` : ''}</div>`).join('');
-            const weiter = r.total > seite * 20 ? `<a role="button" data-seite="${seite + 1}">weitere Treffer</a>` : '';
+            optionen.filtern(r.ids);
+            const n = r.ids.length;
+            const nurPaperless = r.nurPaperless.map(d => `<li><a href="?entryPoint=betreuungPaperlessVorschau&id=${d.id}"
+                target="_blank" rel="noopener">${esc(d.titel || 'ohne Titel')}</a> <span class="text-muted">${datum(d.datum)}</span></li>`).join('');
 
-            $e.html(liste ? `<div class="small text-muted">${r.total} Treffer im Inhalt${r.liste.length < Math.min(20, r.total)
-                ? ' (davon nur die angezeigten für dich sichtbar)' : ''}</div>${liste}${weiter}` : '<span class="text-muted">Keine Treffer im Inhalt.</span>');
+            $e.html(`<div class="small text-muted">${n ? `${n === 1 ? 'Ein Dokument enthält' : `${n} Dokumente enthalten`} „${esc(q)}“`
+                : `Kein Dokument hier enthält „${esc(q)}“`}.</div>${nurPaperless ? `<div class="small">Nur in paperless, noch ohne
+                Eintrag hier:<ul>${nurPaperless}</ul></div>` : ''}`);
         }).catch(() => $e.empty());
     };
 
@@ -49,7 +48,8 @@ define('betreuung:volltext', [], function () {
         /**
          * Suchzeile vor $vor einfügen (einmal je Ansicht).
          * @param {JQuery} $vor
-         * @param {{betreuterId?: string, vorgangId?: string, platzhalter?: string}} optionen
+         * @param {{betreuterId?: string, vorgangId?: string, platzhalter?: string, filtern: function(?string[])}} optionen
+         *     filtern: Ids der passenden Dokumente (null: Suche geleert)
          * @return {JQuery} die Suchzeile
          */
         einbauen($vor, optionen = {}) {
@@ -85,7 +85,7 @@ define('betreuung:volltext', [], function () {
             const leerenZeigen = () => $leeren.css('visibility', $feld.val() ? 'visible' : 'hidden');
             const jetzt = () => {
                 clearTimeout(warte);
-                suche($feld.val().trim(), 1, $e, optionen);
+                eingrenzen($feld.val().trim(), $e, optionen);
             };
 
             $feld.on('input', () => {
@@ -93,14 +93,18 @@ define('betreuung:volltext', [], function () {
                 clearTimeout(warte);
                 warte = setTimeout(jetzt, 500);
             });
-            $feld.on('keydown', e => e.key === 'Enter' && jetzt());
+            // Kein Rückgabewert: false hieße für jQuery „Taste verwerfen“ (Fehler 15.12.2026: Feld nahm nichts an)
+            $feld.on('keydown', e => {
+                if (e.key === 'Enter') {
+                    jetzt();
+                }
+            });
             $box.find('[data-name="volltextSuchen"]').on('click', jetzt);
             $leeren.on('click', () => {
                 $feld.val('').trigger('focus');
                 leerenZeigen();
                 jetzt();
             });
-            $e.on('click', '[data-seite]', e => suche($feld.val().trim(), +e.currentTarget.dataset.seite, $e, optionen));
 
             return $box;
         },

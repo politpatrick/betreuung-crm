@@ -14,7 +14,7 @@
             },
             {
                 "name": "kontakte",
-                "label": "Kontaktpersonen",
+                "label": "Personen",
                 "view": "betreuung:views/betreuter/panels/beteiligt-liste",
                 "layout": "listForBetreuter",
                 "rowActionsView": "betreuung:views/betreuter/row-actions/beteiligt"

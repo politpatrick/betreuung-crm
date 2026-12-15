@@ -12,7 +12,7 @@ use Espo\ORM\Entity;
 use Espo\ORM\EntityManager;
 
 /**
- * Beteiligte in den Rollen einer Stammblatt-Zeile auch am Merkmal eintragen (Felder Institutionen/Kontaktpersonen), damit
+ * Beteiligte in den Rollen einer Stammblatt-Zeile auch am Merkmal eintragen (Felder Institutionen/Personen), damit
  * Formular und Zeile dasselbe zeigen. Nur ergänzend: am Merkmal entfernte Einträge kommen erst mit einer neuen Rolle wieder.
  */
 class Zeilenbeteiligte

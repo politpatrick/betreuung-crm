@@ -1,6 +1,6 @@
 /*
  * Tests: Knopf „Zurück“ auf den Detailseiten (Wunsch des Nutzers, 14.12.2026). Der Verlauf je Tab merkt sich die
- * Adressen; ein Schritt zurück im Browser nimmt den letzten Eintrag weg, ein neuer Aufruf hängt an.
+ * Adressen nach ihrer Position im Browserverlauf (history.state); so zählt ein Link zur vorigen Seite als neuer Aufruf.
  * Aufruf: node tests/js/zurueck-test.cjs
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
@@ -19,24 +19,25 @@ const check = (name, ist, soll) => {
     console.log(`${ok ? '✓' : '✗'} ${name}`.padEnd(64), JSON.stringify(ist));
 };
 
-let v = Z.weiter([], '#Betreuter/view/1');
-check('erster Aufruf: nichts davor', Z.vorigeIstDetail(v), false);
-v = Z.weiter(v, '#Case/view/2');
-check('nach dem Wechsel: vorige Ansicht vorhanden', Z.vorigeIstDetail(v), true);
-v = Z.weiter(v, '#Betreuter/view/1');
-check('zurück im Browser: letzter Eintrag entfällt', v, ['#Betreuter/view/1']);
-v = Z.weiter(v, '#Betreuter/view/1');
-check('gleiche Adresse erneut: keine Dopplung', v.length, 1);
+// stand = {verlauf, pos}; index = Position aus history.state (null: neuer Eintrag im Browserverlauf)
+let s = Z.weiter(null, '#Betreuter/view/1', null);
+check('erster Aufruf: nichts davor', [s.pos, Z.vorigeIstDetail(s)], [0, false]);
+s = Z.weiter(s, '#Case/view/2', null);
+check('Link zur nächsten Detailseite: Knopf', [s.pos, Z.vorigeIstDetail(s)], [1, true]);
+s = Z.weiter(s, '#Betreuter/view/1', null);
+check('per Link zurück zur ersten Seite: auch Knopf (Fehler 15.12.2026)', [s.pos, Z.vorigeIstDetail(s)], [2, true]);
+s = Z.weiter(s, '#Case/view/2', null);
+check('und wieder zum Vorgang: Knopf', [s.pos, Z.vorigeIstDetail(s)], [3, true]);
+s = Z.weiter(s, '#Betreuter/view/1', 2);
+check('Schritt zurück im Browser: Position aus dem Verlauf', [s.pos, Z.vorigeIstDetail(s)], [2, true]);
+s = Z.weiter(s, '#Case/view/2', 3);
+check('Schritt vor im Browser', s.pos, 3);
+s = Z.weiter(Z.weiter(s, '#Betreuter/view/1', 0), '#Task/view/9', null);
+check('neuer Aufruf nach Schritten zurück verwirft die späteren', s.verlauf, ['#Betreuter/view/1', '#Task/view/9']);
 // Wichtig ist der Knopf nur von Detailseite zu Detailseite (Wunsch 15.12.2026)
-check('vorige Ansicht eine Detailseite', Z.vorigeIstDetail(['#Betreuter/view/1', '#Case/view/2']), true);
-check('vorige Ansicht eine Liste: kein Knopf', Z.vorigeIstDetail(['#BetreuungVerzeichnis/index/reiter=aufgaben', '#Task/view/3']), false);
-check('vorige Ansicht die Startseite: kein Knopf', Z.vorigeIstDetail(['#', '#Task/view/3']), false);
-check('erster Aufruf: kein Knopf', Z.vorigeIstDetail(['#Task/view/3']), false);
-let lang = [];
-for (let i = 0; i < 60; i++) {
-    lang = Z.weiter(lang, `#Case/view/${i}`);
-}
-check('höchstens 30 Einträge', [lang.length, lang[0]], [30, '#Case/view/30']);
+check('vorige Ansicht eine Liste: kein Knopf', Z.vorigeIstDetail({verlauf: ['#BetreuungVerzeichnis/index/reiter=aufgaben', '#Task/view/3'], pos: 1}), false);
+check('vorige Ansicht die Startseite: kein Knopf', Z.vorigeIstDetail({verlauf: ['#', '#Task/view/3'], pos: 1}), false);
+check('kaputter Speicher: neu anfangen', Z.weiter({verlauf: 'x'}, '#Task/view/3', null), {verlauf: ['#Task/view/3'], pos: 0});
 
 const defs = s => JSON.parse(fs.readFileSync(path.join(basis,
     'custom/Espo/Modules/Betreuung/Resources/metadata/clientDefs', s + '.json'), 'utf8'));

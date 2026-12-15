@@ -13,7 +13,7 @@ use Espo\ORM\Entity;
 use Espo\ORM\Repository\Option\SaveOptions;
 
 /**
- * Beteiligte eines Dokuments an der betreuten Person aufführen (Institutionen, Kontaktpersonen).
+ * Beteiligte eines Dokuments an der betreuten Person aufführen (Institutionen, Personen).
  */
 class PersonVerknuepfen implements AfterSave
 {

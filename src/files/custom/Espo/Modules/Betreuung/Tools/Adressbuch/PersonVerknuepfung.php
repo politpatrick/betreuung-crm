@@ -12,7 +12,7 @@ use Espo\ORM\EntityManager;
 
 /**
  * Wer mit einer betreuten Person zu tun hat, steht an ihr: unter „Institutionen“ die Organisationen (für
- * Einheiten und Ansprechpartner deren Organisation), unter „Kontaktpersonen“ nur Privatpersonen. Einheiten und
+ * Einheiten und Ansprechpartner deren Organisation), unter „Personen“ nur Privatpersonen. Einheiten und
  * Ansprechpartner erscheinen in der Maske der Institution. Quellen: Absender, Empfänger und Ansprechpartner der
  * Dokumente, Institution und Kontakte der Vorgänge – auch das Gericht, als Institution des Vorgangs
  * „Rechtliche Betreuung“.

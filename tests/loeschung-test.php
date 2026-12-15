@@ -3,7 +3,7 @@
  * Tests: Löschkonzept (Plan 14b, ADR 0018) – „Aufbewahrung bis“ (10 Jahre ab Ende des Jahres des Betreuungsendes,
  * 30 Jahre bei Genehmigungen zu Freiheit/Gesundheit, nie vor der Steuerfrist der letzten Vergütungsabrechnung, von Hand
  * änderbar), Aufgabe „Akte zur Löschung freigeben“, endgültiges Löschen nur durch Admins mit Löschprotokoll ohne Namen,
- * Kontaktpersonen nur dieser Akte mit, Institutionen und Dokumente anderer Personen bleiben; Plan für paperless.
+ * Personen nur dieser Akte mit, Institutionen und Dokumente anderer Personen bleiben; Plan für paperless.
  * Gegen EspoCRM, alles wird zurückgerollt. Aufruf: php tests/loeschung-test.php
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
@@ -102,7 +102,7 @@ $datei = 'data/upload/' . $att->getId();
 
 $l = $t->create(Loeschung::class);
 $u = $l->umfang($pid);
-check('Umfang: Einträge und Kontaktpersonen nur dieser Akte', [$u['anzahl']['Task'] >= 2, $u['anzahl']['Document'], $u['anzahl']['BetreuungBuchung'],
+check('Umfang: Einträge und Personen nur dieser Akte', [$u['anzahl']['Task'] >= 2, $u['anzahl']['Document'], $u['anzahl']['BetreuungBuchung'],
     array_column($u['kontakte'], 'name'), $u['dokumenteBleiben']], [true, 1, 1, ['Tina Loeschtest'], 1]);
 
 $nutzer = $em->createEntity('User', ['userName' => 'loeschtest-' . Util::generateId(), 'type' => 'regular', 'lastName' => 'Kein Admin']);
@@ -138,10 +138,10 @@ check('Dokument nur dieser Person samt Datei gelöscht', [$zahl('SELECT COUNT(*)
     $zahl('SELECT COUNT(*) FROM attachment WHERE id = ?', [$att->getId()]), file_exists($datei)], [0, 0, false]);
 check('Dokument einer anderen Person bleibt, ohne Verknüpfung', [$zahl('SELECT COUNT(*) FROM document WHERE id = ? AND deleted = 0', [$beide->getId()]),
     $zahl('SELECT COUNT(*) FROM betreuter_dokument WHERE document_id = ?', [$beide->getId()])], [1, 1]);
-check('Kontaktperson nur dieser Akte gelöscht, samt E-Mail-Adresse', [$zahl('SELECT COUNT(*) FROM contact WHERE id = ?', [$tochter->getId()]),
+check('Person nur dieser Akte gelöscht, samt E-Mail-Adresse', [$zahl('SELECT COUNT(*) FROM contact WHERE id = ?', [$tochter->getId()]),
     $zahl("SELECT COUNT(*) FROM email_address WHERE lower = 'tina.loeschtest@example.org'"),
     $zahl("SELECT COUNT(*) FROM email_address WHERE lower = 'lotte.loeschtest@example.org'")], [0, 0, 0]);
-check('Kontaktperson einer anderen Akte und Institution bleiben', [$zahl('SELECT COUNT(*) FROM contact WHERE id = ? AND deleted = 0', [$nachbar->getId()]),
+check('Person einer anderen Akte und Institution bleiben', [$zahl('SELECT COUNT(*) FROM contact WHERE id = ? AND deleted = 0', [$nachbar->getId()]),
     $zahl('SELECT COUNT(*) FROM account WHERE id = ? AND deleted = 0', [$inst->getId()])], [1, 1]);
 $eintrag = $em->getEntityById('BetreuungLoeschung', $prot);
 $alles = json_encode($eintrag?->getValueMap(), JSON_UNESCAPED_UNICODE);

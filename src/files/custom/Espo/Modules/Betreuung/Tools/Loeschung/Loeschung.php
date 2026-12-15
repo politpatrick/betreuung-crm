@@ -23,7 +23,7 @@ use Espo\ORM\EntityManager;
  * Akte endgültig löschen (Plan 14b, ADR 0018) – nur Admins, nur nach Ablauf von „Aufbewahrung bis“. Weg sind danach
  * (aus der Datenbank, nicht nur als gelöscht markiert): die Person mit allem, was an ihr hängt, Vorgänge mit Aufgaben,
  * Terminen, Telefonaten und E-Mails, Verlauf, Vergütungsabrechnungen, Dokumente nur dieser Person samt Dateien,
- * Kontaktpersonen ohne Rolle in einer anderen Akte und ohne Institution, nicht mehr benutzte E-Mail-Adressen und
+ * Personen ohne Rolle in einer anderen Akte und ohne Institution, nicht mehr benutzte E-Mail-Adressen und
  * Telefonnummern; in paperless die Dokumente nur mit ihrem Tag (samt Papierkorb) und der Tag selbst. Dokumente und
  * paperless-Dokumente anderer Personen verlieren nur die Verknüpfung bzw. den Tag; Institutionen bleiben.
  * Übrig bleibt ein Löschprotokoll ohne Namen (Art. 5 Abs. 2 DSGVO).
@@ -35,7 +35,7 @@ class Loeschung
         'BetreuungZahlung' => 'Zahlungen', 'BetreuungBuchung' => 'Kontobewegungen', 'BetreuungVermoegensstand' => 'Vermögensstände',
         'BetreuungVermoegen' => 'Vermögensposten', 'BetreuungGenehmigung' => 'Genehmigungen', 'BetreuungAbrechnung' => 'Vergütungsabrechnungen',
         'Task' => 'Aufgaben', 'Meeting' => 'Termine', 'Call' => 'Telefonate', 'Email' => 'E-Mails', 'Case' => 'Vorgänge',
-        'Document' => 'Dokumente', 'Contact' => 'Kontaktpersonen', 'Note' => 'Verlaufseinträge', 'Attachment' => 'Dateien',
+        'Document' => 'Dokumente', 'Contact' => 'Personen', 'Note' => 'Verlaufseinträge', 'Attachment' => 'Dateien',
         'Betreuter' => 'Akte'];
     private const AN_DER_PERSON = ['BetreuungMerkmal', 'BetreuungAngabe', 'BetreuungZiel', 'BetreuungZahlung', 'BetreuungVermoegen',
         'BetreuungVermoegensstand', 'BetreuungBuchung', 'BetreuungGenehmigung', 'BetreuungAbrechnung', 'Case', 'Task'];
@@ -215,7 +215,7 @@ class Loeschung
             $d->get('fileId') && $ids['Attachment'][] = $d->get('fileId');
         }
 
-        // Kontaktpersonen ohne Rolle in einer anderen Akte und ohne Institution
+        // Personen ohne Rolle in einer anderen Akte und ohne Institution
         $kontakte = [];
 
         foreach ($this->entityManager->getRDBRepository('Betreuter')->getRelation($p, 'kontakte')->find() as $c) {

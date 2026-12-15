@@ -24,8 +24,6 @@ check('Ausschnitt aus dem Text, wenn paperless keinen liefert: um das erste Wort
 check('Ausschnitt aus dem Text: Wort fehlt → leer', Volltext::auszugAus('nichts davon', ['zuzahl']), '');
 check('Ausschnitt: leer bleibt leer', Volltext::ausschnitt(null), '');
 
-$r = $t->create(Volltext::class)->suche('Bescheid', 1);
-check('ohne paperless: Hinweis statt Fehler', [$r['enabled'], $r['liste']], [false, []]);
 
 // Liste „Dokumente“ an der Person (Wunsch 14.12.2026): Volltext nur in ihren Dokumenten; was nur in paperless liegt
 // (Tag der Person, aber kein Dokument im CRM), zeigt ein Hinweis über der Liste
@@ -38,9 +36,19 @@ check('nur in paperless: ohne Dokument im CRM, neueste zuerst', Volltext::ohneDo
     ['id' => 3, 'titel' => 'Alt', 'datum' => '2026-10-01'],
 ]);
 
+// Volltext am Reiter „Dokumente“ (Wunsch 15.12.2026): grenzt die Liste darunter auf die passenden Dokumente ein; Treffer
+// ohne Dokument im CRM stehen gesondert
+check('Treffer aufteilen: Dokumente im CRM für die Liste, der Rest nur in paperless', Volltext::aufteilen([
+    ['id' => 3, 'title' => 'Mietvertrag', 'created' => '2026-10-01T00:00:00+02:00'],
+    ['id' => 30, 'title' => 'Mieterhöhung', 'created' => '2026-12-12T09:00:00+01:00'],
+    ['id' => 14, 'title' => 'Nebenkosten', 'created' => '2026-11-24T00:00:00+01:00'],
+], [3 => 'dok-a', 14 => 'dok-b']), ['ids' => ['dok-a', 'dok-b'], 'nurPaperless' => [['id' => 30, 'titel' => 'Mieterhöhung', 'datum' => '2026-12-12']]]);
+check('Treffer ohne paperless: Hinweis statt Fehler', $t->create(Volltext::class)->treffer('Miete', 'Betreuter', $t->person()->getId()),
+    ['enabled' => false, 'ids' => [], 'stellen' => [], 'nurPaperless' => []]);
+
 $abgelehnt = function (string $scope) use ($t): bool {
     try {
-        $t->create(Volltext::class)->suche('Bescheid', 1, $scope, 'gibt-es-nicht');
+        $t->create(Volltext::class)->treffer('Bescheid', $scope, 'gibt-es-nicht');
     } catch (Espo\Core\Exceptions\NotFound) {
         return true;
     }

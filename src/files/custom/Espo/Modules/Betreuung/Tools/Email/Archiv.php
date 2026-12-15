@@ -165,7 +165,7 @@ class Archiv
     }
 
     /**
-     * paperless-Korrespondent der ersten Adresse, die zu einer Institution oder Kontaktperson gehört.
+     * paperless-Korrespondent der ersten Adresse, die zu einer Institution oder Person gehört.
      *
      * @param list<string> $adressen
      */

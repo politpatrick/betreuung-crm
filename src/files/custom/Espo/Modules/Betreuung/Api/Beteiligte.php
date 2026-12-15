@@ -59,7 +59,7 @@ class Beteiligte implements Action
         $ziel = isset(BeteiligteTool::LINKS[$typ]) && $id !== '' ? $this->entityManager->getEntityById($typ, $id) : null;
 
         if (!$ziel) {
-            throw new BadRequest('Institution bzw. Kontaktperson fehlt.');
+            throw new BadRequest('Institution bzw. Person fehlt.');
         }
 
         if (!$this->acl->checkEntityRead($ziel)) {

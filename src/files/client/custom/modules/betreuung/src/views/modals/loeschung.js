@@ -3,7 +3,7 @@
  * Copyright (c) 2026 Patrick
  * SPDX-License-Identifier: AGPL-3.0-or-later
  *
- * Akte zur Löschung freigeben (Plan 14b, ADR 0018): zeigt, was endgültig gelöscht wird (Einträge, Kontaktpersonen nur
+ * Akte zur Löschung freigeben (Plan 14b, ADR 0018): zeigt, was endgültig gelöscht wird (Einträge, Personen nur
  * dieser Akte, paperless), bietet vorher das Übergabepaket an und löscht erst nach Bestätigung. Danach bleibt nur das
  * Löschprotokoll ohne Namen.
  */
@@ -14,7 +14,7 @@ define('betreuung:views/modals/loeschung', ['views/modal'], function (ModalView)
     const ARTEN = {BetreuungMerkmal: 'Stammblatt-Zeilen', BetreuungAngabe: 'Angaben', BetreuungZiel: 'Ziele', BetreuungZahlung: 'Zahlungen',
         BetreuungVermoegen: 'Vermögensposten', BetreuungVermoegensstand: 'Vermögensstände', BetreuungBuchung: 'Kontobewegungen',
         BetreuungGenehmigung: 'Genehmigungen', BetreuungAbrechnung: 'Vergütungsabrechnungen', Case: 'Vorgänge', Task: 'Aufgaben',
-        Meeting: 'Termine', Call: 'Telefonate', Email: 'E-Mails', Document: 'Dokumente', Contact: 'Kontaktpersonen',
+        Meeting: 'Termine', Call: 'Telefonate', Email: 'E-Mails', Document: 'Dokumente', Contact: 'Personen',
         Note: 'Verlaufseinträge', Attachment: 'Dateien'};
 
     return class extends ModalView {
@@ -47,7 +47,7 @@ define('betreuung:views/modals/loeschung', ['views/modal'], function (ModalView)
                 <p><strong>${esc(p.name)}</strong> (Akte ${esc(p.aktennummer)}, ${esc(p.status)}) – Aufbewahrung bis ${datum(p.aufbewahrungBis)}.</p>
                 <p>Endgültig gelöscht werden (nicht wiederherstellbar):</p>
                 <ul><li>die Akte mit allen Angaben</li>${zeilen}</ul>
-                ${u.kontakte.length ? `<p>Kontaktpersonen nur dieser Akte: ${u.kontakte.map(k => esc(k.name)).join(', ')}</p>` : ''}
+                ${u.kontakte.length ? `<p>Personen nur dieser Akte: ${u.kontakte.map(k => esc(k.name)).join(', ')}</p>` : ''}
                 ${u.dokumenteBleiben ? `<p>${u.dokumenteBleiben} Dokument(e) gehören auch zu anderen Personen – dort bleibt nur die Verknüpfung weg.</p>` : ''}
                 ${paperless}
                 <p class="small text-muted">Institutionen im Adressbuch bleiben. Es bleibt ein Löschprotokoll ohne Namen (Aktennummer,

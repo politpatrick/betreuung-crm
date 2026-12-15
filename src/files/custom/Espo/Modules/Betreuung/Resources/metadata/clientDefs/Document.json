@@ -71,9 +71,6 @@
         }
     ],
     "color": "#A2845E",
-    "views": {
-        "list": "betreuung:views/document/list"
-    },
     "aktionen": {
         "gruppen": [
             {

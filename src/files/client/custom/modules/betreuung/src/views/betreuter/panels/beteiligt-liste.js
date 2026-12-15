@@ -3,7 +3,7 @@
  * Copyright (c) 2026 Patrick
  * SPDX-License-Identifier: AGPL-3.0-or-later
  *
- * Listen Institutionen/Kontaktpersonen unter „Allgemein“ mit der Rolle in der Akte; „Rolle in der Akte“ im Zeilenmenü
+ * Listen Institutionen/Personen unter „Allgemein“ mit der Rolle in der Akte; „Rolle in der Akte“ im Zeilenmenü
  * öffnet den Dialog „Beteiligte/n bearbeiten“, „Frist vor Rollenende“ legt eine Aufgabe vier Wochen vor „bis“ an, „+“ den Dialog „Beteiligte/n hinzufügen“ (mit Rolle). Ändern sich Beteiligte anderswo (Stammblatt-Karten), lädt die Liste neu.
  */
 define('betreuung:views/betreuter/panels/beteiligt-liste', ['views/record/panels/relationship', 'helpers/record-modal'],
@@ -18,7 +18,7 @@ define('betreuung:views/betreuter/panels/beteiligt-liste', ['views/record/panels
             this.listenTo(this.model, 'bt-beteiligte', () => this.collection && this.collection.fetch());
         }
 
-        /** „+“: Beteiligte/n mit Rolle hinzufügen (Institution oder Kontaktperson wählen oder neu anlegen). */
+        /** „+“: Beteiligte/n mit Rolle hinzufügen (Institution oder Person wählen oder neu anlegen). */
         actionCreateRelated() {
             this.createView('beteiligung', 'betreuung:views/modals/beteiligung', {
                 personId: this.model.id,

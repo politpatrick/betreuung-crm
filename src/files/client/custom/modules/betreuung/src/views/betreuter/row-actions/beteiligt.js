@@ -3,7 +3,7 @@
  * Copyright (c) 2026 Patrick
  * SPDX-License-Identifier: AGPL-3.0-or-later
  *
- * Zeilenmenü der Listen Institutionen/Kontaktpersonen an der Person: zuerst „Rolle in der Akte“ (Rolle, Zusatz,
+ * Zeilenmenü der Listen Institutionen/Personen an der Person: zuerst „Rolle in der Akte“ (Rolle, Zusatz,
  * seit/bis, Notfallkontakt, Aktenzeichen, Nachweise), bei Rollen mit „bis“ „Frist vor Rollenende“, dann die Aktionen von
  * EspoCRM.
  */

@@ -1,6 +1,6 @@
 // Browserprüfung echter Masken über das DevTools-Protokoll (ohne Abhängigkeiten): meldet sich mit dem Claude-Konto aus
 // dienste.env in EspoCRM an und arbeitet Schritte ab. Aufruf:
-//   node tools/browser.mjs <Ausgabeordner> 'geh:#Betreuter/view/<id>' 'klick:<css>[|Text]' 'maus:<x>,<y>' 'paperless:/<pfad>' 'tipp:<css>|Wert' 'warte:<ms>' 'js:<Ausdruck>' 'bild:<name>' 'handy:' 'fenster:1280x720' 'schema:dark|light' 'medien:prefers-reduced-motion=reduce,…'
+//   node tools/browser.mjs <Ausgabeordner> 'geh:#Betreuter/view/<id>' 'klick:<css>[|Text]' 'maus:<x>,<y>' 'paperless:/<pfad>' 'tipp:<css>|Wert' 'tasten:<Text>' 'warte:<ms>' 'js:<Ausdruck>' 'bild:<name>' 'handy:' 'fenster:1280x720' 'schema:dark|light' 'medien:prefers-reduced-motion=reduce,…'
 // Chromium aus dem Playwright-Cache (CHROME= überschreibt), EspoCRM unter ESPO_URL (Standard http://localhost:8090),
 // Browsersprache mit BROWSER_LANG (z. B. en-US).
 // Nur mit Beispielpersonen (Musterstadt) arbeiten; angelegte Testeinträge danach entfernen.
@@ -30,7 +30,8 @@ await new Promise(r => ws.onopen = r);
 // in die Konsole, bei App/user samt Sitzungs-Token (so kam es zu den „abgeschnittenen“ JS-Fehlern, Plan 39)
 const meldung = t => String(t ?? '').replace(/"([A-Za-z]*(token|password|passwort|secret|key)[A-Za-z]*)"\s*:\s*"[^"]*"/gi, '"$1":"…"').slice(0, 300);
 ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && offen.has(m.id)) { offen.get(m.id)(m); offen.delete(m.id); }
-  if (m.method === 'Runtime.exceptionThrown') fehler.push(meldung(m.params.exceptionDetails.exception?.description?.split('\n')[0] || m.params.exceptionDetails.text));
+  if (m.method === 'Runtime.exceptionThrown') { const d = m.params.exceptionDetails, f = d.stackTrace?.callFrames?.[0];
+    fehler.push(meldung((d.exception?.description?.split('\n')[0] || d.text) + (f ? ` @ ${f.url.split('/').pop()}:${f.lineNumber + 1}:${f.columnNumber + 1}` : ''))); }
   if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') fehler.push(meldung(m.params.args.map(a => a.value ?? a.description).join(' '))); };
 const cdp = (method, params = {}) => new Promise(r => { const n = ++id; offen.set(n, r); ws.send(JSON.stringify({id: n, method, params})); });
 const js = async expr => (await cdp('Runtime.evaluate', {expression: expr, awaitPromise: true, returnByValue: true})).result?.result?.value;
@@ -90,6 +91,10 @@ for (const s of schritte) {
     const [x, y] = wert.split(',').map(Number);
     for (const type of ['mousePressed', 'mouseReleased']) await cdp('Input.dispatchMouseEvent', {type, x, y, button: 'left', clickCount: 1});
     await warte(500); console.log('maus', wert);
+  }
+  if (art === 'tasten') { // echte Tastendrücke ins fokussierte Feld (tipp: setzt nur den Wert und umgeht Tastatur-Handler)
+    for (const z of wert) { await cdp('Input.dispatchKeyEvent', {type: 'keyDown', key: z, text: z}); await cdp('Input.dispatchKeyEvent', {type: 'keyUp', key: z}); }
+    await warte(300); console.log('tasten', wert);
   }
   if (art === 'handy') { await cdp('Emulation.setDeviceMetricsOverride', {width: 390, height: 844, deviceScaleFactor: 2, mobile: true}); await warte(800); console.log('handy', true); }
   if (art === 'warte') await warte(+wert);
