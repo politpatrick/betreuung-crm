@@ -14,7 +14,8 @@ use Espo\Core\Utils\Config\ConfigWriter;
  * Menü: den Eintrag aus 1.15.0 (Vorgangsvorlage) entfernen und einmalig je Funktion den Menüpunkt setzen – „Vorlagen“
  * (fasst die Vorlagen-Einträge zusammen), „Registrierung“, „Vertretungen“, „Auswertungen“, „Unterwegs“. Ein Merker in
  * der Config verhindert, dass ein von Hand entfernter Menüpunkt wiederkommt. Seit 1.47.2 stehen Vergütungsabrechnungen,
- * Registrierung, Vertretungen und Auswertungen unter einem Menüpunkt „Organisation“ (Seite mit Reitern).
+ * Registrierung, Vertretungen und Auswertungen unter einem Menüpunkt „Organisation“ (Seite mit Reitern). Seit 1.74.0
+ * gilt einmalig die Reihenfolge der Tabs der Mac-App (REIHENFOLGE).
  */
 class Menue implements Schritt
 {
@@ -28,6 +29,29 @@ class Menue implements Schritt
 
     /** Listen unter „Verzeichnis“ (Wunsch des Nutzers, 14.12.2026) */
     public const VERZEICHNIS = ['Case', 'Task', 'Meeting', 'Document', 'Account', 'Contact'];
+
+    /**
+     * Reihenfolge wie die Tabs der Mac-App (Wunsch des Nutzers, 15.12.2026), dem Arbeitstag nach: was hereinkommt
+     * (Posteingang, E-Mail), die Akten (Betreute Personen, Unterwegs), Termine (Kalender), Nachschlagen (Verzeichnis),
+     * dann das Seltene (Organisation, Vorlagen). Die Startseite ist das Haus oben im Menü bzw. der Tab „Büro“.
+     */
+    public const REIHENFOLGE = ['BetreuungPosteingang', 'Email', 'Betreuter', 'BetreuungUnterwegs', 'Calendar',
+        'BetreuungVerzeichnis', 'BetreuungOrganisation', 'BetreuungVorlagen'];
+
+    /**
+     * Bekannte Menüpunkte nach REIHENFOLGE vorn, alle übrigen (eigene, Trenner) dahinter in ihrer Reihenfolge; fehlende
+     * kommen nicht hinzu.
+     *
+     * @param list<string|object> $tabList
+     * @return list<string|object>
+     */
+    public static function ordnen(array $tabList): array
+    {
+        $bekannt = array_values(array_filter(self::REIHENFOLGE, fn ($t) => in_array($t, $tabList, true)));
+        $rest = array_values(array_filter($tabList, fn ($t) => !is_string($t) || !in_array($t, self::REIHENFOLGE, true)));
+
+        return array_merge($bekannt, $rest);
+    }
 
     /**
      * Die Organisations-Menüpunkte durch „Organisation“ an der Stelle des ersten ersetzen (sonst ans Ende).
@@ -127,7 +151,15 @@ class Menue implements Schritt
             $configWriter->set('betreuungVerzeichnisMenue', true);
         }
 
-        if ($neu !== $tabList || $menueNeu || $registrierungNeu || $unterwegsNeu || $organisationNeu || $verzeichnisNeu) {
+        // Einmalig (1.74.0): Reihenfolge wie die Tabs der Mac-App; spätere eigene Umstellungen bleiben
+        $reihenfolgeNeu = !$config->get('betreuungMenueReihenfolge');
+
+        if ($reihenfolgeNeu) {
+            $neu = self::ordnen($neu);
+            $configWriter->set('betreuungMenueReihenfolge', true);
+        }
+
+        if ($neu !== $tabList || $menueNeu || $registrierungNeu || $unterwegsNeu || $organisationNeu || $verzeichnisNeu || $reihenfolgeNeu) {
             $configWriter->set('tabList', $neu);
             $configWriter->save();
         }

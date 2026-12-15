@@ -7,7 +7,7 @@
  * (Briefvorlagen mit den Daten der Person, Vorgang der Aufgabe) und „Dokument verknüpfen“. Neue Briefe aus der Aufgabe
  * liegen automatisch hier.
  */
-define('betreuung:views/task/panels/dokumente', ['views/record/panels/bottom'], function (BottomPanel) {
+define('betreuung:views/task/panels/dokumente', ['views/record/panels/bottom', 'betreuung:editor'], function (BottomPanel, Editor) {
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
     const datum = d => d ? d.slice(0, 10).split('-').reverse().join('.') : '';
@@ -70,7 +70,7 @@ define('betreuung:views/task/panels/dokumente', ['views/record/panels/bottom'], 
                     <td class="text-muted small" style="width: 1%; white-space: nowrap">${datum(d.dokumentDatum || d.createdAt)}</td>
                     <td style="width: 1%; white-space: nowrap">
                         ${BEARBEITBAR.includes(String(d.fileName || '').toLowerCase().split('.').pop())
-                            ? `<a class="btn btn-default btn-xs" href="#BetreuungEditor/edit/${esc(d.id)}"><span class="fas fa-pen fa-sm"></span> Bearbeiten</a>` : ''}
+                            ? `<a class="btn btn-default btn-xs" href="${Editor.adresse(d.id)}"><span class="fas fa-pen fa-sm"></span> Bearbeiten</a>` : ''}
                         ${this.darf ? `<button type="button" class="btn btn-link btn-xs" data-loesen="${esc(d.id)}" title="Von der Aufgabe lösen">×</button>` : ''}
                     </td></tr>`).join('')}</tbody></table>`
                 : '<span class="text-muted">Noch keine Dokumente. „Brief/Dokument erstellen“ oder „Dokument verknüpfen“ oben rechts.</span>');

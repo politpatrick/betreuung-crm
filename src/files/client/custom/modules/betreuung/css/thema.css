@@ -847,3 +847,12 @@ button {
 .bt-rs-inhalt > .page-header:has(> h3:only-child) {
   display: none;
 }
+
+/* Mac-App (Wunsch des Nutzers, 15.12.2026): die Tabs der App ersetzen das Menü links; Suche, Neu, Benachrichtigungen
+   und Benutzermenü oben bleiben. Die App setzt html.bt-app vor dem ersten Zeichnen (WKUserScript), im Browser nie. */
+html.bt-app #navbar .navbar-header,
+html.bt-app #navbar .navbar-left-container { display: none !important; }
+html.bt-app #navbar .navbar { width: 0 !important; min-width: 0 !important; border: 0 !important; background: transparent !important; }
+html.bt-app #navbar ul.navbar-right { margin-left: 0 !important; }
+html.bt-app #content,
+html.bt-app #footer { padding-left: 15px !important; margin-left: 0 !important; }

@@ -9,6 +9,7 @@
         "client/custom/modules/betreuung/lib/spaltenfilter-start.js",
         "client/custom/modules/betreuung/lib/aktionsleiste-start.js",
         "client/custom/modules/betreuung/lib/zurueck-start.js",
-        "client/custom/modules/betreuung/lib/verzeichnis-start.js"
+        "client/custom/modules/betreuung/lib/verzeichnis-start.js",
+        "client/custom/modules/betreuung/lib/app-reiter-start.js"
     ]
 }

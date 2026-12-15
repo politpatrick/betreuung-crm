@@ -1,5 +1,5 @@
-// Eine Webansicht mit allem, was die Oberflächen von CRM, paperless und ONLYOFFICE vom Browser erwarten: Popups als
-// eigenes Fenster (Anmeldung), Dateiauswahl zum Hochladen, Downloads in den Download-Ordner, Rückfragen von JavaScript.
+// Eine Webansicht mit allem, was die Oberflächen von CRM, paperless und ONLYOFFICE vom Browser erwarten: Popups mit
+// Größe als eigenes Fenster (Anmeldung), andere neue Fenster und ⌘-Klicks als Reiter, Dateiauswahl zum Hochladen, Downloads in den Download-Ordner, Rückfragen von JavaScript.
 // Alle Ansichten teilen den Standard-Datenspeicher, damit die Anmeldung bleibt.
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import AppKit
@@ -16,6 +16,42 @@ func ohneParameter(_ url: URL?) -> String {
     return teile.string ?? "-"
 }
 
+/// Kontextmenü: „… in neuem Fenster öffnen“ öffnet in der App einen Tab (Browser, window.open ohne Größe) – so heißt es
+/// auch (Wunsch des Nutzers, 15.12.2026)
+final class Webseite: WKWebView {
+    private static let tabStattFenster = [
+        "WKMenuItemIdentifierOpenLinkInNewWindow": "Link in neuem Tab öffnen",
+        "WKMenuItemIdentifierOpenImageInNewWindow": "Bild in neuem Tab öffnen",
+        "WKMenuItemIdentifierOpenMediaInNewWindow": "Video in neuem Tab öffnen",
+        "WKMenuItemIdentifierOpenFrameInNewWindow": "Rahmen in neuem Tab öffnen",
+    ]
+
+    override func willOpenMenu(_ menu: NSMenu, with event: NSEvent) {
+        for eintrag in menu.items {
+            if let titel = eintrag.identifier.flatMap({ Self.tabStattFenster[$0.rawValue] }) { eintrag.title = titel }
+        }
+        super.willOpenMenu(menu, with: event)
+    }
+}
+
+/// Empfänger der Nachricht „betreuung“ aus dem CRM: {schluessel, adresse}. Eigene Klasse mit schwachem Verweis, weil
+/// WebKit Empfänger festhält.
+final class Nachrichten: NSObject, WKScriptMessageHandler {
+    private weak var arbeitsplatz: Arbeitsplatz?
+
+    init(arbeitsplatz: Arbeitsplatz) {
+        self.arbeitsplatz = arbeitsplatz
+    }
+
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        MainActor.assumeIsolated {
+            guard let werte = message.body as? [String: Any], let text = werte["adresse"] as? String,
+                  let url = URL(string: text) else { return }
+            arbeitsplatz?.oeffnen(schluessel: werte["schluessel"] as? String, url)
+        }
+    }
+}
+
 @MainActor
 final class Browser: NSObject {
     let webView: WKWebView
@@ -23,21 +59,30 @@ final class Browser: NSObject {
     private weak var fenster: NSWindow?   // nur bei Popups: das eigene Fenster
     private var popups: [Browser] = []
     private var anmeldung: Anmeldung?
+    /// Seite, die erst geladen wird, wenn der Tab zum ersten Mal gewählt ist
+    private var startadresse: URL?
 
-    init(arbeitsplatz: Arbeitsplatz, startadresse: URL) {
+    /// sofort false: erst laden, wenn der Tab gebraucht wird (vorbereiten)
+    init(arbeitsplatz: Arbeitsplatz, startadresse: URL, sofort: Bool = true) {
         let konfiguration = WKWebViewConfiguration()
         konfiguration.websiteDataStore = .default()
         konfiguration.preferences.javaScriptCanOpenWindowsAutomatically = true
-        self.webView = WKWebView(frame: .zero, configuration: konfiguration)
+        // Das CRM meldet, in welchen Tab eine Seite gehört (betreuung:app-reiter); Popups und Tabs aus window.open
+        // erben die Konfiguration samt Empfänger
+        konfiguration.userContentController.add(Nachrichten(arbeitsplatz: arbeitsplatz), name: "betreuung")
+        // Kennzeichen vor dem ersten Zeichnen: das CRM blendet in der App sein Menü aus, die Tabs ersetzen es (thema.css)
+        konfiguration.userContentController.addUserScript(WKUserScript(
+            source: "document.documentElement.classList.add('bt-app')", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        self.webView = Webseite(frame: .zero, configuration: konfiguration)
         self.arbeitsplatz = arbeitsplatz
         super.init()
         einrichten()
-        laden(startadresse)
+        if sofort { laden(startadresse) } else { self.startadresse = startadresse }
     }
 
-    /// Popup: WebKit gibt die Konfiguration vor, damit window.opener erhalten bleibt
-    private init(arbeitsplatz: Arbeitsplatz, konfiguration: WKWebViewConfiguration) {
-        self.webView = WKWebView(frame: .zero, configuration: konfiguration)
+    /// Popup oder Reiter aus window.open: WebKit gibt die Konfiguration vor, damit window.opener erhalten bleibt
+    init(arbeitsplatz: Arbeitsplatz, konfiguration: WKWebViewConfiguration) {
+        self.webView = Webseite(frame: .zero, configuration: konfiguration)
         self.arbeitsplatz = arbeitsplatz
         super.init()
         einrichten()
@@ -51,7 +96,18 @@ final class Browser: NSObject {
     }
 
     func laden(_ url: URL) {
+        startadresse = nil
         webView.load(URLRequest(url: url))
+    }
+
+    /// Tab gewählt: vorgemerkte Seite jetzt laden
+    func vorbereiten() {
+        if let url = startadresse { laden(url) }
+    }
+
+    /// Neue Startadresse (Einstellungen): geladene Tabs laden neu, vorgemerkte merken sie sich
+    func neuStarten(_ url: URL) {
+        if startadresse != nil { startadresse = url } else { laden(url) }
     }
 
     private func popupOeffnen(_ popup: Browser, merkmale: WKWindowFeatures) {
@@ -77,13 +133,25 @@ extension Browser: WKUIDelegate {
             NSWorkspace.shared.open(url)
             return nil
         }
+        // „In paperless öffnen“ aus dem Büro (target=_blank) und umgekehrt: im festen Reiter des anderen Dienstes
+        if let url = navigationAction.request.url, fenster == nil, arbeitsplatz.imFestenReiter(url, von: webView.url) {
+            return nil
+        }
+        // Mit Größe (Anmelde-Popup des CRM: width=800,height=800) ein Fenster, sonst ein Reiter
+        guard windowFeatures.width != nil || windowFeatures.height != nil else {
+            return arbeitsplatz.reiterOeffnen(konfiguration: configuration)
+        }
         let popup = Browser(arbeitsplatz: arbeitsplatz, konfiguration: configuration)
         popupOeffnen(popup, merkmale: windowFeatures)
         return popup.webView
     }
 
     func webViewDidClose(_ webView: WKWebView) {
-        fenster?.close()
+        if let fenster {
+            fenster.close()
+        } else {
+            arbeitsplatz.schliessen(webView: webView)
+        }
     }
 
     func webView(_ webView: WKWebView, runOpenPanelWith parameters: WKOpenPanelParameters,
@@ -146,6 +214,18 @@ extension Browser: WKNavigationDelegate {
         // Links aus dem CRM auf fremde Seiten (Karten, Webseiten von Institutionen) im Standardbrowser
         if navigationAction.navigationType == .linkActivated, !arbeitsplatz.istEigen(url) {
             NSWorkspace.shared.open(url)
+            return .cancel
+        }
+
+        // ⌘-Klick auf einen eigenen Link: Reiter dahinter, mit ⇧ vorn (wie in Safari)
+        if navigationAction.navigationType == .linkActivated, navigationAction.modifierFlags.contains(.command), fenster == nil {
+            arbeitsplatz.reiterOeffnen(url, vorn: navigationAction.modifierFlags.contains(.shift))
+            return .cancel
+        }
+
+        // Gewöhnlicher Link in den anderen Dienst: in dessen festem Reiter, die Seite hier bleibt stehen
+        if navigationAction.navigationType == .linkActivated, navigationAction.targetFrame?.isMainFrame == true, fenster == nil,
+           arbeitsplatz.imFestenReiter(url, von: webView.url) {
             return .cancel
         }
         return .allow

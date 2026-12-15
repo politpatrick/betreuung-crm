@@ -5,7 +5,7 @@
  *
  * Akte drucken: Bereiche und Stichtag wählen; der Auszug entsteht als PDF-Dokument bei der Person und öffnet sich.
  */
-define('betreuung:views/modals/akte-drucken', ['views/modal', 'betreuung:datum-eingabe'], function (ModalView, Datum) {
+define('betreuung:views/modals/akte-drucken', ['views/modal', 'betreuung:datum-eingabe', 'betreuung:editor'], function (ModalView, Datum, Editor) {
 
     const BEREICHE = [['stammdaten', 'Stammdaten und Betreuung'], ['stammblatt', 'Stammblatt'], ['beteiligte', 'Beteiligte'],
         ['ziele', 'Ziele und Maßnahmen'], ['finanzen', 'Finanzen'], ['vorgaenge', 'Vorgänge und Aufgaben'],
@@ -40,7 +40,7 @@ define('betreuung:views/modals/akte-drucken', ['views/modal', 'betreuung:datum-e
                 .then(r => {
                     Espo.Ui.notify(false);
                     this.close();
-                    this.getRouter().navigate(`#BetreuungEditor/edit/${r.id}`, {trigger: true});
+                    Editor.oeffnen(this.getRouter(), r.id);
                 })
                 .catch(() => {
                     Espo.Ui.notify(false);

@@ -41,5 +41,11 @@ check('Menü: sechs Listen → „Verzeichnis“ an der Stelle der ersten', Menu
 check('Menü nach der Installation: Verzeichnis statt der sechs Listen', [in_array('BetreuungVerzeichnis', $config->get('tabList'), true),
     array_values(array_intersect(Menue::VERZEICHNIS, $config->get('tabList')))], [true, []]);
 
+check('Menü: Reihenfolge wie die Tabs der App, eigene Punkte dahinter', Menue::ordnen(['BetreuungPosteingang', 'Betreuter',
+    'BetreuungUnterwegs', 'BetreuungVerzeichnis', 'Eigenes', 'BetreuungOrganisation', 'Calendar', 'Email', 'BetreuungVorlagen']),
+    ['BetreuungPosteingang', 'Email', 'Betreuter', 'BetreuungUnterwegs', 'Calendar', 'BetreuungVerzeichnis', 'BetreuungOrganisation',
+        'BetreuungVorlagen', 'Eigenes']);
+check('Menü ohne E-Mail: nichts hinzugefügt', Menue::ordnen(['Calendar', 'Betreuter']), ['Betreuter', 'Calendar']);
+
 $t->ende();
 fertig();

@@ -13,9 +13,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.73.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.74.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.73.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.74.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -799,7 +799,7 @@ eintragen (der Probelauf hinterlegt stattdessen das gesicherte Token neu).
 
 ## Mac-App (Machbarkeitsstand)
 
-`app-swiftui/` bündelt CRM und paperless in einem Fenster mit Seitenleiste (ADR 0022); sie zeigt die Weboberflächen und
+`app-swiftui/` bündelt CRM und paperless in einem Fenster mit Reitern (ADR 0022); sie zeigt die Weboberflächen und
 baut nichts nach. Bauen ohne Xcode (Command Line Tools genügen) und starten:
 
 ```bash
@@ -807,6 +807,27 @@ bash app-swiftui/bauen.sh
 open app-swiftui/build/Betreuung.app
 ```
 
+- **Tabs:** fest vorn, in derselben Reihenfolge wie das Menü des CRM: **Büro** (Startseite), **Posteingang**,
+  **E-Mail**, **Betreute**, **Unterwegs**, **Kalender**, **Verzeichnis**, **Organisation**, **Vorlagen** und
+  **Archiv** (paperless), mit ⌘1 bis ⌘9 und ⌘0 fürs Archiv. Die Reihenfolge folgt dem Arbeitstag: was hereinkommt,
+  die Akten, Termine, Nachschlagen, das Seltene, zuletzt das Archiv. Ein Tab lädt
+  erst, wenn du ihn zum ersten Mal öffnest. Die Tabs ersetzen in der App das Menü links im CRM; Suche, „+“,
+  Benachrichtigungen und Benutzermenü oben bleiben.
+- **Jede Seite hat ihren Tab:** Ein Link führt in den Tab, zu dem die Seite gehört, von wo aus auch immer. Vorgänge,
+  Aufgaben, Kontaktnachweise, Dokumente, Institutionen und Kontakte gehören ins **Verzeichnis** (Listen wie „alle 13“
+  öffnen dort den passenden Reiter), Vergütung, Registrierung, Vertretungen und Auswertungen in die **Organisation**,
+  die Vorlagen in die **Vorlagen**, E-Mails in **E-Mail**. So bleibt jeder feste Tab bei seinem Thema.
+- **Eigene Tabs:** jede betreute Person und jedes Dokument im Editor (ONLYOFFICE) öffnet sich in einem eigenen Tab
+  mit ihrem Namen; ist sie schon offen, wechselt die App dorthin. Im Tab einer Person bleiben ihre Vorgänge, Aufgaben
+  und Dokumente beim Weiterklicken in der Akte; Listen und Menüpunkte öffnen auch dort ihren Tab. Personen in
+  „Unterwegs“ bleiben im Tab „Unterwegs“. Welche Seite wohin gehört, entscheidet das CRM (`betreuung:app-reiter`); im
+  Browser ändert sich nichts.
+- **Weitere Tabs:** ⌘-Klick öffnet einen Link dahinter, ⌘⇧-Klick vorn, ebenso per Rechtsklick „Link in neuem Tab
+  öffnen“ und Seiten, die das CRM in einem neuen Fenster öffnet (z. B. das PDF). Ein Link ins jeweils andere System
+  („In paperless öffnen“) öffnet den Tab „Archiv“ bzw. „Büro“. ⌘W schließt den Tab, ⌃⇥ und ⌃⇧⇥ (oder ⌘⇧] und
+  ⌘⇧[) blättern. Die Tabs stehen in der Fenster-Toolbar, der Fenstertitel ist ausgeblendet. Wird es eng, zeigen die
+  festen Tabs nur ihr Symbol; „⌄“ am Ende der Leiste listet alle Personen- und Editor-Tabs. Das
+  Anmeldefenster bleibt ein eigenes Fenster.
 - **Serveradressen** unter Betreuung → Einstellungen (⌘,), Standard `http://localhost:8090` und `http://localhost:8000`.
 - **Anmeldung mit Passkey:** „Anmelden“ im CRM öffnet die Anmeldung bei Pocket ID im Systemfenster (dort gehen
   Passkeys, in eingebetteten Webansichten nicht); ebenso „Pocket ID“ auf der Anmeldeseite von paperless. Der Passkey

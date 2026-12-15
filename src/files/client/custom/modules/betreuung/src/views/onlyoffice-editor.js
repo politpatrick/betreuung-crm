@@ -62,6 +62,8 @@ define('betreuung:views/onlyoffice-editor', ['view'], function (View) {
             Espo.Ajax.getRequest(`Betreuung/onlyoffice/editor/${this.options.documentId}`)
                 .then(r => {
                     this.$el.find('.bt-oo-title').text(r.documentName);
+                    // Name im Browser-Tab bzw. im Tab der Mac-App
+                    this.setPageTitle(r.documentName);
 
                     return ladeApi(r.apiUrl).then(() => {
                         if (this.isRemoved()) {

@@ -5,7 +5,7 @@
  *
  * Aktion „In ONLYOFFICE öffnen“ am Dokument.
  */
-define('betreuung:handlers/onlyoffice', ['action-handler'], function (ActionHandler) {
+define('betreuung:handlers/onlyoffice', ['action-handler', 'betreuung:editor'], function (ActionHandler, Editor) {
 
     const TYPEN = ['docx', 'doc', 'odt', 'rtf', 'txt', 'xlsx', 'xls', 'ods', 'csv', 'pptx', 'ppt', 'odp', 'pdf'];
 
@@ -18,7 +18,7 @@ define('betreuung:handlers/onlyoffice', ['action-handler'], function (ActionHand
         }
 
         oeffnen() {
-            this.view.getRouter().navigate(`#BetreuungEditor/edit/${this.view.model.id}`, {trigger: true});
+            Editor.oeffnen(this.view.getRouter(), this.view.model.id);
         }
     };
 });

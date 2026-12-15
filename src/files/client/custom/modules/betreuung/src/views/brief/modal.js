@@ -10,8 +10,8 @@
  * dann das übrige Adressbuch; „+“ legt eine fehlende Institution oder einen Kontakt an. Hat die Vorlage Rückfragen
  * (Plan 2c.5), stehen sie unter der Vorlage, vorbelegt mit den letzten Antworten für diese Person.
  */
-define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', 'helpers/record-modal', 'betreuung:email-versand', 'betreuung:datum-eingabe'],
-    function (ModalView, Suche, RecordModal, Versand, Datum) {
+define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', 'helpers/record-modal', 'betreuung:email-versand', 'betreuung:datum-eingabe',
+    'betreuung:editor'], function (ModalView, Suche, RecordModal, Versand, Datum, Editor) {
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
         ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -236,7 +236,7 @@ define('betreuung:views/brief/modal', ['views/modal', 'betreuung:suchauswahl', '
         }
 
         actionErstellen() {
-            this.erstellen(r => this.getRouter().navigate(`#BetreuungEditor/edit/${r.id}`, {trigger: true}));
+            this.erstellen(r => Editor.oeffnen(this.getRouter(), r.id));
         }
 
         /** Brief erzeugen und gleich per E-Mail senden (Plan 12): Anhang als PDF, Empfänger des Briefs vorgewählt. */

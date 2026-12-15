@@ -9,26 +9,26 @@ struct Einstellungen: View {
 
     /// Eingaben, solange sie noch nicht übernommen sind (ohne @State, siehe BetreuungApp)
     final class Formular: ObservableObject {
-        @Published var eingaben: [Bereich: String] = [:]
-        @Published var fehler: Bereich?
+        @Published var eingaben: [Dienst: String] = [:]
+        @Published var fehler: Dienst?
     }
 
     var body: some View {
         Form {
-            ForEach(Bereich.allCases) { bereich in
-                TextField(bereich.titel, text: Binding(
-                    get: { formular.eingaben[bereich] ?? arbeitsplatz.adresse(bereich).absoluteString },
-                    set: { formular.eingaben[bereich] = $0 }
+            ForEach(Dienst.allCases) { dienst in
+                TextField(dienst.titel, text: Binding(
+                    get: { formular.eingaben[dienst] ?? arbeitsplatz.adresse(dienst).absoluteString },
+                    set: { formular.eingaben[dienst] = $0 }
                 ))
-                .onSubmit { uebernehmen(bereich) }
-                if formular.fehler == bereich {
+                .onSubmit { uebernehmen(dienst) }
+                if formular.fehler == dienst {
                     Text("Bitte eine vollständige Adresse mit http:// oder https:// eingeben.")
                         .font(.callout).foregroundStyle(.red)
                 }
             }
             HStack {
                 Spacer()
-                Button("Übernehmen") { Bereich.allCases.forEach(uebernehmen) }
+                Button("Übernehmen") { Dienst.allCases.forEach(uebernehmen) }
                     .keyboardShortcut(.defaultAction)
             }
         }
@@ -36,13 +36,13 @@ struct Einstellungen: View {
         .frame(width: 460)
     }
 
-    private func uebernehmen(_ bereich: Bereich) {
-        guard let text = formular.eingaben[bereich] else { return }
-        if arbeitsplatz.adresseSetzen(text, fuer: bereich) {
-            formular.eingaben[bereich] = nil
-            if formular.fehler == bereich { formular.fehler = nil }
+    private func uebernehmen(_ dienst: Dienst) {
+        guard let text = formular.eingaben[dienst] else { return }
+        if arbeitsplatz.adresseSetzen(text, fuer: dienst) {
+            formular.eingaben[dienst] = nil
+            if formular.fehler == dienst { formular.fehler = nil }
         } else {
-            formular.fehler = bereich
+            formular.fehler = dienst
         }
     }
 }

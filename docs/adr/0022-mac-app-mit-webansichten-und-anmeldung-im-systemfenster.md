@@ -22,8 +22,20 @@ http-Rücksprünge. Ein eigenes Schema als Rücksprung-Adresse bei Pocket ID sch
 
 ## Entscheidung
 
-- **App:** SwiftUI, Swift Package in `app-swiftui/`, ein Fenster mit Seitenleiste (CRM, paperless), alle Ansichten
-  bleiben geladen. Die Ansichten können, was die Oberflächen erwarten: Popups als Fenster, Dateiauswahl, Downloads,
+- **App:** SwiftUI, Swift Package in `app-swiftui/`, ein Fenster mit Tabs oben (zuerst Seitenleiste; Tabs auf Wunsch
+  des Nutzers, 15.12.2026). Fest: Büro (Startseite), jeder Menüpunkt des CRM (Posteingang, E-Mail, Betreute,
+  Unterwegs, Kalender, Verzeichnis, Organisation, Vorlagen) und Archiv (paperless) – dieselbe Reihenfolge wie das Menü des CRM (`Migration/Menue::REIHENFOLGE`), feste Tabs laden
+  erst beim ersten Öffnen. Jede Seite hat ihren Tab: Vorgänge, Aufgaben, Kontaktnachweise, Dokumente, Institutionen,
+  Kontakte ins Verzeichnis, Vergütung usw. in die Organisation, Vorlagen in die Vorlagen – sonst zöge jeder feste Tab
+  eine eigene Spur durchs CRM (Rückmeldung des Nutzers). Dahinter eigene Tabs je betreuter Person und Dokument im
+  Editor; in der Akte bleiben ihre Vorgänge, Aufgaben … beim Weiterklicken im Tab der Person. Personen in „Unterwegs“
+  bleiben in dessen Tab. Welche Seite in welchen Tab gehört,
+  entscheidet das CRM (`betreuung:app-reiter`, Klicks abgefangen in `lib/app-reiter-start.js`) und meldet es der App
+  über `window.webkit.messageHandlers.betreuung` ({schluessel, adresse}); die App nimmt nur Adressen des CRM an. Im
+  Browser gibt es die Nachricht nicht, dort bleibt alles beim Alten. Links ins jeweils andere System öffnen dessen
+  festen Tab; die Tabs ersetzen in der App das Menü links im CRM (Klasse `bt-app`, von der App vor dem ersten Zeichnen
+  gesetzt, Regeln in `thema.css`); ⌘-Klick, „Link in neuem Tab öffnen“ und neue Fenster ohne Größe werden weitere Tabs. Die Ansichten können, was die Oberflächen erwarten: Popups mit Größe (das
+  Anmeldefenster des CRM) als Fenster, Dateiauswahl, Downloads,
   Rückfragen von JavaScript; fremde Links öffnet der Standardbrowser. Protokoll über das Unified Logging
   (`de.betreuung.app`), Adressen ohne Parameter.
 - **Anmeldung im Systemfenster mit Brücke über oauth-callback.php:** Die App erkennt im Anmelde-Popup des CRM die
