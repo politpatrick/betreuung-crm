@@ -1,0 +1,33 @@
+{
+    "fields": {
+        "name": "Bezeichnung",
+        "feld": "Technischer Name",
+        "typ": "Art",
+        "optionen": "Werte zur Auswahl",
+        "bereich": "Themenkarte",
+        "merkmal": "Zeile der Themenkarte",
+        "aktiv": "Aktiv"
+    },
+    "options": {
+        "bereich": {
+            "biografie": "Biografie und Lebenssituation",
+            "sozial": "Soziales Netz und Tagesstruktur",
+            "gesundheit": "Gesundheit, Pflege, Teilhabe",
+            "wohnen": "Wohnen",
+            "behoerden": "Behörden und Rechtliches",
+            "vorsorge": "Vorsorge, Digitales, Post"
+        }
+    },
+    "tooltips": {
+        "name": "So heißt das Feld in der Akte, in Briefen und im Stammblatt.",
+        "feld": "Wird beim Anlegen vergeben; in Briefvorlagen als Platzhalter {{betreuter.<technischer Name>}}.",
+        "typ": "Lässt sich nach dem Anlegen nicht mehr ändern.",
+        "optionen": "Nur bei Auswahl und Mehrfachauswahl: ein Wert je Zeile. Neue Werte lassen sich später ergänzen.",
+        "merkmal": "Die Zeile, unter der das Feld in der Themenkarte, im Gespräch, im Aktenauszug und im Vorgang erscheint.",
+        "aktiv": "Ausgeblendete Felder behalten ihre Einträge, erscheinen aber nirgends mehr. Löschen geht nur, solange keine Person einen Eintrag hat."
+    },
+    "labels": {
+        "Create BetreuungFeld": "Eigenes Feld anlegen",
+        "Standardvorgang daraus bilden": "Standardvorgang daraus bilden"
+    }
+}

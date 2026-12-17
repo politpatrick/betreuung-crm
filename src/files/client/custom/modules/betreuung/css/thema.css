@@ -107,9 +107,11 @@
 
   --input-color: #1d1d1f;
   --input-bg: #ffffff;
-  --input-border: #d2d2d7;
+  /* Feldränder 3:1 zum Grund (Bedienelemente, WCAG 1.4.11; Apple-Review 15.12.2026) – Haarlinien bleiben #d2d2d7 */
+  --input-border: #86868b;
   --input-border-focus: #0071e3;
-  --input-border-focus-rgba: rgba(0, 113, 227, 0.35);
+  /* auch dort, wo EspoCRM den „weichen“ Fokus nimmt, deckend (Apple-Review 15.12.2026: 1,7:1 war zu schwach) */
+  --input-border-focus-rgba: #0071e3;
   --input-box-shadow: none;
 
   --dropdown-bg: rgba(255, 255, 255, 0.96);
@@ -235,9 +237,10 @@
 
     --input-color: #f5f5f7;
     --input-bg: #2c2c2e;
-    --input-border: #424245;
-    --input-border-focus: #0071e3;
-    --input-border-focus-rgba: rgba(0, 113, 227, 0.5);
+    --input-border: #6e6e73;
+    /* Fokus auf dunklem Grund: das helle Systemblau (5,6:1 statt 3,6:1) */
+    --input-border-focus: #2997ff;
+    --input-border-focus-rgba: #2997ff;
     --input-bg-disabled: #232325;
     --input-color-disabled: #8e8e93;
 
@@ -361,10 +364,22 @@ small, .small, .help-block, .text-muted.small {
 .input-group > .btn {
   border-radius: var(--8px);
 }
-.btn-default:focus-visible,
-.btn-primary:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px var(--input-border-focus-rgba);
+/* Fokusring deckend, 2 px mit 2 px Abstand (3:1 zum Grund; bleibt auch bei erzwungenen Farben sichtbar) – dieselben
+   Selektoren wie die Regel von EspoCRM (1 px, halbtransparent), damit diese hier überschrieben ist */
+.dropdown-toggle:focus:focus-visible,
+.iti__search-input:focus-visible,
+a.btn:focus-visible,
+a:focus-visible,
+button.btn.active:focus-visible,
+button.btn:focus-visible,
+button:focus-visible,
+input[type=file]:focus-visible,
+label.attach-file-label:focus-visible,
+.btn:focus-visible,
+.bt-segment > .btn:focus-visible {
+  outline: 2px solid var(--input-border-focus);
+  outline-offset: 2px;
+  box-shadow: none;
 }
 
 /* Reiter (Person, eigene Seiten wie Organisation und Vorlagen, „Panels anordnen“, Feld-Reiter von EspoCRM) als
@@ -458,9 +473,12 @@ small, .small, .help-block, .text-muted.small {
 .field > input.form-checkbox[type="checkbox"]:checked::before {
   content: none;
 }
-.field > input.form-checkbox[type="checkbox"]:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px var(--input-border-focus-rgba);
+.field > input.form-checkbox[type="checkbox"]:focus-visible,
+input[type="checkbox"]:focus-visible,
+input[type="radio"]:focus-visible {
+  outline: 2px solid var(--input-border-focus);
+  outline-offset: 2px;
+  box-shadow: none;
 }
 
 /* Eingabefelder: etwas höher, Fokusring in Systemblau */
@@ -512,7 +530,7 @@ small, .small, .help-block, .text-muted.small {
   box-shadow: none;
 }
 #navbar .global-search-container .input-group .form-control.global-search-input:focus {
-  box-shadow: 0 0 0 3px var(--input-border-focus-rgba);
+  box-shadow: 0 0 0 2px var(--input-border-focus);
 }
 #navbar .global-search-container a.global-search-button {
   height: var(--28px) !important;
@@ -735,9 +753,9 @@ button {
 /* klein wie ein Segment-Schalter, nicht als Leiste über die volle Breite */
 .btn-group.bt-segment.bt-vt-modus {
   display: inline-flex;
+  flex: none;
   flex-wrap: nowrap;
-  margin-top: var(--6px);
-  margin-bottom: 0;
+  margin: 0;
 }
 .list tr.bt-vt-stelle > td {
   border-top: 0;
@@ -825,22 +843,45 @@ button {
 
 /* ---------- Seiten mit Reitern (views/reiter-seite.js: Verzeichnis, Organisation): unter den Reitern die Liste des
    Bereichs in der Reihenfolge Suchfelder, Knöpfe, Liste; Überschriften des Inhalts entfallen, die nennt der Reiter ---------- */
+/* Suche links, Knöpfe (Anlegen …) rechts in derselben Zeile, darunter Fundstellen und Liste (Apple-Review 15.12.2026:
+   keine halbleeren Zeilen über der Liste); schmal untereinander */
 .bt-rs-inhalt {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--12px);
+  align-items: start;
 }
 .bt-rs-inhalt > * {
+  grid-column: 1 / -1;
   order: 4;
 }
 .bt-rs-inhalt > .search-container {
+  grid-column: 1;
   order: 1;
 }
-.bt-rs-inhalt > .bt-vt {
-  order: 2;
-}
 .bt-rs-inhalt > .page-header {
+  grid-column: 2;
+  order: 2;
+  margin: 0;
+}
+.bt-rs-inhalt > .bt-vt {
   order: 3;
-  margin-top: 0;
+}
+@media (max-width: 767px) {
+  .bt-rs-inhalt > .page-header { grid-column: 1 / -1; }
+}
+/* Umschalter „Spalten | Volltext“ in der Zeile des Suchfelds */
+.search-row > .form-group:has(> .bt-vt-modus) {
+  display: flex;
+  align-items: center;
+  gap: var(--8px);
+}
+.search-row > .form-group:has(> .bt-vt-modus) > .input-group {
+  flex: 1;
+}
+/* neben den Knöpfen rechts darf die Suche die ganze Spalte nutzen (sonst nur 7/12 davon) */
+.bt-rs-inhalt .search-row > .form-group:has(> .bt-vt-modus) {
+  width: 100%;
 }
 .bt-rs-inhalt > .page-header .header-title,
 .bt-rs-inhalt > .page-header > h3,
@@ -856,3 +897,43 @@ html.bt-app #navbar .navbar { width: 0 !important; min-width: 0 !important; bord
 html.bt-app #navbar ul.navbar-right { margin-left: 0 !important; }
 html.bt-app #content,
 html.bt-app #footer { padding-left: 15px !important; margin-left: 0 !important; }
+
+/* Trefferflächen in Listen mindestens 24 px (WCAG 2.5.8; Apple-Review 15.12.2026): Kästchen zum Auswählen und der
+   Pfeil ▾ am Zeilenende – größer klickbar, gleich groß gezeichnet */
+.list .record-checkbox-container,
+.list td.cell[data-name="r-checkbox"] { min-width: var(--24px); }
+.list input.record-checkbox,
+.list input.select-all {
+  position: relative;
+}
+.list input.record-checkbox::after,
+.list input.select-all::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--5px));
+}
+.list td.cell[data-name="buttons"] .dropdown-toggle,
+.list .list-row-buttons .dropdown-toggle {
+  min-width: var(--24px);
+  min-height: var(--24px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Kalender: „Heute“ ist eine Aktion, kein Reiter – als Pille wie die übrigen Knöpfe, ohne Unterstrich (Apple-Review
+   15.12.2026) */
+#main .btn[data-action="today"],
+#main .btn[data-action="today"].active {
+  border: 0;
+  border-radius: 980px;
+  background-color: var(--bt-segment-track);
+  box-shadow: none;
+  text-decoration: none;
+  font-weight: 500;
+  padding-left: var(--14px);
+  padding-right: var(--14px);
+}
+#main .btn[data-action="today"]::after {
+  content: none;
+}

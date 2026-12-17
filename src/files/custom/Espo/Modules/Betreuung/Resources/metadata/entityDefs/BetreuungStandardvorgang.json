@@ -32,7 +32,8 @@
         "signale": {
             "type": "text",
             "rows": 3,
-            "tooltip": true
+            "tooltip": true,
+            "view": "betreuung:views/standardvorgang/fields/signale"
         },
         "beschreibung": {
             "type": "text",

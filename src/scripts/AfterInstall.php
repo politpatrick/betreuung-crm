@@ -50,5 +50,8 @@ class AfterInstall
             $schritt = $factory->create($klasse);
             $schritt->ausfuehren(__DIR__);
         }
+        // Neuer Stempel für die Dateien im Browser: sonst laden offene Browser und die Mac-App weiter die alten
+        // Skripte und Stile aus ihrem Zwischenspeicher (Fehler 15.12.2026: Änderungen kamen nicht an)
+        $container->getByClass(\Espo\Core\DataManager::class)->updateCacheTimestamp();
     }
 }

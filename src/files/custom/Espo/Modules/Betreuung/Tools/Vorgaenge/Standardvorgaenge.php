@@ -23,6 +23,13 @@ use Espo\ORM\EntityManager;
  * Angelegt wird ein Vorgang mit Institution und Kontakten aus der Rolle und einer Beschreibung aus der Akte. Im Vorgang
  * zeigt stammdaten() die Stammblatt-Zeilen, Felder und Beteiligten seines Standardvorgangs (immer aktuell).
  * Mitgeliefert: metadata/app/betreuungStandardvorgaenge.
+ *
+ * Hinweise aus der Akte (Feld „signale“, je Zeile einer; „a & b“: beide müssen zutreffen):
+ *   feld:x            Feld der Person gefüllt          feld:x=Wert / feld:x!=Wert   Feld hat (nicht) diesen Wert
+ *   aufgabenbereich:X Aufgabenbereich angeordnet       leistung:X                   laufende Zahlung dieser Leistungsart
+ *   zahlung:Text      laufende Zahlung mit Text im Namen
+ *   vermoegen:Vermögen|Verbindlichkeit|<Art>          genehmigung:Text             Genehmigung (beantragt/erteilt), Art enthält Text
+ *   angabe:diagnose|medikament|allergie|hilfsmittel
  */
 class Standardvorgaenge
 {
@@ -70,7 +77,8 @@ class Standardvorgaenge
             trim((string) $m->get('istStand')) !== '' && $merkmale[$m->get('bereich') . '|' . $m->get('merkmal')] = (string) $m->get('merkmal');
         }
 
-        $zahlungen = array_map(fn ($z) => (string) $z->get('name'), iterator_to_array($this->entityManager->getRDBRepository('BetreuungZahlung')
+        $zahlungen = array_map(fn ($z) => ['name' => (string) $z->get('name'), 'leistungsart' => (string) $z->get('leistungsart')],
+            iterator_to_array($this->entityManager->getRDBRepository('BetreuungZahlung')
             ->where(['betreuterId' => $person->getId(), 'OR' => [['ende' => null], ['ende>=' => $heute]]])->find()));
         $vorgaenge = iterator_to_array($this->entityManager->getRDBRepository('Case')->where(['betreuterId' => $person->getId()])
             ->order('createdAt', 'DESC')->find());
@@ -89,9 +97,14 @@ class Standardvorgaenge
                 isset($merkmale["$b|$m"]) && $gruende[] = 'Stammblatt: ' . $m;
             }
 
-            foreach (array_filter(array_map('trim', preg_split('/\R/', (string) $sv->get('signale')) ?: [])) as $signal) {
-                [$art, $wert] = array_pad(explode(':', $signal, 2), 2, '');
-                $gruende = [...$gruende, ...$this->signal($person, $art, trim($wert), $zahlungen)];
+            foreach (array_filter(array_map('trim', preg_split('/\R/', (string) $sv->get('signale')) ?: [])) as $zeile) {
+                // „a & b“: nur wenn alle Teile zutreffen
+                $teile = array_map(function ($signal) use ($person, $zahlungen) {
+                    [$art, $wert] = array_pad(explode(':', trim($signal), 2), 2, '');
+
+                    return $this->signal($person, $art, trim($wert), $zahlungen);
+                }, explode(' & ', $zeile));
+                !in_array([], $teile, true) && $gruende = [...$gruende, ...array_merge(...$teile)];
             }
 
             $vorhanden = null;
@@ -139,23 +152,51 @@ class Standardvorgaenge
             foreach ($jeBereich[$b] as $z) {
                 if ($z['merkmal'] === $m) {
                     $zeilen[] = ['bereich' => $b, 'bereichLabel' => (string) ($bereiche[$b] ?? $b)] + array_intersect_key($z,
-                        array_flip(['id', 'merkmal', 'istStand', 'ressourcen', 'wunsch', 'ziel', 'quelle', 'status', 'seit', 'nachweise', 'beteiligte']));
+                        array_flip(['id', 'merkmal', 'istStand', 'ressourcen', 'wunsch', 'ziel', 'quelle', 'status', 'seit', 'bis', 'nachweise', 'beteiligte']));
                 }
             }
         }
 
+        // Felder: aus den Themenkarten seiner Zeilen und aus den Hinweisen (feld:…, angabe:…), jedes einmal
+        $namen = [];
+        $karten = [];
+
+        foreach ($this->stammblatt->bereiche() as $b) {
+            foreach ((array) ($b['angaben'] ?? []) as $m => $a) {
+                $karten[$b['name'] . '|' . $m] = $a;
+            }
+        }
+
+        foreach ($this->themen->zeilenListe((string) $sv->get('stammblattZeilen')) as [$b, $m]) {
+            foreach ($karten["$b|$m"]['felder'] ?? [] as $f) {
+                $namen[] = 'feld:' . $f;
+            }
+            foreach ($karten["$b|$m"]['listen'] ?? [] as $l) {
+                $namen[] = 'angabe:' . $l;
+            }
+        }
+
+        foreach (array_filter(array_map('trim', preg_split('/[\r\n&]+/', (string) $sv->get('signale')) ?: [])) as $signal) {
+            [$art, $wert] = $this->alsAngabe(...array_pad(explode(':', $signal, 2), 2, ''));
+            in_array($art, ['feld', 'angabe'], true) && $wert !== '' && $namen[] = $art . ':' . ($art === 'feld' ? self::bedingung($wert)[0] : $wert);
+        }
+
         $felder = [];
 
-        foreach (array_filter(array_map('trim', preg_split('/\R/', (string) $sv->get('signale')) ?: [])) as $signal) {
-            [$art, $feld] = $this->alsAngabe(...array_pad(explode(':', $signal, 2), 2, ''));
+        foreach (array_unique($namen) as $name) {
+            [$art, $feld] = explode(':', $name, 2);
 
             if ($art === 'angabe') {
                 $felder[] = ['feld' => 'angabe:' . $feld, 'label' => (string) ($this->angaben->arten()[$feld]['label'] ?? $feld),
                     'wert' => implode("\n", array_column($this->angaben->liste($person->getId())[$feld] ?? [], 'anzeige'))];
-            } elseif ($art === 'feld' && $feld !== '') {
+            } elseif ($typ = $this->metadata->get(['entityDefs', 'Betreuter', 'fields', $feld, 'type'])) {
                 $v = $person->get($feld);
+                $typ === 'date' && $v && $v = date('d.m.Y', (int) strtotime((string) $v));
+                // Mehrfachauswahl (auch leer) als Liste, Ja/Nein als Wort, sonst der übersetzte Wert
                 $felder[] = ['feld' => $feld, 'label' => $this->language->translateLabel($feld, 'fields', 'Betreuter'),
-                    'wert' => is_array($v) ? implode(', ', $v) : (is_bool($v) ? ($v ? 'ja' : 'nein') : trim((string) $v))];
+                    'wert' => is_array($v) || is_object($v)
+                        ? implode(', ', array_map(fn ($w) => $this->language->translateOption((string) $w, $feld, 'Betreuter'), (array) $v))
+                        : (is_bool($v) ? ($v ? 'ja' : 'nein') : $this->language->translateOption(trim((string) $v), $feld, 'Betreuter'))];
             }
         }
 
@@ -201,8 +242,8 @@ class Standardvorgaenge
     }
 
     /**
-     * @param list<string> $zahlungen
-     * @return list<string>
+     * @param list<array{name: string, leistungsart: string}> $zahlungen
+     * @return list<string> Gründe (leer: trifft nicht zu)
      */
     private function signal(Entity $person, string $art, string $wert, array $zahlungen): array
     {
@@ -215,24 +256,62 @@ class Standardvorgaenge
         }
 
         if ($art === 'feld' && $wert !== '') {
-            $v = $person->get($wert);
-            $text = is_array($v) ? implode(', ', $v) : (is_bool($v) ? ($v ? 'ja' : '') : trim((string) $v));
+            [$feld, $op, $soll] = self::bedingung($wert);
+            $v = $person->get($feld);
+            $liste = is_array($v) ? array_map('strval', $v) : (is_bool($v) ? ($v ? ['ja'] : []) : array_filter([trim((string) $v)], 'strlen'));
+            $label = $this->language->translateLabel($feld, 'fields', 'Betreuter');
+            $text = implode(', ', array_map(fn ($w) => $this->language->translateOption($w, $feld, 'Betreuter'), $liste));
+            $trifft = match ($op) {
+                '=' => in_array($soll, $liste, true),
+                '!=' => $liste !== [] && !in_array($soll, $liste, true),
+                default => $liste !== [],
+            };
 
-            return $text !== '' ? [$this->language->translateLabel($wert, 'fields', 'Betreuter') . ': ' . mb_strimwidth($text, 0, 60, '…')] : [];
+            // „Pflegegrad 2“ statt „Pflegegrad: Pflegegrad 2“
+            $text = mb_strimwidth($text, 0, 60, '…');
+
+            return $trifft ? [str_starts_with($text, $label) ? $text : $label . ': ' . $text] : [];
+        }
+
+        if ($art === 'aufgabenbereich' && $wert !== '') {
+            return in_array($wert, (array) $person->get('aufgabenkreise'), true)
+                ? ['Aufgabenbereich: ' . $this->language->translateOption($wert, 'aufgabenkreise', 'Betreuter')] : [];
+        }
+
+        if ($art === 'leistung' && $wert !== '') {
+            return array_map(fn ($z) => 'Zahlung: ' . $z['name'], array_values(array_filter($zahlungen, fn ($z) => $z['leistungsart'] === $wert)));
         }
 
         if ($art === 'zahlung' && $wert !== '') {
-            return array_map(fn ($n) => 'Zahlung: ' . $n, array_values(array_filter($zahlungen, fn ($n) => mb_stripos($n, $wert) !== false)));
+            return array_map(fn ($z) => 'Zahlung: ' . $z['name'], array_values(array_filter($zahlungen, fn ($z) => mb_stripos($z['name'], $wert) !== false)));
         }
 
-        if ($art === 'vermoegen' && in_array($wert, ['Vermögen', 'Verbindlichkeit'], true)) {
+        if ($art === 'vermoegen' && $wert !== '') {
+            $seite = in_array($wert, ['Vermögen', 'Verbindlichkeit'], true);
             $n = $this->entityManager->getRDBRepository('BetreuungVermoegen')
-                ->where(['betreuterId' => $person->getId(), 'seite' => $wert, 'aufgeloestAm' => null])->count();
+                ->where(['betreuterId' => $person->getId(), ($seite ? 'seite' : 'art') => $wert, 'aufgeloestAm' => null])->count();
 
-            return $n ? [$n . ($wert === 'Vermögen' ? ' Vermögensposten' : ($n === 1 ? ' Verbindlichkeit' : ' Verbindlichkeiten'))] : [];
+            return !$n ? [] : [$seite ? $n . ($wert === 'Vermögen' ? ' Vermögensposten' : ($n === 1 ? ' Verbindlichkeit' : ' Verbindlichkeiten'))
+                : 'Vermögen: ' . $wert . ($n > 1 ? " ($n)" : '')];
+        }
+
+        if ($art === 'genehmigung' && $wert !== '') {
+            return array_map(fn ($g) => 'Genehmigung: ' . $g->get('art') . ' (' . $g->get('status') . ')', iterator_to_array(
+                $this->entityManager->getRDBRepository('BetreuungGenehmigung')->where(['betreuterId' => $person->getId(),
+                    'art*' => '%' . $wert . '%', 'status' => ['Beantragt', 'Erteilt']])->find()));
         }
 
         return [];
+    }
+
+    /**
+     * „wohnform=Eigene Wohnung“ → [wohnform, =, Eigene Wohnung]; „wohnform“ → [wohnform, '', ''].
+     *
+     * @return array{0: string, 1: string, 2: string}
+     */
+    public static function bedingung(string $text): array
+    {
+        return preg_match('/^([A-Za-z0-9_]+)\s*(!=|=)\s*(.*)$/u', trim($text), $m) ? [$m[1], $m[2], trim($m[3])] : [trim($text), '', ''];
     }
 
     /**

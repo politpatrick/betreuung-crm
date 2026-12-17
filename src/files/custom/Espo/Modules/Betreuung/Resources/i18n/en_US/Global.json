@@ -27,7 +27,8 @@
         "BetreuungMitteilung": "Notification to the authority",
         "BetreuungOrganisation": "Organisation",
         "BetreuungVerzeichnis": "Directory",
-        "Meeting": "Contact record"
+        "Meeting": "Contact record",
+        "BetreuungFeld": "Eigenes Feld"
     },
     "scopeNamesPlural": {
         "Betreuter": "Betreute Personen",
@@ -57,7 +58,8 @@
         "BetreuungMitteilung": "Notifications to the authority",
         "BetreuungOrganisation": "Organisation",
         "BetreuungVerzeichnis": "Directory",
-        "Meeting": "Contact records"
+        "Meeting": "Contact records",
+        "BetreuungFeld": "Eigene Felder"
     },
     "links": {
         "cases": "Vorgänge"

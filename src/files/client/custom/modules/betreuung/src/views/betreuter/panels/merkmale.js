@@ -7,7 +7,7 @@
  * Wunsch, Ziel/Maßnahme, Quelle und Status; unerfasste Zeilen blass. Klick auf eine Zeile erfasst bzw. bearbeitet sie,
  * „+ eigenes Merkmal“ legt eine Zeile außerhalb des Katalogs an. Zeilen mit Rollen (z. B. Hausarzt, Vermieter) zeigen die
  * Beteiligten der Person in diesen Rollen („Rolle (Zusatz): Name“); „+“ in der Zeile verknüpft weitere. Je Zeile gilt der
- * heutige Stand („seit …“, Nachweise als Büroklammer); „Neuer Stand“ beendet ihn am Vortag, „Verlauf“ zeigt frühere.
+ * heutige Stand (Zeitraum „von – offen“ wie im Verlauf, Nachweise als Büroklammer); „Neuer Stand“ beendet ihn am Vortag, „Verlauf“ zeigt frühere.
  * Aufgaben der Zeile stehen unter dem Merkmal; „+ Aufgaben“ legt sie aus einer passenden Aufgabenvorlage an (in einen
  * bestehenden Vorgang), „+ Aufgabe“ eine einzelne, „Frist“ eine Aufgabe vor dem „bis“-Datum des Stands (ADR 0001: Arbeit
  * ist Aufgabe). Der Themen-Vorgang der Zeile steht dabei; fehlt er, legt „+ Vorgang“ ihn aus dem Standardvorgang an.
@@ -16,7 +16,8 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
     function (BottomPanel, RecordModal, Symbole) {
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-    const zeichen = {'bestätigt': '✓', 'offen': '?', 'nicht erforderlich': '–'};
+    // „nicht erforderlich“ ausgeschrieben – ein „–“ hielt man für einen leeren Wert (Wunsch des Nutzers, 17.12.2026)
+    const zeichen = {'bestätigt': '✓', 'offen': '?', 'nicht erforderlich': 'nicht erforderlich'};
     const text = s => esc(s).replace(/\n/g, '<br>');
     const datum = d => d ? d.split('-').reverse().join('.') : '';
     const heute = () => new Date().toLocaleDateString('sv-SE');
@@ -230,7 +231,9 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
             const ABSCHNITTE = [['istStand', 'Ist-Stand'], ['ressourcen', 'Ressourcen / Selbstständigkeit'], ['wunsch', 'Wunsch der Person']];
             const inhalt = z => ABSCHNITTE.filter(([f]) => (z[f] || '').trim()).map(([f, titel]) => `<div class="bt-abschnitt">
                     <div class="bt-abschnitt-titel">${titel}</div><div>${text(z[f])}</div></div>`).join('')
-                || `<span class="text-muted small">${z.id ? '–' : 'noch nicht erfasst'}</span>`;
+                // Eintrag ohne Text: sagen, was fehlt, mit dem Zeitraum wie im Verlauf (statt eines bloßen „–“)
+                || `<span class="text-muted small">${z.id ? `${z.seit ? datum(z.seit) : '…'} – ${z.bis ? datum(z.bis) : 'offen'}: noch keine Einschätzung`
+                    : 'noch nicht erfasst'}</span>`;
             const aufgabe = this.getAcl().check('Task', 'create');
             const eintrag = (attr, icon, text, titel = '') => `<li><a role="button" ${attr} title="${esc(titel)}">
                 <span class="fas fa-${icon} fa-sm fa-fw"></span> ${text}</a></li>`;
@@ -259,7 +262,8 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
                     <ul class="dropdown-menu dropdown-menu-right">${inhalt}</ul></div>` : '';
             };
             const quelleStatus = z => `${esc(z.quelle.join(', '))}${z.status ? ' · ' + esc(zeichen[z.status] || z.status) : ''}
-                ${z.seit ? `<div class="small text-muted">seit ${datum(z.seit)}</div>` : ''}
+                ${z.seit || z.bis ? `<div class="small text-muted" title="Zeitraum des heutigen Stands">${z.seit ? datum(z.seit) : '…'} – ${z.bis
+                    ? datum(z.bis) : 'offen'}</div>` : ''}
                 ${z.nachweise.map(d => `<div class="small"><a href="#Document/view/${esc(d.id)}" title="Nachweis">
                     <span class="fas fa-paperclip fa-sm"></span> ${esc(d.name)}</a></div>`).join('')}
                 ${z.id && this.darf ? `<button type="button" class="btn btn-link btn-xs" data-neu-stand style="padding: 0"
@@ -269,7 +273,7 @@ define('betreuung:views/betreuter/panels/merkmale', ['views/record/panels/bottom
             const verlauf = z => this.offen[z.merkmal] ? z.verlauf.map(v => `<div class="bt-alt small text-muted" data-alt="${esc(v.id)}">
                 ${v.gueltigAb ? datum(v.gueltigAb) : '…'} – ${v.gueltigBis ? datum(v.gueltigBis) : 'offen'}: ${text(v.istStand)}</div>`).join('') : '';
             const legende = `<div class="small text-muted">${this.zeilen.filter(z => z.id).length} von ${this.zeilen.length} erfasst · Quelle: P Person,
-                D Dokument, Dr Dritte, B eigene Beobachtung · Status: ✓ bestätigt, ? offen, – nicht erforderlich</div>`;
+                D Dokument, Dr Dritte, B eigene Beobachtung · Status: ✓ bestätigt, ? offen</div>`;
 
             return {bearbeiten, inhalt, menue, beteiligte, quelleStatus, verlauf, legende};
         }

@@ -92,10 +92,21 @@ _Avoid_: Interview, Fragebogen
 Ein Kontaktnachweis der Art „Aktennotiz“: ein Vermerk zur Akte ohne Begegnung, z. B. eine Rücksprache oder Entscheidung.
 _Avoid_: interner Brief (dafür war früher „Ich (intern)“ als Empfänger gedacht)
 
+**Aufgabenbereich**:
+Was das Gericht dem Betreuer übertragen hat (§ 1815 BGB), an der Person als Auswahl „Aufgabenkreise“. Unterbringung,
+freiheitsentziehende Maßnahmen, Aufenthalt im Ausland, Umgang, Telekommunikation und Post zählen nur, wenn sie
+ausdrücklich angeordnet sind; Kontrollbetreuung nach § 1815 Abs. 3 BGB.
+_Avoid_: Fernmeldeverkehr (heißt jetzt Telekommunikation)
+
+**Eigenes Feld**:
+Ein Stammdatenfeld, das das Büro unter Vorlagen → Eigene Felder ergänzt; steht in einer Zeile der Themenkarten und
+überall dort, wo die Themenkarten erscheinen. Ausblenden statt löschen, sobald jemand etwas eingetragen hat (ADR 0023).
+
 **Genehmigung**:
 Ein Beschluss des Betreuungsgerichts, der eine Maßnahme erlaubt (z. B. Unterbringung, Wohnungsaufgabe,
 Grundstücksgeschäft), mit Art und gegebenenfalls Gültigkeit bis zu einem Datum. Das Beantragen ist eine Aufgabe
-(„Genehmigung beantragen“).
+(„Genehmigung beantragen“). Fehlt bei der Person der Aufgabenbereich, den die Genehmigung voraussetzt, weist die
+Genehmigung oben darauf hin.
 _Avoid_: Genehmigung Betreuungsgericht (für die Aufgabe)
 
 **Aktenzeichen**:

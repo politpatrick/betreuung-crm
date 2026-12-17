@@ -603,6 +603,24 @@ def rechnung_dokument():
                    align='center') + '</w:ftr>')
     return doc, k.xml(), kopf, fuss
 
+# Felder der Themenkarten (eine Quelle mit der Akte, Wunsch des Nutzers 15.12.2026: neue Stammdaten erscheinen auch im
+# Stammblatt): je Bereich die Felder der Person und die Listen (Diagnosen …) in der Reihenfolge der Karten
+_META = ZIEL.parent / 'files/custom/Espo/Modules/Betreuung/Resources'
+STAMMBLATT = json.loads((_META / 'metadata/app/betreuungStammblatt.json').read_text(encoding='utf-8'))
+FELDNAMEN = json.loads((_META / 'i18n/de_DE/Betreuter.json').read_text(encoding='utf-8'))['fields']
+LISTEN = {a: (d['label'], d['platzhalter']) for a, d in
+          json.loads((_META / 'metadata/app/betreuungAngaben.json').read_text(encoding='utf-8'))['arten'].items()}
+
+def kartenfelder(bereich):
+    """(Bezeichnung, Platzhalter) aller Felder und Listen der Karten eines Bereichs, jedes einmal."""
+    b = next(x for x in STAMMBLATT['bereiche'] if x['name'] == bereich)
+    zeilen = []
+    for m in b['merkmale']:
+        a = (b.get('angaben') or {}).get(m, {})
+        zeilen += [(FELDNAMEN.get(f, f), '{{betreuter.%s}}' % f) for f in a.get('felder', [])]
+        zeilen += [(LISTEN[l][0], '{{betreuter.%s}}' % LISTEN[l][1]) for l in a.get('listen', [])]
+    return list(dict.fromkeys(zeilen))
+
 # Stammblatt (Teil B des Formulars „Erstgespräch und Stammblatt“): Bereiche der Matrix mit Katalogzeilen
 STAMMBLATT_BEREICHE = [('biografie', 'B2 Biografie und Lebenssituation'), ('sozial', 'B3 Soziales Netz und Tagesstruktur'),
                        ('gesundheit', 'B4 Gesundheit, Pflege, Teilhabe'), ('wohnen', 'B5 Wohnen'),
@@ -685,7 +703,7 @@ def stammblatt_dokument():
                   'Wird aus der Akte gefüllt: Felder der Person (Reiter Allgemein, Person & Wünsche, Gesundheit & Vorsorge, Wohnen) '
                   'und die Stammblatt-Merkmale der Bereiche. Ergänzungen besser in der Akte erfassen und das Stammblatt neu '
                   'erzeugen. Quelle: P = Person · D = Dokument · Dr = Dritte · B = eigene Beobachtung; Status: ✓ bestätigt · '
-                  '? offen · – nicht erforderlich.'), after=40),
+                  '? offen · „nicht erforderlich“ ausgeschrieben.'), after=40),
         para(run('Rechtliche Betreuung · vertraulich · Stand {{datum}}', color='6B6B6B', size=18), after=200),
         h('B1 Basisdaten'),
         tabelle([z('Name', '{{betreuter.name}}'), z('Geburtsname', '{{betreuter.geburtsname}}'),
@@ -694,6 +712,7 @@ def stammblatt_dokument():
                  z('Telefon', '{{betreuter.phoneNumber}}'), z('E-Mail', '{{betreuter.emailAddress}}'),
                  z('Familienstand', '{{betreuter.familienstand}}'), z('Kinder', '{{betreuter.kinder}}'),
                  z('Staatsangehörigkeit', '{{betreuter.staatsangehoerigkeit}}'),
+                 z('Weitere Staatsangehörigkeiten', '{{betreuter.weitereStaatsangehoerigkeiten}}'),
                  z('Krankenversichertennummer', '{{betreuter.krankenversichertennummer}}'),
                  z('Rentenversicherungsnummer', '{{betreuter.rentenversicherungsnummer}}'), z('Steuer-ID', '{{betreuter.steuerId}}'),
                  z('Religionszugehörigkeit', '{{betreuter.religion}}')], [l, r]),
@@ -715,24 +734,19 @@ def stammblatt_dokument():
         if bereich == 'behoerden':
             teile += finanz_teile(h)
         teile.append(h(titel))
-        if bereich == 'gesundheit':
-            teile.append(tabelle([z('Pflegegrad', '{{betreuter.pflegegrad}}'), z('Grad der Behinderung', '{{betreuter.gdb}}'),
-                                  z('Merkzeichen', '{{betreuter.merkzeichen}}'),
-                                  z('Medikamente', '{{betreuter.medikamente}}'), z('Allergien', '{{betreuter.allergien}}'),
-                                  z('Hilfsmittel', '{{betreuter.hilfsmittel}}')], [l, r]))
-            teile.append(para(run(''), after=60))
-        if bereich == 'wohnen':
-            teile.append(tabelle([z('Wohnform', '{{betreuter.wohnform}}'), z('Schlüssel, Hausnotruf', '{{betreuter.schluessel}}')], [l, r]))
-            teile.append(para(run(''), after=60))
-        if bereich == 'vorsorge':
-            teile.append(tabelle([z('Vorsorgevollmacht', '{{betreuter.vorsorgevollmacht}}'),
-                                  z('Vorsorgevollmacht: Aufbewahrung', '{{betreuter.vorsorgevollmachtOrt}}'),
-                                  z('Patientenverfügung', '{{betreuter.patientenverfuegung}}'),
-                                  z('Patientenverfügung: Aufbewahrung', '{{betreuter.patientenverfuegungOrt}}'),
-                                  z('Testament', '{{betreuter.testament}}'), z('Testament: Aufbewahrung', '{{betreuter.testamentOrt}}'),
-                                  z('Organspendeerklärung', '{{betreuter.organspende}}')], [l, r]))
+        felder = kartenfelder(bereich)
+        if felder:
+            teile.append(tabelle([z(f[0][:1].upper() + f[0][1:], f[1]) for f in felder], [l, r]))
             teile.append(para(run(''), after=60))
         teile.append(merkmal_tabelle(bereich))
+    # Eigene Felder (Vorlagen → Eigene Felder): eine Zeile je Feld, ohne eigene Felder entfällt die Zeile
+    b = [2600, 3000, 4038]
+    kk = lambda t, w: zelle(run(t, bold=True, size=16), w, grau=True)
+    zz = lambda f, w: zelle(run('{{eigeneFelder.%s}}' % f, size=16), w)
+    teile += [h('Eigene Felder', 'Felder, die das Büro unter Vorlagen → Eigene Felder ergänzt hat, mit ihrer Themenkarte.'),
+              tabelle([zeile(kk('Themenkarte / Zeile', b[0]), kk('Feld', b[1]), kk('Eintrag', b[2]), kopf=True),
+                       zeile(zelle(para(run('{{eigeneFelder.bereich}}', size=16)) + para(run('{{eigeneFelder.merkmal}}', size=14, color='4A4A4A')), b[0]),
+                             zz('label', b[1]), zz('wert', b[2]))], b)]
     sect = ('<w:sectPr><w:headerReference w:type="default" r:id="rId4"/><w:footerReference w:type="default" r:id="rId5"/>'
             '<w:pgSz w:w="11906" w:h="16838"/>'
             '<w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr>')

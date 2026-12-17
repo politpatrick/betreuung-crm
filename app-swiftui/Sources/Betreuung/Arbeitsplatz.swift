@@ -1,5 +1,6 @@
-// Tabs des Hauptfensters (Wunsch des Nutzers, 15.12.2026): fest vorn Büro (Startseite) und die Menüpunkte des CRM, dann
-// das Archiv (paperless); dahinter Tabs je betreuter Person, Dokument im Editor und aus Links. Welche Seite des CRM in welchen Tab gehört, entscheidet das CRM
+// Tabs (Wunsch des Nutzers, 15.12.2026): fest in der Toolbar Büro (Startseite) und die Menüpunkte des CRM, dann das
+// Archiv (paperless); jede betreute Person, jedes Dokument im Editor und Links öffnen sich als Fenstertab von macOS
+// (Akte; ziehen in ein eigenes Fenster, „Alle Tabs anzeigen“, zusammenführen – Apple-Review 15.12.2026). Welche Seite des CRM in welchen Tab gehört, entscheidet das CRM
 // (betreuung:app-reiter) und meldet es über die Nachricht „betreuung“. Jede Ansicht bleibt beim Wechseln bestehen
 // (offene Akte, Editor); die festen laden erst, wenn sie zum ersten Mal gebraucht werden. Die Serveradressen stehen in den
 // Einstellungen, damit dieselbe App mit dem eigenen Mac, einem Rechner im Büro oder einem Server arbeitet (Betriebsarten A–C).
@@ -87,70 +88,69 @@ enum Bereich: String, CaseIterable, Identifiable {
     }
 }
 
-/// Ein Tab: fest (bereich) oder dahinter, mit Schlüssel aus dem CRM („person:<id>“ …) oder aus einem Link (schließbar)
+/// Ein fester Tab der Toolbar
 struct Reiter: Identifiable {
     let id = UUID()
-    let bereich: Bereich?
-    var schluessel: String? = nil
+    let bereich: Bereich
     let browser: Browser
 }
 
 @MainActor
 final class Arbeitsplatz: ObservableObject {
+    /// Kennung der Fenstertabs von macOS: Hauptfenster und Akten bilden eine Gruppe
+    static let tabGruppe = "de.betreuung.app.tabs"
+
     @Published private(set) var reiter: [Reiter] = []
     @Published var auswahl = UUID() {
-        didSet { aktuell.vorbereiten() }
+        didSet { ansicht(auswahl)?.vorbereiten() }
     }
-    /// Breite des Fensters, für die Tableiste in der Toolbar (Hauptfenster)
+    /// Personen, Dokumente im Editor und Links: je ein Fenster, als Fenstertab von macOS (Apple-Review 15.12.2026)
+    @Published private(set) var akten: [Akte] = []
+    /// Breite des Hauptfensters, für die Tableiste in der Toolbar (Hauptfenster)
     @Published var fensterbreite: CGFloat = 1200
-    /// Seitentitel je Tab (document.title), für Tabs aus Links und den Fenstertitel
-    @Published private(set) var seitentitel: [UUID: String] = [:]
-    private var beobachtungen: [UUID: NSKeyValueObservation] = [:]
 
     init() {
         for bereich in Bereich.allCases {
-            let browser = Browser(arbeitsplatz: self, startadresse: adresse(bereich), sofort: bereich == .buero)
-            hinzufuegen(Reiter(bereich: bereich, browser: browser), nach: nil)
+            reiter.append(Reiter(bereich: bereich, browser: Browser(arbeitsplatz: self, startadresse: adresse(bereich),
+                                                                     sofort: bereich == .buero)))
         }
         auswahl = reiter[0].id
-        tastenEinrichten()
     }
 
-    private var tastenWaechter: Any?
+    /// Das Hauptfenster mit den festen Tabs (dort liegt die Ansicht des Büros)
+    var hauptfenster: NSWindow? { reiter[0].browser.webView.window }
 
-    /// ⌘⇧] und ⌘⇧[ (wie in Safari) neben ⌃⇥ aus dem Menü – ein Menüeintrag kennt nur ein Kürzel
-    private func tastenEinrichten() {
-        tastenWaechter = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] ereignis in
-            let tasten = ereignis.modifierFlags.intersection(.deviceIndependentFlagsMask)
-            guard tasten == [.command, .shift], let zeichen = ereignis.charactersIgnoringModifiers else { return ereignis }
-            let schritt = ["]": 1, "}": 1, "[": -1, "{": -1][zeichen]
-            guard let schritt else { return ereignis }
-            MainActor.assumeIsolated { self?.blaettern(schritt) }
-            return nil
-        }
+    /// Hauptfenster in die Gruppe der Fenstertabs aufnehmen (Hauptfenster.onAppear)
+    func hauptfensterEinrichten() {
+        guard let fenster = hauptfenster else { return }
+        fenster.tabbingIdentifier = Self.tabGruppe
+        fenster.tabbingMode = .preferred
     }
 
     var aktuellerReiter: Reiter { reiter.first { $0.id == auswahl } ?? reiter[0] }
-    var aktuell: Browser { aktuellerReiter.browser }
+
+    /// Ansicht für Menübefehle (Neu laden, Zurück, Vor): die des Fensters vorn
+    var aktuell: Browser {
+        akten.first { $0.fenster.isKeyWindow }?.browser ?? aktuellerReiter.browser
+    }
 
     func ansicht(_ bereich: Bereich) -> Browser? { reiter.first { $0.bereich == bereich }?.browser }
+    private func ansicht(_ id: UUID) -> Browser? { reiter.first { $0.id == id }?.browser }
 
+    /// Festen Tab wählen – aus jedem Fenster: das Hauptfenster kommt nach vorn
     func waehlen(_ bereich: Bereich) {
-        if let r = reiter.first(where: { $0.bereich == bereich }) { auswahl = r.id }
+        guard let r = reiter.first(where: { $0.bereich == bereich }) else { return }
+        auswahl = r.id
+        hauptfenster?.makeKeyAndOrderFront(nil)
     }
 
-    /// Feste Tabs heißen wie ihr Bereich, die übrigen wie ihre Seite
-    func titel(_ r: Reiter) -> String {
-        if let bereich = r.bereich { return bereich.titel }
-        if let t = seitentitel[r.id], !t.isEmpty { return t }
-        return r.browser.webView.url?.host() ?? "Neuer Tab"
-    }
+    /// Titel des Hauptfensters = Name seines Fenstertabs: der gewählte Bereich (der Seitentitel des CRM ist meist nur
+    /// „Betreuung“)
+    var fenstertitel: String { aktuellerReiter.bereich.titel }
 
-    var fenstertitel: String {
-        let r = aktuellerReiter
-        guard let bereich = r.bereich else { return titel(r) }
-        let t = seitentitel[r.id] ?? ""
-        return t.isEmpty ? bereich.titel : t
+    /// „+“ in der Tableiste von macOS: neuer Tab mit der Startseite des CRM
+    func neuerTab() {
+        reiterOeffnen(adresse(.buero), vorn: true)
     }
 
     /// Zu welchem Dienst gehört die Adresse? CRM und paperless können auf demselben Rechner liegen, darum mit Port
@@ -161,8 +161,8 @@ final class Arbeitsplatz: ObservableObject {
         }
     }
 
-    /// Nachricht des CRM (betreuung:app-reiter): Seite in ihren Tab – fester Tab, vorhandener Tab mit demselben
-    /// Schlüssel (dieselbe Person nicht zweimal) oder ein neuer rechts vom gewählten
+    /// Nachricht des CRM (betreuung:app-reiter): Seite in ihren Tab – fester Tab, offene Akte mit demselben Schlüssel
+    /// (dieselbe Person nicht zweimal) oder eine neue Akte als Fenstertab
     func oeffnen(schluessel: String?, _ url: URL) {
         guard dienst(von: url) == .crm else {
             protokoll.error("Nachricht mit fremder Adresse verworfen: \(ohneParameter(url), privacy: .public)")
@@ -171,16 +171,14 @@ final class Arbeitsplatz: ObservableObject {
         if let s = schluessel, let bereich = Bereich(rawValue: s), let r = reiter.first(where: { $0.bereich == bereich }) {
             // Noch nicht geladen oder eine andere Seite: laden (nur die Adresse nach „#“ ändert sich, die Seite bleibt)
             if r.browser.webView.url != url { r.browser.laden(url) }
-            auswahl = r.id
+            waehlen(bereich)
             return
         }
-        if let s = schluessel, let r = reiter.first(where: { $0.schluessel == s }) {
-            auswahl = r.id
+        if let s = schluessel, let a = akten.first(where: { $0.schluessel == s }) {
+            a.fenster.makeKeyAndOrderFront(nil)
             return
         }
-        let r = Reiter(bereich: nil, schluessel: schluessel, browser: Browser(arbeitsplatz: self, startadresse: url))
-        hinzufuegen(r, nach: auswahl)
-        auswahl = r.id
+        akteOeffnen(Browser(arbeitsplatz: self, startadresse: url), schluessel: schluessel, vorn: true)
     }
 
     /// Link in den anderen Dienst (Büro → Archiv und umgekehrt): im festen Tab dieses Dienstes laden und dorthin
@@ -188,70 +186,80 @@ final class Arbeitsplatz: ObservableObject {
     func imFestenReiter(_ url: URL, von quelle: URL?) -> Bool {
         guard let ziel = dienst(von: url), ziel != quelle.flatMap(dienst(von:)) else { return false }
         let bereich: Bereich = ziel == .paperless ? .archiv : .buero
-        guard let r = reiter.first(where: { $0.bereich == bereich }) else { return false }
-        r.browser.laden(url)
-        auswahl = r.id
+        ansicht(bereich)?.laden(url)
+        waehlen(bereich)
         protokoll.notice("In den Tab \(bereich.titel, privacy: .public): \(ohneParameter(url), privacy: .public)")
         return true
     }
 
-    /// Link als Tab rechts vom gewählten; vorn (gewählt) oder dahinter (⌘-Klick, wie in Safari)
+    /// Link als Fenstertab; vorn (gewählt) oder dahinter (⌘-Klick, wie in Safari)
     func reiterOeffnen(_ url: URL, vorn: Bool) {
-        let r = Reiter(bereich: nil, browser: Browser(arbeitsplatz: self, startadresse: url))
-        hinzufuegen(r, nach: auswahl)
-        if vorn { auswahl = r.id }
+        akteOeffnen(Browser(arbeitsplatz: self, startadresse: url), schluessel: nil, vorn: vorn)
     }
 
     /// Fenster, das eine Seite öffnet (target=_blank, „Link in neuem Tab öffnen“): WebKit gibt die Konfiguration vor
     func reiterOeffnen(konfiguration: WKWebViewConfiguration) -> WKWebView {
-        let r = Reiter(bereich: nil, browser: Browser(arbeitsplatz: self, konfiguration: konfiguration))
-        hinzufuegen(r, nach: auswahl)
-        auswahl = r.id
-        return r.browser.webView
+        let browser = Browser(arbeitsplatz: self, konfiguration: konfiguration)
+        akteOeffnen(browser, schluessel: nil, vorn: true)
+        return browser.webView
     }
 
-    /// Nur Tabs hinter den festen; danach ist der linke Nachbar gewählt
-    func schliessen(_ id: UUID) {
-        guard let i = reiter.firstIndex(where: { $0.id == id }), reiter[i].bereich == nil else { return }
-        if auswahl == id { auswahl = reiter[i - 1].id }
-        reiter.remove(at: i)
-        seitentitel[id] = nil
-        beobachtungen[id] = nil
+    /// Neue Akte als Fenstertab rechts vom Fenster vorn (oder vom Hauptfenster)
+    private func akteOeffnen(_ browser: Browser, schluessel: String?, vorn: Bool) {
+        let bezug = NSApp.keyWindow.flatMap { $0.tabbingIdentifier == Self.tabGruppe ? $0 : nil } ?? hauptfenster
+        let akte = Akte(arbeitsplatz: self, browser: browser, schluessel: schluessel, rahmen: bezug?.frame)
+        akten.append(akte)
+        if let bezug {
+            bezug.addTabbedWindow(akte.fenster, ordered: .above)
+            (vorn ? akte.fenster : bezug).makeKeyAndOrderFront(nil)
+        } else {
+            akte.fenster.makeKeyAndOrderFront(nil)
+        }
     }
 
-    /// window.close() in einem Tab (z. B. Editor geschlossen)
+    /// Fenster einer Akte geschlossen (Akte.windowWillClose)
+    func entfernen(_ akte: Akte) {
+        akten.removeAll { $0 === akte }
+    }
+
+    /// window.close() in einer Akte (z. B. Editor geschlossen)
     func schliessen(webView: WKWebView) {
-        if let r = reiter.first(where: { $0.browser.webView === webView }) { schliessen(r.id) }
+        akten.first { $0.browser.webView === webView }?.fenster.close()
     }
 
-    /// ⌘W: ein Popup oder die Einstellungen schließen sich selbst, im Hauptfenster der gewählte Tab hinter den festen
+    /// ⌘W: Akten, Popups und Einstellungen schließen sich; das Hauptfenster mit den festen Tabs bleibt
     func schliessenBefehl() {
-        if let fenster = NSApp.keyWindow, fenster !== reiter[0].browser.webView.window {
+        if let fenster = NSApp.keyWindow, fenster !== hauptfenster {
             fenster.performClose(nil)
-        } else if aktuellerReiter.bereich == nil {
-            schliessen(auswahl)
         } else {
             NSSound.beep()
         }
     }
 
-    /// ⌘⇧] / ⌘⇧[: nächster bzw. voriger Tab, ringsum
-    func blaettern(_ schritt: Int) {
-        guard let i = reiter.firstIndex(where: { $0.id == auswahl }) else { return }
-        auswahl = reiter[(i + schritt + reiter.count) % reiter.count].id
+    /// Fenster → Nebeneinander (⌥⌘N): die Akte vorn (sonst die zuletzt geöffnete) als eigenes Fenster in die rechte
+    /// Hälfte des Bildschirms, das Hauptfenster in die linke – zwei Seiten gleichzeitig vor Augen, ohne Fenster zu ziehen
+    func nebeneinander() {
+        guard let haupt = hauptfenster, let akte = akten.first(where: { $0.fenster.isKeyWindow }) ?? akten.last,
+              let bildschirm = haupt.screen ?? NSScreen.main else {
+            NSSound.beep()
+            return
+        }
+        let fenster = akte.fenster!
+        if (fenster.tabGroup?.windows.count ?? 1) > 1 {
+            fenster.moveTabToNewWindow(nil)
+        }
+        let flaeche = bildschirm.visibleFrame
+        let links = (flaeche.width / 2).rounded(.down)
+        haupt.setFrame(NSRect(x: flaeche.minX, y: flaeche.minY, width: links, height: flaeche.height), display: true)
+        fenster.setFrame(NSRect(x: flaeche.minX + links, y: flaeche.minY, width: flaeche.width - links, height: flaeche.height), display: true)
+        haupt.orderFront(nil)
+        fenster.makeKeyAndOrderFront(nil)
     }
 
-    private func hinzufuegen(_ r: Reiter, nach: UUID?) {
-        // rechts vom gewählten, aber immer hinter den festen Tabs
-        let fest = reiter.filter { $0.bereich != nil }.count
-        let i = nach.flatMap { id in reiter.firstIndex { $0.id == id } }.map { max($0 + 1, fest) } ?? reiter.count
-        reiter.insert(r, at: i)
-        // KVO meldet auf dem Hauptthread (WebKit ändert den Titel nur dort)
-        beobachtungen[r.id] = r.browser.webView.observe(\.title, options: [.initial, .new]) { [weak self] webView, _ in
-            MainActor.assumeIsolated {
-                self?.seitentitel[r.id] = webView.title ?? ""
-            }
-        }
+    /// ⌘⇧] / ⌘⇧[: nächster bzw. voriger fester Tab, ringsum (⌃⇥ wechselt die Fenstertabs, wie überall in macOS)
+    func blaettern(_ schritt: Int) {
+        guard let i = reiter.firstIndex(where: { $0.id == auswahl }) else { return }
+        waehlen(reiter[(i + schritt + reiter.count) % reiter.count].bereich)
     }
 
     func adresse(_ dienst: Dienst) -> URL {
@@ -277,8 +285,8 @@ final class Arbeitsplatz: ObservableObject {
     func adresseSetzen(_ text: String, fuer dienst: Dienst) -> Bool {
         guard let url = Self.pruefen(text) else { return false }
         UserDefaults.standard.set(url.absoluteString, forKey: dienst.einstellung.schluessel)
-        for r in reiter {
-            if let bereich = r.bereich, bereich.dienst == dienst { r.browser.neuStarten(adresse(bereich)) }
+        for r in reiter where r.bereich.dienst == dienst {
+            r.browser.neuStarten(adresse(r.bereich))
         }
         return true
     }

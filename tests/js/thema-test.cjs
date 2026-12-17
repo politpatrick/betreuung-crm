@@ -107,10 +107,13 @@ check('Eigene Seiten mit Seitenkopf wie EspoCRM und Reitern als Segment', ['post
     return /Seitenkopf\.html\(/.test(q) && !/btn-sm/.test(q.slice(0, q.indexOf('setup()') > 0 ? q.indexOf('setup()') : q.length))
         && (f === 'posteingang.js' || /bt-segment/.test(q));
 }), [true, true, true]);
-// Designvorgabe des Nutzers (refero „Apple — Style Reference“, 12/2026): weißer Raum, ein Blau, Haarlinien, keine Schatten
+// Designvorgabe des Nutzers (refero „Apple — Style Reference“, 12/2026): weißer Raum, ein Blau, Haarlinien, keine Schatten;
+// Feldränder 3:1 zum Grund (#86868b statt Haarlinie, Apple-Review 15.12.2026)
 check('Vorgabe Farben hell', [hell['body-bg'], hell['text-color'], hell['brand-primary'], hell['btn-primary-bg'], hell['link-color'],
     hell['default-border-color'], hell['input-border'], hell['input-border-focus']],
-    ['#f5f5f7', '#1d1d1f', '#0071e3', '#0071e3', '#0066cc', '#d2d2d7', '#d2d2d7', '#0071e3']);
+    ['#f5f5f7', '#1d1d1f', '#0071e3', '#0071e3', '#0066cc', '#d2d2d7', '#86868b', '#0071e3']);
+check('Fokusring deckend, 2 px mit Abstand (auch über der Regel von EspoCRM)', [hell['input-border-focus-rgba'], dunkel['input-border-focus-rgba'],
+    /button\.btn:focus-visible,[^{]*\{\s*outline: 2px solid var\(--input-border-focus\);\s*outline-offset: 2px;/.test(css)], ['#0071e3', '#2997ff', true]);
 check('Vorgabe Farben dunkel abgeleitet', [dunkel['body-bg'], dunkel['panel-bg'], dunkel['text-color'], dunkel['link-color'],
     dunkel['btn-primary-bg']], ['#000000', '#1d1d1f', '#f5f5f7', '#2997ff', '#0071e3']);
 check('Vorgabe Formen: Karten und Felder 8 px, Knöpfe als Pille, Fokusring 2 px Blau', [hell['panel-border-radius'], hell['border-radius'],

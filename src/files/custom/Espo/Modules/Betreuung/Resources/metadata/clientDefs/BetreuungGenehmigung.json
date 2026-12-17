@@ -11,5 +11,8 @@
             "layout": "listSmall"
         }
     },
-    "color": "#5856D6"
+    "color": "#5856D6",
+    "recordViews": {
+        "detail": "betreuung:views/genehmigung/record/detail"
+    }
 }

@@ -32,6 +32,8 @@ class Auswahllisten implements Schritt
         $em = $this->entityManager;
         $neu = [
             ['Case', 'vorgangsart', 'Rechtliche Betreuung'],
+            ['Account', 'institutionsart', 'Familienkasse'],
+            ['Account', 'institutionsart', 'Agentur für Arbeit'],
             ['Task', 'fristart', 'Vergütungsantrag'],
             ['Task', 'fristart', 'Zahlungseingang prüfen'],
             ['Task', 'fristart', 'Überprüfung Einwilligungsvorbehalt'],

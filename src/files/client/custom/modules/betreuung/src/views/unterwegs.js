@@ -13,6 +13,8 @@ define('betreuung:views/unterwegs', ['view', 'betreuung:suchauswahl', 'betreuung
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
     const datum = d => d ? d.split('-').reverse().join('.') : '';
+    /** „heute“, „gestern“, „vor 5 Tagen“ */
+    const vorTagen = n => n === 0 ? 'heute' : n === 1 ? 'gestern' : `vor ${n} Tagen`;
     const tel = t => t ? `<a class="btn btn-default bt-uw-tel" href="tel:${esc(t.replace(/[^\d+]/g, ''))}"><span class="fas fa-phone"></span> ${esc(t)}</a>` : '';
     const ARTEN = ['Hausbesuch', 'Im Büro', 'Klinik/Heim', 'Video', 'Sonstiges'];
     // Ortszeit (toISOString wäre UTC – kurz nach Mitternacht sonst der Vortag)
@@ -81,7 +83,7 @@ define('betreuung:views/unterwegs', ['view', 'betreuung:suchauswahl', 'betreuung
                 $l.html(r.liste.map(p => `<a role="button" class="list-group-item" data-id="${esc(p.id)}">
                     <strong>${esc(p.name)}</strong> <span class="text-muted small">${esc([p.aktenzeichen, p.ort].filter(Boolean).join(' · '))}</span>
                     <div class="small ${p.tage === null || p.tage > 90 ? 'bt-uw-alt' : 'text-muted'}">${p.tage === null ? 'noch kein Kontakt erfasst'
-                        : `letzter Kontakt vor ${p.tage} Tag${p.tage === 1 ? '' : 'en'}`}</div></a>`).join('')
+                        : `letzter Kontakt ${vorTagen(p.tage)}`}</div></a>`).join('')
                     || '<div class="list-group-item text-muted">Keine Treffer.</div>');
                 $l.find('[data-id]').on('click', e => this.ladePerson(e.currentTarget.dataset.id));
             });
@@ -100,7 +102,7 @@ define('betreuung:views/unterwegs', ['view', 'betreuung:suchauswahl', 'betreuung
 
             $b.addClass('bt-uw-person').html(`<a role="button" data-zurueck><span class="fas fa-chevron-left"></span>&nbsp;Suche</a>
                 <h3 class="bt-uw-gross">${esc(p.name)}</h3><div class="text-muted small">${esc(p.aktenzeichen)}${p.letzterKontaktTage !== null
-                    ? ` · letzter Kontakt ${datum(p.letzterKontakt)} (vor ${p.letzterKontaktTage} Tagen)` : ' · noch kein Kontakt erfasst'}</div>
+                    ? ` · letzter Kontakt ${datum(p.letzterKontakt)} (${vorTagen(p.letzterKontaktTage)})` : ' · noch kein Kontakt erfasst'}</div>
                 <div class="bt-uw-block">${p.anschrift ? `<div style="white-space: pre-line">${esc(p.anschrift)}</div>` : ''}
                     ${Karten.html(p.anschrift, true)}
                     ${tel(p.telefon)} ${p.email ? `<a class="btn btn-default" href="mailto:${esc(p.email)}"><span class="fas fa-envelope"></span> E-Mail</a>` : ''}</div>

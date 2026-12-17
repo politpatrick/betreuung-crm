@@ -1,4 +1,5 @@
-// Hauptfenster: oben die Tabs (Büro … Archiv fest, dahinter Personen, Editor und Links), darunter die Webansicht. Alle
+// Hauptfenster: oben die festen Tabs (Büro … Archiv), darunter die Webansicht; Personen, Editor und Links öffnen sich als
+// Fenstertab daneben (Akte). Alle
 // Ansichten bleiben geladen; sichtbar ist nur die gewählte, damit eine offene Akte oder ein Brief im Editor beim
 // Wechseln nicht verloren geht.
 // SPDX-License-Identifier: AGPL-3.0-or-later
@@ -19,7 +20,11 @@ struct Hauptfenster: View {
         // Fensterbreite für die Tableiste: die Toolbar gibt einem Element nur so viel Platz, wie es vorschlägt
         .background(GeometryReader { g in
             Color.clear
-                .onAppear { arbeitsplatz.fensterbreite = g.size.width }
+                .onAppear {
+                    arbeitsplatz.fensterbreite = g.size.width
+                    // erst jetzt hängt die Ansicht im Fenster
+                    DispatchQueue.main.async { arbeitsplatz.hauptfensterEinrichten() }
+                }
                 .onChange(of: g.size.width) { _, neu in arbeitsplatz.fensterbreite = neu }
         })
         // Tabs in der Fenster-Toolbar (Titel ausgeblendet, BetreuungApp): eine Leiste statt Titel- und Tableiste, mit
@@ -35,11 +40,12 @@ struct Hauptfenster: View {
     }
 }
 
-/// Tableiste wie in Safari: feste Tabs mit Symbol und Namen – wird es eng (schmales Fenster, viele Personen offen), nur
-/// mit Symbol (Name im Tooltip und für VoiceOver); dahinter die übrigen Tabs, seitlich verschiebbar, der gewählte bleibt
-/// sichtbar, am Ende „Alle Tabs“ als Menü. Ohne eigenen Hintergrund – das Material der Toolbar trägt sie.
+/// Feste Tabs mit Symbol und Namen – wird es eng, nur mit Symbol (Name im Tooltip und für VoiceOver). Ohne eigenen
+/// Hintergrund – das Material der Toolbar trägt sie. In den Aktenfenstern ist keiner markiert (markieren false); ein
+/// Klick holt dort das Hauptfenster nach vorn.
 struct Reiterleiste: View {
     @ObservedObject var arbeitsplatz: Arbeitsplatz
+    var markieren = true
 
     var body: some View {
         ViewThatFits(in: .horizontal) {
@@ -50,59 +56,15 @@ struct Reiterleiste: View {
 
     private func leiste(mitNamen: Bool) -> some View {
         HStack(spacing: 2) {
-            ForEach(arbeitsplatz.reiter.filter { $0.bereich != nil }) { r in
-                knopf(r, mitNamen: mitNamen)
-            }
-            let weitere = arbeitsplatz.reiter.filter { $0.bereich == nil }
-            if !weitere.isEmpty {
-                Divider().frame(height: 16).padding(.horizontal, 4)
-                ScrollViewReader { leiste in
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 2) {
-                            ForEach(weitere) { r in knopf(r, mitNamen: true).id(r.id) }
-                        }
-                    }
-                    .onChange(of: arbeitsplatz.auswahl) { _, neu in
-                        let ruhig = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
-                        withAnimation(ruhig ? nil : .easeOut(duration: 0.15)) { leiste.scrollTo(neu) }
-                    }
-                }
-                alleTabs(weitere)
+            ForEach(arbeitsplatz.reiter) { r in
+                ReiterKnopf(titel: r.bereich.titel, symbol: r.bereich.symbol, mitNamen: mitNamen,
+                            gewaehlt: markieren && r.id == arbeitsplatz.auswahl, waehlen: { arbeitsplatz.waehlen(r.bereich) })
             }
         }
-    }
-
-    /// Alle Tabs hinter den festen als Menü (wie in Safari): auch die, die aus der Leiste gerollt sind (Apple-Review 15.12.2026)
-    private func alleTabs(_ weitere: [Reiter]) -> some View {
-        Menu {
-            ForEach(weitere) { r in
-                Button { arbeitsplatz.auswahl = r.id } label: {
-                    if r.id == arbeitsplatz.auswahl {
-                        Label(arbeitsplatz.titel(r), systemImage: "checkmark")
-                    } else {
-                        Text(arbeitsplatz.titel(r))
-                    }
-                }
-            }
-        } label: {
-            Image(systemName: "chevron.down").imageScale(.small)
-                .frame(width: 24, height: 28)
-        }
-        .menuStyle(.borderlessButton)
-        .menuIndicator(.hidden)
-        .fixedSize()
-        .help("Alle Tabs")
-        .accessibilityLabel("Alle offenen Tabs (\(weitere.count))")
-    }
-
-    private func knopf(_ r: Reiter, mitNamen: Bool) -> some View {
-        ReiterKnopf(titel: arbeitsplatz.titel(r), symbol: r.bereich?.symbol, mitNamen: mitNamen,
-                    gewaehlt: r.id == arbeitsplatz.auswahl, waehlen: { arbeitsplatz.auswahl = r.id },
-                    schliessen: r.bereich == nil ? { arbeitsplatz.schliessen(r.id) } : nil)
     }
 }
 
-/// Ein Tab: Knopf zum Wählen (mit Tastatur und VoiceOver bedienbar), bei Tabs hinter den festen daneben „Schließen“.
+/// Ein fester Tab: Knopf zum Wählen (mit Tastatur und VoiceOver bedienbar).
 /// Gewählt: Fläche mit Haarlinie, nicht nur Farbe; Text immer in voller Stärke (Kontrast, Apple-Review 15.12.2026).
 struct ReiterKnopf: View {
     let titel: String
@@ -110,50 +72,33 @@ struct ReiterKnopf: View {
     var mitNamen = true
     let gewaehlt: Bool
     let waehlen: () -> Void
-    let schliessen: (() -> Void)?
 
     var body: some View {
-        HStack(spacing: 0) {
-            Button(action: waehlen) {
-                HStack(spacing: 6) {
-                    if let symbol {
-                        Image(systemName: symbol).imageScale(.small)
-                    }
-                    if mitNamen || symbol == nil {
-                        Text(titel).lineLimit(1).truncationMode(.tail)
-                    }
+        Button(action: waehlen) {
+            HStack(spacing: 6) {
+                if let symbol {
+                    Image(systemName: symbol).imageScale(.small)
                 }
-                .padding(.leading, mitNamen ? 10 : 8)
-                .padding(.trailing, schliessen == nil ? (mitNamen ? 10 : 8) : 2)
-                .frame(maxWidth: schliessen == nil ? nil : .infinity, minHeight: 28, alignment: .leading)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .help(titel)
-            .accessibilityLabel(titel)
-            .accessibilityAddTraits(gewaehlt ? .isSelected : [])
-
-            if let schliessen {
-                Button(action: schliessen) {
-                    Image(systemName: "xmark").font(.caption2.weight(.semibold))
-                        .frame(width: 24, height: 24)
-                        .contentShape(Rectangle())
+                if mitNamen || symbol == nil {
+                    Text(titel).lineLimit(1)
                 }
-                .buttonStyle(.borderless)
-                .padding(.trailing, 2)
-                .help("Tab schließen")
-                .accessibilityLabel("Tab „\(titel)“ schließen")
             }
+            .padding(.horizontal, mitNamen ? 10 : 8)
+            .frame(minHeight: 28)
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
         .font(.callout)
         .foregroundStyle(.primary)
-        .frame(minWidth: schliessen == nil ? nil : 80, maxWidth: schliessen == nil ? nil : 220)
         .background {
             RoundedRectangle(cornerRadius: 6)
                 .fill(gewaehlt ? Color(nsColor: .controlBackgroundColor) : .clear)
                 .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(gewaehlt ? Color(nsColor: .separatorColor) : .clear,
                                                                         lineWidth: 0.5))
         }
+        .help(titel)
+        .accessibilityLabel(titel)
+        .accessibilityAddTraits(gewaehlt ? .isSelected : [])
     }
 }
 

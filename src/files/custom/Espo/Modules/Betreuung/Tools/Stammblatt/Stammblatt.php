@@ -7,9 +7,11 @@
 
 namespace Espo\Modules\Betreuung\Tools\Stammblatt;
 
+use Espo\Core\Utils\Language;
 use Espo\Core\Utils\Metadata;
 use Espo\Modules\Betreuung\Tools\Angaben\Angaben;
 use Espo\Modules\Betreuung\Tools\Beteiligte\Beteiligte;
+use Espo\Modules\Betreuung\Tools\Brief\Feldwerte;
 use Espo\Modules\Betreuung\Tools\Vorgaenge\Themen;
 use Espo\Modules\Betreuung\Tools\Ziele\Ziele;
 use Espo\ORM\Entity;
@@ -25,7 +27,10 @@ use Espo\ORM\EntityManager;
  */
 class Stammblatt
 {
-    private const STATUS = ['bestätigt' => '✓', 'offen' => '?', 'nicht erforderlich' => '–'];
+    private const STATUS = ['bestätigt' => '✓', 'offen' => '?', 'nicht erforderlich' => 'nicht erforderlich'];
+
+    /** @var ?array<string, array<string, list<string>>> */
+    private ?array $eigene = null;
 
     public function __construct(
         private EntityManager $entityManager,
@@ -34,6 +39,8 @@ class Stammblatt
         private Themen $themen,
         private Angaben $angaben,
         private Ziele $ziele,
+        private Feldwerte $feldwerte,
+        private Language $language,
     ) {}
 
     /**
@@ -42,7 +49,46 @@ class Stammblatt
      */
     public function bereiche(): array
     {
-        return array_values((array) $this->metadata->get(['app', 'betreuungStammblatt', 'bereiche']));
+        $bereiche = array_values((array) $this->metadata->get(['app', 'betreuungStammblatt', 'bereiche']));
+        $eigene = $this->eigeneFelder();
+
+        // Eigene Felder (Vorlagen → Eigene Felder) in ihrer Zeile hinter die mitgelieferten – damit kennen Karte,
+        // Gespräch, Aktenauszug, Vorgang und Stammblatt sie, ohne eigene Liste
+        foreach ($bereiche as &$b) {
+            foreach ($eigene[$b['name']] ?? [] as $merkmal => $felder) {
+                in_array($merkmal, $b['merkmale'], true) || $b['merkmale'][] = $merkmal;
+                $vorhanden = $b['angaben'][$merkmal]['felder'] ?? [];
+                $b['angaben'][$merkmal]['felder'] = array_values(array_unique([...$vorhanden, ...$felder]));
+            }
+        }
+
+        return $bereiche;
+    }
+
+    /**
+     * Aktive eigene Felder, die es an der Person (noch) gibt.
+     *
+     * @return array<string, array<string, list<string>>> bereich → merkmal → Feldnamen
+     */
+    public function eigeneFelder(): array
+    {
+        if ($this->eigene !== null) {
+            return $this->eigene;
+        }
+
+        $this->eigene = [];
+
+        if (!$this->metadata->get(['scopes', 'BetreuungFeld', 'entity'])) {
+            return $this->eigene;
+        }
+
+        foreach ($this->entityManager->getRDBRepository('BetreuungFeld')->where(['aktiv' => true, 'feld!=' => null])
+                     ->order('createdAt')->find() as $f) {
+            $this->metadata->get(['entityDefs', 'Betreuter', 'fields', (string) $f->get('feld')])
+                && $this->eigene[(string) $f->get('bereich')][(string) $f->get('merkmal')][] = (string) $f->get('feld');
+        }
+
+        return $this->eigene;
     }
 
     /**
@@ -217,6 +263,20 @@ class Stammblatt
                 'nachweise' => implode(', ', array_column($z['nachweise'], 'name')),
             ], $zeilen);
             $werte['merkmale.' . $b['name'] . '.text'] = implode("\n", array_filter(array_map(fn ($z) => $this->kurz($z), $zeilen)));
+        }
+
+        // eigeneFelder: je eigenes Feld eine Tabellenzeile (Stammblatt, Abschnitt „Eigene Felder“)
+        $labels = array_column($this->bereiche(), 'label', 'name');
+        $feldwerte = $this->feldwerte->alle($p, '');
+        $werte['eigeneFelder'] = [];
+
+        foreach ($this->eigeneFelder() as $bereich => $zeilen) {
+            foreach ($zeilen as $merkmal => $felder) {
+                foreach ($felder as $f) {
+                    $werte['eigeneFelder'][] = ['bereich' => (string) ($labels[$bereich] ?? $bereich), 'merkmal' => $merkmal,
+                        'label' => $this->language->translateLabel($f, 'fields', 'Betreuter'), 'wert' => (string) ($feldwerte[$f] ?? '')];
+                }
+            }
         }
 
         return $werte;

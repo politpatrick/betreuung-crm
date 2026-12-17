@@ -10,11 +10,11 @@ struct BetreuungApp: App {
     var body: some Scene {
         Window("Betreuung", id: "haupt") {
             Hauptfenster(arbeitsplatz: arbeitsplatz)
-                .frame(minWidth: 900, minHeight: 600)
+                .frame(minWidth: 640, minHeight: 500)
         }
         .windowToolbarStyle(.unified(showsTitle: false))
         .commands {
-            // „Schließen“ (⌘W) schließt im Hauptfenster den Reiter, nicht das Fenster
+            // „Schließen“ (⌘W) schließt den Fenstertab einer Akte; das Hauptfenster mit den festen Tabs bleibt
             CommandGroup(replacing: .saveItem) {
                 Button("Tab schließen") { arbeitsplatz.schliessenBefehl() }
                     .keyboardShortcut("w")
@@ -32,11 +32,16 @@ struct BetreuungApp: App {
                     Button(bereich.titel) { arbeitsplatz.waehlen(bereich) }
                         .keyboardShortcut(KeyEquivalent(Character(String(bereich == .archiv ? 0 : min(nummer + 1, 9)))))
                 }
-                // ⌃⇥ wie in Safari und Finder; ⌘⇧] und ⌘⇧[ gehen zusätzlich (Arbeitsplatz.tastenEinrichten)
-                Button("Nächster Tab") { arbeitsplatz.blaettern(1) }
-                    .keyboardShortcut(.tab, modifiers: .control)
-                Button("Voriger Tab") { arbeitsplatz.blaettern(-1) }
-                    .keyboardShortcut(.tab, modifiers: [.control, .shift])
+                // ⌃⇥ und ⌃⇧⇥ wechseln die Fenstertabs (Personen, Editor), wie überall in macOS
+                // eine Akte neben dem Hauptfenster, je halber Bildschirm – z. B. Dokument lesen, Akte ausfüllen
+                Button("Nebeneinander") { arbeitsplatz.nebeneinander() }
+                    .keyboardShortcut("n", modifiers: [.command, .option])
+                    .disabled(arbeitsplatz.akten.isEmpty)
+                Divider()
+                Button("Nächster Bereich") { arbeitsplatz.blaettern(1) }
+                    .keyboardShortcut("]", modifiers: [.command, .shift])
+                Button("Voriger Bereich") { arbeitsplatz.blaettern(-1) }
+                    .keyboardShortcut("[", modifiers: [.command, .shift])
                 Divider()
             }
         }

@@ -318,6 +318,7 @@
             "label": "Behörden und Rechtliches",
             "merkmale": [
                 "Zuständige Behörden, Ansprechpersonen",
+                "Steuern, Finanzamt",
                 "Gerichtsverfahren (Zivil, Sozial, Familie)",
                 "Strafverfahren, Bewährung, Auflagen",
                 "Verteidigung, Bewährungshilfe"
@@ -341,6 +342,9 @@
                 "Verteidigung, Bewährungshilfe": [
                     "anwalt",
                     "bewaehrungshilfe"
+                ],
+                "Steuern, Finanzamt": [
+                    "finanzamt"
                 ]
             },
             "darstellung": "karten",
@@ -348,6 +352,8 @@
                 "Zuständige Behörden, Ansprechpersonen": {
                     "felder": [
                         "ausweisdokument",
+                        "ausweisNummer",
+                        "ausweisBehoerde",
                         "ausweisBis"
                     ]
                 },
@@ -367,6 +373,12 @@
                 "Verteidigung, Bewährungshilfe": {
                     "felder": [
                         "verteidigung"
+                    ]
+                },
+                "Steuern, Finanzamt": {
+                    "felder": [
+                        "steuernummer",
+                        "steuererklaerung"
                     ]
                 }
             }

@@ -7,8 +7,8 @@
             "aufgabenkreis": "Gesundheitssorge",
             "rollen": "Krankenkasse",
             "stammblattZeilen": "gesundheit | Kranken- und Pflegekasse, Zuzahlungsbefreiung\ngesundheit | Zusatzversicherungen, Reha-Bedarf",
-            "signale": "feld:krankenversichertennummer",
-            "beschreibung": "Krankenkasse: {{rolle.krankenkasse}}\nVersichertennummer: {{betreuter.krankenversichertennummer}}\nStammblatt Gesundheit:\n{{merkmale.gesundheit.text}}",
+            "signale": "feld:krankenversichertennummer\nfeld:zuzahlungsbefreiung\nleistung:Krankengeld",
+            "beschreibung": "Krankenkasse: {{rolle.krankenkasse}}\nVersichertennummer: {{betreuter.krankenversichertennummer}}\nVersicherungsart: {{betreuter.krankenversicherungArt}}\nZuzahlungsbefreiung: {{betreuter.zuzahlungsbefreiung}} (bis {{betreuter.zuzahlungsbefreitBis}})\nZusatzversicherungen: {{betreuter.zusatzversicherungen}}\nReha-Bedarf: {{betreuter.rehaBedarf}}",
             "hinweise": ""
         },
         {
@@ -18,8 +18,8 @@
             "aufgabenkreis": "Gesundheitssorge",
             "rollen": "Pflegekasse\nPflegedienst",
             "stammblattZeilen": "gesundheit | Pflegegrad, Pflegedienst\ngesundheit | Hilfebedarf im Alltag",
-            "signale": "feld:pflegegrad",
-            "beschreibung": "Pflegekasse: {{rolle.pflegekasse}}\nPflegegrad: {{betreuter.pflegegrad}}\nPflegedienst: {{rolle.pflegedienst}}",
+            "signale": "feld:pflegegrad\nfeld:pflegeleistungen\nleistung:Pflegegeld",
+            "beschreibung": "Pflegekasse: {{rolle.pflegekasse}}\nPflegegrad: {{betreuter.pflegegrad}} (seit {{betreuter.pflegegradSeit}})\nPflegeleistungen: {{betreuter.pflegeleistungen}}\nPflegedienst: {{rolle.pflegedienst}}\nHilfebedarf: {{betreuter.hilfebedarf}}",
             "hinweise": ""
         },
         {
@@ -30,7 +30,7 @@
             "rollen": "Hausarzt/-ärztin\nFacharzt/-ärztin\nZahnarzt/-ärztin\nTherapeut/in",
             "stammblattZeilen": "gesundheit | Diagnosen (soweit erforderlich)\ngesundheit | Hausarzt, Fachärzte, Therapien\ngesundheit | Medikation, Allergien, Hilfsmittel\ngesundheit | Einwilligungsfähigkeit (je konkreter Maßnahme)\ngesundheit | Zahnarzt, Impfausweis, Arztberichte, Versichertenkarte",
             "signale": "angabe:diagnose\nangabe:medikament\nangabe:allergie\nangabe:hilfsmittel",
-            "beschreibung": "Hausarzt: {{rolle.hausarzt}}\nFachärzte: {{rolle.facharzt}}\nZahnarzt: {{rolle.zahnarzt}}\nTherapien: {{rolle.therapeut}}\nDiagnosen: {{betreuter.diagnosen}}\nMedikamente: {{betreuter.medikamente}}\nAllergien: {{betreuter.allergien}}",
+            "beschreibung": "Hausarzt: {{rolle.hausarzt}}\nFachärzte: {{rolle.facharzt}}\nZahnarzt: {{rolle.zahnarzt}}\nTherapien: {{rolle.therapeut}}\nDiagnosen: {{betreuter.diagnosen}}\nMedikamente: {{betreuter.medikamente}}\nAllergien: {{betreuter.allergien}}\nTherapien: {{betreuter.therapien}}\nEinwilligungsfähigkeit: {{betreuter.einwilligungsfaehigkeit}}\nUnterlagen: {{betreuter.unterlagen}}",
             "hinweise": ""
         },
         {
@@ -41,7 +41,7 @@
             "rollen": "Versorgungsamt",
             "stammblattZeilen": "gesundheit | Grad der Behinderung, Merkzeichen",
             "signale": "feld:gdb\nfeld:merkzeichen",
-            "beschreibung": "Versorgungsamt: {{rolle.versorgungsamt}}\nGdB: {{betreuter.gdb}}, Merkzeichen: {{betreuter.merkzeichen}}",
+            "beschreibung": "Versorgungsamt: {{rolle.versorgungsamt}}\nGdB: {{betreuter.gdb}}, Merkzeichen: {{betreuter.merkzeichen}}\nAusweis gültig bis: {{betreuter.schwerbehindertenausweisBis}}",
             "hinweise": ""
         },
         {
@@ -51,8 +51,8 @@
             "aufgabenkreis": "Vertretung gegenüber Sozialleistungsträgern",
             "rollen": "Eingliederungshilfe",
             "stammblattZeilen": "gesundheit | Eingliederungshilfe, Teilhabe-/Gesamtplan",
-            "signale": "",
-            "beschreibung": "Träger: {{rolle.eingliederungshilfe}}\nTeilhabe laut Stammblatt:\n{{merkmale.sozial.text}}",
+            "signale": "feld:eghLeistungen",
+            "beschreibung": "Träger: {{rolle.eingliederungshilfe}}\nLeistungen: {{betreuter.eghLeistungen}}\nGesamtplan bis: {{betreuter.gesamtplanBis}}",
             "hinweise": ""
         },
         {
@@ -62,8 +62,8 @@
             "aufgabenkreis": "Gesundheitssorge",
             "rollen": "Klinik/Krankenhaus",
             "stammblattZeilen": "gesundheit | Suchtverhalten, Krisen, Krisenplan",
-            "signale": "",
-            "beschreibung": "Klinik: {{rolle.krankenhaus}}\nPatientenverfügung: {{betreuter.patientenverfuegung}} ({{betreuter.patientenverfuegungOrt}})",
+            "signale": "feld:sucht\nfeld:krisenplan=vorhanden\nfeld:krisenplan=in Erarbeitung",
+            "beschreibung": "Klinik: {{rolle.krankenhaus}}\nSucht: {{betreuter.sucht}}\nKrisenplan: {{betreuter.krisenplan}}\nEinwilligungsfähigkeit: {{betreuter.einwilligungsfaehigkeit}}",
             "hinweise": "Krisenplan und Behandlungsvereinbarung hier ablegen."
         },
         {
@@ -78,13 +78,24 @@
             "hinweise": ""
         },
         {
+            "kennung": "immobilie",
+            "name": "Immobilie",
+            "vorgangsart": "Vermögenssorge",
+            "aufgabenkreis": "Vermögenssorge",
+            "rollen": "Bank",
+            "stammblattZeilen": "",
+            "signale": "vermoegen:Immobilie\ngenehmigung:§ 1850",
+            "beschreibung": "Bank: {{rolle.bank}}",
+            "hinweise": "Verkauf, Belastung und Vermietung über ein Jahr sind genehmigungspflichtig (§§ 1850, 1853 BGB)."
+        },
+        {
             "kennung": "schulden",
             "name": "Schulden",
             "vorgangsart": "Vermögenssorge",
             "aufgabenkreis": "Vermögenssorge",
             "rollen": "Gläubiger\nSchuldnerberatung",
             "stammblattZeilen": "",
-            "signale": "feld:schuldnerberatung\nvermoegen:Verbindlichkeit",
+            "signale": "feld:schuldnerberatung!=nicht erforderlich\nvermoegen:Verbindlichkeit",
             "beschreibung": "Schuldnerberatung: {{betreuter.schuldnerberatung}} {{betreuter.schuldnerberatungBei}}\nVerbindlichkeiten: {{verbindlichkeiten.summe}} €\nGläubiger: {{rolle.glaeubiger}}",
             "hinweise": ""
         },
@@ -95,7 +106,7 @@
             "aufgabenkreis": "Vertretung gegenüber Sozialleistungsträgern",
             "rollen": "Rentenversicherung",
             "stammblattZeilen": "",
-            "signale": "feld:rentenversicherungsnummer\nzahlung:Rente",
+            "signale": "feld:rentenversicherungsnummer\nleistung:Altersrente\nleistung:Erwerbsminderungsrente\nleistung:Witwen-/Waisenrente\nleistung:Betriebsrente",
             "beschreibung": "Rentenversicherung: {{rolle.rentenversicherung}}\nRentenversicherungsnummer: {{betreuter.rentenversicherungsnummer}}",
             "hinweise": ""
         },
@@ -105,9 +116,9 @@
             "vorgangsart": "Vermögenssorge",
             "aufgabenkreis": "Vermögenssorge",
             "rollen": "Finanzamt",
-            "stammblattZeilen": "",
+            "stammblattZeilen": "behoerden | Steuern, Finanzamt",
             "signale": "feld:steuerId",
-            "beschreibung": "Finanzamt: {{rolle.finanzamt}}\nSteuer-ID: {{betreuter.steuerId}}",
+            "beschreibung": "Finanzamt: {{rolle.finanzamt}}\nSteuer-ID: {{betreuter.steuerId}}\nSteuernummer: {{betreuter.steuernummer}}\nSteuererklärung: {{betreuter.steuererklaerung}}",
             "hinweise": ""
         },
         {
@@ -133,6 +144,17 @@
             "hinweise": ""
         },
         {
+            "kennung": "fahrzeug",
+            "name": "Fahrzeug",
+            "vorgangsart": "Versicherungen",
+            "aufgabenkreis": "Vermögenssorge",
+            "rollen": "Versicherung",
+            "stammblattZeilen": "",
+            "signale": "vermoegen:Fahrzeug\nfeld:fuehrerschein=ja",
+            "beschreibung": "Versicherung: {{rolle.versicherung}}\nFührerschein: {{betreuter.fuehrerschein}}",
+            "hinweise": ""
+        },
+        {
             "kennung": "bestattung",
             "name": "Bestattungsvorsorge",
             "vorgangsart": "Versicherungen",
@@ -140,8 +162,19 @@
             "rollen": "",
             "stammblattZeilen": "vorsorge | Testament, Bestattungswünsche",
             "signale": "feld:bestattungswuensche\nzahlung:Sterbegeld\nzahlung:Bestattung",
-            "beschreibung": "Bestattungswünsche: {{betreuter.bestattungswuensche}}\nTestament: {{betreuter.testament}} ({{betreuter.testamentOrt}})",
+            "beschreibung": "Bestattungsart: {{betreuter.bestattungsart}}\nVorsorge: {{betreuter.bestattungsvorsorge}}\nBestattungswünsche: {{betreuter.bestattungswuensche}}\nTestament: {{betreuter.testament}} ({{betreuter.testamentOrt}})",
             "hinweise": ""
+        },
+        {
+            "kennung": "erbschaft",
+            "name": "Erbschaft und Nachlass",
+            "vorgangsart": "Vermögenssorge",
+            "aufgabenkreis": "Vermögenssorge",
+            "rollen": "Gericht (Verfahren)",
+            "stammblattZeilen": "",
+            "signale": "genehmigung:§ 1851",
+            "beschreibung": "Nachlassgericht: {{rolle.gericht}}\nTestament der Person: {{betreuter.testament}}",
+            "hinweise": "Ausschlagung binnen sechs Wochen ab Kenntnis (§ 1944 BGB); Genehmigung des Betreuungsgerichts (§ 1851 BGB)."
         },
         {
             "kennung": "mietwohnung",
@@ -149,9 +182,9 @@
             "vorgangsart": "Wohnen",
             "aufgabenkreis": "Wohnungsangelegenheiten",
             "rollen": "Vermieter/in",
-            "stammblattZeilen": "wohnen | Wohnform, Vermieter / Einrichtung\nwohnen | Mietvertrag, Miethöhe, Rückstände\nwohnen | Zustand der Wohnung, Barrieren\nwohnen | Haushaltsführung, Versorgung\nwohnen | Miet- oder Heimvertrag mit allen Anlagen, Kaution\nwohnen | Inventar, persönliches Eigentum (auch im Heim)",
-            "signale": "zahlung:Miete",
-            "beschreibung": "Vermieter: {{rolle.vermieter}}\nWohnform: {{betreuter.wohnform}}\nWohnen laut Stammblatt:\n{{merkmale.wohnen.text}}",
+            "stammblattZeilen": "wohnen | Wohnform, Vermieter / Einrichtung\nwohnen | Mietvertrag, Miethöhe, Rückstände\nwohnen | Zustand der Wohnung, Barrieren\nwohnen | Haushaltsführung, Versorgung\nwohnen | Miet- oder Heimvertrag mit allen Anlagen, Kaution",
+            "signale": "feld:wohnform=Eigene Wohnung\nzahlung:Miete",
+            "beschreibung": "Vermieter: {{rolle.vermieter}}\nWohnen seit: {{betreuter.wohnenSeit}}\nMietvertrag: {{betreuter.mietvertrag}}\nRückstände: {{betreuter.mietrueckstand}}\nKaution: {{betreuter.kaution}}\nZustand: {{betreuter.wohnungZustand}}",
             "hinweise": ""
         },
         {
@@ -161,8 +194,8 @@
             "aufgabenkreis": "Heimangelegenheiten",
             "rollen": "Einrichtung/Heim",
             "stammblattZeilen": "wohnen | Wohnform, Vermieter / Einrichtung\nwohnen | Miet- oder Heimvertrag mit allen Anlagen, Kaution\nwohnen | Inventar, persönliches Eigentum (auch im Heim)",
-            "signale": "zahlung:Heim",
-            "beschreibung": "Einrichtung: {{rolle.einrichtung}}\nWohnform: {{betreuter.wohnform}}\nWohnen laut Stammblatt:\n{{merkmale.wohnen.text}}",
+            "signale": "feld:wohnform=Stationäre Einrichtung\nfeld:wohnform=Gleichgestellte ambulante Wohnform\nzahlung:Heim",
+            "beschreibung": "Einrichtung: {{rolle.einrichtung}}\nWohnform: {{betreuter.wohnform}} (seit {{betreuter.wohnenSeit}})\nVertragsunterlagen: {{betreuter.vertragsunterlagen}}\nInventar: {{betreuter.inventar}}",
             "hinweise": ""
         },
         {
@@ -172,8 +205,8 @@
             "aufgabenkreis": "Wohnungsangelegenheiten",
             "rollen": "Energieversorger\nBeitragsservice (Rundfunk)",
             "stammblattZeilen": "wohnen | Energieversorger, Rundfunkbeitrag",
-            "signale": "zahlung:Strom\nzahlung:Gas\nzahlung:Rundfunk",
-            "beschreibung": "Energieversorger: {{rolle.energieversorger}}\nBeitragsservice: {{rolle.beitragsservice}}",
+            "signale": "zahlung:Strom\nzahlung:Gas\nzahlung:Rundfunk\nfeld:energieSperre!=keine\nfeld:rundfunkbeitrag",
+            "beschreibung": "Energieversorger: {{rolle.energieversorger}}\nEnergiesperre: {{betreuter.energieSperre}}\nBeitragsservice: {{rolle.beitragsservice}}\nRundfunkbeitrag: {{betreuter.rundfunkbeitrag}} (befreit bis {{betreuter.rundfunkbefreitBis}})",
             "hinweise": ""
         },
         {
@@ -183,8 +216,8 @@
             "aufgabenkreis": "Wohnungsangelegenheiten",
             "rollen": "Hausnotruf\nSchlüsselinhaber/in",
             "stammblattZeilen": "wohnen | Meldeadresse, Schlüsselinhaber, Hausnotruf",
-            "signale": "feld:schluessel",
-            "beschreibung": "Schlüssel/Hausnotruf: {{betreuter.schluessel}}\nHausnotruf: {{rolle.hausnotruf}}",
+            "signale": "feld:schluessel\nfeld:hausnotruf=vorhanden\nfeld:hausnotruf=beantragt",
+            "beschreibung": "Schlüssel: {{betreuter.schluessel}}\nHausnotruf: {{betreuter.hausnotruf}} {{rolle.hausnotruf}}\nMeldeadresse: {{betreuter.meldeadresse}}",
             "hinweise": ""
         },
         {
@@ -194,8 +227,19 @@
             "aufgabenkreis": "Vertretung gegenüber Sozialleistungsträgern",
             "rollen": "Jobcenter",
             "stammblattZeilen": "",
-            "signale": "zahlung:Bürgergeld",
+            "signale": "leistung:Bürgergeld",
             "beschreibung": "Jobcenter: {{rolle.jobcenter}}",
+            "hinweise": ""
+        },
+        {
+            "kennung": "arbeitslosengeld",
+            "name": "Arbeitslosengeld",
+            "vorgangsart": "Behörden und Sozialleistungen",
+            "aufgabenkreis": "Vertretung gegenüber Sozialleistungsträgern",
+            "rollen": "Agentur für Arbeit",
+            "stammblattZeilen": "",
+            "signale": "leistung:Arbeitslosengeld",
+            "beschreibung": "Agentur für Arbeit: {{rolle.arbeitsagentur}}\nErwerbsstatus: {{betreuter.erwerbsstatus}}",
             "hinweise": ""
         },
         {
@@ -205,9 +249,20 @@
             "aufgabenkreis": "Vertretung gegenüber Sozialleistungsträgern",
             "rollen": "Sozialamt/Grundsicherung",
             "stammblattZeilen": "",
-            "signale": "zahlung:Grundsicherung\nzahlung:Sozialhilfe",
+            "signale": "leistung:Grundsicherung im Alter/bei Erwerbsminderung\nleistung:Hilfe zum Lebensunterhalt",
             "beschreibung": "Sozialamt: {{rolle.sozialamt}}",
             "hinweise": ""
+        },
+        {
+            "kennung": "hilfezurpflege",
+            "name": "Hilfe zur Pflege",
+            "vorgangsart": "Behörden und Sozialleistungen",
+            "aufgabenkreis": "Vertretung gegenüber Sozialleistungsträgern",
+            "rollen": "Sozialamt/Grundsicherung",
+            "stammblattZeilen": "",
+            "signale": "feld:wohnform=Stationäre Einrichtung & feld:verguetung=Mittellos (Staatskasse)",
+            "beschreibung": "Sozialamt: {{rolle.sozialamt}}\nEinrichtung: {{rolle.einrichtung}}\nPflegegrad: {{betreuter.pflegegrad}}",
+            "hinweise": "Heimkosten, die Rente, Pflegekasse und Vermögen nicht decken (§§ 61 ff. SGB XII)."
         },
         {
             "kennung": "wohngeld",
@@ -216,31 +271,64 @@
             "aufgabenkreis": "Vertretung gegenüber Sozialleistungsträgern",
             "rollen": "Wohngeldstelle",
             "stammblattZeilen": "",
-            "signale": "zahlung:Wohngeld",
+            "signale": "leistung:Wohngeld",
             "beschreibung": "Wohngeldstelle: {{rolle.wohngeldstelle}}",
             "hinweise": ""
         },
         {
+            "kennung": "kindergeld",
+            "name": "Kindergeld",
+            "vorgangsart": "Behörden und Sozialleistungen",
+            "aufgabenkreis": "Vertretung gegenüber Sozialleistungsträgern",
+            "rollen": "Familienkasse",
+            "stammblattZeilen": "",
+            "signale": "leistung:Kindergeld",
+            "beschreibung": "Familienkasse: {{rolle.familienkasse}}\nSteuer-ID: {{betreuter.steuerId}}",
+            "hinweise": "Kindergeld für erwachsene Kinder mit Behinderung (§ 32 Abs. 4 Nr. 3 EStG): Abzweigung an die Person prüfen."
+        },
+        {
             "kennung": "behoerden",
-            "name": "Behörden und Ausweise",
+            "name": "Ausweis und Meldewesen",
             "vorgangsart": "Behörden und Sozialleistungen",
             "aufgabenkreis": "Behörden-/Ämterangelegenheiten",
             "rollen": "Bürgeramt/Ausländerbehörde\nSachbearbeiter/in",
             "stammblattZeilen": "behoerden | Zuständige Behörden, Ansprechpersonen",
-            "signale": "feld:staatsangehoerigkeit",
-            "beschreibung": "Bürgeramt/Ausländerbehörde: {{rolle.buergeramt}}\nStaatsangehörigkeit: {{betreuter.staatsangehoerigkeit}}",
+            "signale": "feld:ausweisBis\nfeld:ausweisdokument=kein gültiges Dokument\nfeld:meldeadresse=abweichend\nfeld:meldeadresse=ohne festen Wohnsitz",
+            "beschreibung": "Bürgeramt: {{rolle.buergeramt}}\nAusweis: {{betreuter.ausweisdokument}} Nr. {{betreuter.ausweisNummer}}, {{betreuter.ausweisBehoerde}}, gültig bis {{betreuter.ausweisBis}}\nMeldeadresse: {{betreuter.meldeadresse}}",
             "hinweise": "Personalausweis, Aufenthaltstitel, Meldeangelegenheiten."
+        },
+        {
+            "kennung": "aufenthaltsrecht",
+            "name": "Aufenthaltsrecht",
+            "vorgangsart": "Behörden und Sozialleistungen",
+            "aufgabenkreis": "Behörden-/Ämterangelegenheiten",
+            "rollen": "Ausländerbehörde",
+            "stammblattZeilen": "",
+            "signale": "feld:staatsangehoerigkeit!=deutsch\nfeld:ausweisdokument=Aufenthaltstitel\nfeld:ausweisdokument=Duldung/Aufenthaltsgestattung",
+            "beschreibung": "Ausländerbehörde: {{rolle.auslaenderbehoerde}}\nStaatsangehörigkeit: {{betreuter.staatsangehoerigkeit}} {{betreuter.weitereStaatsangehoerigkeiten}}\nDokument: {{betreuter.ausweisdokument}}, gültig bis {{betreuter.ausweisBis}}\nSprache: {{betreuter.sprache}}",
+            "hinweise": ""
         },
         {
             "kennung": "unterbringung",
             "name": "Unterbringung",
             "vorgangsart": "Aufenthalt und Unterbringung",
-            "aufgabenkreis": "Aufenthaltsbestimmung",
-            "rollen": "",
+            "aufgabenkreis": "Freiheitsentziehende Unterbringung",
+            "rollen": "Klinik/Krankenhaus\nGericht (Verfahren)",
             "stammblattZeilen": "",
-            "signale": "",
-            "beschreibung": "Patientenverfügung: {{betreuter.patientenverfuegung}}\nSicht der Person: {{betreuter.sichtKeineEinmischung}}",
+            "signale": "aufgabenbereich:Freiheitsentziehende Unterbringung\ngenehmigung:§ 1831 Abs. 1",
+            "beschreibung": "Klinik: {{rolle.krankenhaus}}\nSicht der Person: {{betreuter.sichtKeineEinmischung}}\nKrisenplan: {{betreuter.krisenplan}}",
             "hinweise": "Genehmigungen (§ 1831 BGB) als eigene Objekte am Vorgang."
+        },
+        {
+            "kennung": "fem",
+            "name": "Freiheitsentziehende Maßnahmen",
+            "vorgangsart": "Aufenthalt und Unterbringung",
+            "aufgabenkreis": "Freiheitsentziehende Maßnahmen",
+            "rollen": "Einrichtung/Heim\nGericht (Verfahren)",
+            "stammblattZeilen": "",
+            "signale": "aufgabenbereich:Freiheitsentziehende Maßnahmen\ngenehmigung:§ 1831 Abs. 4",
+            "beschreibung": "Einrichtung: {{rolle.einrichtung}}\nSicht der Person: {{betreuter.sichtKeineEinmischung}}\nMildere Mittel geprüft: ",
+            "hinweise": "Genehmigung befristen und regelmäßig prüfen, ob die Maßnahme noch erforderlich ist (§ 1831 Abs. 4 BGB)."
         },
         {
             "kennung": "verfahren",
@@ -249,8 +337,8 @@
             "aufgabenkreis": "Rechtsangelegenheiten",
             "rollen": "Gericht (Verfahren)\nRechtsanwalt/-anwältin\nStaatsanwaltschaft/Strafgericht\nBewährungshilfe",
             "stammblattZeilen": "behoerden | Gerichtsverfahren (Zivil, Sozial, Familie)\nbehoerden | Strafverfahren, Bewährung, Auflagen\nbehoerden | Verteidigung, Bewährungshilfe",
-            "signale": "",
-            "beschreibung": "Anwalt: {{rolle.anwalt}}\nGericht: {{rolle.gericht}}\nBewährungshilfe: {{rolle.bewaehrungshilfe}}",
+            "signale": "feld:gerichtsverfahren\nfeld:strafverfahren!=keine bekannt\nfeld:prozesskostenhilfe=beantragt\nfeld:prozesskostenhilfe=bewilligt",
+            "beschreibung": "Anwalt: {{rolle.anwalt}}\nGericht: {{rolle.gericht}}\nVerfahren: {{betreuter.gerichtsverfahren}}\nProzesskostenhilfe: {{betreuter.prozesskostenhilfe}}\nStrafverfahren: {{betreuter.strafverfahren}}, Bewährung bis {{betreuter.bewaehrungBis}}\nAuflagen: {{betreuter.auflagen}}\nBewährungshilfe: {{rolle.bewaehrungshilfe}}",
             "hinweise": ""
         },
         {
@@ -260,8 +348,8 @@
             "aufgabenkreis": "Entgegennahme/Öffnen der Post",
             "rollen": "Telefon/Internet",
             "stammblattZeilen": "vorsorge | E-Mail, Online-Banking, Konten (keine Passwörter notieren)\nvorsorge | Umgang mit Post, Ablage von Unterlagen",
-            "signale": "feld:onlineKonten\nfeld:postregelung",
-            "beschreibung": "Telefon/Internet: {{rolle.telefonanbieter}}\nUmgang mit Post: {{betreuter.postregelung}}\nOnline-Konten: {{betreuter.onlineKonten}}",
+            "signale": "feld:onlineKonten\nfeld:postregelung\nfeld:digitaleKonten\naufgabenbereich:Entgegennahme/Öffnen der Post\naufgabenbereich:Telekommunikation",
+            "beschreibung": "Telefon/Internet: {{rolle.telefonanbieter}}\nPostweg: {{betreuter.postweg}}\nUmgang mit Post: {{betreuter.postregelung}}\nDigitale Konten: {{betreuter.digitaleKonten}}\nHinweise: {{betreuter.onlineKonten}}",
             "hinweise": ""
         },
         {
@@ -272,8 +360,19 @@
             "rollen": "Bevollmächtigte/r",
             "stammblattZeilen": "vorsorge | Vorsorgevollmacht\nvorsorge | Patientenverfügung, Behandlungswünsche\ngesundheit | Organspendeerklärung",
             "signale": "feld:vorsorgevollmacht\nfeld:patientenverfuegung\nfeld:organspende",
-            "beschreibung": "Vorsorgevollmacht: {{betreuter.vorsorgevollmacht}} ({{betreuter.vorsorgevollmachtOrt}})\nPatientenverfügung: {{betreuter.patientenverfuegung}} ({{betreuter.patientenverfuegungOrt}})\nBehandlungswünsche: {{betreuter.behandlungswuensche}}",
+            "beschreibung": "Vorsorgevollmacht: {{betreuter.vorsorgevollmacht}} vom {{betreuter.vorsorgevollmachtDatum}} ({{betreuter.vorsorgevollmachtOrt}}), Umfang: {{betreuter.vorsorgevollmachtUmfang}}\nBevollmächtigte: {{rolle.bevollmaechtigt}}\nPatientenverfügung: {{betreuter.patientenverfuegung}} vom {{betreuter.patientenverfuegungDatum}} ({{betreuter.patientenverfuegungOrt}})\nBehandlungswünsche: {{betreuter.behandlungswuensche}}\nOrganspende: {{betreuter.organspende}}",
             "hinweise": ""
+        },
+        {
+            "kennung": "kontrollbetreuung",
+            "name": "Kontrollbetreuung",
+            "vorgangsart": "Sonstiges",
+            "aufgabenkreis": "Kontrollbetreuung",
+            "rollen": "Bevollmächtigte/r",
+            "stammblattZeilen": "",
+            "signale": "aufgabenbereich:Kontrollbetreuung",
+            "beschreibung": "Bevollmächtigte: {{rolle.bevollmaechtigt}}\nVollmacht: {{betreuter.vorsorgevollmacht}} vom {{betreuter.vorsorgevollmachtDatum}}, Umfang: {{betreuter.vorsorgevollmachtUmfang}}",
+            "hinweise": "Rechte der Person gegenüber Bevollmächtigten geltend machen, Auskunft und Rechenschaft verlangen (§ 1815 Abs. 3 BGB)."
         },
         {
             "kennung": "arbeit",
@@ -282,19 +381,30 @@
             "aufgabenkreis": "Vertretung gegenüber Sozialleistungsträgern",
             "rollen": "Arbeitgeber/WfbM\nTagesstätte",
             "stammblattZeilen": "sozial | Arbeit, WfbM, Tagesstätte\nsozial | Freizeit, Vereine, Mobilität",
-            "signale": "",
-            "beschreibung": "Arbeitgeber/WfbM: {{rolle.arbeitgeber}}\nTagesstätte: {{rolle.tagesstaette}}",
+            "signale": "feld:erwerbsstatus\nleistung:Werkstattlohn\nleistung:Erwerbseinkommen",
+            "beschreibung": "Arbeitgeber/WfbM: {{rolle.arbeitgeber}}\nTagesstätte: {{rolle.tagesstaette}}\nErwerbsstatus: {{betreuter.erwerbsstatus}}\nMobilität: {{betreuter.mobilitaet}}, Führerschein: {{betreuter.fuehrerschein}}",
             "hinweise": ""
         },
         {
             "kennung": "familie",
             "name": "Familie und soziales Umfeld",
             "vorgangsart": "Sonstiges",
-            "aufgabenkreis": "Behörden-/Ämterangelegenheiten",
+            "aufgabenkreis": "Umgangsbestimmung",
             "rollen": "Jugendamt\nAngehörige/r\nVertrauensperson\nNachbar/in",
             "stammblattZeilen": "sozial | Angehörige, Vertrauenspersonen\nsozial | Minderjährige Kinder, pflegebedürftige Angehörige (Versorgung, Jugendamt)\nsozial | Freundschaften, Nachbarschaft\nsozial | Belastende oder riskante Kontakte",
-            "signale": "feld:kinder\nfeld:zuVersorgen",
-            "beschreibung": "Kinder: {{betreuter.kinder}}\nZu versorgen: {{betreuter.zuVersorgen}}\nAngehörige: {{rolle.angehoerige}}\nJugendamt: {{rolle.jugendamt}}",
+            "signale": "feld:kinder\nfeld:zuVersorgen\nfeld:belastungen\naufgabenbereich:Umgangsbestimmung",
+            "beschreibung": "Angehörige: {{rolle.angehoerige}} – Kontakt: {{betreuter.kontaktAngehoerige}}\nKinder: {{betreuter.kinder}} (Versorgung: {{betreuter.versorgungKinder}})\nZu versorgen: {{betreuter.zuVersorgen}}\nBelastungen: {{betreuter.belastungen}}, Schutzmaßnahmen: {{betreuter.schutzmassnahmen}}\nJugendamt: {{rolle.jugendamt}}",
+            "hinweise": ""
+        },
+        {
+            "kennung": "unterhalt",
+            "name": "Unterhalt",
+            "vorgangsart": "Behörden und Sozialleistungen",
+            "aufgabenkreis": "Vermögenssorge",
+            "rollen": "Angehörige/r",
+            "stammblattZeilen": "",
+            "signale": "leistung:Unterhalt",
+            "beschreibung": "Angehörige: {{rolle.angehoerige}}\nFamilienstand: {{betreuter.familienstand}}",
             "hinweise": ""
         }
     ]

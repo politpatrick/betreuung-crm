@@ -27,8 +27,10 @@ http-Rücksprünge. Ein eigenes Schema als Rücksprung-Adresse bei Pocket ID sch
   Unterwegs, Kalender, Verzeichnis, Organisation, Vorlagen) und Archiv (paperless) – dieselbe Reihenfolge wie das Menü des CRM (`Migration/Menue::REIHENFOLGE`), feste Tabs laden
   erst beim ersten Öffnen. Jede Seite hat ihren Tab: Vorgänge, Aufgaben, Kontaktnachweise, Dokumente, Institutionen,
   Kontakte ins Verzeichnis, Vergütung usw. in die Organisation, Vorlagen in die Vorlagen – sonst zöge jeder feste Tab
-  eine eigene Spur durchs CRM (Rückmeldung des Nutzers). Dahinter eigene Tabs je betreuter Person und Dokument im
-  Editor; in der Akte bleiben ihre Vorgänge, Aufgaben … beim Weiterklicken im Tab der Person. Personen in „Unterwegs“
+  eine eigene Spur durchs CRM (Rückmeldung des Nutzers). Jede betreute Person, jedes Dokument im Editor und Links
+  öffnen sich als Fenstertab von macOS (eigenes Fenster je Akte, `tabbingIdentifier` wie das Hauptfenster; Apple-Review
+  15.12.2026: Systemtabs statt Eigenbau – ziehen, zusammenführen, „Alle Tabs anzeigen“); oben in jedem Fenster dieselben
+  festen Tabs; „Nebeneinander“ (⌥⌘N) stellt den Tab vorn als eigenes Fenster rechts neben das Hauptfenster; in der Akte bleiben ihre Vorgänge, Aufgaben … beim Weiterklicken im Tab der Person. Personen in „Unterwegs“
   bleiben in dessen Tab. Welche Seite in welchen Tab gehört,
   entscheidet das CRM (`betreuung:app-reiter`, Klicks abgefangen in `lib/app-reiter-start.js`) und meldet es der App
   über `window.webkit.messageHandlers.betreuung` ({schluessel, adresse}); die App nimmt nur Adressen des CRM an. Im

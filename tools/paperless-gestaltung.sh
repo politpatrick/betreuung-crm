@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # paperless an die Gestaltung des CRM angleichen (Designvorgabe des Nutzers, 12/2026) – nur über die offiziellen
 # Einstellungen, damit Updates nichts brechen: Titel „Betreuung · Dokumente“, Logo (das Symbol des CRM) und Akzentfarbe
-# #0071e3 für alle Konten; hell/dunkel folgt weiter der Systemeinstellung. Wiederholbar; ändert sonst nichts.
+# #1d1d1f für alle Konten; hell/dunkel folgt weiter der Systemeinstellung. Wiederholbar; ändert sonst nichts.
+# Dunkelgrau statt Blau (Apple-Review 15.12.2026): mit eigener Farbe setzt paperless die Schrift der Kopfzeile grau
+# (#abb2bf) – auf #0071e3 nur 2,2:1, auf #1d1d1f 7,9:1; die Leiste ist dann einfarbig wie in macOS.
 #   bash tools/paperless-gestaltung.sh [Containername]
 # SPDX-License-Identifier: AGPL-3.0-or-later
 set -euo pipefail
@@ -17,7 +19,7 @@ from django.core.files import File
 from documents.models import UiSettings
 from paperless.models import ApplicationConfiguration
 
-FARBE = "#0071e3"
+FARBE = "#1d1d1f"
 
 c = ApplicationConfiguration.objects.first() or ApplicationConfiguration.objects.create()
 c.app_title = "Betreuung · Dokumente"

@@ -84,7 +84,12 @@
         "postregelung": "Umgang mit Post, Ablage",
         "merkmale": "Profile items",
         "aufbewahrungBis": "Retain until",
-        "aufbewahrungVonHand": "Retention set manually"
+        "aufbewahrungVonHand": "Retention set manually",
+        "weitereStaatsangehoerigkeiten": "weitere Staatsangehörigkeiten",
+        "ausweisNummer": "Ausweisnummer",
+        "ausweisBehoerde": "ausstellende Behörde",
+        "steuernummer": "Steuernummer",
+        "steuererklaerung": "Steuererklärung"
     },
     "links": {
         "meetings": "Meetings",
@@ -105,7 +110,7 @@
         "buchungen": "Bookings"
     },
     "labels": {
-        "Create Betreuter": "Erstellen Betreute Person",
+        "Create Betreuter": "Betreute Person anlegen",
         "Schriftstücke": "Schriftstücke",
         "Offene Fristen": "Offene Fristen",
         "Offene Aufgaben": "Offene Aufgaben",
@@ -128,10 +133,15 @@
             "Behörden-/Ämterangelegenheiten": "Behörden-/Ämterangelegenheiten",
             "Vertretung gegenüber Sozialleistungsträgern": "Vertretung gegenüber Sozialleistungsträgern",
             "Entgegennahme/Öffnen der Post": "Entgegennahme/Öffnen der Post",
-            "Fernmeldeverkehr": "Fernmeldeverkehr",
             "Heimangelegenheiten": "Heimangelegenheiten",
             "Rechtsangelegenheiten": "Rechtsangelegenheiten",
-            "": ""
+            "": "",
+            "Telekommunikation": "Telekommunikation (auch elektronisch)",
+            "Umgangsbestimmung": "Bestimmung des Umgangs",
+            "Aufenthaltsbestimmung im Ausland": "Aufenthaltsbestimmung im Ausland",
+            "Freiheitsentziehende Unterbringung": "Freiheitsentziehende Unterbringung (§ 1831 Abs. 1 BGB)",
+            "Freiheitsentziehende Maßnahmen": "Freiheitsentziehende Maßnahmen (§ 1831 Abs. 4 BGB)",
+            "Kontrollbetreuung": "Kontrollbetreuung (§ 1815 Abs. 3 BGB)"
         },
         "wohnform": {
             "": "",
@@ -167,6 +177,14 @@
             "3": "Pflegegrad 3",
             "4": "Pflegegrad 4",
             "5": "Pflegegrad 5"
+        },
+        "salutationName": {
+            "": "keine Angabe",
+            "Mr.": "Herr",
+            "Ms.": "Frau",
+            "Divers": "divers",
+            "Mrs.": "Frau",
+            "Dr.": "Dr."
         }
     },
     "tooltips": {
@@ -179,6 +197,8 @@
         "letzterKontakt": "Jüngster stattgefundene Termin oder Anruf an der Person oder einem ihrer Vorgänge (jede Kontaktart). Rot, wenn länger her als die Warnfrist (Standard 3 Monate).",
         "einwilligungsvorbehaltBis": "Datum aus dem Beschluss, bis zu dem über die Aufhebung oder Verlängerung des Einwilligungsvorbehalts zu entscheiden ist. Drei Monate vorher entsteht eine Aufgabe.",
         "vorlaeufigBis": "Ende der vorläufigen Bestellung (einstweilige Anordnung). Einen Monat vorher entsteht eine Aufgabe.",
-        "aufbewahrungBis": "Retention period after the guardianship ended (10 years, 30 for detention/medical approvals); afterwards an administrator releases the file for deletion."
+        "aufbewahrungBis": "Retention period after the guardianship ended (10 years, 30 for detention/medical approvals); afterwards an administrator releases the file for deletion.",
+        "aufgabenkreise": "Aufgabenbereiche laut Beschluss. Unterbringung, freiheitsentziehende Maßnahmen, Aufenthalt im Ausland, Umgang, Telekommunikation und Post darf der Betreuer nur entscheiden, wenn das Gericht sie ausdrücklich angeordnet hat (§ 1815 Abs. 2 BGB).",
+        "steuererklaerung": "Pflicht z. B. bei Renten über dem Grundfreibetrag, Mieteinnahmen oder mehreren Arbeitgebern."
     }
 }

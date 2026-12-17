@@ -1,4 +1,7 @@
 {
+    "labels": {
+        "None": "–"
+    },
     "scopeNames": {
         "Account": "Institution",
         "Case": "Vorgang",
@@ -30,7 +33,8 @@
         "BetreuungOrganisation": "Organisation",
         "BetreuungVerzeichnis": "Verzeichnis",
         "Contact": "Person",
-        "Meeting": "Kontakt"
+        "Meeting": "Kontakt",
+        "BetreuungFeld": "Eigenes Feld"
     },
     "scopeNamesPlural": {
         "Account": "Institutionen",
@@ -63,7 +67,8 @@
         "BetreuungOrganisation": "Organisation",
         "BetreuungVerzeichnis": "Verzeichnis",
         "Contact": "Personen",
-        "Meeting": "Kontakte"
+        "Meeting": "Kontakte",
+        "BetreuungFeld": "Eigene Felder"
     },
     "links": {
         "cases": "Vorgänge",

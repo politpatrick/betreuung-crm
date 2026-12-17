@@ -1,0 +1,19 @@
+[
+    {
+        "name": "name",
+        "link": true
+    },
+    {
+        "name": "typ"
+    },
+    {
+        "name": "bereich"
+    },
+    {
+        "name": "merkmal"
+    },
+    {
+        "name": "aktiv",
+        "width": 8
+    }
+]

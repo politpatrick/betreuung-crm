@@ -29,3 +29,18 @@ einem Vorgang bearbeitet werden können, und Aufgaben sollen aus Stammdaten wie 
 - Feldnamen-Hinweise (`feld:pflegegrad`) und Stammblatt-Zeilen stehen als Text im Standardvorgang – bei Umbenennungen
   von Feldern oder Katalogzeilen mitziehen (Test `standardvorgaenge-test` prüft die Abdeckung).
 - „Rechtliche Betreuung“ bleibt der automatisch angelegte Verfahrensvorgang, kein Standardvorgang.
+
+## Nachtrag Dezember 2026: Abgrenzung und Hinweise mit Bedingung
+
+- **Hinweise mit Bedingung** (Wunsch des Nutzers: Vorschläge aus den Stammdaten, die zueinander passen):
+  `feld:x=Wert`, `feld:x!=Wert`, `aufgabenbereich:X`, `leistung:<Leistungsart der Zahlung>`, `vermoegen:<Art>`,
+  `genehmigung:<Text der Art>`; „a & b“ in einer Zeile heißt: beide. So schließen sich Mietwohnung und Einrichtung über
+  die Wohnform aus, „Schuldnerberatung nicht erforderlich“ schlägt keine Schulden vor, Renten und Sozialleistungen
+  kommen aus der Leistungsart statt aus dem Namen der Zahlung. Der Test prüft, dass jedes Feld, jeder Wert, jeder
+  Aufgabenbereich und jede Leistungsart im Katalog existiert.
+- **Jedes Stammdatum in einem Vorgang:** Der Vorgang zeigt alle Felder der Themenkarten seiner Zeilen (nicht nur die
+  aus den Hinweisen); die Beschreibung beim Anlegen nennt die Stammdaten des Themas, die Patientenverfügung nur noch
+  unter „Vorsorge“.
+- **Neue Themen** je Gegenüber: Freiheitsentziehende Maßnahmen, Aufenthaltsrecht, Kindergeld (Familienkasse),
+  Arbeitslosengeld (Agentur für Arbeit), Hilfe zur Pflege, Unterhalt, Immobilie, Erbschaft und Nachlass, Fahrzeug,
+  Kontrollbetreuung; „Behörden und Ausweise“ heißt „Ausweis und Meldewesen“.

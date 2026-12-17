@@ -13,9 +13,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.74.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.75.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.74.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.75.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -62,7 +62,7 @@ Rollen, Team und die Bezeichnungen „Institution“ und „Vorgang“ bleiben d
 
 | Bereich | Was |
 |---|---|
-| **Betreute Personen** (neu) | Geburtsdatum, Aktenzeichen, Status, Bestellt am, Überprüfung spätestens bis, Aufgabenkreise, Einwilligungsvorbehalt (+ Umfang), Wohnform, Vergütung |
+| **Betreute Personen** (neu) | Geburtsdatum, Aktenzeichen, Status, Bestellt am, Überprüfung spätestens bis, Aufgabenkreise (alle Aufgabenbereiche nach § 1815 BGB, auch Unterbringung, freiheitsentziehende Maßnahmen, Umgang, Aufenthalt im Ausland, Kontrollbetreuung), Einwilligungsvorbehalt (+ Umfang), Wohnform, Vergütung; Staatsangehörigkeit und weitere, Ausweis mit Nummer und ausstellender Behörde, Steuernummer und Steuererklärung (Themenkarte „Behörden und Rechtliches“) |
 | Verknüpfungen | Betreuungsgericht, Institutionen, Personen, Vorgänge, Dokumente; Aufgaben, Kontakte und E-Mails können der Person zugeordnet werden |
 | Institution (= Firma) | Feld *Art der Institution* (Gericht, Jobcenter, Krankenkasse …) |
 | Kontakt | Feld *Rolle* (Angehörige/r, Arzt/Ärztin, Sachbearbeiter/in …) |
@@ -230,14 +230,25 @@ Wohnform, Familienstand, Aufgabenkreise, Einwilligungsvorbehalt, Vorsorge …) e
 Panel „Ereignisse“. Platzhalter je Zeile zusätzlich `{{merkmale.<bereich>.seit}}`, `{{merkmale.<bereich>.nachweise}}`.
 
 **Vorlagen an einem Ort:** Der Menüpunkt **Vorlagen** sammelt alles mit Reitern – *Standardvorgänge*, *Aufgabenvorlagen*,
-*Briefvorlagen* (auch Berichte, Stammblatt, Notfallübersicht, Verzeichnisse) und *Abrechnungsvorlagen* –, je Reiter die
-gewohnte Liste mit Suche und „… anlegen“. Die vier einzelnen Menüpunkte wurden beim Update einmalig zu diesem einen
+*Briefvorlagen* (auch Berichte, Stammblatt, Notfallübersicht, Verzeichnisse), *Abrechnungsvorlagen* und *Eigene Felder* –,
+je Reiter die gewohnte Liste mit Suche und „… anlegen“.
+
+**Eigene Felder:** Unter Vorlagen → *Eigene Felder* ergänzen Administratoren Stammdatenfelder der Person (Text, langer
+Text, Auswahl, Mehrfachauswahl, Datum, Ja/Nein, Zahl) und stellen sie in eine Zeile der Themenkarten. Das Feld erscheint
+dann in der Themenkarte, im Gespräch, im Aktenauszug, im Vorgang, im Stammblatt (Abschnitt „Eigene Felder“) und als
+Platzhalter `{{betreuter.<technischer Name>}}`. Die Art ist nach dem Anlegen fest; „Aktiv“ aus blendet das Feld aus und
+behält die Einträge, Löschen geht nur ohne Einträge. **„Standardvorgang daraus bilden“** am Feld legt einen
+Standardvorgang mit dem Feld als Hinweis an (ADR 0023). Die vier einzelnen Menüpunkte wurden beim Update einmalig zu diesem einen
 zusammengefasst; wer sie lieber einzeln hat, stellt das unter Einstellungen → Navigation um.
 
 **Vorgänge aus Stammdaten:** Vorgänge sind die Themen der Akte. Der Katalog **Standardvorgänge** (Navigation) deckt alle
-Stammdaten ab – 27 Themen von Krankenversicherung, Pflegekasse und Medizinischer Versorgung über Bank und Konten, Schulden,
-Rente, Versicherungen, Mietwohnung, Einrichtung, Energie bis Bürgergeld, Grundsicherung, Wohngeld, Verfahren, Post und
-Vorsorge; jeder mit zuständigen Rollen, Stammblatt-Zeilen und einer Beschreibung aus der Akte. **„Vorgänge aus
+Stammdaten ab – 37 Themen von Krankenversicherung, Pflegekasse und Medizinischer Versorgung über Bank und Konten, Schulden,
+Rente, Versicherungen, Mietwohnung, Einrichtung, Energie bis Bürgergeld, Grundsicherung, Wohngeld, Kindergeld, Hilfe zur
+Pflege, Aufenthaltsrecht, Unterbringung, freiheitsentziehende Maßnahmen, Verfahren, Post, Vorsorge und Kontrollbetreuung;
+jeder mit zuständigen Rollen, Stammblatt-Zeilen und einer Beschreibung mit den Stammdaten des Themas. Vorgeschlagen wird
+nach Bedingungen aus der Akte (Wohnform, Aufgabenbereich, Leistungsart einer Zahlung, Vermögensart, Genehmigung); im
+Vorgang stehen alle Felder seiner Themenkarten. Beim Bearbeiten eines Standardvorgangs stellt „Hinweis hinzufügen“ die
+Bedingungen zusammen (Feld, „ist“/„ist nicht“, Wert). **„Vorgänge aus
 Stammdaten“** (Menü ▾ an der Person) zeigt, welche Vorgänge die Akte nahelegt – mit Begründung (z. B. „Beteiligte: AOK
 (Krankenkasse)“, „Pflegegrad: 2“, „Zahlung: Altersrente“, „2 Vermögensposten“) –, vorhandene sind markiert; angehakt
 und angelegt bekommt der Vorgang Institution und Kontakte aus den Beteiligten. Jede Stammblatt-Zeile zeigt ihren
@@ -803,8 +814,8 @@ eintragen (der Probelauf hinterlegt stattdessen das gesicherte Token neu).
 baut nichts nach. Bauen ohne Xcode (Command Line Tools genügen) und starten:
 
 ```bash
-bash app-swiftui/bauen.sh
-open app-swiftui/build/Betreuung.app
+bash app-swiftui/bauen.sh      # baut und kopiert nach /Programme
+open -a Betreuung
 ```
 
 - **Tabs:** fest vorn, in derselben Reihenfolge wie das Menü des CRM: **Büro** (Startseite), **Posteingang**,
@@ -817,17 +828,24 @@ open app-swiftui/build/Betreuung.app
   Aufgaben, Kontaktnachweise, Dokumente, Institutionen und Kontakte gehören ins **Verzeichnis** (Listen wie „alle 13“
   öffnen dort den passenden Reiter), Vergütung, Registrierung, Vertretungen und Auswertungen in die **Organisation**,
   die Vorlagen in die **Vorlagen**, E-Mails in **E-Mail**. So bleibt jeder feste Tab bei seinem Thema.
-- **Eigene Tabs:** jede betreute Person und jedes Dokument im Editor (ONLYOFFICE) öffnet sich in einem eigenen Tab
-  mit ihrem Namen; ist sie schon offen, wechselt die App dorthin. Im Tab einer Person bleiben ihre Vorgänge, Aufgaben
-  und Dokumente beim Weiterklicken in der Akte; Listen und Menüpunkte öffnen auch dort ihren Tab. Personen in
+- **Eigene Tabs:** jede betreute Person und jedes Dokument im Editor (ONLYOFFICE) öffnet sich als Fenstertab von
+  macOS mit ihrem Namen (Leiste unter der Toolbar, sobald mehr als ein Tab offen ist); ist sie schon offen, wechselt
+  die App dorthin. Tabs lassen sich wie in Safari in ein eigenes Fenster ziehen, zusammenführen und unter
+  Fenster → „Alle Tabs anzeigen“ überblicken; „+“ öffnet einen Tab mit der Startseite. Oben stehen in jedem Fenster
+  dieselben festen Tabs, ein Klick darauf holt das Hauptfenster nach vorn. Im Tab einer Person bleiben ihre Vorgänge,
+  Aufgaben und Dokumente beim Weiterklicken in der Akte; Listen und Menüpunkte öffnen auch dort ihren Tab. Personen in
   „Unterwegs“ bleiben im Tab „Unterwegs“. Welche Seite wohin gehört, entscheidet das CRM (`betreuung:app-reiter`); im
   Browser ändert sich nichts.
 - **Weitere Tabs:** ⌘-Klick öffnet einen Link dahinter, ⌘⇧-Klick vorn, ebenso per Rechtsklick „Link in neuem Tab
   öffnen“ und Seiten, die das CRM in einem neuen Fenster öffnet (z. B. das PDF). Ein Link ins jeweils andere System
-  („In paperless öffnen“) öffnet den Tab „Archiv“ bzw. „Büro“. ⌘W schließt den Tab, ⌃⇥ und ⌃⇧⇥ (oder ⌘⇧] und
-  ⌘⇧[) blättern. Die Tabs stehen in der Fenster-Toolbar, der Fenstertitel ist ausgeblendet. Wird es eng, zeigen die
-  festen Tabs nur ihr Symbol; „⌄“ am Ende der Leiste listet alle Personen- und Editor-Tabs. Das
-  Anmeldefenster bleibt ein eigenes Fenster.
+  („In paperless öffnen“) öffnet den Tab „Archiv“ bzw. „Büro“. ⌘W schließt einen Fenstertab, ⌃⇥ und ⌃⇧⇥ wechseln
+  die Fenstertabs, ⌘⇧] und ⌘⇧[ die festen Tabs. Die festen Tabs stehen in der Fenster-Toolbar, der Fenstertitel ist
+  ausgeblendet; wird es eng, zeigen sie nur ihr Symbol. Das Anmeldefenster bleibt ein eigenes Fenster.
+- **Nebeneinander** (Fenster → Nebeneinander, ⌥⌘N): der Tab vorn (eine Person, ein Dokument, ein Link) wird ein eigenes
+  Fenster in der rechten Bildschirmhälfte, das Hauptfenster rückt in die linke – z. B. Dokument lesen und die Akte
+  ausfüllen. Zurück in einen Tab: Fenster → „Alle Fenster zusammenführen“.
+- **App-Icon:** das Symbol des CRM (`app-swiftui/Resources/AppIcon.svg`), `bauen.sh` erzeugt daraus `AppIcon.icns`
+  ohne Xcode. Nach jedem Bau die App beenden und neu öffnen – erst dann läuft die neue Fassung.
 - **Serveradressen** unter Betreuung → Einstellungen (⌘,), Standard `http://localhost:8090` und `http://localhost:8000`.
 - **Anmeldung mit Passkey:** „Anmelden“ im CRM öffnet die Anmeldung bei Pocket ID im Systemfenster (dort gehen
   Passkeys, in eingebetteten Webansichten nicht); ebenso „Pocket ID“ auf der Anmeldeseite von paperless. Der Passkey

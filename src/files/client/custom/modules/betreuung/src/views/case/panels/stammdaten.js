@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  *
  * Panel „Stammdaten“ am Vorgang: was die Akte zum Thema des Vorgangs weiß – Stammblatt-Zeilen seines Standardvorgangs
- * (heutiger Stand, seit, Nachweise; „Neuer Stand“ bzw. „Erfassen“ direkt hier), die passenden Felder der Person und die
+ * (heutiger Stand mit Zeitraum, Nachweise; „Neuer Stand“ bzw. „Erfassen“ direkt hier), die passenden Felder der Person und die
  * Beteiligten in den zuständigen Rollen. Immer aktuell (anders als die Beschreibung, die beim Anlegen gefüllt wurde).
  */
 define('betreuung:views/case/panels/stammdaten', ['views/record/panels/bottom', 'helpers/record-modal', 'betreuung:symbol'], function (BottomPanel, RecordModal, Symbole) {
@@ -67,12 +67,15 @@ define('betreuung:views/case/panels/stammdaten', ['views/record/panels/bottom', 
             const darf = this.getAcl().check('BetreuungMerkmal', 'create');
             const abschnitte = z => [['istStand', 'Ist-Stand'], ['ressourcen', 'Ressourcen / Selbstständigkeit'], ['wunsch', 'Wunsch der Person'],
                 ['ziel', 'Ziele']].filter(([f]) => (z[f] || '').trim()).map(([f, titel]) => `<div style="margin-bottom: 4px">
-                    <div class="bt-sub" style="text-transform: uppercase; font-size: 11px">${titel}</div>${text(z[f])}</div>`).join('') || '–';
+                    <div class="bt-sub" style="text-transform: uppercase; font-size: 11px">${titel}</div>${text(z[f])}</div>`).join('')
+                || '<span class="text-muted">noch keine Einschätzung</span>';
+            // Zeitraum wie im Verlauf: „01.01.2026 – offen“ bzw. „… – 31.12.2026“
+            const zeitraum = z => z.seit || z.bis ? `<div class="bt-sub">${z.seit ? datum(z.seit) : '…'} – ${z.bis ? datum(z.bis) : 'offen'}</div>` : '';
             const zeilen = r.zeilen.length ? `<table class="table table-condensed"><thead><tr><th style="width: 30%">Stammblatt</th>
                     <th>Ist-Stand · Ressourcen · Wunsch · Ziel</th><th></th></tr></thead><tbody>${r.zeilen.map((z, i) => `<tr>
                     <td>${esc(z.merkmal)}<div class="bt-sub">${esc(z.bereichLabel)}</div></td>
                     <td>${z.id ? abschnitte(z) : '<span class="text-muted">noch nicht erfasst</span>'}
-                        ${z.seit ? `<div class="bt-sub">seit ${datum(z.seit)}</div>` : ''}
+                        ${zeitraum(z)}
                         ${z.nachweise.map(d => `<div class="bt-sub"><a href="#Document/view/${esc(d.id)}"><span class="fas fa-paperclip fa-sm"></span>
                             ${esc(d.name)}</a></div>`).join('')}</td>
                     <td style="width: 1%; white-space: nowrap">${darf ? `<button type="button" class="btn btn-default btn-xs" data-stand="${i}">

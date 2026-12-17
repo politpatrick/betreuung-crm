@@ -133,6 +133,13 @@
             ]
         },
         {
+            "name": "arbeitsagentur",
+            "label": "Agentur für Arbeit",
+            "institutionsarten": [
+                "Agentur für Arbeit"
+            ]
+        },
+        {
             "name": "sozialamt",
             "label": "Sozialamt/Grundsicherung",
             "institutionsarten": [
@@ -154,8 +161,22 @@
             ]
         },
         {
+            "name": "familienkasse",
+            "label": "Familienkasse",
+            "institutionsarten": [
+                "Familienkasse"
+            ]
+        },
+        {
             "name": "buergeramt",
             "label": "Bürgeramt/Ausländerbehörde",
+            "institutionsarten": [
+                "Bürgeramt/Ausländerbehörde"
+            ]
+        },
+        {
+            "name": "auslaenderbehoerde",
+            "label": "Ausländerbehörde",
             "institutionsarten": [
                 "Bürgeramt/Ausländerbehörde"
             ]

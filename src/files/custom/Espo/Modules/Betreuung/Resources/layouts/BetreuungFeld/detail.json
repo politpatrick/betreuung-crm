@@ -1,0 +1,37 @@
+[
+    {
+        "label": "Feld",
+        "rows": [
+            [
+                {
+                    "name": "name"
+                },
+                {
+                    "name": "typ"
+                }
+            ],
+            [
+                {
+                    "name": "bereich"
+                },
+                {
+                    "name": "merkmal"
+                }
+            ],
+            [
+                {
+                    "name": "optionen"
+                },
+                {
+                    "name": "aktiv"
+                }
+            ],
+            [
+                {
+                    "name": "feld"
+                },
+                false
+            ]
+        ]
+    }
+]

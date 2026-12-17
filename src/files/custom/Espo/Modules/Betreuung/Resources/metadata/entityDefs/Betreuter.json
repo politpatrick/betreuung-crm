@@ -11,6 +11,7 @@
                 "",
                 "Mr.",
                 "Ms.",
+                "Divers",
                 "Mrs.",
                 "Dr."
             ]
@@ -144,13 +145,18 @@
                 "Vermögenssorge",
                 "Gesundheitssorge",
                 "Aufenthaltsbestimmung",
+                "Aufenthaltsbestimmung im Ausland",
+                "Freiheitsentziehende Unterbringung",
+                "Freiheitsentziehende Maßnahmen",
                 "Wohnungsangelegenheiten",
                 "Behörden-/Ämterangelegenheiten",
                 "Vertretung gegenüber Sozialleistungsträgern",
                 "Entgegennahme/Öffnen der Post",
-                "Fernmeldeverkehr",
+                "Telekommunikation",
+                "Umgangsbestimmung",
                 "Heimangelegenheiten",
-                "Rechtsangelegenheiten"
+                "Rechtsangelegenheiten",
+                "Kontrollbetreuung"
             ]
         },
         "einwilligungsvorbehalt": {
@@ -235,6 +241,34 @@
             "erweiterbar": true,
             "audited": true,
             "maxLength": 100
+        },
+        "weitereStaatsangehoerigkeiten": {
+            "type": "multiEnum",
+            "options": [
+                "deutsch",
+                "türkisch",
+                "polnisch",
+                "syrisch",
+                "rumänisch",
+                "ukrainisch",
+                "italienisch",
+                "griechisch",
+                "kroatisch",
+                "russisch",
+                "afghanisch",
+                "irakisch",
+                "bulgarisch",
+                "serbisch",
+                "kosovarisch",
+                "bosnisch-herzegowinisch",
+                "ungarisch",
+                "eritreisch",
+                "iranisch",
+                "vietnamesisch",
+                "staatenlos",
+                "ungeklärt"
+            ],
+            "audited": true
         },
         "familienstand": {
             "type": "enum",
@@ -353,6 +387,24 @@
         "steuerId": {
             "type": "varchar",
             "maxLength": 11,
+            "audited": true
+        },
+        "steuernummer": {
+            "type": "varchar",
+            "maxLength": 30,
+            "audited": true
+        },
+        "steuererklaerung": {
+            "type": "enum",
+            "options": [
+                "",
+                "nicht erforderlich",
+                "erforderlich",
+                "abgegeben",
+                "Nichtveranlagung beantragt",
+                "Nichtveranlagungsbescheinigung liegt vor",
+                "unklar"
+            ],
             "audited": true
         },
         "religion": {
@@ -1243,6 +1295,16 @@
         },
         "ausweisBis": {
             "type": "date",
+            "audited": true
+        },
+        "ausweisNummer": {
+            "type": "varchar",
+            "maxLength": 40,
+            "audited": true
+        },
+        "ausweisBehoerde": {
+            "type": "varchar",
+            "maxLength": 120,
             "audited": true
         },
         "gerichtsverfahren": {

@@ -1,0 +1,26 @@
+{
+    "controller": "controllers/record",
+    "iconClass": "fas fa-pen-ruler",
+    "color": "#FF2D55",
+    "detailActionList": [
+        {
+            "name": "standardvorgangBilden",
+            "label": "Standardvorgang daraus bilden",
+            "handler": "betreuung:handlers/feld",
+            "actionFunction": "standardvorgang",
+            "checkVisibilityFunction": "isVerfuegbar",
+            "iconClass": "fas fa-folder-plus"
+        }
+    ],
+    "aktionen": {
+        "gruppen": [
+            {
+                "label": "Feld",
+                "icon": "fas fa-pen-ruler fa-sm",
+                "namen": [
+                    "standardvorgangBilden"
+                ]
+            }
+        ]
+    }
+}

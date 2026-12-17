@@ -25,6 +25,10 @@
         {
             "scope": "BetreuungAbrechnungsvorlage",
             "text": "Vorlagen für Vergütungsanträge nach dem VBVG."
+        },
+        {
+            "scope": "BetreuungFeld",
+            "text": "Eigene Stammdatenfelder der betreuten Person – in einer Zeile der Themenkarten; daraus lässt sich ein Standardvorgang bilden. Anlegen nur für Administratoren."
         }
     ],
     "color": "#FF2D55"

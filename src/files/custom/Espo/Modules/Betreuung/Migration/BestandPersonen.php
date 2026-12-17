@@ -14,7 +14,8 @@ use Espo\ORM\EntityManager;
 
 /**
  * Bestand an Personen und Vorgängen: letzter persönlicher Kontakt aus Terminen und Anrufen, Betreuungsgericht aus dem
- * Vorgang „Rechtliche Betreuung“, umbenannte Statuswerte (Person „Beendet“ → „Aufgehoben“, Vorgänge Offen/Ruhend/Abgeschlossen).
+ * Vorgang „Rechtliche Betreuung“, umbenannte Statuswerte (Person „Beendet“ → „Aufgehoben“, Vorgänge Offen/Ruhend/Abgeschlossen),
+ * umbenannte Aufgabenbereiche („Fernmeldeverkehr“ → „Telekommunikation“).
  */
 class BestandPersonen implements Schritt
 {
@@ -35,6 +36,10 @@ class BestandPersonen implements Schritt
 
         // Status der Person: „Beendet“ heißt seit 1.9 „Aufgehoben“ (Glossar: Betreuungsende)
         $em->getPDO()->exec("UPDATE betreuter SET status = 'Aufgehoben' WHERE status = 'Beendet'");
+
+        // Aufgabenbereich „Fernmeldeverkehr“ heißt seit 1.75 wie im Gesetz „Telekommunikation“ (§ 1815 Abs. 2 Nr. 5 BGB)
+        $em->getPDO()->exec("UPDATE betreuter SET aufgabenkreise = REPLACE(aufgabenkreise, '\"Fernmeldeverkehr\"', '\"Telekommunikation\"')
+            WHERE aufgabenkreise LIKE '%\"Fernmeldeverkehr\"%'");
 
         // Status der Vorgänge: Offen / Ruhend / Abgeschlossen
         $em->getPDO()->exec("UPDATE `case` SET status = CASE

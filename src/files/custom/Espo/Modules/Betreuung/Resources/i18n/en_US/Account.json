@@ -24,7 +24,9 @@
             "Pflegedienst": "Pflegedienst",
             "Arztpraxis/Klinik": "Arztpraxis/Klinik",
             "Vermieter": "Vermieter",
-            "Sonstige": "Sonstige"
+            "Sonstige": "Sonstige",
+            "Familienkasse": "Familienkasse",
+            "Agentur für Arbeit": "Agentur für Arbeit"
         }
     },
     "links": {
