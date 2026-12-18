@@ -70,7 +70,8 @@ class Kataloge implements Schritt
                 $jetzt = $summe(array_map(fn ($f) => $vorhanden->get($f), array_combine($felder, $felder)));
 
                 if ($jetzt === $vorhanden->get('standardHash') && $jetzt !== $summe($neu)) {
-                    $vorhanden->set($neu + ['standardHash' => $summe($neu)]);
+                    // unveränderte Vorlage folgt dem Katalog – auch beim Thema (z. B. Wohnungsauflösung, 1.78.0)
+                    $vorhanden->set($neu + ['standardHash' => $summe($neu)] + ($sv ? ['standardvorgangId' => $sv->getId()] : []));
                 }
 
                 $sv && !$vorhanden->get('standardvorgangId') && $vorhanden->set('standardvorgangId', $sv->getId());

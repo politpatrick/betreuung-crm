@@ -498,6 +498,44 @@ class Archiv
         return array_values(array_map('strval', $this->client->json('GET', 'search/autocomplete/', ['term' => $q, 'limit' => 8])));
     }
 
+    /**
+     * Dokument des Büros zum Dokument in paperless, um es im Editor (ONLYOFFICE) auszufüllen oder zu kommentieren.
+     * Fehlt es (z. B. aus dem Mail-Abruf), wird es mit Personen, Titel und Datum angelegt; die Datei holt der Editor.
+     *
+     * @return array{dokumentId: string}
+     */
+    public function editorDokument(int $id): array
+    {
+        $this->bearbeitbar($id);
+
+        if ($vorhanden = $this->crmDokumente([$id])[$id] ?? null) {
+            return ['dokumentId' => $vorhanden];
+        }
+
+        $d = $this->dokument($id);
+
+        if (!$d['personen']) {
+            throw new BadRequest('Bitte das Dokument zuerst einer betreuten Person zuordnen (Posteingang oder hier im Archiv).');
+        }
+
+        $personen = array_values(array_filter(array_map(fn ($pid) => $this->entityManager->getEntityById('Betreuter', $pid), $d['personen'])));
+        $doc = $this->entityManager->getNewEntity('Document');
+        $doc->set([
+            'name' => $d['titel'],
+            'status' => 'Active',
+            'paperlessId' => $id,
+            'betreuteIds' => array_map(fn ($p) => $p->getId(), $personen),
+            'vorgangId' => $d['vorgang']['id'] ?? null,
+            'dokumentDatum' => $d['datum'],
+            'assignedUserId' => $this->user->getId(),
+            'teamsIds' => array_values(array_unique(array_merge(...array_map(fn ($p) => $p->getLinkMultipleIdList('teams'), $personen)))),
+        ]);
+        // Angaben stammen aus paperless – nicht zurückschreiben
+        $this->entityManager->saveEntity($doc, [\Espo\Modules\Betreuung\Tools\Paperless\DokumenttypAbgleich::OPTION => true]);
+
+        return ['dokumentId' => $doc->getId()];
+    }
+
     /** Lesbar nach Tags (Person oder Posteingang), sonst Forbidden */
     private function lesbar(int $id): void
     {

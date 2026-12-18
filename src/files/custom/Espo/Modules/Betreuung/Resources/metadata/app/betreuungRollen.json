@@ -295,6 +295,43 @@
             "label": "Vorbetreuer/in"
         },
         {
+            "name": "apotheke",
+            "label": "Apotheke"
+        },
+        {
+            "name": "sanitaetshaus",
+            "label": "Sanitätshaus/Hilfsmittel"
+        },
+        {
+            "name": "standesamt",
+            "label": "Standesamt",
+            "institutionsarten": [
+                "Bürgeramt/Ausländerbehörde"
+            ]
+        },
+        {
+            "name": "seelsorge",
+            "label": "Seelsorge/Gemeinde"
+        },
+        {
+            "name": "steuerberatung",
+            "label": "Steuerberatung/Lohnsteuerhilfe"
+        },
+        {
+            "name": "elterngeldstelle",
+            "label": "Elterngeld-/Unterhaltsvorschussstelle",
+            "institutionsarten": [
+                "Jugendamt"
+            ]
+        },
+        {
+            "name": "ausbildungsfoerderung",
+            "label": "Amt für Ausbildungsförderung",
+            "institutionsarten": [
+                "Agentur für Arbeit"
+            ]
+        },
+        {
             "name": "sonstige",
             "label": "Sonstige"
         }

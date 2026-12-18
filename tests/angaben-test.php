@@ -60,7 +60,7 @@ $zeile = fn ($b, $m) => array_values(array_filter($s->zeilen($p->getId(), $b), f
 check('Zeile mit Liste', array_keys($zeile('gesundheit', 'Diagnosen (soweit erforderlich)')['angaben']), ['diagnose']);
 check('Zeile mit drei Listen', array_map('count', $zeile('gesundheit', 'Medikation, Allergien, Hilfsmittel')['angaben']),
     ['medikament' => 2, 'allergie' => 1, 'hilfsmittel' => 1]);
-check('Zeile mit Feldern', $zeile('gesundheit', 'Pflegegrad, Pflegedienst')['felder'], ['pflegegrad', 'pflegegradSeit', 'pflegeleistungen']);
+check('Zeile mit Feldern', $zeile('gesundheit', 'Pflegegrad, Pflegedienst')['felder'], ['pflegegrad', 'pflegegradSeit', 'pflegeleistungen', 'pflegegutachtenAm', 'beratungsbesuchAm', 'pflegedienstEinsatz']);
 check('Vorsorge-Felder', $zeile('vorsorge', 'Vorsorgevollmacht')['felder'],
     ['vorsorgevollmacht', 'vorsorgevollmachtDatum', 'vorsorgevollmachtUmfang', 'vorsorgevollmachtOrt']);
 

@@ -438,6 +438,11 @@
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\PostArchivHochladen"
     },
     {
+        "route": "/Betreuung/archiv/:id/editor",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\PostArchivEditor"
+    },
+    {
         "route": "/Betreuung/archiv/:id/notiz",
         "method": "post",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\PostArchivNotiz"

@@ -77,7 +77,8 @@ class Standardvorgaenge
             trim((string) $m->get('istStand')) !== '' && $merkmale[$m->get('bereich') . '|' . $m->get('merkmal')] = (string) $m->get('merkmal');
         }
 
-        $zahlungen = array_map(fn ($z) => ['name' => (string) $z->get('name'), 'leistungsart' => (string) $z->get('leistungsart')],
+        $zahlungen = array_map(fn ($z) => ['name' => (string) $z->get('name'), 'leistungsart' => (string) $z->get('leistungsart'),
+            'kategorie' => (string) $z->get('kategorie')],
             iterator_to_array($this->entityManager->getRDBRepository('BetreuungZahlung')
             ->where(['betreuterId' => $person->getId(), 'OR' => [['ende' => null], ['ende>=' => $heute]]])->find()));
         $vorgaenge = iterator_to_array($this->entityManager->getRDBRepository('Case')->where(['betreuterId' => $person->getId()])
@@ -242,7 +243,7 @@ class Standardvorgaenge
     }
 
     /**
-     * @param list<array{name: string, leistungsart: string}> $zahlungen
+     * @param list<array{name: string, leistungsart: string, kategorie: string}> $zahlungen
      * @return list<string> Gründe (leer: trifft nicht zu)
      */
     private function signal(Entity $person, string $art, string $wert, array $zahlungen): array
@@ -280,6 +281,11 @@ class Standardvorgaenge
 
         if ($art === 'leistung' && $wert !== '') {
             return array_map(fn ($z) => 'Zahlung: ' . $z['name'], array_values(array_filter($zahlungen, fn ($z) => $z['leistungsart'] === $wert)));
+        }
+
+        // Position der Zahlung im Stammblatt (z. B. „Mitgliedschaften, Abonnements“)
+        if ($art === 'position' && $wert !== '') {
+            return array_map(fn ($z) => 'Zahlung: ' . $z['name'], array_values(array_filter($zahlungen, fn ($z) => $z['kategorie'] === $wert)));
         }
 
         if ($art === 'zahlung' && $wert !== '') {

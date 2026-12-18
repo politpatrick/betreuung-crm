@@ -17,7 +17,8 @@
         "rate": "Rate (monatlich)",
         "naechsterSchritt": "Nächster Schritt",
         "zahlungen": "Zahlungen",
-        "iban": "IBAN"
+        "iban": "IBAN",
+        "freibetrag": "Freibetrag P-Konto (€)"
     },
     "links": {
         "betreuter": "Betreute Person",
@@ -39,7 +40,8 @@
         "pKonto": "Pfändungsschutzkonto (§ 850k ZPO).",
         "sperrvereinbarung": "Anlagekonten: Sperrvereinbarung mit der Bank (§ 1845 BGB) oder Befreiung (§ 1859 BGB).",
         "rate": "Vereinbarte monatliche Rate an den Gläubiger.",
-        "iban": "IBAN des Kontos (Prüfziffer wird geprüft). Daran erkennt der Kontoimport das Konto und Überweisungen zwischen den Konten betreuter Personen."
+        "iban": "IBAN des Kontos (Prüfziffer wird geprüft). Daran erkennt der Kontoimport das Konto und Überweisungen zwischen den Konten betreuter Personen.",
+        "freibetrag": "Erhöhter Freibetrag laut Bescheinigung (z. B. für Kinder oder Unterhaltspflichten); ohne Eintrag gilt der Grundfreibetrag."
     },
     "labels": {
         "Create BetreuungVermoegen": "Vermögensposten anlegen",

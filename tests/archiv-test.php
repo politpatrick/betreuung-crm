@@ -82,6 +82,31 @@ if ($mitPerson) {
     check('Leere Notiz abgelehnt', $leer, true);
 }
 
+// Im Editor öffnen (Formulare ausfüllen, kommentieren): Dokument des Büros, Datei aus paperless, PDF bearbeitbar
+$ohneCrm = array_values(array_filter($r['liste'], fn ($d) => $d['personen'] && !$d['crmId']))[0] ?? null;
+$mitCrm = array_values(array_filter($r['liste'], fn ($d) => $d['personen'] && $d['crmId']))[0] ?? null;
+if ($ohneCrm) {
+    $neuId = $a->editorDokument($ohneCrm['id'])['dokumentId'];
+    $neu = $t->em()->getEntityById('Document', $neuId);
+    check('Editor: Dokument des Büros angelegt', [(int) $neu->get('paperlessId'), $neu->getLinkMultipleIdList('betreute') !== [],
+        $a->editorDokument($ohneCrm['id'])['dokumentId']], [$ohneCrm['id'], true, $neuId]);
+}
+$oo = $t->em()->getEntityById('Integration', \Espo\Modules\Betreuung\Tools\Onlyoffice\OnlyofficeService::INTEGRATION);
+if ($mitCrm && $oo && $oo->get('enabled')) {
+    $crm = $t->em()->getEntityById('Document', $mitCrm['crmId']);
+    $crm->set(['fileId' => null, 'paperlessDateiId' => null]);
+    $t->em()->saveEntity($crm, ['skipHooks' => true]);
+    $cfg = $t->create(\Espo\Modules\Betreuung\Tools\Onlyoffice\OnlyofficeService::class)->editor($crm->getId());
+    $crm = $t->em()->getEntityById('Document', $crm->getId());
+    $att = $t->em()->getEntityById('Attachment', (string) $crm->get('fileId'));
+    check('Editor: Datei aus paperless, PDF zum Ausfüllen und Kommentieren', [$cfg->config['documentType'] ?? null,
+        $cfg->config['editorConfig']['mode'] ?? null, $cfg->config['document']['permissions']['comment'] ?? null,
+        $att && str_starts_with((string) file_get_contents('data/upload/' . $att->getId(), false, null, 0, 4), '%PDF'), $crm->get('fileId') === $crm->get('paperlessDateiId')],
+        ['pdf', 'edit', true, true, true]);
+    // Datei liegt außerhalb der Datenbank – die Transaktion nimmt sie nicht zurück
+    $att && is_file('data/upload/' . $att->getId()) && unlink('data/upload/' . $att->getId());
+}
+
 $kaputt = false;
 try {
     $a->hochladen('x.pdf', '%%kein base64%%', '', '');

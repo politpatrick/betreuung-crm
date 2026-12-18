@@ -139,6 +139,12 @@
                 "Erwerbseinkommen",
                 "Werkstattlohn",
                 "Unterhalt",
+                "Elterngeld",
+                "Mutterschaftsgeld",
+                "Unterhaltsvorschuss",
+                "BAföG",
+                "Berufsausbildungsbeihilfe",
+                "Opferentschädigung (SGB XIV)",
                 "Sonstiges"
             ],
             "maxLength": 60,

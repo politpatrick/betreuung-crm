@@ -15,6 +15,7 @@ use Espo\Core\Exceptions\NotFound;
 use Espo\Core\Utils\Config;
 use Espo\Core\Utils\Log;
 use Espo\Entities\User;
+use Espo\Modules\Betreuung\Tools\Paperless\Client;
 use Espo\ORM\Entity;
 use Espo\ORM\EntityManager;
 use stdClass;
@@ -26,7 +27,8 @@ use stdClass;
  *  - Datei: Der Document Server holt die Datei über einen Einstiegspunkt mit befristetem HMAC-Token.
  *  - Speichern: Der Document Server meldet sich am Rückkanal (JWT-geprüft), EspoCRM lädt die geänderte Datei
  *    und hängt sie als neue Fassung an das Dokument.
- *  - PDF: Umwandlung für das Archiv (paperless).
+ *  - PDF: Umwandlung für das Archiv (paperless). Jedes PDF lässt sich ausfüllen, markieren und kommentieren (PDF-Editor
+ *    von ONLYOFFICE); liegt es in paperless, entsteht beim Speichern dort eine neue Fassung, das Original bleibt erhalten.
  *
  * Briefe aus Vorlagen erzeugt der BriefService (Tools/Brief).
  */
@@ -41,7 +43,7 @@ class OnlyofficeService
         'pptx' => 'slide', 'ppt' => 'slide', 'odp' => 'slide',
         'pdf' => 'pdf',
     ];
-    private const BEARBEITBAR = ['docx', 'xlsx', 'pptx'];
+    private const BEARBEITBAR = ['docx', 'xlsx', 'pptx', 'pdf'];
 
     public function __construct(
         private EntityManager $entityManager,
@@ -50,6 +52,7 @@ class OnlyofficeService
         private Config $config,
         private Log $log,
         private Jwt $jwt,
+        private Client $client,
     ) {}
 
     /**
@@ -74,6 +77,7 @@ class OnlyofficeService
         }
 
         $att = $doc->get('fileId') ? $this->entityManager->getEntityById('Attachment', $doc->get('fileId')) : null;
+        $att ??= $doc->get('paperlessId') ? $this->ausPaperless($doc) : null;
 
         if (!$att) {
             throw new BadRequest('Das Dokument hat keine Datei.');
@@ -85,9 +89,8 @@ class OnlyofficeService
             throw new BadRequest("Dateien vom Typ .$ext kann ONLYOFFICE nicht öffnen.");
         }
 
-        // PDFs aus einem Formular (Plan 2c.8) lassen sich ausfüllen, andere PDFs nur ansehen
-        $bearbeiten = (in_array($ext, self::BEARBEITBAR, true) || $ext === 'pdf' && $doc->get('formularId'))
-            && $this->acl->checkEntityEdit($doc);
+        // PDFs lassen sich ausfüllen und kommentieren (Wunsch des Nutzers, 18.12.2026; vorher nur PDFs aus Formularen)
+        $bearbeiten = in_array($ext, self::BEARBEITBAR, true) && $this->acl->checkEntityEdit($doc);
 
         if (!$doc->get('onlyofficeKey')) {
             $doc->set('onlyofficeKey', $this->neuerKey());
@@ -260,6 +263,25 @@ class OnlyofficeService
     /**
      * @throws Error
      */
+    /**
+     * Datei eines Dokuments, das nur in paperless liegt (z. B. aus dem Posteingang): aktuelle Fassung als PDF holen und
+     * als Datei des Dokuments merken. paperlessDateiId = diese Datei, also „gleich wie in paperless“ – erst gespeicherte
+     * Änderungen werden zur neuen Fassung (Hook Document/PaperlessFassung).
+     *
+     * @throws Error
+     */
+    private function ausPaperless(Entity $doc): Entity
+    {
+        [, $inhalt] = $this->client->binary('documents/' . (int) $doc->get('paperlessId') . '/download/');
+        $name = trim((string) preg_replace('/[^\pL\pN._ -]+/u', '-', (string) $doc->get('name')), ' -') ?: 'Dokument';
+        $att = $this->entityManager->createEntity('Attachment', ['name' => mb_substr($name, 0, 120) . '.pdf', 'type' => 'application/pdf',
+            'role' => 'Attachment', 'relatedType' => 'Document', 'relatedId' => $doc->getId(), 'field' => 'file', 'contents' => $inhalt]);
+        $doc->set(['fileId' => $att->getId(), 'paperlessDateiId' => $att->getId()]);
+        $this->entityManager->saveEntity($doc, ['skipHooks' => true, 'silent' => true, 'skipModifiedBy' => true]);
+
+        return $att;
+    }
+
     private function lade(string $url): string
     {
         if (!preg_match('#^https?://#', $url)) {

@@ -16,6 +16,7 @@
                 "Wohnungsaufgabe (§ 1833 BGB)",
                 "Grundstücksgeschäft (§ 1850 BGB)",
                 "Erbschaft, Ausschlagung (§ 1851 BGB)",
+                "Widerruf einer Vollmacht (§ 1820 Abs. 5 BGB)",
                 "Sonstige"
             ],
             "required": true,

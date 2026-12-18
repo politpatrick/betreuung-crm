@@ -16,7 +16,13 @@ nutzen komprimierte Objektströme, Verschlüsselung (Schreibschutz) und oft zus�
   übliche Orte. Fehlt es, meldet die Erweiterung das deutlich.
 - **Formular** als Vorlage mit Feldzuordnung (`PDF-Feld = Wert mit Platzhaltern`, Bedingungen wie in Word-Vorlagen);
   erzeugt im Briefdialog neben den Briefvorlagen, abgelegt als PDF-Dokument der Person (Feld *Formular*).
-- **ONLYOFFICE** öffnet solche PDFs zum Ausfüllen (andere PDFs weiter nur zum Ansehen); gespeichert wird wie gewohnt.
+- **ONLYOFFICE** öffnet solche PDFs zum Ausfüllen; gespeichert wird wie gewohnt.
+- Nachtrag (1.78.0, Wunsch des Nutzers): **jedes PDF** lässt sich in ONLYOFFICE ausfüllen, markieren und kommentieren,
+  auch fremde Formulare ohne Vorlage. Liegt es nur in paperless (Posteingang, Mail-Abruf), holt der Editor die aktuelle
+  Fassung als Datei des Dokuments; das Archiv legt das Dokument des Büros bei Bedarf an. Gespeichert wird als neue
+  Fassung in paperless (Hook Document/PaperlessFassung), das Original bleibt als erste Fassung. Folge: ONLYOFFICE
+  schreibt das PDF neu, eine digitale Signatur gilt nur für die erste Fassung. Verworfen: pdf.js im Browser (mehrere MB,
+  weniger Werkzeuge, eigener Speicherweg).
 
 ## Folgen
 

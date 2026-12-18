@@ -33,6 +33,12 @@ class Leistungsart
         'Erwerbseinkommen' => '/\blohn\b|gehalt|minijob/',
         'Werkstattlohn' => '/werkstatt|wfbm/',
         'Unterhalt' => '/unterhalt(?!s?vorschuss)/',
+        'Unterhaltsvorschuss' => '/unterhaltsvorschuss|\buvg\b/',
+        'Elterngeld' => '/elterngeld/',
+        'Mutterschaftsgeld' => '/mutterschaftsgeld/',
+        'BAföG' => '/baf(ö|oe)g/',
+        'Berufsausbildungsbeihilfe' => '/berufsausbildungsbeihilfe|\bbab\b/',
+        'Opferentschädigung (SGB XIV)' => '/opferentsch|sgb xiv|\boeg\b/',
     ];
 
     public function __construct(private EntityManager $entityManager) {}

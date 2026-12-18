@@ -44,3 +44,28 @@ einem Vorgang bearbeitet werden können, und Aufgaben sollen aus Stammdaten wie 
 - **Neue Themen** je Gegenüber: Freiheitsentziehende Maßnahmen, Aufenthaltsrecht, Kindergeld (Familienkasse),
   Arbeitslosengeld (Agentur für Arbeit), Hilfe zur Pflege, Unterhalt, Immobilie, Erbschaft und Nachlass, Fahrzeug,
   Kontrollbetreuung; „Behörden und Ausweise“ heißt „Ausweis und Meldewesen“.
+
+## Nachtrag Dezember 2026: Maßnahmenkatalog des Nutzers (67 Maßnahmen)
+
+Der Nutzer hat einen Katalog mit 67 Standardmaßnahmen und 449 Stammdatenfeldern vorgelegt. M-001 bis M-037 entsprechen
+dem bisherigen Katalog. Von den 30 neuen sind **12 eigene Standardvorgänge** geworden (je eigenes Gegenüber): Kinder,
+Sorge und Umgang; Trennung und Scheidung; Vollmachten Dritter – Prüfung und Widerruf; Verträge und Abonnements;
+Gewerbe und Selbstständigkeit; Ansprüche aus Schäden; Wohnungsauflösung; Wohnraumanpassung; Ambulante Pflege /
+Pflegedienst; Rehabilitation; Elterngeld und Unterhaltsvorschuss; Ausbildungsförderung. Die übrigen gehen in vorhandene
+Vorgänge mit demselben Gegenüber auf (z. B. Kaution und Räumung → Mietwohnung, Depots und Krypto → Bank, Bußgelder →
+Gerichts- und Strafverfahren, Betreuungsverfahren → der automatische Verfahrensvorgang) oder sind einmalige Arbeit und
+damit **Aufgabenvorlagen** (Kündigungsschutzklage, Bußgeld-Einspruch, Auskunft nach Art. 15 DSGVO, Akteneinsicht,
+Reise, Nebenkostenabrechnung, Räumung, Vollmachtswiderruf, Wohnungsauflösung, Reha, Elterngeld, BAföG-Folgeantrag,
+Schadensersatz, Vertrag kündigen).
+
+- Die Felder des Katalogs sind nicht 1:1 übernommen: Behörden und Ansprechpartner sind **Rollen** (mit Aktenzeichen),
+  Beträge und Bewilligungszeiträume **Zahlungen**, Konten, Depots, Fahrzeuge und Schulden **Vermögen**, Fristen
+  **Aufgaben**, Beschlüsse **Genehmigungen**, Bescheide und Urkunden **Dokumente**. Neu an der Person sind 31 Felder, die
+  wirklich einmal je Person gelten (z. B. Aufenthaltstitel, elterliche Sorge, Kaltmiete/Betriebskosten/Heizkosten,
+  Wertmarke, Beratungsbesuch nach § 37 Abs. 3 SGB XI); dazu zwei Zeilen der Themenkarten (Aufenthaltstitel, Urkunden),
+  sieben Rollen, neue Leistungs-, Vermögens- und Genehmigungsarten und der Freibetrag am P-Konto.
+- **Nicht übernommen:** Tresor- und Schlüsselkasten-Codes, Geräte-PINs, TAN-Verfahren, Wiederherstellungsschlüssel –
+  in der Akte steht nur, wo etwas verwahrt ist.
+- **Neuer Hinweis** `position:<Position der Zahlung>` (z. B. „Mitgliedschaften, Abonnements“), weil `zahlung:` nur im
+  Namen sucht.
+- Die Namen von M-014 und M-034 bleiben wie bisher, weil vorhandene Vorgänge über den Namen zugeordnet werden.

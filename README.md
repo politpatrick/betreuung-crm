@@ -13,9 +13,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.77.2.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.78.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.77.2.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.78.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -1117,7 +1117,13 @@ wählst du die Person im Formular): Vorlage, Titel, Absender und Empfänger wäh
 
 Das Dokument entsteht bei der Person und öffnet sich in ONLYOFFICE. Gespeichert wird automatisch; jede Speicherung
 hängt eine neue Fassung an das Dokument. Vorhandene Word-, Excel- und PowerPoint-Dateien öffnest du am Dokument mit
-**In ONLYOFFICE bearbeiten** (Knopf neben *Bearbeiten*; andere Formate und PDF nur zum Ansehen).
+**In ONLYOFFICE bearbeiten** (Knopf neben *Bearbeiten*; andere Formate nur zum Ansehen).
+
+**PDFs ausfüllen und kommentieren**: Jedes PDF – auch ein Antrag oder Bescheid aus dem Posteingang – öffnest du am
+Dokument oder im Archiv mit **Im Editor öffnen**. Dort füllst du Formularfelder aus, markierst, kommentierst, zeichnest
+oder setzt Textfelder (Reiter *Kommentar*, *PDF bearbeiten*). Beim Speichern entsteht in paperless eine neue Fassung;
+das Original bleibt als erste Fassung erhalten (Archiv → *Fassungen*). Eine digitale Signatur im Original gilt nur für
+diese erste Fassung.
 
 **Briefvorlagen** sind Word-Dateien mit Platzhaltern in doppelten geschweiften Klammern. Mitgeliefert ist ein
 Standardbrief nach DIN 5008. Eigene Vorlagen: in Word gestalten (Briefkopf, Logo, Fußzeile) und unter

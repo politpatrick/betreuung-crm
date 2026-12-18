@@ -23,6 +23,18 @@
         "bewaehrungBis": {
             "titel": "Ende von Bewährung/Führungsaufsicht vorbereiten",
             "wochen": 4
+        },
+        "reisepassBis": {
+            "titel": "Reisepass verlängern",
+            "wochen": 12
+        },
+        "aufenthaltstitelBis": {
+            "titel": "Aufenthaltstitel verlängern (Termin bei der Ausländerbehörde)",
+            "wochen": 16
+        },
+        "wertmarkeBis": {
+            "titel": "Wertmarke verlängern",
+            "wochen": 6
         }
     }
 }

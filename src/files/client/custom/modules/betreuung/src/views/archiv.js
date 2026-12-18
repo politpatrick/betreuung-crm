@@ -15,7 +15,7 @@
  * für Administratoren).
  */
 define('betreuung:views/archiv', ['view', 'betreuung:views/posteingang/hilfen', 'betreuung:suchauswahl', 'betreuung:datum-eingabe',
-    'betreuung:seitenkopf'], function (View, Hilfen, Suche, Datum, Seitenkopf) {
+    'betreuung:seitenkopf', 'betreuung:editor'], function (View, Hilfen, Suche, Datum, Seitenkopf, Editor) {
 
     const {esc, fmtDate} = Hilfen;
     const SORTIERUNG = [['datum', 'Datum, neueste zuerst'], ['datumAlt', 'Datum, älteste zuerst'], ['titel', 'Titel'],
@@ -187,6 +187,7 @@ define('betreuung:views/archiv', ['view', 'betreuung:views/posteingang/hilfen', 
                 'click [data-blaettern]': e => this.blaettern(+e.currentTarget.dataset.blaettern),
                 'submit .bt-ar-form': e => { e.preventDefault(); this.speichern(); },
                 'click [data-aehnlich]': () => this.aehnlich(),
+                'click [data-editor]': e => this.imEditor(e.currentTarget),
                 'click [data-fassung]': e => this.fassungZeigen(+e.currentTarget.dataset.fassung),
                 'click .bt-ar-form .bt-chip button': e => this.mehrfachEntfernen(e.currentTarget.dataset.liste, e.currentTarget.dataset.wert),
                 'click [data-vorschlag]': e => this.vorschlagUebernehmen(e.currentTarget.dataset),
@@ -450,6 +451,9 @@ define('betreuung:views/archiv', ['view', 'betreuung:views/posteingang/hilfen', 
                 <div class="bt-ar-vorschlaege" aria-live="polite"></div>
                 <div class="bt-ar-knoepfe">
                     <button type="submit" class="btn btn-primary">Speichern</button>
+                    <button type="button" class="btn btn-default" data-editor
+                        title="Formular ausfüllen, markieren, kommentieren – gespeichert wird als neue Fassung, das Original bleibt erhalten">
+                        <span class="fas fa-pen fa-sm"></span> Im Editor öffnen</button>
                     <button type="button" class="btn btn-default" data-aehnlich>Ähnliche Dokumente</button>
                     <a class="btn btn-default" href="?entryPoint=betreuungPaperlessVorschau&id=${d.id}&art=download">
                         <span class="fas fa-download fa-sm"></span> Herunterladen</a>
@@ -649,6 +653,15 @@ define('betreuung:views/archiv', ['view', 'betreuung:views/posteingang/hilfen', 
 
             this.$el.find(`[data-vorschlag="${vorschlag}"][data-wert="${wert}"]`).remove();
             Espo.Ui.notify('Übernommen – mit „Speichern“ sichern.', 'info', 2500);
+        }
+
+        /** Im Editor (ONLYOFFICE) öffnen; das Büro legt das Dokument dazu bei Bedarf an */
+        imEditor(knopf) {
+            knopf.disabled = true;
+            Espo.Ajax.postRequest(`Betreuung/archiv/${this.gewaehlt}/editor`).then(r => {
+                this.dok.crmId = r.dokumentId;
+                Editor.oeffnen(this.getRouter(), r.dokumentId);
+            }).finally(() => { knopf.disabled = false; });
         }
 
         // ---- Notizen ----

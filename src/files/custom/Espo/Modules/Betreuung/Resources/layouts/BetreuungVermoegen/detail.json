@@ -50,6 +50,12 @@
             ],
             [
                 {
+                    "name": "freibetrag"
+                },
+                false
+            ],
+            [
+                {
                     "name": "zugriff"
                 }
             ],

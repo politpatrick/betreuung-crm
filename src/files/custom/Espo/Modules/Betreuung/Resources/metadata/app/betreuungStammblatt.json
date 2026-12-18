@@ -9,7 +9,11 @@
                 "Interessen, Stärken, Gewohnheiten",
                 "Überzeugungen und Werte"
             ],
-            "rollen": {},
+            "rollen": {
+                "Überzeugungen und Werte": [
+                    "seelsorge"
+                ]
+            },
             "darstellung": "karten",
             "angaben": {
                 "Herkunft, Familie, prägende Ereignisse": {
@@ -70,7 +74,10 @@
             "angaben": {
                 "Angehörige, Vertrauenspersonen": {
                     "felder": [
-                        "kontaktAngehoerige"
+                        "kontaktAngehoerige",
+                        "unterhalt",
+                        "getrenntSeit",
+                        "gueterstand"
                     ]
                 },
                 "Freundschaften, Nachbarschaft": {
@@ -86,19 +93,24 @@
                 },
                 "Arbeit, WfbM, Tagesstätte": {
                     "felder": [
-                        "erwerbsstatus"
+                        "erwerbsstatus",
+                        "beschaeftigtSeit",
+                        "wochenstunden"
                     ]
                 },
                 "Freizeit, Vereine, Mobilität": {
                     "felder": [
                         "mobilitaet",
-                        "fuehrerschein"
+                        "fuehrerschein",
+                        "wahlen"
                     ]
                 },
                 "Minderjährige Kinder, pflegebedürftige Angehörige (Versorgung, Jugendamt)": {
                     "felder": [
                         "kinder",
-                        "versorgungKinder"
+                        "versorgungKinder",
+                        "elterlicheSorge",
+                        "umgangsregelung"
                     ]
                 }
             }
@@ -150,6 +162,10 @@
                 ],
                 "Zusatzversicherungen, Reha-Bedarf": [
                     "versicherung"
+                ],
+                "Medikation, Allergien, Hilfsmittel": [
+                    "apotheke",
+                    "sanitaetshaus"
                 ]
             },
             "darstellung": "karten",
@@ -169,6 +185,9 @@
                         "medikament",
                         "allergie",
                         "hilfsmittel"
+                    ],
+                    "felder": [
+                        "medikationsplanAm"
                     ]
                 },
                 "Kranken- und Pflegekasse, Zuzahlungsbefreiung": {
@@ -183,14 +202,19 @@
                     "felder": [
                         "pflegegrad",
                         "pflegegradSeit",
-                        "pflegeleistungen"
+                        "pflegeleistungen",
+                        "pflegegutachtenAm",
+                        "beratungsbesuchAm",
+                        "pflegedienstEinsatz"
                     ]
                 },
                 "Grad der Behinderung, Merkzeichen": {
                     "felder": [
                         "gdb",
                         "merkzeichen",
-                        "schwerbehindertenausweisBis"
+                        "schwerbehindertenausweisBis",
+                        "wertmarke",
+                        "wertmarkeBis"
                     ]
                 },
                 "Eingliederungshilfe, Teilhabe-/Gesamtplan": {
@@ -202,7 +226,9 @@
                 "Suchtverhalten, Krisen, Krisenplan": {
                     "felder": [
                         "sucht",
-                        "krisenplan"
+                        "krisenplan",
+                        "klinikZuletzt",
+                        "psychosozialeHilfen"
                     ]
                 },
                 "Einwilligungsfähigkeit (je konkreter Maßnahme)": {
@@ -270,7 +296,13 @@
                 "Mietvertrag, Miethöhe, Rückstände": {
                     "felder": [
                         "mietvertrag",
-                        "mietrueckstand"
+                        "mietrueckstand",
+                        "mietvertragAm",
+                        "wohnflaeche",
+                        "zimmer",
+                        "kaltmiete",
+                        "betriebskosten",
+                        "heizkosten"
                     ]
                 },
                 "Zustand der Wohnung, Barrieren": {
@@ -296,7 +328,8 @@
                 "Miet- oder Heimvertrag mit allen Anlagen, Kaution": {
                     "felder": [
                         "vertragsunterlagen",
-                        "kaution"
+                        "kaution",
+                        "kautionHoehe"
                     ]
                 },
                 "Meldeadresse, Schlüsselinhaber, Hausnotruf": {
@@ -308,7 +341,8 @@
                 },
                 "Inventar, persönliches Eigentum (auch im Heim)": {
                     "felder": [
-                        "inventar"
+                        "inventar",
+                        "hausratVerbleib"
                     ]
                 }
             }
@@ -321,7 +355,9 @@
                 "Steuern, Finanzamt",
                 "Gerichtsverfahren (Zivil, Sozial, Familie)",
                 "Strafverfahren, Bewährung, Auflagen",
-                "Verteidigung, Bewährungshilfe"
+                "Verteidigung, Bewährungshilfe",
+                "Aufenthaltstitel, Nebenbestimmungen",
+                "Urkunden (Geburt, Ehe, Abstammung)"
             ],
             "rollen": {
                 "Zuständige Behörden, Ansprechpersonen": [
@@ -344,7 +380,14 @@
                     "bewaehrungshilfe"
                 ],
                 "Steuern, Finanzamt": [
-                    "finanzamt"
+                    "finanzamt",
+                    "steuerberatung"
+                ],
+                "Urkunden (Geburt, Ehe, Abstammung)": [
+                    "standesamt"
+                ],
+                "Aufenthaltstitel, Nebenbestimmungen": [
+                    "auslaenderbehoerde"
                 ]
             },
             "darstellung": "karten",
@@ -354,7 +397,9 @@
                         "ausweisdokument",
                         "ausweisNummer",
                         "ausweisBehoerde",
-                        "ausweisBis"
+                        "ausweisBis",
+                        "reisepassBis",
+                        "onlineAusweis"
                     ]
                 },
                 "Gerichtsverfahren (Zivil, Sozial, Familie)": {
@@ -379,6 +424,18 @@
                     "felder": [
                         "steuernummer",
                         "steuererklaerung"
+                    ]
+                },
+                "Aufenthaltstitel, Nebenbestimmungen": {
+                    "felder": [
+                        "aufenthaltstitel",
+                        "aufenthaltstitelBis",
+                        "nebenbestimmungen"
+                    ]
+                },
+                "Urkunden (Geburt, Ehe, Abstammung)": {
+                    "felder": [
+                        "urkunden"
                     ]
                 }
             }
@@ -428,7 +485,8 @@
                 "E-Mail, Online-Banking, Konten (keine Passwörter notieren)": {
                     "felder": [
                         "digitaleKonten",
-                        "onlineKonten"
+                        "onlineKonten",
+                        "digitaleKontenWunsch"
                     ]
                 },
                 "Umgang mit Post, Ablage von Unterlagen": {

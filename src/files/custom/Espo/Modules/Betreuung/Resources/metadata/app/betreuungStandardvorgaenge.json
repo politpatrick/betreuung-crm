@@ -19,7 +19,7 @@
             "rollen": "Pflegekasse\nPflegedienst",
             "stammblattZeilen": "gesundheit | Pflegegrad, Pflegedienst\ngesundheit | Hilfebedarf im Alltag",
             "signale": "feld:pflegegrad\nfeld:pflegeleistungen\nleistung:Pflegegeld",
-            "beschreibung": "Pflegekasse: {{rolle.pflegekasse}}\nPflegegrad: {{betreuter.pflegegrad}} (seit {{betreuter.pflegegradSeit}})\nPflegeleistungen: {{betreuter.pflegeleistungen}}\nPflegedienst: {{rolle.pflegedienst}}\nHilfebedarf: {{betreuter.hilfebedarf}}",
+            "beschreibung": "Pflegekasse: {{rolle.pflegekasse}}\nPflegegrad: {{betreuter.pflegegrad}} (seit {{betreuter.pflegegradSeit}})\nPflegeleistungen: {{betreuter.pflegeleistungen}}\nPflegedienst: {{rolle.pflegedienst}}\nHilfebedarf: {{betreuter.hilfebedarf}}\nPflegegutachten vom {{betreuter.pflegegutachtenAm}}\nBeratungsbesuch zuletzt: {{betreuter.beratungsbesuchAm}}",
             "hinweise": ""
         },
         {
@@ -27,11 +27,11 @@
             "name": "Medizinische Versorgung und Unterlagen",
             "vorgangsart": "Gesundheitssorge",
             "aufgabenkreis": "Gesundheitssorge",
-            "rollen": "Hausarzt/-ärztin\nFacharzt/-ärztin\nZahnarzt/-ärztin\nTherapeut/in",
+            "rollen": "Hausarzt/-ärztin\nFacharzt/-ärztin\nZahnarzt/-ärztin\nTherapeut/in\nApotheke\nSanitätshaus/Hilfsmittel",
             "stammblattZeilen": "gesundheit | Diagnosen (soweit erforderlich)\ngesundheit | Hausarzt, Fachärzte, Therapien\ngesundheit | Medikation, Allergien, Hilfsmittel\ngesundheit | Einwilligungsfähigkeit (je konkreter Maßnahme)\ngesundheit | Zahnarzt, Impfausweis, Arztberichte, Versichertenkarte",
             "signale": "angabe:diagnose\nangabe:medikament\nangabe:allergie\nangabe:hilfsmittel",
-            "beschreibung": "Hausarzt: {{rolle.hausarzt}}\nFachärzte: {{rolle.facharzt}}\nZahnarzt: {{rolle.zahnarzt}}\nTherapien: {{rolle.therapeut}}\nDiagnosen: {{betreuter.diagnosen}}\nMedikamente: {{betreuter.medikamente}}\nAllergien: {{betreuter.allergien}}\nTherapien: {{betreuter.therapien}}\nEinwilligungsfähigkeit: {{betreuter.einwilligungsfaehigkeit}}\nUnterlagen: {{betreuter.unterlagen}}",
-            "hinweise": ""
+            "beschreibung": "Hausarzt: {{rolle.hausarzt}}\nFachärzte: {{rolle.facharzt}}\nZahnarzt: {{rolle.zahnarzt}}\nTherapien: {{rolle.therapeut}}\nDiagnosen: {{betreuter.diagnosen}}\nMedikamente: {{betreuter.medikamente}}\nAllergien: {{betreuter.allergien}}\nTherapien: {{betreuter.therapien}}\nEinwilligungsfähigkeit: {{betreuter.einwilligungsfaehigkeit}}\nUnterlagen: {{betreuter.unterlagen}}\nMedikationsplan vom {{betreuter.medikationsplanAm}}\nApotheke: {{rolle.apotheke}}\nHilfsmittel: {{rolle.sanitaetshaus}}",
+            "hinweise": "Auch Hilfsmittel (Verordnung, Leihgabe oder Eigentum) und Zahnersatz (Heil- und Kostenplan vor Behandlungsbeginn, Härtefall prüfen)."
         },
         {
             "kennung": "schwerbehinderung",
@@ -41,7 +41,7 @@
             "rollen": "Versorgungsamt",
             "stammblattZeilen": "gesundheit | Grad der Behinderung, Merkzeichen",
             "signale": "feld:gdb\nfeld:merkzeichen",
-            "beschreibung": "Versorgungsamt: {{rolle.versorgungsamt}}\nGdB: {{betreuter.gdb}}, Merkzeichen: {{betreuter.merkzeichen}}\nAusweis gültig bis: {{betreuter.schwerbehindertenausweisBis}}",
+            "beschreibung": "Versorgungsamt: {{rolle.versorgungsamt}}\nGdB: {{betreuter.gdb}}, Merkzeichen: {{betreuter.merkzeichen}}\nAusweis gültig bis: {{betreuter.schwerbehindertenausweisBis}}\nWertmarke: {{betreuter.wertmarke}} (gültig bis {{betreuter.wertmarkeBis}})",
             "hinweise": ""
         },
         {
@@ -62,8 +62,8 @@
             "aufgabenkreis": "Gesundheitssorge",
             "rollen": "Klinik/Krankenhaus",
             "stammblattZeilen": "gesundheit | Suchtverhalten, Krisen, Krisenplan",
-            "signale": "feld:sucht\nfeld:krisenplan=vorhanden\nfeld:krisenplan=in Erarbeitung",
-            "beschreibung": "Klinik: {{rolle.krankenhaus}}\nSucht: {{betreuter.sucht}}\nKrisenplan: {{betreuter.krisenplan}}\nEinwilligungsfähigkeit: {{betreuter.einwilligungsfaehigkeit}}",
+            "signale": "feld:sucht\nfeld:krisenplan=vorhanden\nfeld:krisenplan=in Erarbeitung\nfeld:psychosozialeHilfen",
+            "beschreibung": "Klinik: {{rolle.krankenhaus}}\nSucht: {{betreuter.sucht}}\nKrisenplan: {{betreuter.krisenplan}}\nEinwilligungsfähigkeit: {{betreuter.einwilligungsfaehigkeit}}\nLetzter Klinikaufenthalt: {{betreuter.klinikZuletzt}}\nPsychosoziale Hilfen: {{betreuter.psychosozialeHilfen}}",
             "hinweise": "Krisenplan und Behandlungsvereinbarung hier ablegen."
         },
         {
@@ -75,7 +75,7 @@
             "stammblattZeilen": "",
             "signale": "vermoegen:Vermögen",
             "beschreibung": "Bank: {{rolle.bank}}\nVermögen (rein) zum Stichtag: {{vermoegen.rein}} €",
-            "hinweise": ""
+            "hinweise": "P-Konto: erhöhten Freibetrag bescheinigen lassen. Depots und Kryptowerte gehören hierher; Zugangsdaten und Wiederherstellungsschlüssel nie in der Akte notieren, nur den Ort der Verwahrung."
         },
         {
             "kennung": "immobilie",
@@ -97,7 +97,7 @@
             "stammblattZeilen": "",
             "signale": "feld:schuldnerberatung!=nicht erforderlich\nvermoegen:Verbindlichkeit",
             "beschreibung": "Schuldnerberatung: {{betreuter.schuldnerberatung}} {{betreuter.schuldnerberatungBei}}\nVerbindlichkeiten: {{verbindlichkeiten.summe}} €\nGläubiger: {{rolle.glaeubiger}}",
-            "hinweise": ""
+            "hinweise": "Auch Forderungen Dritter auf Kostenersatz (z. B. Sozialhilfeträger, § 102 SGB XII bei Erben) als Verbindlichkeit erfassen. SCHUFA-Auskunft: Aufgabenvorlage „Auskunft über gespeicherte Daten“."
         },
         {
             "kennung": "rente",
@@ -106,19 +106,19 @@
             "aufgabenkreis": "Vertretung gegenüber Sozialleistungsträgern",
             "rollen": "Rentenversicherung",
             "stammblattZeilen": "",
-            "signale": "feld:rentenversicherungsnummer\nleistung:Altersrente\nleistung:Erwerbsminderungsrente\nleistung:Witwen-/Waisenrente\nleistung:Betriebsrente",
+            "signale": "feld:rentenversicherungsnummer\nleistung:Altersrente\nleistung:Erwerbsminderungsrente\nleistung:Witwen-/Waisenrente\nleistung:Betriebsrente\nvermoegen:Altersvorsorgevertrag (Riester/Rürup/betrieblich)",
             "beschreibung": "Rentenversicherung: {{rolle.rentenversicherung}}\nRentenversicherungsnummer: {{betreuter.rentenversicherungsnummer}}",
-            "hinweise": ""
+            "hinweise": "Betriebsrente, Riester- und Rürup-Verträge: Auszahlungsbeginn und Zulagen nachhalten."
         },
         {
             "kennung": "steuern",
             "name": "Steuern",
             "vorgangsart": "Vermögenssorge",
             "aufgabenkreis": "Vermögenssorge",
-            "rollen": "Finanzamt",
+            "rollen": "Finanzamt\nSteuerberatung/Lohnsteuerhilfe",
             "stammblattZeilen": "behoerden | Steuern, Finanzamt",
             "signale": "feld:steuerId",
-            "beschreibung": "Finanzamt: {{rolle.finanzamt}}\nSteuer-ID: {{betreuter.steuerId}}\nSteuernummer: {{betreuter.steuernummer}}\nSteuererklärung: {{betreuter.steuererklaerung}}",
+            "beschreibung": "Finanzamt: {{rolle.finanzamt}}\nSteuer-ID: {{betreuter.steuerId}}\nSteuernummer: {{betreuter.steuernummer}}\nSteuererklärung: {{betreuter.steuererklaerung}}\nSteuerberatung: {{rolle.steuerberatung}}",
             "hinweise": ""
         },
         {
@@ -184,8 +184,8 @@
             "rollen": "Vermieter/in",
             "stammblattZeilen": "wohnen | Wohnform, Vermieter / Einrichtung\nwohnen | Mietvertrag, Miethöhe, Rückstände\nwohnen | Zustand der Wohnung, Barrieren\nwohnen | Haushaltsführung, Versorgung\nwohnen | Miet- oder Heimvertrag mit allen Anlagen, Kaution",
             "signale": "feld:wohnform=Eigene Wohnung\nzahlung:Miete",
-            "beschreibung": "Vermieter: {{rolle.vermieter}}\nWohnen seit: {{betreuter.wohnenSeit}}\nMietvertrag: {{betreuter.mietvertrag}}\nRückstände: {{betreuter.mietrueckstand}}\nKaution: {{betreuter.kaution}}\nZustand: {{betreuter.wohnungZustand}}",
-            "hinweise": ""
+            "beschreibung": "Vermieter: {{rolle.vermieter}}\nWohnen seit: {{betreuter.wohnenSeit}}\nMietvertrag: {{betreuter.mietvertrag}}\nRückstände: {{betreuter.mietrueckstand}}\nKaution: {{betreuter.kaution}}\nZustand: {{betreuter.wohnungZustand}}\nMietvertrag vom {{betreuter.mietvertragAm}}, {{betreuter.wohnflaeche}} m², {{betreuter.zimmer}} Zimmer\nKaltmiete {{betreuter.kaltmiete}} €, Betriebskosten {{betreuter.betriebskosten}} €, Heizkosten {{betreuter.heizkosten}} €\nKaution: {{betreuter.kautionHoehe}} €",
+            "hinweise": "Nebenkostenabrechnung, Kaution und Räumung gehören hierher (Aufgabenvorlagen „Nebenkostenabrechnung prüfen“, „Kündigung durch den Vermieter“)."
         },
         {
             "kennung": "einrichtung",
@@ -291,11 +291,11 @@
             "name": "Ausweis und Meldewesen",
             "vorgangsart": "Behörden und Sozialleistungen",
             "aufgabenkreis": "Behörden-/Ämterangelegenheiten",
-            "rollen": "Bürgeramt/Ausländerbehörde\nSachbearbeiter/in",
-            "stammblattZeilen": "behoerden | Zuständige Behörden, Ansprechpersonen",
+            "rollen": "Bürgeramt/Ausländerbehörde\nSachbearbeiter/in\nStandesamt",
+            "stammblattZeilen": "behoerden | Zuständige Behörden, Ansprechpersonen\nbehoerden | Urkunden (Geburt, Ehe, Abstammung)",
             "signale": "feld:ausweisBis\nfeld:ausweisdokument=kein gültiges Dokument\nfeld:meldeadresse=abweichend\nfeld:meldeadresse=ohne festen Wohnsitz",
-            "beschreibung": "Bürgeramt: {{rolle.buergeramt}}\nAusweis: {{betreuter.ausweisdokument}} Nr. {{betreuter.ausweisNummer}}, {{betreuter.ausweisBehoerde}}, gültig bis {{betreuter.ausweisBis}}\nMeldeadresse: {{betreuter.meldeadresse}}",
-            "hinweise": "Personalausweis, Aufenthaltstitel, Meldeangelegenheiten."
+            "beschreibung": "Bürgeramt: {{rolle.buergeramt}}\nAusweis: {{betreuter.ausweisdokument}} Nr. {{betreuter.ausweisNummer}}, {{betreuter.ausweisBehoerde}}, gültig bis {{betreuter.ausweisBis}}\nMeldeadresse: {{betreuter.meldeadresse}}\nReisepass gültig bis {{betreuter.reisepassBis}}, Online-Ausweis: {{betreuter.onlineAusweis}}\nUrkunden: {{betreuter.urkunden}}\nStandesamt: {{rolle.standesamt}}",
+            "hinweise": "Personalausweis, Aufenthaltstitel, Meldeangelegenheiten. Urkunden, Namens- und Abstammungsfragen beim Standesamt."
         },
         {
             "kennung": "aufenthaltsrecht",
@@ -303,9 +303,9 @@
             "vorgangsart": "Behörden und Sozialleistungen",
             "aufgabenkreis": "Behörden-/Ämterangelegenheiten",
             "rollen": "Ausländerbehörde",
-            "stammblattZeilen": "",
-            "signale": "feld:staatsangehoerigkeit!=deutsch\nfeld:ausweisdokument=Aufenthaltstitel\nfeld:ausweisdokument=Duldung/Aufenthaltsgestattung",
-            "beschreibung": "Ausländerbehörde: {{rolle.auslaenderbehoerde}}\nStaatsangehörigkeit: {{betreuter.staatsangehoerigkeit}} {{betreuter.weitereStaatsangehoerigkeiten}}\nDokument: {{betreuter.ausweisdokument}}, gültig bis {{betreuter.ausweisBis}}\nSprache: {{betreuter.sprache}}",
+            "stammblattZeilen": "behoerden | Aufenthaltstitel, Nebenbestimmungen",
+            "signale": "feld:staatsangehoerigkeit!=deutsch\nfeld:ausweisdokument=Aufenthaltstitel\nfeld:ausweisdokument=Duldung/Aufenthaltsgestattung\nfeld:aufenthaltstitel!=nicht erforderlich (deutsch)",
+            "beschreibung": "Ausländerbehörde: {{rolle.auslaenderbehoerde}}\nStaatsangehörigkeit: {{betreuter.staatsangehoerigkeit}} {{betreuter.weitereStaatsangehoerigkeiten}}\nDokument: {{betreuter.ausweisdokument}}, gültig bis {{betreuter.ausweisBis}}\nSprache: {{betreuter.sprache}}\nAufenthaltstitel: {{betreuter.aufenthaltstitel}}, gültig bis {{betreuter.aufenthaltstitelBis}}\nNebenbestimmungen: {{betreuter.nebenbestimmungen}}",
             "hinweise": ""
         },
         {
@@ -339,7 +339,7 @@
             "stammblattZeilen": "behoerden | Gerichtsverfahren (Zivil, Sozial, Familie)\nbehoerden | Strafverfahren, Bewährung, Auflagen\nbehoerden | Verteidigung, Bewährungshilfe",
             "signale": "feld:gerichtsverfahren\nfeld:strafverfahren!=keine bekannt\nfeld:prozesskostenhilfe=beantragt\nfeld:prozesskostenhilfe=bewilligt",
             "beschreibung": "Anwalt: {{rolle.anwalt}}\nGericht: {{rolle.gericht}}\nVerfahren: {{betreuter.gerichtsverfahren}}\nProzesskostenhilfe: {{betreuter.prozesskostenhilfe}}\nStrafverfahren: {{betreuter.strafverfahren}}, Bewährung bis {{betreuter.bewaehrungBis}}\nAuflagen: {{betreuter.auflagen}}\nBewährungshilfe: {{rolle.bewaehrungshilfe}}",
-            "hinweise": ""
+            "hinweise": "Auch Bußgelder und Fahrerlaubnis: Einspruch gegen einen Bußgeldbescheid binnen zwei Wochen (§ 67 OWiG)."
         },
         {
             "kennung": "post",
@@ -349,7 +349,7 @@
             "rollen": "Telefon/Internet",
             "stammblattZeilen": "vorsorge | E-Mail, Online-Banking, Konten (keine Passwörter notieren)\nvorsorge | Umgang mit Post, Ablage von Unterlagen",
             "signale": "feld:onlineKonten\nfeld:postregelung\nfeld:digitaleKonten\naufgabenbereich:Entgegennahme/Öffnen der Post\naufgabenbereich:Telekommunikation",
-            "beschreibung": "Telefon/Internet: {{rolle.telefonanbieter}}\nPostweg: {{betreuter.postweg}}\nUmgang mit Post: {{betreuter.postregelung}}\nDigitale Konten: {{betreuter.digitaleKonten}}\nHinweise: {{betreuter.onlineKonten}}",
+            "beschreibung": "Telefon/Internet: {{rolle.telefonanbieter}}\nPostweg: {{betreuter.postweg}}\nUmgang mit Post: {{betreuter.postregelung}}\nDigitale Konten: {{betreuter.digitaleKonten}}\nHinweise: {{betreuter.onlineKonten}}\nWunsch zu den digitalen Konten: {{betreuter.digitaleKontenWunsch}}",
             "hinweise": ""
         },
         {
@@ -382,8 +382,8 @@
             "rollen": "Arbeitgeber/WfbM\nTagesstätte",
             "stammblattZeilen": "sozial | Arbeit, WfbM, Tagesstätte\nsozial | Freizeit, Vereine, Mobilität",
             "signale": "feld:erwerbsstatus\nleistung:Werkstattlohn\nleistung:Erwerbseinkommen",
-            "beschreibung": "Arbeitgeber/WfbM: {{rolle.arbeitgeber}}\nTagesstätte: {{rolle.tagesstaette}}\nErwerbsstatus: {{betreuter.erwerbsstatus}}\nMobilität: {{betreuter.mobilitaet}}, Führerschein: {{betreuter.fuehrerschein}}",
-            "hinweise": ""
+            "beschreibung": "Arbeitgeber/WfbM: {{rolle.arbeitgeber}}\nTagesstätte: {{rolle.tagesstaette}}\nErwerbsstatus: {{betreuter.erwerbsstatus}}\nMobilität: {{betreuter.mobilitaet}}, Führerschein: {{betreuter.fuehrerschein}}\nBeschäftigt seit {{betreuter.beschaeftigtSeit}}, {{betreuter.wochenstunden}} Wochenstunden\nWahlen: {{betreuter.wahlen}}",
+            "hinweise": "Auch Werkstatt (Bereich, Fahrdienst), Freizeit und Ehrenamt. Bei Kündigung Aufgabenvorlage „Kündigung durch den Arbeitgeber“ (Klagefrist drei Wochen)."
         },
         {
             "kennung": "familie",
@@ -402,10 +402,142 @@
             "vorgangsart": "Behörden und Sozialleistungen",
             "aufgabenkreis": "Vermögenssorge",
             "rollen": "Angehörige/r",
-            "stammblattZeilen": "",
-            "signale": "leistung:Unterhalt",
-            "beschreibung": "Angehörige: {{rolle.angehoerige}}\nFamilienstand: {{betreuter.familienstand}}",
+            "stammblattZeilen": "sozial | Angehörige, Vertrauenspersonen",
+            "signale": "leistung:Unterhalt\nfeld:unterhalt",
+            "beschreibung": "Angehörige: {{rolle.angehoerige}}\nFamilienstand: {{betreuter.familienstand}}\nUnterhalt: {{betreuter.unterhalt}}",
             "hinweise": ""
+        },
+        {
+            "kennung": "kinder",
+            "name": "Kinder, Sorge und Umgang",
+            "vorgangsart": "Sonstiges",
+            "aufgabenkreis": "Behörden-/Ämterangelegenheiten",
+            "rollen": "Jugendamt\nGericht (Verfahren)\nAngehörige/r",
+            "stammblattZeilen": "sozial | Minderjährige Kinder, pflegebedürftige Angehörige (Versorgung, Jugendamt)",
+            "signale": "feld:versorgungKinder=bei der Person\nfeld:versorgungKinder=beim anderen Elternteil\nfeld:versorgungKinder=Pflegefamilie/Jugendhilfe\nfeld:elterlicheSorge!=nicht zutreffend",
+            "beschreibung": "Kinder: {{betreuter.kinder}} (leben: {{betreuter.versorgungKinder}})\nElterliche Sorge: {{betreuter.elterlicheSorge}}\nUmgang: {{betreuter.umgangsregelung}}\nJugendamt: {{rolle.jugendamt}}",
+            "hinweise": "Die elterliche Sorge übt die Person selbst aus; die Betreuung vertritt sie darin nicht, sondern unterstützt – etwa gegenüber Jugendamt und Familiengericht."
+        },
+        {
+            "kennung": "trennung",
+            "name": "Trennung und Scheidung",
+            "vorgangsart": "Rechtsangelegenheiten",
+            "aufgabenkreis": "Rechtsangelegenheiten",
+            "rollen": "Gericht (Verfahren)\nRechtsanwalt/-anwältin\nAngehörige/r",
+            "stammblattZeilen": "sozial | Angehörige, Vertrauenspersonen",
+            "signale": "feld:familienstand=Getrennt lebend\nfeld:getrenntSeit\nfeld:gerichtsverfahren=Familiengerichtsverfahren",
+            "beschreibung": "Familienstand: {{betreuter.familienstand}}, getrennt seit {{betreuter.getrenntSeit}}\nGüterstand: {{betreuter.gueterstand}}\nUnterhalt: {{betreuter.unterhalt}}\nAnwalt: {{rolle.anwalt}}",
+            "hinweise": "Scheidung und Folgesachen (Versorgungsausgleich, Unterhalt, Zugewinn) mit anwaltlicher Vertretung; Verfahrenskostenhilfe prüfen."
+        },
+        {
+            "kennung": "vollmachten",
+            "name": "Vollmachten Dritter – Prüfung und Widerruf",
+            "vorgangsart": "Rechtsangelegenheiten",
+            "aufgabenkreis": "Rechtsangelegenheiten",
+            "rollen": "Bevollmächtigte/r\nBank",
+            "stammblattZeilen": "vorsorge | Vorsorgevollmacht",
+            "signale": "feld:vorsorgevollmacht=vorhanden\ngenehmigung:Widerruf einer Vollmacht",
+            "beschreibung": "Bevollmächtigte: {{rolle.bevollmaechtigt}}\nVollmacht: {{betreuter.vorsorgevollmacht}} vom {{betreuter.vorsorgevollmachtDatum}}, Umfang: {{betreuter.vorsorgevollmachtUmfang}}\nAufbewahrung: {{betreuter.vorsorgevollmachtOrt}}",
+            "hinweise": "Vollmachten – auch Kontovollmachten Angehöriger – auf Umfang und Missbrauch prüfen, Auskunft und Rechenschaft verlangen. Widerruf nur, wenn sonst eine erhebliche Verletzung der Person oder des Vermögens droht und mildere Mittel nicht reichen; er braucht die Genehmigung des Betreuungsgerichts (§ 1820 Abs. 5 BGB), das auch die Herausgabe der Urkunde anordnen kann."
+        },
+        {
+            "kennung": "vertraege",
+            "name": "Verträge und Abonnements",
+            "vorgangsart": "Vermögenssorge",
+            "aufgabenkreis": "Vermögenssorge",
+            "rollen": "Telefon/Internet\nVersicherung",
+            "stammblattZeilen": "",
+            "signale": "position:Mitgliedschaften, Abonnements\nposition:Telefon, Internet, Rundfunkbeitrag",
+            "beschreibung": "Laufende Verträge stehen bei den regelmäßigen Zahlungen (Vertrags-/Kundennummer, Kündigungsfrist, Behalten/prüfen).",
+            "hinweise": "Widerruf binnen 14 Tagen bei Verträgen im Fernabsatz oder an der Haustür (§ 355 BGB); Sonderkündigung bei Heimeinzug oder Tod prüfen."
+        },
+        {
+            "kennung": "gewerbe",
+            "name": "Gewerbe und Selbstständigkeit",
+            "vorgangsart": "Vermögenssorge",
+            "aufgabenkreis": "Vermögenssorge",
+            "rollen": "Finanzamt\nSteuerberatung/Lohnsteuerhilfe\nGläubiger",
+            "stammblattZeilen": "behoerden | Steuern, Finanzamt",
+            "signale": "vermoegen:Unternehmensbeteiligung",
+            "beschreibung": "Finanzamt: {{rolle.finanzamt}}, Steuernummer {{betreuter.steuernummer}}\nSteuerberatung: {{rolle.steuerberatung}}",
+            "hinweise": "Betrieb fortführen, ruhen lassen oder abwickeln (Gewerbeabmeldung, Steuern, Sozialversicherung). Erwerb, Veräußerung oder Gesellschaftsvertrag über ein Erwerbsgeschäft braucht die Genehmigung des Betreuungsgerichts (§ 1852 BGB)."
+        },
+        {
+            "kennung": "ansprueche",
+            "name": "Ansprüche aus Schäden (Schadensersatz, Opferentschädigung)",
+            "vorgangsart": "Rechtsangelegenheiten",
+            "aufgabenkreis": "Rechtsangelegenheiten",
+            "rollen": "Versicherung\nVersorgungsamt\nRechtsanwalt/-anwältin",
+            "stammblattZeilen": "",
+            "signale": "vermoegen:Forderung\nleistung:Opferentschädigung (SGB XIV)",
+            "beschreibung": "Anwalt: {{rolle.anwalt}}\nVersorgungsamt: {{rolle.versorgungsamt}}",
+            "hinweise": "Verjährung meist drei Jahre zum Jahresende (§§ 195, 199 BGB). Opferentschädigung nach dem SGB XIV beim Versorgungsamt beantragen."
+        },
+        {
+            "kennung": "wohnungsaufloesung",
+            "name": "Wohnungsauflösung",
+            "vorgangsart": "Wohnen",
+            "aufgabenkreis": "Wohnungsangelegenheiten",
+            "rollen": "Vermieter/in\nEinrichtung/Heim",
+            "stammblattZeilen": "wohnen | Inventar, persönliches Eigentum (auch im Heim)",
+            "signale": "genehmigung:Wohnungsaufgabe\nfeld:wohnform=Stationäre Einrichtung & feld:mietvertrag=unbefristeter Mietvertrag",
+            "beschreibung": "Vermieter: {{rolle.vermieter}}\nInventar: {{betreuter.inventar}}\nVerbleib des Hausrats: {{betreuter.hausratVerbleib}}\nKaution: {{betreuter.kautionHoehe}} €",
+            "hinweise": "Die Absicht, die selbst genutzte Wohnung aufzugeben, ist dem Betreuungsgericht mit Gründen und der Sicht der Person anzuzeigen; die Kündigung braucht seine Genehmigung (§ 1833 BGB). Vorher den Wunsch der Person klären und Erinnerungsstücke sichern."
+        },
+        {
+            "kennung": "wohnraumanpassung",
+            "name": "Wohnraumanpassung",
+            "vorgangsart": "Wohnen",
+            "aufgabenkreis": "Wohnungsangelegenheiten",
+            "rollen": "Pflegekasse\nVermieter/in",
+            "stammblattZeilen": "wohnen | Zustand der Wohnung, Barrieren",
+            "signale": "feld:barrieren\nfeld:pflegeleistungen=Wohnumfeldverbesserung",
+            "beschreibung": "Barrieren: {{betreuter.barrieren}}\nPflegegrad: {{betreuter.pflegegrad}}\nPflegekasse: {{rolle.pflegekasse}}\nVermieter: {{rolle.vermieter}}",
+            "hinweise": "Zuschuss der Pflegekasse für wohnumfeldverbessernde Maßnahmen vor Auftragserteilung beantragen (§ 40 Abs. 4 SGB XI). Bauliche Änderungen in der Mietwohnung brauchen die Erlaubnis des Vermieters (§ 554 BGB)."
+        },
+        {
+            "kennung": "pflegedienst",
+            "name": "Ambulante Pflege / Pflegedienst",
+            "vorgangsart": "Gesundheitssorge",
+            "aufgabenkreis": "Gesundheitssorge",
+            "rollen": "Pflegedienst",
+            "stammblattZeilen": "gesundheit | Pflegegrad, Pflegedienst",
+            "signale": "feld:pflegeleistungen=Pflegesachleistung\nfeld:pflegeleistungen=Kombinationsleistung\nfeld:pflegedienstEinsatz",
+            "beschreibung": "Pflegedienst: {{rolle.pflegedienst}}\nLeistungen und Einsatzzeiten: {{betreuter.pflegedienstEinsatz}}\nPflegegrad: {{betreuter.pflegegrad}}",
+            "hinweise": "Pflegevertrag, Kostenvoranschlag und Rechnungen prüfen; Abrechnung mit der Pflegekasse und Eigenanteil nachhalten."
+        },
+        {
+            "kennung": "reha",
+            "name": "Rehabilitation",
+            "vorgangsart": "Gesundheitssorge",
+            "aufgabenkreis": "Gesundheitssorge",
+            "rollen": "Krankenkasse\nRentenversicherung\nKlinik/Krankenhaus",
+            "stammblattZeilen": "gesundheit | Zusatzversicherungen, Reha-Bedarf",
+            "signale": "feld:rehaBedarf=zu prüfen\nfeld:rehaBedarf=beantragt\nfeld:rehaBedarf=bewilligt\nfeld:rehaBedarf=läuft",
+            "beschreibung": "Reha: {{betreuter.rehaBedarf}}\nKrankenkasse: {{rolle.krankenkasse}}\nRentenversicherung: {{rolle.rentenversicherung}}",
+            "hinweise": "Zuständig ist meist die Rentenversicherung (Erwerbsfähigkeit) oder die Krankenkasse; Zuzahlung und Befreiung prüfen."
+        },
+        {
+            "kennung": "elterngeld",
+            "name": "Elterngeld und Unterhaltsvorschuss",
+            "vorgangsart": "Behörden und Sozialleistungen",
+            "aufgabenkreis": "Vertretung gegenüber Sozialleistungsträgern",
+            "rollen": "Elterngeld-/Unterhaltsvorschussstelle\nJugendamt",
+            "stammblattZeilen": "sozial | Minderjährige Kinder, pflegebedürftige Angehörige (Versorgung, Jugendamt)",
+            "signale": "leistung:Elterngeld\nleistung:Mutterschaftsgeld\nleistung:Unterhaltsvorschuss",
+            "beschreibung": "Elterngeld-/Unterhaltsvorschussstelle: {{rolle.elterngeldstelle}}\nKinder: {{betreuter.kinder}} (leben: {{betreuter.versorgungKinder}})",
+            "hinweise": "Elterngeld wird rückwirkend nur für drei Monate gezahlt (§ 7 BEEG) – früh beantragen. Unterhaltsvorschuss beim Jugendamt, wenn der andere Elternteil nicht zahlt."
+        },
+        {
+            "kennung": "ausbildung",
+            "name": "Ausbildungsförderung (BAföG, BAB)",
+            "vorgangsart": "Behörden und Sozialleistungen",
+            "aufgabenkreis": "Vertretung gegenüber Sozialleistungsträgern",
+            "rollen": "Amt für Ausbildungsförderung\nAgentur für Arbeit",
+            "stammblattZeilen": "sozial | Arbeit, WfbM, Tagesstätte",
+            "signale": "leistung:BAföG\nleistung:Berufsausbildungsbeihilfe\nfeld:erwerbsstatus=Schule/Ausbildung",
+            "beschreibung": "Amt für Ausbildungsförderung: {{rolle.ausbildungsfoerderung}}\nTätigkeit: {{betreuter.erwerbsstatus}}",
+            "hinweise": "Folgeantrag etwa zwei Monate vor Ende des Bewilligungszeitraums stellen, sonst entsteht eine Lücke."
         }
     ]
 }

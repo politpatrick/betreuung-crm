@@ -12,6 +12,7 @@ define('betreuung:views/standardvorgang/fields/signale', ['views/fields/text', '
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
     const ARTEN = [
         ['feld', 'Feld der Person'], ['aufgabenbereich', 'Aufgabenbereich angeordnet'], ['leistung', 'Laufende Zahlung mit Leistungsart'],
+        ['position', 'Laufende Zahlung der Position (Stammblatt)'],
         ['vermoegen', 'Vermögensposten der Art'], ['genehmigung', 'Genehmigung (beantragt oder erteilt)'], ['angabe', 'Angaben (Liste)'],
     ];
     const OHNE = ['id', 'deleted', 'createdAt', 'modifiedAt', 'createdBy', 'modifiedBy', 'assignedUser', 'teams', 'name', 'paperlessTagId',
@@ -46,6 +47,8 @@ define('betreuung:views/standardvorgang/fields/signale', ['views/fields/text', '
                     return opt('Betreuter', 'aufgabenkreise').map(o => [o, this.getLanguage().translateOption(o, 'aufgabenkreise', 'Betreuter')]);
                 case 'leistung':
                     return opt('BetreuungZahlung', 'leistungsart').map(o => [o, o]);
+                case 'position':
+                    return opt('BetreuungZahlung', 'kategorie').map(o => [o, o]);
                 case 'vermoegen':
                     return [['Vermögen', 'irgendein Vermögensposten'], ['Verbindlichkeit', 'irgendeine Verbindlichkeit'],
                         ...opt('BetreuungVermoegen', 'art').map(o => [o, o])];

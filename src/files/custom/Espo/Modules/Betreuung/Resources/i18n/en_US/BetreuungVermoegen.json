@@ -10,7 +10,8 @@
         "betreuter": "Person",
         "description": "Notes",
         "staende": "Balances",
-        "iban": "IBAN"
+        "iban": "IBAN",
+        "freibetrag": "Freibetrag P-Konto (€)"
     },
     "links": {
         "betreuter": "Person",
@@ -23,6 +24,7 @@
         "Stand erfassen": "Record balance"
     },
     "tooltips": {
-        "iban": "IBAN of the account."
+        "iban": "IBAN of the account.",
+        "freibetrag": "Erhöhter Freibetrag laut Bescheinigung (z. B. für Kinder oder Unterhaltspflichten); ohne Eintrag gilt der Grundfreibetrag."
     }
 }

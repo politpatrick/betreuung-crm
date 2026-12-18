@@ -88,12 +88,32 @@ check('„&“: Hilfe zur Pflege nur bei Heim und mittellos', count($g('hilfezur
 check('Genehmigung und Vermögensart', [$g('immobilie'), $g('fahrzeug')], [['Genehmigung: Grundstücksgeschäft (§ 1850 BGB) (Beantragt)'], ['Vermögen: Fahrzeug']]);
 check('„!=“: andere Staatsangehörigkeit → Aufenthaltsrecht', $g('aufenthaltsrecht'), ['Staatsangehörigkeit: syrisch']);
 
+// Neue Standardvorgänge (Maßnahmenkatalog des Nutzers, 18.12.2026): Vorschläge aus den neuen Stammdaten
+$n = $t->person(['lastName' => 'Neu', 'wohnform' => 'Stationäre Einrichtung', 'mietvertrag' => 'unbefristeter Mietvertrag',
+    'versorgungKinder' => 'beim anderen Elternteil', 'familienstand' => 'Getrennt lebend', 'rehaBedarf' => 'beantragt',
+    'pflegeleistungen' => ['Pflegesachleistung', 'Wohnumfeldverbesserung'], 'aufenthaltstitel' => 'Aufenthaltserlaubnis']);
+$em->createEntity('BetreuungZahlung', ['betreuterId' => $n->getId(), 'name' => 'Streamingdienst', 'richtung' => 'Ausgabe', 'betrag' => 9.99,
+    'turnus' => 'monatlich', 'kategorie' => 'Mitgliedschaften, Abonnements']);
+$em->createEntity('BetreuungZahlung', ['betreuterId' => $n->getId(), 'name' => 'BAföG', 'richtung' => 'Einnahme', 'betrag' => 500,
+    'turnus' => 'monatlich', 'leistungsart' => 'BAföG']);
+$em->createEntity('BetreuungVermoegen', ['betreuterId' => $n->getId(), 'name' => 'GmbH-Anteil', 'art' => 'Unternehmensbeteiligung', 'seite' => 'Vermögen']);
+$vn = $s->vorschlaege($n);
+$gn = fn (string $k) => array_values(array_filter($vn, fn ($x) => $x['kennung'] === $k))[0]['gruende'] ?? null;
+check('Neu: Kinder, Trennung, Reha, Pflegedienst, Wohnraumanpassung', [$gn('kinder'), $gn('trennung'), $gn('reha'), $gn('pflegedienst'),
+    count($gn('wohnraumanpassung'))], [['Kinder leben: beim anderen Elternteil'], ['Familienstand: Getrennt lebend'], ['Reha: beantragt'],
+    ['Leistungen der Pflegekasse: Pflegesachleistung, Wohnumfeldverbesserung'], 1]);
+check('Neu: Position der Zahlung, Leistungsart, Vermögensart', [$gn('vertraege'), $gn('ausbildung'), $gn('gewerbe')],
+    [['Zahlung: Streamingdienst'], ['Zahlung: BAföG'], ['Vermögen: Unternehmensbeteiligung']]);
+check('Neu: Heim bei bestehendem Mietvertrag → Wohnungsauflösung; Aufenthaltstitel → Aufenthaltsrecht',
+    [count($gn('wohnungsaufloesung')), $gn('aufenthaltsrecht')], [2, ['Aufenthaltstitel: Aufenthaltserlaubnis']]);
+
 // Katalog: Hinweise nennen nur Felder, Werte, Aufgabenbereiche und Leistungsarten, die es gibt
 $md = (new ReflectionProperty($t, 'app'))->getValue($t)->getContainer()->get('metadata');
 $fd = $md->get(['entityDefs', 'Betreuter', 'fields']);
 $leistungen = $md->get(['entityDefs', 'BetreuungZahlung', 'fields', 'leistungsart', 'options']);
 $genArten = implode(' ', $md->get(['entityDefs', 'BetreuungGenehmigung', 'fields', 'art', 'options']));
 $vArten = $md->get(['entityDefs', 'BetreuungVermoegen', 'fields', 'art', 'options']);
+$positionen = $md->get(['entityDefs', 'BetreuungZahlung', 'fields', 'kategorie', 'options']);
 $ungueltig = [];
 foreach ($s->katalog() as $k) {
     foreach (preg_split('/[\r\n&]+/', $k['signale']) as $sig) {
@@ -106,6 +126,7 @@ foreach ($s->katalog() as $k) {
             })(),
             'aufgabenbereich' => in_array($wert, $fd['aufgabenkreise']['options'], true),
             'leistung' => in_array($wert, $leistungen, true),
+            'position' => in_array($wert, $positionen, true),
             'genehmigung' => str_contains($genArten, $wert),
             'vermoegen' => in_array($wert, ['Vermögen', 'Verbindlichkeit', ...$vArten], true),
             'zahlung', 'angabe' => true,

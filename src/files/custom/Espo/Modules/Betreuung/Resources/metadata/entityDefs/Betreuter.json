@@ -1508,6 +1508,243 @@
             "type": "bool",
             "readOnly": true,
             "layoutAvailabilityList": []
+        },
+        "medikationsplanAm": {
+            "type": "date",
+            "audited": true
+        },
+        "pflegegutachtenAm": {
+            "type": "date",
+            "audited": true
+        },
+        "beratungsbesuchAm": {
+            "type": "date",
+            "audited": true,
+            "tooltip": true
+        },
+        "pflegedienstEinsatz": {
+            "type": "text",
+            "rows": 3,
+            "audited": true
+        },
+        "wertmarke": {
+            "type": "enum",
+            "options": [
+                "",
+                "keine",
+                "mit Eigenanteil",
+                "unentgeltlich"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "wertmarkeBis": {
+            "type": "date",
+            "audited": true
+        },
+        "klinikZuletzt": {
+            "type": "date",
+            "audited": true
+        },
+        "psychosozialeHilfen": {
+            "type": "multiEnum",
+            "options": [
+                "Soziotherapie",
+                "Ambulant betreutes Wohnen",
+                "Sozialpsychiatrischer Dienst",
+                "Tagesklinik",
+                "Psychiatrische Institutsambulanz",
+                "Suchtberatung",
+                "Selbsthilfegruppe"
+            ],
+            "storeArrayValues": true,
+            "allowCustomOptions": true,
+            "audited": true
+        },
+        "mietvertragAm": {
+            "type": "date",
+            "audited": true
+        },
+        "wohnflaeche": {
+            "type": "float",
+            "min": 0,
+            "decimalPlaces": 1,
+            "audited": true
+        },
+        "zimmer": {
+            "type": "int",
+            "min": 0,
+            "audited": true
+        },
+        "kaltmiete": {
+            "type": "float",
+            "min": 0,
+            "decimalPlaces": 2,
+            "audited": true
+        },
+        "betriebskosten": {
+            "type": "float",
+            "min": 0,
+            "decimalPlaces": 2,
+            "audited": true,
+            "tooltip": true
+        },
+        "heizkosten": {
+            "type": "float",
+            "min": 0,
+            "decimalPlaces": 2,
+            "audited": true,
+            "tooltip": true
+        },
+        "kautionHoehe": {
+            "type": "float",
+            "min": 0,
+            "decimalPlaces": 2,
+            "audited": true
+        },
+        "hausratVerbleib": {
+            "type": "text",
+            "rows": 3,
+            "audited": true
+        },
+        "reisepassBis": {
+            "type": "date",
+            "audited": true
+        },
+        "onlineAusweis": {
+            "type": "enum",
+            "options": [
+                "",
+                "aktiviert",
+                "nicht aktiviert",
+                "PIN-Brief fehlt"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "aufenthaltstitel": {
+            "type": "enum",
+            "options": [
+                "",
+                "nicht erforderlich (deutsch)",
+                "EU-Freizügigkeit",
+                "Niederlassungserlaubnis",
+                "Erlaubnis zum Daueraufenthalt-EU",
+                "Aufenthaltserlaubnis",
+                "Blaue Karte EU",
+                "Aufenthaltsgestattung",
+                "Duldung",
+                "Fiktionsbescheinigung",
+                "unklar"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "aufenthaltstitelBis": {
+            "type": "date",
+            "audited": true
+        },
+        "nebenbestimmungen": {
+            "type": "text",
+            "rows": 3,
+            "audited": true
+        },
+        "urkunden": {
+            "type": "multiEnum",
+            "options": [
+                "Geburtsurkunde",
+                "Heirats- oder Lebenspartnerschaftsurkunde",
+                "Abstammungsurkunde",
+                "Scheidungsbeschluss",
+                "Sterbeurkunde Ehe-/Lebenspartner",
+                "Staatsangehörigkeitsnachweis",
+                "Einbürgerungsurkunde"
+            ],
+            "storeArrayValues": true,
+            "allowCustomOptions": true,
+            "audited": true
+        },
+        "unterhalt": {
+            "type": "multiEnum",
+            "options": [
+                "erhält Kindesunterhalt",
+                "erhält Ehegattenunterhalt",
+                "zahlt Kindesunterhalt",
+                "zahlt Ehegattenunterhalt",
+                "Elternunterhalt angefragt"
+            ],
+            "storeArrayValues": true,
+            "allowCustomOptions": true,
+            "audited": true
+        },
+        "getrenntSeit": {
+            "type": "date",
+            "audited": true
+        },
+        "gueterstand": {
+            "type": "enum",
+            "options": [
+                "",
+                "Zugewinngemeinschaft",
+                "Gütertrennung (Ehevertrag)",
+                "Gütergemeinschaft (Ehevertrag)",
+                "unbekannt"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "elterlicheSorge": {
+            "type": "enum",
+            "options": [
+                "",
+                "gemeinsam",
+                "allein bei der Person",
+                "allein beim anderen Elternteil",
+                "Vormundschaft/Pflegschaft",
+                "entzogen",
+                "nicht zutreffend"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "umgangsregelung": {
+            "type": "text",
+            "rows": 3,
+            "audited": true
+        },
+        "beschaeftigtSeit": {
+            "type": "date",
+            "audited": true
+        },
+        "wochenstunden": {
+            "type": "float",
+            "min": 0,
+            "decimalPlaces": 1,
+            "audited": true
+        },
+        "wahlen": {
+            "type": "enum",
+            "options": [
+                "",
+                "wählt selbst",
+                "Briefwahl",
+                "Unterstützung gewünscht",
+                "kein Interesse"
+            ],
+            "maxLength": 100,
+            "audited": true
+        },
+        "digitaleKontenWunsch": {
+            "type": "enum",
+            "options": [
+                "",
+                "löschen",
+                "Angehörigen übergeben",
+                "archivieren",
+                "keine Festlegung"
+            ],
+            "maxLength": 100,
+            "audited": true
         }
     },
     "links": {

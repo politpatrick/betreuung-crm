@@ -35,6 +35,11 @@ def main() -> None:
                 continue  # in diesem Commit gelöscht
             summe in summen or summen.append(summe)
 
+        # auch die gerade gebaute Fassung: sie wird mit diesem Paket ausgeliefert, auch wenn sie nie committet wird
+        # (sonst gilt ein Zwischenstand beim Nutzer später als „selbst bearbeitet“ und wird nie mehr erneuert)
+        aktuell = hashlib.md5(datei.read_bytes()).hexdigest()
+        aktuell in summen or summen.append(aktuell)
+
         ergebnis[datei.name] = summen
 
     ZIEL.write_text(json.dumps(ergebnis, indent=4) + '\n', encoding='utf-8')
