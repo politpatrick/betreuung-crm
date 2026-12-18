@@ -22,7 +22,7 @@ class Kennzeichen
     public const LISTENFELDER = 'id,title,created,added,tags,correspondent,document_type,original_file_name,page_count';
 
     /** paperless-Feld am Dokument mit der EspoCRM-ID des Vorgangs. */
-    private const VORGANG_FELD = 'EspoCRM-Vorgang';
+    public const VORGANG_FELD = 'EspoCRM-Vorgang';
 
     private ?int $vorgangFieldId = null;
 

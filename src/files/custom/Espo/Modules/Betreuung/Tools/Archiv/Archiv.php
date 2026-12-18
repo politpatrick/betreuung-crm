@@ -11,6 +11,7 @@ use Espo\Core\Acl;
 use Espo\Core\Exceptions\BadRequest;
 use Espo\Core\Exceptions\Error;
 use Espo\Core\Exceptions\Forbidden;
+use Espo\Core\Exceptions\NotFound;
 use Espo\Entities\User;
 use Espo\Modules\Betreuung\Tools\Dokumente\Volltext;
 use Espo\Modules\Betreuung\Tools\Paperless\Client;
@@ -29,6 +30,10 @@ use Espo\ORM\EntityManager;
 class Archiv
 {
     public const SEITE = 50;
+    /** Größte Datei beim Hochladen (Base64 im Aufruf; PHP nimmt höchstens 50 MB je Aufruf an) */
+    private const HOCHLADEN_HOECHSTENS = 30 * 1024 * 1024;
+    /** Notizen aus dem Büro enden mit dem Namen des Nutzers */
+    private const NOTIZ_VON = "\n\n— ";
 
     /** Sortierung der Oberfläche → ordering von paperless (Treffergüte: ohne ordering bei einer Suche) */
     private const SORTIERUNG = ['datum' => '-created', 'datumAlt' => 'created', 'titel' => 'title', 'korrespondent' => 'correspondent__name',
@@ -209,7 +214,7 @@ class Archiv
     {
         $this->pruefen();
         $d = $this->client->json('GET', "documents/$id/", ['fields' => 'id,title,created,correspondent,document_type,tags,custom_fields,'
-            . 'original_file_name,page_count,added,notes,versions']);
+            . 'original_file_name,page_count,added,versions']);
         $this->zugriff->dokumentPruefen(array_map('intval', $d['tags'] ?? []));
         $personen = $this->lesbarePersonen();
         $jeTag = array_flip(array_map(fn ($p) => $p['tag'], $personen));
@@ -234,7 +239,7 @@ class Archiv
             'vorgang' => $vorgang && $this->acl->checkEntityRead($vorgang) ? ['id' => $vorgang->getId(), 'name' => (string) $vorgang->get('name')] : null,
             'datei' => (string) ($d['original_file_name'] ?? ''),
             'seiten' => (int) ($d['page_count'] ?? 0),
-            'notizen' => count($d['notes'] ?? []),
+            'notizen' => $this->notizenAus($this->client->json('GET', "documents/$id/notes/")),
             // Fassungen, neueste zuerst (paperless: „versions“; neue Fassungen entstehen z. B. beim Bearbeiten in ONLYOFFICE)
             'fassungen' => array_map(fn ($v, $i) => ['id' => (int) $v['id'], 'datum' => substr((string) ($v['added'] ?? ''), 0, 16),
                 'label' => (string) ($v['version_label'] ?? ''), 'aktuell' => $i === 0, 'erste' => !empty($v['is_root'])],
@@ -305,6 +310,229 @@ class Archiv
         $this->crmNachziehen($id, $patch['title'], $datum);
 
         return $this->dokument($id);
+    }
+
+    /**
+     * Notizen am Dokument (paperless „notes“), neueste zuerst. Notizen aus dem Büro tragen den Namen am Ende
+     * („— Name“), da paperless nur den Zugang des Büros kennt.
+     *
+     * @return list<array{id: int, text: string, datum: string, von: string, eigene: bool}>
+     */
+    public function notizen(int $id): array
+    {
+        $this->lesbar($id);
+
+        return $this->notizenAus($this->client->json('GET', "documents/$id/notes/"));
+    }
+
+    /** @return list<array{id: int, text: string, datum: string, von: string, eigene: bool}> */
+    public function notizAnlegen(int $id, string $text): array
+    {
+        $this->bearbeitbar($id);
+        $text = trim($text);
+
+        if ($text === '' || mb_strlen($text) > 5000) {
+            throw new BadRequest('Bitte einen Text angeben (höchstens 5000 Zeichen).');
+        }
+
+        return $this->notizenAus($this->client->json('POST', "documents/$id/notes/", [],
+            ['note' => $text . self::NOTIZ_VON . $this->user->getName()]));
+    }
+
+    /** @return list<array{id: int, text: string, datum: string, von: string, eigene: bool}> */
+    public function notizLoeschen(int $id, int $notiz): array
+    {
+        $this->bearbeitbar($id);
+        $vorhanden = array_values(array_filter($this->notizen($id), fn ($n) => $n['id'] === $notiz))[0] ?? null;
+
+        if (!$vorhanden) {
+            throw new NotFound('Notiz nicht gefunden.');
+        }
+        if (!$vorhanden['eigene'] && !$this->user->isAdmin()) {
+            throw new Forbidden('Nur eigene Notizen lassen sich löschen.');
+        }
+
+        return $this->notizenAus($this->client->json('DELETE', "documents/$id/notes/", ['id' => $notiz]));
+    }
+
+    /**
+     * Verlauf (paperless „history“, Audit-Log) in Worten, neueste zuerst. Technische Felder (Dateiname, Prüfsumme,
+     * Inhalt …) entfallen; Personen-Tags, die der Nutzer nicht sehen darf, erscheinen als „andere Person“.
+     *
+     * @return list<array{datum: string, von: string, text: string}> datum als ISO-Zeitpunkt mit Zone
+     */
+    public function verlauf(int $id): array
+    {
+        $this->lesbar($id);
+        $namen = $this->namen();
+        $personTags = array_column($this->lesbarePersonen(), 'name', 'tag');
+        $tagNamen = array_flip(array_map('strval', $namen['tags']));
+
+        $wert = fn (string $art, $v) => $v === null || $v === 'None' || $v === '' ? '–' : match ($art) {
+            'korrespondent' => $namen['korrespondenten'][(int) $v] ?? "Nr. $v",
+            'typ' => $namen['typen'][(int) $v] ?? "Nr. $v",
+            'datum' => preg_match('/^(\d{4})-(\d{2})-(\d{2})/', (string) $v, $m) ? "$m[3].$m[2].$m[1]" : (string) $v,
+            default => mb_substr((string) $v, 0, 120),
+        };
+        $tag = function (string $name) use ($tagNamen, $personTags): string {
+            $tid = $tagNamen[$name] ?? null;
+
+            return match (true) {
+                $tid !== null && isset($personTags[$tid]) => 'Person ' . $personTags[$tid],
+                $tid !== null && $this->istPersonTag($tid) => 'andere Person',
+                default => $name,
+            };
+        };
+        $liste = [];
+
+        foreach ($this->client->json('GET', "documents/$id/history/") as $h) {
+            $texte = [];
+
+            foreach ((array) ($h['changes'] ?? []) as $feld => $c) {
+                // „create“ meint das Dokument (nur der Titel zählt) oder ein neu gesetztes eigenes Feld (Vorgang)
+                if ($h['action'] === 'create' && !in_array($feld, ['title', 'custom_fields'], true)) {
+                    continue;
+                }
+
+                $texte[] = match (true) {
+                    $h['action'] === 'create' && $feld === 'title' => 'Angelegt: „' . $wert('', $c[1] ?? '') . '“',
+                    $feld === 'title' => 'Titel: „' . $wert('', $c[1] ?? '') . '“',
+                    $feld === 'created' => 'Datum: ' . $wert('datum', $c[1] ?? null),
+                    $feld === 'correspondent' => 'Korrespondent: ' . $wert('korrespondent', $c[1] ?? null),
+                    $feld === 'document_type' => 'Dokumenttyp: ' . $wert('typ', $c[1] ?? null),
+                    $feld === 'tags' && is_array($c) && isset($c['objects']) => (($c['operation'] ?? '') === 'delete' ? 'Tag entfernt: ' : 'Tag: ')
+                        . implode(', ', array_map(fn ($n) => $tag((string) $n), (array) $c['objects'])),
+                    $feld === 'custom_fields' && is_array($c) => $this->vorgangText($c),
+                    $feld === 'content' => 'Text neu erkannt',
+                    default => null,
+                };
+            }
+
+            $texte = array_values(array_filter($texte));
+
+            $texte && $liste[] = ['datum' => (string) $h['timestamp'],
+                'von' => (string) ($h['actor']['username'] ?? '') ?: 'paperless (Verarbeitung)', 'text' => implode(' · ', $texte)];
+        }
+
+        return $liste;
+    }
+
+    /**
+     * Vorschläge von paperless (Klassifikator und erkannte Daten) für Korrespondent, Dokumenttyp, Tags und Datum,
+     * ohne Personen-Tags (die Person wählt der Nutzer).
+     *
+     * @return array{korrespondenten: list<int>, typen: list<int>, tags: list<int>, daten: list<string>}
+     */
+    public function vorschlaege(int $id): array
+    {
+        $this->lesbar($id);
+        $v = $this->client->json('GET', "documents/$id/suggestions/");
+
+        return [
+            'korrespondenten' => array_map('intval', $v['correspondents'] ?? []),
+            'typen' => array_map('intval', $v['document_types'] ?? []),
+            'tags' => array_values(array_filter(array_map('intval', $v['tags'] ?? []), fn ($t) => !$this->istPersonTag($t))),
+            'daten' => array_values(array_filter((array) ($v['dates'] ?? []), fn ($d) => preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $d)
+                && $d >= '1990-01-01' && $d <= date('Y-m-d', strtotime('+1 year')))),
+        ];
+    }
+
+    /**
+     * Datei an paperless (wie der Scan aus Unterwegs). Mit Person bekommt sie deren Tag; den Posteingang-Tag setzt
+     * paperless selbst. Ohne Person nur für Administratoren.
+     *
+     * @return array{aufgabe: string}
+     */
+    public function hochladen(string $name, string $inhalt, string $person, string $titel): array
+    {
+        $this->pruefen();
+        $daten = base64_decode($inhalt, true);
+
+        if ($daten === false || $daten === '' || strlen($daten) > self::HOCHLADEN_HOECHSTENS) {
+            throw new BadRequest('Die Datei ist leer, beschädigt oder größer als 30 MB.');
+        }
+
+        $tags = [];
+
+        if ($person !== '') {
+            $p = $this->lesbarePersonen()[$person] ?? throw new BadRequest('Unbekannte Person.');
+            $tags[] = $p['tag'];
+        } elseif (!$this->user->isAdmin()) {
+            throw new BadRequest('Bitte eine betreute Person wählen.');
+        }
+
+        $datei = trim((string) preg_replace('/[^\pL\pN._ -]+/u', '-', basename($name)), ' -') ?: 'Dokument';
+        $felder = array_filter(['title' => mb_substr(trim($titel), 0, 128) ?: null, 'tags' => $tags ?: null], fn ($v) => $v !== null);
+
+        return ['aufgabe' => $this->client->upload('documents/post_document/', $datei, $daten, $felder)];
+    }
+
+    /**
+     * Wortvorschläge beim Tippen aus dem Suchindex. Nur für Administratoren: der Index enthält Wörter aller
+     * Dokumente, auch von Personen, die andere Nutzer nicht sehen dürfen.
+     *
+     * @return list<string>
+     */
+    public function woerter(string $q): array
+    {
+        $this->pruefen();
+        $q = trim($q);
+
+        if (!$this->user->isAdmin() || mb_strlen($q) < 2) {
+            return [];
+        }
+
+        return array_values(array_map('strval', $this->client->json('GET', 'search/autocomplete/', ['term' => $q, 'limit' => 8])));
+    }
+
+    /** Lesbar nach Tags (Person oder Posteingang), sonst Forbidden */
+    private function lesbar(int $id): void
+    {
+        $this->pruefen();
+        $d = $this->client->json('GET', "documents/$id/", ['fields' => 'id,tags']);
+        $this->zugriff->dokumentPruefen(array_map('intval', $d['tags'] ?? []));
+    }
+
+    /** Wie lesbar, dazu Recht zum Bearbeiten von Dokumenten im CRM */
+    private function bearbeitbar(int $id): void
+    {
+        $this->lesbar($id);
+
+        if (!$this->acl->checkScope('Document', Acl\Table::ACTION_EDIT)) {
+            throw new Forbidden('Kein Recht zum Bearbeiten von Dokumenten.');
+        }
+    }
+
+    /** @return list<array{id: int, text: string, datum: string, von: string, eigene: bool}> */
+    private function notizenAus(array $roh): array
+    {
+        $liste = array_map(function ($n) {
+            $text = (string) ($n['note'] ?? '');
+            $von = (string) ($n['user']['username'] ?? '');
+            $pos = mb_strrpos($text, self::NOTIZ_VON);
+
+            if ($pos !== false) {
+                $von = mb_substr($text, $pos + mb_strlen(self::NOTIZ_VON));
+                $text = mb_substr($text, 0, $pos);
+            }
+
+            return ['id' => (int) $n['id'], 'text' => $text, 'datum' => (string) ($n['created'] ?? ''),
+                'von' => $von, 'eigene' => $pos !== false && $von === $this->user->getName()];
+        }, $roh);
+        usort($liste, fn ($a, $b) => strcmp($b['datum'], $a['datum']));
+
+        return $liste;
+    }
+
+    private function vorgangText(array $c): ?string
+    {
+        if (($c['field'] ?? '') !== Kennzeichen::VORGANG_FELD) {
+            return null;
+        }
+
+        $case = $c['value'] ? $this->entityManager->getEntityById('Case', (string) $c['value']) : null;
+
+        return 'Vorgang: ' . ($case && $this->acl->checkEntityRead($case) ? (string) $case->get('name') : ($c['value'] ? 'anderer Vorgang' : '–'));
     }
 
     /** Adresse eines Dokuments im Archiv des CRM (für Links in Aufgaben und Beschreibungen) */

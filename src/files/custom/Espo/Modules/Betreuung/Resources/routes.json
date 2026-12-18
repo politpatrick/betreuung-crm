@@ -428,6 +428,31 @@
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\GetArchivStammdaten"
     },
     {
+        "route": "/Betreuung/archiv/woerter",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\GetArchivWoerter"
+    },
+    {
+        "route": "/Betreuung/archiv/hochladen",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\PostArchivHochladen"
+    },
+    {
+        "route": "/Betreuung/archiv/:id/notiz",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\PostArchivNotiz"
+    },
+    {
+        "route": "/Betreuung/archiv/:id/notiz/:notiz",
+        "method": "delete",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\DeleteArchivNotiz"
+    },
+    {
+        "route": "/Betreuung/archiv/:id/:teil",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\GetArchivTeil"
+    },
+    {
         "route": "/Betreuung/archiv/:id",
         "method": "get",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\GetArchivDokument"

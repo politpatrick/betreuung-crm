@@ -13,9 +13,9 @@ Noch kein EspoCRM? Testinstallation auf dem Mac (Homebrew, ohne Docker):
 `bash tools/install-espocrm-macos.sh`, danach den Web-Installer unter http://localhost:8090 durchlaufen.
 
 1. Datenbank sichern: `mariadb-dump espocrm > espocrm-backup.sql`
-2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.76.0.zip` auswählen und auf **Installieren** klicken.
+2. In EspoCRM: **Administration → Erweiterungen → Hochladen**, dann `dist/betreuung-1.77.0.zip` auswählen und auf **Installieren** klicken.
    Alternativ über die Kommandozeile im EspoCRM-Ordner:
-   `php command.php extension --file=/pfad/zu/betreuung-1.76.0.zip`
+   `php command.php extension --file=/pfad/zu/betreuung-1.77.0.zip`
 3. Den Browser mit Cmd+Shift+R neu laden.
 4. Für ausfüllbare PDF-Formulare: **qpdf** installieren (`brew install qpdf` bzw. `apt install qpdf`). Liegt es nicht
    an einem üblichen Ort, den Pfad in `data/config.php` als `'betreuungQpdf' => '/pfad/zu/qpdf'` eintragen.
@@ -240,7 +240,9 @@ Treffer mit Fundstelle, rechts Vorschau und Angaben: Titel, Datum, Korrespondent
 Tags lassen sich dort ändern; „Ähnliche Dokumente“ sucht verwandte. Die Treffer stehen als Tabelle mit 50 je Seite;
 ein Klick öffnet das Dokument mit Vorschau, Angaben und **Fassungen** (frühere Fassungen ansehen und herunterladen),
 ↑/↓ blättert durch die Treffer, „Zurück zur Liste“ behält die Suche. Alle Links im CRM auf ein Dokument führen ins
-Archiv. Zu sehen ist, was du im CRM sehen darfst.
+Archiv. Über **Hochladen** kommen Dateien mit der gewählten Person ins Archiv und laufen durch den Posteingang. Im
+Dokument stehen **Notizen**, der **Verlauf** (wer hat wann was geändert) und Vorschläge von paperless für Typ, Tags und
+Datum. „Suche merken“ legt die aktuelle Suche als **Ansicht** ab. Zu sehen ist, was du im CRM sehen darfst.
 Einrichtung (Tags verwalten, Arbeitsabläufe, E-Mail-Abruf, Papierkorb) über „Verwaltung in paperless“ (ADR 0024).
 
 **Eigene Felder:** Unter Vorlagen → *Eigene Felder* ergänzen Administratoren Stammdatenfelder der Person (Text, langer

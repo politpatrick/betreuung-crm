@@ -56,7 +56,38 @@ if ($mitPerson) {
         $abgelehnt = true;
     }
     check('Ohne Titel abgelehnt (bevor etwas geschrieben wird)', $abgelehnt, true);
+
+    // Teil 2: Verlauf, Vorschläge, Notizen – lesend; Schreiben nur bis zur Ablehnung ungültiger Eingaben
+    $v = $a->verlauf($mitPerson['id']);
+    check('Verlauf: Einträge in Worten', [$v !== [], array_keys($v[0] ?? []), (bool) array_filter($v, fn ($e) => str_starts_with($e['text'], 'Angelegt'))],
+        [true, ['datum', 'von', 'text'], true]);
+    check('Vorschläge: Felder', array_keys($a->vorschlaege($mitPerson['id'])), ['korrespondenten', 'typen', 'tags', 'daten']);
+    check('Notizen: Liste', is_array($a->notizen($mitPerson['id'])), true);
+    $leer = false;
+    try {
+        $a->notizAnlegen($mitPerson['id'], '   ');
+    } catch (BadRequest) {
+        $leer = true;
+    }
+    check('Leere Notiz abgelehnt', $leer, true);
 }
+
+$kaputt = false;
+try {
+    $a->hochladen('x.pdf', '%%kein base64%%', '', '');
+} catch (BadRequest) {
+    $kaputt = true;
+}
+check('Hochladen: beschädigte Datei abgelehnt', $kaputt, true);
+check('Wortvorschläge aus dem Suchindex (Administrator)', is_array($a->woerter('Be')), true);
+check('Wortvorschläge erst ab zwei Zeichen', $a->woerter('B'), []);
+
+// Notizen aus dem Büro: Name am Ende wird zum Verfasser
+$lesen = new ReflectionMethod(Archiv::class, 'notizenAus');
+$n = $lesen->invoke($a, [['id' => 3, 'note' => "Rückruf vereinbart\n\n— Erika Muster", 'created' => '2026-12-18T10:00:00Z', 'user' => ['username' => 'admin']],
+    ['id' => 4, 'note' => 'aus paperless', 'created' => '2026-12-17T09:00:00Z', 'user' => ['username' => 'admin']]]);
+check('Notiz: Verfasser aus dem Büro, neueste zuerst', [[$n[0]['text'], $n[0]['von']], [$n[1]['text'], $n[1]['von'], $n[1]['eigene']]],
+    [['Rückruf vereinbart', 'Erika Muster'], ['aus paperless', 'admin', false]]);
 
 $t->ende();
 fertig();

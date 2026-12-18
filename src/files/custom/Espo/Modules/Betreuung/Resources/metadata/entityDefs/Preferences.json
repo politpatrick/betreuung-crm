@@ -1,5 +1,12 @@
 {
     "fields": {
+        "betreuungArchivAnsichten": {
+            "type": "jsonArray",
+            "layoutDetailDisabled": true,
+            "layoutListDisabled": true,
+            "layoutMassUpdateDisabled": true,
+            "layoutFiltersDisabled": true
+        },
         "betreuungPanels": {
             "type": "jsonObject",
             "layoutDetailDisabled": true,

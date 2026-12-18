@@ -32,5 +32,18 @@ keine Suche nachbauen, die paperless besser kann.
 
 ## Folgen
 
-- Teil 2: Hochladen, Notizen, Verlauf, Eingabehilfe aus dem Suchindex, gespeicherte Ansichten.
+- Teil 2 (1.77.0):
+  - **Hochladen** über `post_document` mit dem Tag der gewählten Person (ohne Person nur Administratoren); den
+    Posteingang-Tag setzt paperless, das Dokument läuft also wie jeder Eingang durch den Posteingang. Höchstens 30 MB
+    je Datei (Base64 im Aufruf, PHP nimmt 50 MB je Aufruf).
+  - **Notizen** (paperless `notes`): paperless kennt nur den Zugang des Büros, darum endet eine Notiz aus dem Büro mit
+    „— Name“; daraus entstehen Verfasser und „eigene Notiz“ (löschen nur eigene, Administratoren alle).
+  - **Verlauf** (paperless `history`, Audit-Log) in Worten; technische Felder entfallen, Personen-Tags erscheinen als
+    Person bzw. „andere Person“, der Vorgang mit Namen, wenn man ihn sehen darf.
+  - **Vorschläge** von paperless (`suggestions`) für Typ, Korrespondent, Tags und Datum als Knöpfe; übernommen erst
+    mit „Speichern“.
+  - **Wortvorschläge** beim Tippen (`search/autocomplete`) nur für Administratoren: der Suchindex enthält Wörter aller
+    Dokumente, auch von Personen, die andere Nutzer nicht sehen dürfen.
+  - **Ansichten** (gemerkte Suchen) je Nutzer in den Einstellungen des Büros (`betreuungArchivAnsichten`), nicht als
+    „Saved Views“ in paperless: deren Filterregeln sind nummerierte Codes, die sich mit Updates ändern können.
 - Filter „Tags“: alle gewählten müssen passen („eines davon“ ließe sich mit den Rechten des CRM nicht sauber verbinden).

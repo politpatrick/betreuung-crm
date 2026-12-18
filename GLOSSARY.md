@@ -102,6 +102,9 @@ _Avoid_: Fernmeldeverkehr (heißt jetzt Telekommunikation)
 Die Dokumente in paperless, im CRM unter dem Menüpunkt Archiv zu suchen, anzusehen und zu bearbeiten (ADR 0024); die
 Einrichtung von paperless bleibt in paperless.
 
+**Ansicht** (im Archiv):
+Eine gemerkte Suche mit allen Filtern unter einem Namen, je Nutzer; ein Klick wendet sie wieder an.
+
 **Eigenes Feld**:
 Ein Stammdatenfeld, das das Büro unter Vorlagen → Eigene Felder ergänzt; steht in einer Zeile der Themenkarten und
 überall dort, wo die Themenkarten erscheinen. Ausblenden statt löschen, sobald jemand etwas eingetragen hat (ADR 0023).
