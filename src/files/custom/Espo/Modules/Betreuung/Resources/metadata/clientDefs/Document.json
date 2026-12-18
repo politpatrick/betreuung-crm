@@ -40,9 +40,9 @@
                     "checkVisibilityFunction": "isVerfuegbar"
                 },
                 {
-                    "label": "In paperless öffnen",
+                    "label": "Im Archiv öffnen",
                     "name": "paperlessOeffnen",
-                    "iconHtml": "<span class=\"fas fa-external-link-alt fa-sm\"></span>",
+                    "iconHtml": "<span class=\"fas fa-box-archive fa-sm\"></span>",
                     "acl": "read",
                     "handler": "betreuung:handlers/paperless",
                     "actionFunction": "oeffnen",

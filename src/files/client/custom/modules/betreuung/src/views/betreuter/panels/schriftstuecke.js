@@ -169,9 +169,9 @@ define('betreuung:views/betreuter/panels/schriftstuecke', ['views/record/panels/
                                 ${d.inInbox ? '<span class="label label-warning">im Posteingang</span>' : ''}</td>
                             <td class="bt-hide-sm">${esc(d.correspondent || '')}</td>
                             <td class="bt-hide-sm">${esc(d.documentType || '')}</td>
-                            <td class="bt-ext"><a href="${esc(this.paperlessUrl)}/documents/${d.id}/details"
-                                target="_blank" rel="noopener" title="In paperless öffnen">
-                                <span class="fas fa-external-link-alt"></span></a></td>
+                            <td class="bt-ext"><a href="#BetreuungArchiv/index/id=${d.id}"
+                                title="Im Archiv öffnen" aria-label="Im Archiv öffnen">
+                                <span class="fas fa-box-archive"></span></a></td>
                         </tr>`).join('')}
                     </tbody>
                 </table>`);

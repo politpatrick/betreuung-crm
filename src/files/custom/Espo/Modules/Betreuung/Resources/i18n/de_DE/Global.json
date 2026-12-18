@@ -34,7 +34,8 @@
         "BetreuungVerzeichnis": "Verzeichnis",
         "Contact": "Person",
         "Meeting": "Kontakt",
-        "BetreuungFeld": "Eigenes Feld"
+        "BetreuungFeld": "Eigenes Feld",
+        "BetreuungArchiv": "Archiv"
     },
     "scopeNamesPlural": {
         "Account": "Institutionen",
@@ -68,7 +69,8 @@
         "BetreuungVerzeichnis": "Verzeichnis",
         "Contact": "Personen",
         "Meeting": "Kontakte",
-        "BetreuungFeld": "Eigene Felder"
+        "BetreuungFeld": "Eigene Felder",
+        "BetreuungArchiv": "Archiv"
     },
     "links": {
         "cases": "Vorgänge",

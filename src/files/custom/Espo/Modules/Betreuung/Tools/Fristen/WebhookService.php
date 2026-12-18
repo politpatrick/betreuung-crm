@@ -47,6 +47,12 @@ class WebhookService
         private \Espo\Modules\Betreuung\Tools\Posteingang\VorgangVorschlag $vorschlag,
     ) {}
 
+    /** Adresse des CRM (für Links in Aufgaben) */
+    public function siteUrl(): string
+    {
+        return (string) $this->config->get('siteUrl');
+    }
+
     /**
      * @throws Forbidden
      * @throws BadRequest
@@ -104,7 +110,8 @@ class WebhookService
         $person = count($persons) === 1 ? $persons[0] : null;
 
         $title = (string) $doc['title'];
-        $url = $this->client->getPublicUrl() . "/documents/$docId/details";
+        // Link ins Archiv des CRM statt in die Oberfläche von paperless (ADR 0024)
+        $url = \Espo\Modules\Betreuung\Tools\Archiv\Archiv::adresse((string) $this->config->get('siteUrl'), (int) $docId);
         $abgelaufen = $frist['fristende'] < date('Y-m-d');
 
         $data = [

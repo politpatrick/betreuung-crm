@@ -126,8 +126,12 @@ Gesammelt aus der Zusammenarbeit; beim Bauen neuer Masken gilt alles hier. Neue 
 - **Dienste im selben Stil, nur über offizielle Wege:** ONLYOFFICE-Farbthemen „Betreuung hell/dunkel“
   (`tools/onlyoffice-thema.py`, im Editor einmal unter Anzeigen → Thema der Benutzeroberfläche wählen – ONLYOFFICE 10
   wendet ein eigenes Thema beim Öffnen nicht von selbst an); paperless Titel, Logo, Akzentfarbe
-  Dunkelgrau `#1d1d1f` (`tools/paperless-gestaltung.sh`; mit eigener Farbe schreibt paperless die Kopfzeile grau,
-  auf Blau unlesbar). Kein eingeschobenes CSS in paperless (bricht bei Updates).
+  `#0066cc` (`tools/paperless-gestaltung.sh`). Einzige Ausnahme vom Verzicht auf eigenes CSS (Wunsch des Nutzers,
+  18.12.2026): paperless kennt nur eine Akzentfarbe für hell und dunkel und nimmt sie auch als Schrift – keine Farbe
+  ist in beiden Modi lesbar. Der Vorschaltdienst hängt deshalb an paperless' `styles.css` wenige Regeln an
+  (`paperless-stil` in `tools/dienste/compose.yaml`): Kopfzeile weiß, im Dunkelmodus nur `--pngx-primary-lightness`
+  angehoben. Nur Variablen und Kopfzeile, sonst nichts; benennt paperless Datei oder Variablen um, gilt still wieder
+  paperless' eigene Darstellung.
 - **Farbschema je Bereich:** Farbe steht nur in `clientDefs.<Bereich>.color` (Apples Systemfarben, Liste in
   `tests/farbschema-test.php`); Symbole über `betreuung:symbol`. Neuer Bereich → Farbe des passenden Aspekts.
 - Tippflächen auf dem Handy ab 44 px; Bewegung, Transparenz und Kontrast folgen den Systemeinstellungen

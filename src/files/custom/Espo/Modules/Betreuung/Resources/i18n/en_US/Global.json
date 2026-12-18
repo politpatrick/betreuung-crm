@@ -28,7 +28,8 @@
         "BetreuungOrganisation": "Organisation",
         "BetreuungVerzeichnis": "Directory",
         "Meeting": "Contact record",
-        "BetreuungFeld": "Eigenes Feld"
+        "BetreuungFeld": "Eigenes Feld",
+        "BetreuungArchiv": "Archiv"
     },
     "scopeNamesPlural": {
         "Betreuter": "Betreute Personen",
@@ -59,7 +60,8 @@
         "BetreuungOrganisation": "Organisation",
         "BetreuungVerzeichnis": "Directory",
         "Meeting": "Contact records",
-        "BetreuungFeld": "Eigene Felder"
+        "BetreuungFeld": "Eigene Felder",
+        "BetreuungArchiv": "Archiv"
     },
     "links": {
         "cases": "Vorgänge"

@@ -34,9 +34,10 @@ define('betreuung:volltext-liste', [], function () {
         einrichten(liste) {
             const suche = liste.getView('search');
             const collection = liste.collection;
-            const $feld = suche ? suche.$el.find('input[data-name="textFilter"]') : $();
+            // EspoCRM zeichnet die Suchzeile neu (z. B. beim Wechsel des Filters „Alle ▾“) – Feld daher immer neu suchen
+            const feld = () => suche.$el.find('input[data-name="textFilter"]');
 
-            if (!$feld.length || suche.btVolltext) {
+            if (!suche || !feld().length || suche.btVolltext) {
                 return;
             }
 
@@ -56,7 +57,7 @@ define('betreuung:volltext-liste', [], function () {
                     el.classList.toggle('active', an);
                     el.setAttribute('aria-pressed', an ? 'true' : 'false');
                 });
-                $feld.attr('placeholder', aktiv ? 'In allen Texten und im Verlauf suchen …' : liste.translate('Search'));
+                feld().attr('placeholder', aktiv ? 'In allen Texten und im Verlauf suchen …' : liste.translate('Search'));
             };
 
             const aufheben = () => {
@@ -69,6 +70,7 @@ define('betreuung:volltext-liste', [], function () {
             const bisher = suche.search.bind(suche);
 
             suche.search = async () => {
+                const $feld = feld();
                 const q = $feld.val().trim();
 
                 if (!aktiv || q.length < 2) {
@@ -118,13 +120,22 @@ define('betreuung:volltext-liste', [], function () {
                 merken(aktiv);
                 anzeigen();
 
-                if ($feld.val().trim() || collection.whereAdditional) {
+                if (feld().val().trim() || collection.whereAdditional) {
                     suche.search();
                 }
             });
 
-            $feld.closest('.input-group').after($schalter);
-            anzeigen();
+            // Umschalter neben das Suchfeld – nach jedem Neuzeichnen der Suchzeile wieder (Fehler 18.12.2026: nach Wechsel
+            // des Filters war er verschwunden); detach behält die Klick-Ereignisse
+            const anbringen = () => {
+                const $gruppe = feld().closest('.input-group');
+
+                $gruppe.length && !$gruppe.next().is($schalter) && $gruppe.after($schalter.detach());
+                anzeigen();
+            };
+
+            anbringen();
+            liste.listenTo(suche, 'after:render', anbringen);
 
             // Fundstelle als eigene Zeile unter dem Treffer – auch nach Blättern, Sortieren und neuem Zeichnen der Liste
             const behaelter = liste.$el.find('.list-container').get(0);
@@ -161,7 +172,7 @@ define('betreuung:volltext-liste', [], function () {
             }
 
             // Volltext aus der Sitzung mit Text im Feld: gleich wieder anwenden
-            aktiv && $feld.val().trim() && suche.search();
+            aktiv && feld().val().trim() && suche.search();
         },
     };
 });

@@ -1,5 +1,5 @@
-// Tabs (Wunsch des Nutzers, 15.12.2026): fest in der Toolbar Büro (Startseite) und die Menüpunkte des CRM, dann das
-// Archiv (paperless); jede betreute Person, jedes Dokument im Editor und Links öffnen sich als Fenstertab von macOS
+// Tabs (Wunsch des Nutzers, 15.12.2026): fest in der Toolbar Büro (Startseite) und die Menüpunkte des CRM, zuletzt das
+// Archiv (Seite des CRM, ADR 0024; paperless selbst nur zur Einrichtung); jede betreute Person, jedes Dokument im Editor und Links öffnen sich als Fenstertab von macOS
 // (Akte; ziehen in ein eigenes Fenster, „Alle Tabs anzeigen“, zusammenführen – Apple-Review 15.12.2026). Welche Seite des CRM in welchen Tab gehört, entscheidet das CRM
 // (betreuung:app-reiter) und meldet es über die Nachricht „betreuung“. Jede Ansicht bleibt beim Wechseln bestehen
 // (offene Akte, Editor); die festen laden erst, wenn sie zum ersten Mal gebraucht werden. Die Serveradressen stehen in den
@@ -17,8 +17,8 @@ enum Dienst: String, CaseIterable, Identifiable {
 
     var titel: String {
         switch self {
-        case .crm: "Büro (CRM)"
-        case .paperless: "Archiv (paperless)"
+        case .crm: "Büro"
+        case .paperless: "paperless (Einrichtung)"
         }
     }
 
@@ -70,12 +70,14 @@ enum Bereich: String, CaseIterable, Identifiable {
         }
     }
 
-    var dienst: Dienst { self == .archiv ? .paperless : .crm }
+    /// Alle festen Tabs zeigen das CRM – auch das Archiv (Seite „Archiv“, ADR 0024); paperless selbst nur zur Einrichtung
+    var dienst: Dienst { .crm }
 
     /// Seite des CRM (Teil ab „#“); leer: Startseite
     var seite: String {
         switch self {
-        case .buero, .archiv: ""
+        case .buero: ""
+        case .archiv: "#BetreuungArchiv"
         case .posteingang: "#BetreuungPosteingang"
         case .email: "#Email"
         case .personen: "#Betreuter"
@@ -181,14 +183,22 @@ final class Arbeitsplatz: ObservableObject {
         akteOeffnen(Browser(arbeitsplatz: self, startadresse: url), schluessel: schluessel, vorn: true)
     }
 
-    /// Link in den anderen Dienst (Büro → Archiv und umgekehrt): im festen Tab dieses Dienstes laden und dorthin
-    /// wechseln, statt die Seite im aktuellen zu ersetzen (Wunsch des Nutzers, 15.12.2026). false: kein solcher Link
+    /// Link in den anderen Dienst: paperless (nur noch „Verwaltung in paperless“) als eigener Fenstertab, einer für alle
+    /// Links dorthin; aus paperless zurück ins CRM in den Tab „Büro“. false: kein solcher Link
     func imFestenReiter(_ url: URL, von quelle: URL?) -> Bool {
         guard let ziel = dienst(von: url), ziel != quelle.flatMap(dienst(von:)) else { return false }
-        let bereich: Bereich = ziel == .paperless ? .archiv : .buero
-        ansicht(bereich)?.laden(url)
-        waehlen(bereich)
-        protokoll.notice("In den Tab \(bereich.titel, privacy: .public): \(ohneParameter(url), privacy: .public)")
+        if ziel == .paperless {
+            if let a = akten.first(where: { $0.schluessel == "paperless" }) {
+                a.browser.laden(url)
+                a.fenster.makeKeyAndOrderFront(nil)
+            } else {
+                akteOeffnen(Browser(arbeitsplatz: self, startadresse: url), schluessel: "paperless", vorn: true)
+            }
+            protokoll.notice("paperless im Tab: \(ohneParameter(url), privacy: .public)")
+            return true
+        }
+        ansicht(.buero)?.laden(url)
+        waehlen(.buero)
         return true
     }
 

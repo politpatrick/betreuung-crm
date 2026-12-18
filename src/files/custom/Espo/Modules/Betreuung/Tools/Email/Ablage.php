@@ -43,7 +43,7 @@ class Ablage
     {
         if (str_starts_with($inhalt, self::OLE) || str_ends_with(mb_strtolower($dateiname), '.msg')) {
             throw new BadRequest('„' . $dateiname . '“ kommt aus Outlook für Windows (.msg) und lässt sich noch nicht ablegen. '
-                . 'Bitte die Mail an das Postfach des CRM weiterleiten oder in Outlook im Web „Herunterladen“ (.eml) nutzen.');
+                . 'Bitte die Mail an das Postfach des Büros weiterleiten oder in Outlook im Web „Herunterladen“ (.eml) nutzen.');
         }
 
         $kopf = substr($inhalt, 0, (int) (strpos($inhalt, "\r\n\r\n") ?: strpos($inhalt, "\n\n") ?: 0));
@@ -62,7 +62,7 @@ class Ablage
             Data::create()->withAssignedUserId($this->user->getId())->withTeamIdList($person->getLinkMultipleIdList('teams')));
 
         if (!$email) {
-            throw new BadRequest('„' . $dateiname . '“ wurde vom CRM selbst gesendet und liegt schon vor.');
+            throw new BadRequest('„' . $dateiname . '“ wurde vom Büro selbst gesendet und liegt schon vor.');
         }
 
         $email->set(['betreuterId' => $person->getId(), 'vorgangId' => $vorgang?->getId(),

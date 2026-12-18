@@ -3,7 +3,7 @@
  * Copyright (c) 2026 Patrick
  * SPDX-License-Identifier: AGPL-3.0-or-later
  *
- * Aktion „In paperless öffnen“ am Dokument: Detailansicht in paperless-ngx (Notizen, Fassungen, Verlauf).
+ * Aktion „Im Archiv öffnen“ am Dokument: das Dokument im Archiv des CRM (Fassungen, alle Angaben; ADR 0024).
  */
 define('betreuung:handlers/paperless', ['action-handler'], function (ActionHandler) {
 
@@ -14,9 +14,7 @@ define('betreuung:handlers/paperless', ['action-handler'], function (ActionHandl
         }
 
         oeffnen() {
-            const url = this.view.getHelper().getAppParam('betreuungPaperlessUrl');
-
-            window.open(`${url}/documents/${this.view.model.get('paperlessId')}/details`, '_blank', 'noopener');
+            this.view.getRouter().navigate(`#BetreuungArchiv/index/id=${this.view.model.get('paperlessId')}`, {trigger: true});
         }
     };
 });

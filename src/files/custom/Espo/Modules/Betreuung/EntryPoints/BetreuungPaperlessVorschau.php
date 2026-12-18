@@ -19,7 +19,8 @@ use Espo\Modules\Betreuung\Tools\Posteingang\Schriftstuecke;
 /**
  * Streams the PDF preview (or thumbnail) of a paperless document through EspoCRM,
  * so the browser never needs the paperless token.
- * ?entryPoint=betreuungPaperlessVorschau&id=123[&art=thumb]
+ * ?entryPoint=betreuungPaperlessVorschau&id=123[&art=thumb|download][&version=456] – mit version eine frühere Fassung
+ * (Archiv im CRM), mit art=download die Datei zum Speichern.
  */
 class BetreuungPaperlessVorschau implements EntryPoint
 {
@@ -44,13 +45,15 @@ class BetreuungPaperlessVorschau implements EntryPoint
         // Only documents of readable persons or unassigned Posteingang documents.
         $this->service->assertDocumentAccess($id);
 
-        $art = $request->getQueryParam('art') === 'thumb' ? 'thumb' : 'preview';
+        $art = in_array($request->getQueryParam('art'), ['thumb', 'download'], true) ? $request->getQueryParam('art') : 'preview';
+        $version = (int) $request->getQueryParam('version');
 
-        [$contentType, $body] = $this->client->binary("documents/$id/$art/");
+        [$contentType, $body] = $this->client->binary("documents/$id/$art/", $version > 0 ? ['version' => $version] : []);
 
         $response
             ->setHeader('Content-Type', $contentType ?: 'application/pdf')
-            ->setHeader('Content-Disposition', 'inline')
+            ->setHeader('Content-Disposition', $art === 'download' ? 'attachment; filename="dokument-' . $id . ($version ? "-fassung-$version" : '')
+                . '.pdf"' : 'inline')
             ->setHeader('Cache-Control', 'private, max-age=300')
             ->writeBody($body);
     }

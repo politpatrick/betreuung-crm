@@ -29,7 +29,8 @@ class Client
     }
 
     /**
-     * URL people use in the browser (links "In paperless öffnen").
+     * Adresse der paperless-Oberfläche – nur noch für die Einrichtung („Verwaltung in paperless“); Dokumente öffnet das
+     * Archiv im CRM (Archiv::adresse).
      */
     public function getPublicUrl(): string
     {
@@ -166,12 +167,13 @@ class Client
     }
 
     /**
+     * @param array<string, scalar|null> $query z. B. ['version' => 12] für eine frühere Fassung
      * @return array{string, string} [contentType, body]
      * @throws Error
      */
-    public function binary(string $path): array
+    public function binary(string $path, array $query = []): array
     {
-        [, $contentType, $raw] = $this->send('GET', $path);
+        [, $contentType, $raw] = $this->send('GET', $path, $query);
 
         return [$contentType, $raw];
     }

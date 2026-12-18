@@ -75,6 +75,8 @@ services:
     configs:
       - source: paperless-zugang
         target: /etc/caddy/Caddyfile
+      - source: paperless-stil
+        target: /srv/betreuung-stil.css
 
   # Versionen wie in der Beispielkonfiguration von paperless-ngx 3.5.1 (docker-compose.postgres-tika.yml)
   gotenberg:
@@ -151,10 +153,46 @@ configs:
         auto_https off
       }
       :8000 {
-        @app_rueckkehr {
-          path /accounts/oidc/*/login/callback/
-          expression `{query.state}.startsWith("betreuung-app.")`
+        # Stylesheet von paperless mit den Regeln aus paperless-stil dahinter (Apple-Review 18.12.2026: paperless kennt
+        # nur eine Akzentfarbe, im Dunkelmodus wäre sie als Schrift unlesbar). Benennt paperless die Datei um, greift
+        # die Regel nicht mehr – dann gilt einfach paperless' eigene Darstellung.
+        @stil {
+          path_regexp ^/static/frontend/[^/]+/styles\.css$
+          not query original=1
         }
-        redir @app_rueckkehr betreuung://anmeldung?{query} 302
-        reverse_proxy paperless:8000
+        handle @stil {
+          header Content-Type "text/css; charset=utf-8"
+          header Cache-Control no-cache
+          respond 200 {
+            body `@import url("styles.css?original=1"); @import url("/betreuung-stil.css");`
+          }
+        }
+        handle /betreuung-stil.css {
+          header Cache-Control no-cache
+          root * /srv
+          file_server
+        }
+        handle {
+          @app_rueckkehr {
+            path /accounts/oidc/*/login/callback/
+            expression `{query.state}.startsWith("betreuung-app.")`
+          }
+          redir @app_rueckkehr betreuung://anmeldung?{query} 302
+          reverse_proxy paperless:8000
+        }
+      }
+  # Lesbarkeit in hell und dunkel bei der Akzentfarbe #0066cc (tools/paperless-gestaltung.sh): Kopfzeile weiße Schrift
+  # auf dem Blau; im Dunkelmodus Schrift und Knöpfe im hellen Systemblau, die Kopfzeile bleibt im dunkleren Blau
+  paperless-stil:
+    content: |
+      .navbar.bg-primary .navbar-brand,
+      .navbar.bg-primary .navbar-brand *,
+      .navbar.bg-primary .nav-link,
+      .navbar.bg-primary .btn { color: #fff !important; }
+      .navbar.bg-primary .btn { border-color: rgba(255, 255, 255, 0.6) !important; background-color: rgba(255, 255, 255, 0.08) !important; }
+      html[data-bs-theme="dark"] { --pngx-primary-lightness: 58% !important; --pngx-primary-text-contrast: #1d1d1f !important; }
+      html[data-bs-theme="dark"] .navbar.bg-primary { background-color: hsl(var(--pngx-primary), 40%) !important; }
+      @media (prefers-color-scheme: dark) {
+        html[data-bs-theme="auto"] { --pngx-primary-lightness: 58% !important; --pngx-primary-text-contrast: #1d1d1f !important; }
+        html[data-bs-theme="auto"] .navbar.bg-primary { background-color: hsl(var(--pngx-primary), 40%) !important; }
       }

@@ -1,0 +1,5 @@
+{
+    "controller": "betreuung:controllers/archiv",
+    "iconClass": "fas fa-box-archive",
+    "color": "#A2845E"
+}

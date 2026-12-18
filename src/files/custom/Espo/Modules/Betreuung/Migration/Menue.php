@@ -36,7 +36,7 @@ class Menue implements Schritt
      * dann das Seltene (Organisation, Vorlagen). Die Startseite ist das Haus oben im Menü bzw. der Tab „Büro“.
      */
     public const REIHENFOLGE = ['BetreuungPosteingang', 'Email', 'Betreuter', 'BetreuungUnterwegs', 'Calendar',
-        'BetreuungVerzeichnis', 'BetreuungOrganisation', 'BetreuungVorlagen'];
+        'BetreuungVerzeichnis', 'BetreuungArchiv', 'BetreuungOrganisation', 'BetreuungVorlagen'];
 
     /**
      * Bekannte Menüpunkte nach REIHENFOLGE vorn, alle übrigen (eigene, Trenner) dahinter in ihrer Reihenfolge; fehlende
@@ -159,7 +159,16 @@ class Menue implements Schritt
             $configWriter->set('betreuungMenueReihenfolge', true);
         }
 
-        if ($neu !== $tabList || $menueNeu || $registrierungNeu || $unterwegsNeu || $organisationNeu || $verzeichnisNeu || $reihenfolgeNeu) {
+        // Einmalig (1.76): Menüpunkt „Archiv“ (Dokumente in paperless im CRM) nach „Verzeichnis“
+        $archivNeu = !$config->get('betreuungArchivMenue');
+
+        if ($archivNeu) {
+            in_array('BetreuungArchiv', $neu, true) || array_splice($neu,
+                ($i = array_search('BetreuungVerzeichnis', $neu, true)) === false ? count($neu) : $i + 1, 0, ['BetreuungArchiv']);
+            $configWriter->set('betreuungArchivMenue', true);
+        }
+
+        if ($neu !== $tabList || $archivNeu || $menueNeu || $registrierungNeu || $unterwegsNeu || $organisationNeu || $verzeichnisNeu || $reihenfolgeNeu) {
             $configWriter->set('tabList', $neu);
             $configWriter->save();
         }

@@ -75,8 +75,8 @@ define('betreuung:views/posteingang', ['view', 'betreuung:views/posteingang/hilf
                     <span class="fas fa-tags fa-sm"></span> <span>Mit paperless abgleichen</span></button>
                 <button class="btn btn-default" data-action="setupWebhook"
                     title="Legt in paperless einen Workflow an, der für Bescheide mit Rechtsbehelfsbelehrung sofort eine Widerspruchsfrist erzeugt">
-                    <span class="fas fa-bolt fa-sm"></span> <span>Fristen-Webhook einrichten</span></button>` : ''}<a class="btn btn-default bt-paperless-link hidden"
-                    target="_blank" rel="noopener"><span class="fas fa-external-link-alt fa-sm"></span> <span>paperless</span></a>`;
+                    <span class="fas fa-bolt fa-sm"></span> <span>Fristen-Webhook einrichten</span></button>` : ''}<a class="btn btn-default" href="#BetreuungArchiv"
+                    title="Alle Dokumente im Archiv suchen"><span class="fas fa-box-archive fa-sm"></span> <span>Archiv</span></a>`;
 
             return {isAdmin: admin, kopf: Seitenkopf.html(this, 'BetreuungPosteingang', 'Posteingang',
                 {zusatz: ' <span class="bt-count text-muted"></span>', knoepfe})};
@@ -150,10 +150,6 @@ define('betreuung:views/posteingang', ['view', 'betreuung:views/posteingang/hilf
                 Espo.Ui.notify(false);
                 this.documents = r.list;
                 this.paperlessUrl = r.paperlessUrl;
-
-                if (r.paperlessUrl) {
-                    this.$el.find('.bt-paperless-link').attr('href', r.paperlessUrl).removeClass('hidden');
-                }
 
                 this.renderList();
 

@@ -416,5 +416,25 @@
         "route": "/Betreuung/feld/:id/standardvorgang",
         "method": "post",
         "actionClassName": "Espo\\Modules\\Betreuung\\Api\\PostFeldStandardvorgang"
+    },
+    {
+        "route": "/Betreuung/archiv",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\GetArchiv"
+    },
+    {
+        "route": "/Betreuung/archiv/stammdaten",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\GetArchivStammdaten"
+    },
+    {
+        "route": "/Betreuung/archiv/:id",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\GetArchivDokument"
+    },
+    {
+        "route": "/Betreuung/archiv/:id",
+        "method": "put",
+        "actionClassName": "Espo\\Modules\\Betreuung\\Api\\PutArchivDokument"
     }
 ]

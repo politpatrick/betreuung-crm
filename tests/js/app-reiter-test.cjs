@@ -41,6 +41,8 @@ check('Vergütung → Organisation (Liste als Reiter)', [z('#BetreuungAbrechnung
 check('Briefvorlagen → Vorlagen', z('#BetreuungBriefvorlage'), ['vorlagen', '#BetreuungVorlagen/index/reiter=BetreuungBriefvorlage', true]);
 check('Verzeichnis, Organisation, Vorlagen selbst', ['#BetreuungVerzeichnis', '#BetreuungOrganisation/index/reiter=verguetung',
     '#BetreuungVorlagen'].map(h => A.schluessel(h)), ['verzeichnis', 'organisation', 'vorlagen']);
+check('Archiv: fester Tab, auch mit Dokument', [A.schluessel('#BetreuungArchiv'), A.schluessel('#BetreuungArchiv/index/id=14')],
+    ['archiv', 'archiv']);
 check('Unbekanntes bleibt im Tab', [A.schluessel('#Admin'), A.schluessel('#User/view/1')], [null, null]);
 check('ohne App kein Tab', [A.inApp(), A.oeffnen('#Betreuter')], [false, false]);
 

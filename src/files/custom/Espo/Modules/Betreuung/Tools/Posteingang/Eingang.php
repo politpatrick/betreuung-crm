@@ -233,7 +233,8 @@ class Eingang
         $this->client->json('PATCH', "documents/$id/", [], $patch);
 
         $title = $patch['title'] ?? $doc['title'];
-        $docUrl = $this->client->getPublicUrl() . "/documents/$id/details";
+        // Link ins Archiv des CRM statt in die Oberfläche von paperless (ADR 0024)
+        $docUrl = \Espo\Modules\Betreuung\Tools\Archiv\Archiv::adresse((string) $this->webhookService->siteUrl(), (int) $id);
         $teamsIds = $betreuter->getLinkMultipleIdList('teams');
         $result = (object) ['caseId' => null, 'taskId' => null];
 

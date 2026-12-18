@@ -26,6 +26,7 @@ define('betreuung:app-reiter', [], function () {
         [/^#BetreuungVerzeichnis(\/|$)/, 'verzeichnis'],
         [/^#BetreuungOrganisation(\/|$)/, 'organisation'],
         [/^#BetreuungVorlagen(\/|$)/, 'vorlagen'],
+        [/^#BetreuungArchiv(\/|$)/, 'archiv'],
     ];
 
     /** Seiten mit Reitern: Adresse des Reiters */

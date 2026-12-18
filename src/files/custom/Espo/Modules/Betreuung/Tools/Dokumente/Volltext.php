@@ -81,8 +81,7 @@ class Volltext
         $zuordnung = [];
         $stellen = [];
         $nachladen = 20;
-        $woerter = array_values(array_filter(array_map(fn ($w) => trim($w, '*"?.,;()'), explode(' ', self::abfrage($q))),
-            fn ($w) => mb_strlen($w) >= 2 && !in_array($w, ['AND', 'OR', 'NOT'], true)));
+        $woerter = self::suchwoerter($q);
         $auszug = array_column(array_map(fn ($d) => [(int) $d['id'], self::ausschnitt($d['__search_hit__']['highlights'] ?? null)],
             $dokumente), 1, 0);
 
@@ -173,6 +172,17 @@ class Volltext
     }
 
     /**
+     * Wörter einer Suche für die Fundstelle (ohne Platzhalter, Anführungszeichen und AND/OR/NOT).
+     *
+     * @return list<string>
+     */
+    public static function suchwoerter(string $q): array
+    {
+        return array_values(array_filter(array_map(fn ($w) => trim($w, '*"?.,;()'), explode(' ', self::abfrage($q))),
+            fn ($w) => mb_strlen($w) >= 2 && !in_array($w, ['AND', 'OR', 'NOT'], true)));
+    }
+
+    /**
      * Suche in Wortteilen: der Suchindex findet sonst nur ganze Wörter („Zuzahlung“ nicht in „Zuzahlungsbefreiung“) –
      * darum ein Sternchen an jedes Wort. Wer selbst Anführungszeichen, Platzhalter oder AND/OR/NOT nutzt, bekommt die
      * Eingabe unverändert.
@@ -188,8 +198,8 @@ class Volltext
         return implode(' ', array_map(fn ($w) => rtrim($w, '.,;') . '*', array_filter(explode(' ', $q), fn ($w) => rtrim($w, '.,;') !== '')));
     }
 
-    /** Ausschnitt selbst aus dem erkannten Text, wenn paperless keinen liefert (bei Suchen mit Sternchen) */
-    private function auszugLaden(int $id, array $woerter): string
+    /** Ausschnitt selbst aus dem erkannten Text, wenn paperless keinen liefert (bei Suchen mit Sternchen); auch fürs Archiv */
+    public function auszugLaden(int $id, array $woerter): string
     {
         try {
             return self::auszugAus((string) ($this->client->json('GET', "documents/$id/", ['fields' => 'content'])['content'] ?? ''), $woerter);

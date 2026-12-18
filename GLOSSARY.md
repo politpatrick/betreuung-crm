@@ -98,6 +98,10 @@ freiheitsentziehende Maßnahmen, Aufenthalt im Ausland, Umgang, Telekommunikatio
 ausdrücklich angeordnet sind; Kontrollbetreuung nach § 1815 Abs. 3 BGB.
 _Avoid_: Fernmeldeverkehr (heißt jetzt Telekommunikation)
 
+**Archiv**:
+Die Dokumente in paperless, im CRM unter dem Menüpunkt Archiv zu suchen, anzusehen und zu bearbeiten (ADR 0024); die
+Einrichtung von paperless bleibt in paperless.
+
 **Eigenes Feld**:
 Ein Stammdatenfeld, das das Büro unter Vorlagen → Eigene Felder ergänzt; steht in einer Zeile der Themenkarten und
 überall dort, wo die Themenkarten erscheinen. Ausblenden statt löschen, sobald jemand etwas eingetragen hat (ADR 0023).

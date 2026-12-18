@@ -161,8 +161,8 @@ define('betreuung:views/posteingang/formular', ['betreuung:suchauswahl', 'betreu
                 </div>
                 <div class="bt-hint" style="margin-top:4px">Tastatur: Strg/Cmd + Enter = zuordnen</div>
                 ${r.excerpt ? `<hr><div class="bt-hint">Erkannter Text</div><div class="bt-excerpt">${esc(r.excerpt)}</div>` : ''}
-                <div class="bt-hint" style="margin-top:6px"><a href="${esc(r.paperlessUrl)}/documents/${doc.id}/details"
-                    target="_blank" rel="noopener">In paperless öffnen</a> · ${esc(doc.original_file_name || '')}</div>
+                <div class="bt-hint" style="margin-top:6px"><a href="#BetreuungArchiv/index/id=${doc.id}"
+                    title="Fassungen, Notizen und alle Angaben">Im Archiv öffnen</a> · ${esc(doc.original_file_name || '')}</div>
             `);
 
             const $f = this.$form;
