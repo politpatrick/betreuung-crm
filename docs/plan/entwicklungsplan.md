@@ -940,7 +940,20 @@ Reihenfolge:
       im Panelkopf, Gruppen Kontakt/Akte; „Neues Schreiben“ / „Datei hochladen“; „Firma“ → Institution überall.
     **Offen, wartet auf den Nutzer:**
     - NAPS2 installieren und mit echtem Scanner testen; Tests auf dem iPhone (Sicherheitsbereich, Tippgefühl).
-    - Fernzugriff (Tailscale). Externes Sicherungsziel: siehe Punkt 1 (Stand 14.12.2026).
+    - **Fernzugriff – zurückgestellt (Entscheidung des Nutzers, 18.12.2026).** Stand der Überlegung:
+      - **NetBird statt Tailscale:** Tailscale ist kostenlos nur für nicht-kommerzielle Nutzung; NetBird (Berlin,
+        Server AGPL-3.0) kann über Pocket ID anmelden und lässt sich selbst betreiben. Start mit NetBird Cloud
+        (bis 5 Nutzer kostenlos; Ort der Cloud mit dem AV-Vertrag bestätigen lassen), später Selbstbetrieb auf einem
+        kleinen Mietserver möglich – nicht auf dem Webhosting (keine dauerhaften Dienste/UDP) und nicht auf dem
+        Büro-Mac (wäre aus dem Internet erreichbar).
+      - **Kern ist der feste Name, nicht der VPN:** Passkeys hängen an der Adresse (heute `localhost`). Nötig:
+        Namen wie `buero.<domain>` auf die NetBird-Adresse des Macs (A-Einträge bei manitu), HTTPS-Zertifikate per
+        DNS-01 – manitu hat keine Schnittstelle, darum einmaliger CNAME `_acme-challenge…` auf eine Hilfszone bei
+        deSEC (acme.sh, Dienst in `compose.yaml`); Pocket ID, CRM, paperless, ONLYOFFICE und Mac-App auf die neuen
+        Adressen, `localhost` bleibt Notzugang; Passkeys einmal neu anlegen.
+      - Verworfen: alles auf dem manitu-Webhosting (nur das CRM liefe dort, ohne paperless, ONLYOFFICE, Pocket ID).
+      - Vor dem Bau: Konten NetBird und deSEC, DNS-Verwaltung bei manitu prüfen, Geräte (Laptop, iPhone) festlegen.
+    - Externes Sicherungsziel: siehe Punkt 1 (Stand 14.12.2026).
     - Postfach: eigener IMAP-Server als dienstliche Adresse und Absender (Entscheidung 14.12.2026; Nutzer richtet es
       unter Persönliche E-Mail-Konten ein, primäre Adresse im Profil). Gmail noch aktiv – Nutzer entscheidet, ob es
       raus soll. Outlook.com/iCloud/OAuth entfallen. Danach: Zuordnung und Cockpit mit einer Test-Mail prüfen.
