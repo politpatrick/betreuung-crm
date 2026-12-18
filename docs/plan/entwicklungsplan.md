@@ -983,6 +983,12 @@ Reihenfolge:
     - `tools/sicherung.sh` sichert Pocket ID (eigener Export) und prüft Konten, Apps und Passkeys; Wiederherstellung im
       Wegwerf-Container geprüft (Import nur bei gestopptem Dienst).
 
+41. **Neuausrichtung für die Veröffentlichung – zum Schluss** (L, ADR 0025, Entscheidung des Nutzers 18.12.2026):
+    Einzelplatz oder Büro aus einer Installation, alles in Docker (auch EspoCRM), macOS und Windows, kein NAS, eigene
+    Zertifizierungsstelle im Büronetz, Sicherung als Container in einen frei wählbaren Ordner, Scanordner als einzige
+    Freigabe; kein Online-Hosting. Erst wenn die App veröffentlicht werden soll – bis dahin inhaltlich weiterbauen.
+    Fünf Schritte und Prüfkriterien in ADR 0025; Fernzugriff (Punkt 39) setzt danach auf denselben festen Namen auf.
+
 ## 3. Architektur-Review (codebase-design, Wissensgraph)
 
 ### 3.1 Fristen: gute Naht, falscher Ort für die Regeln
