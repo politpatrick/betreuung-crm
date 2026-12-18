@@ -128,6 +128,9 @@ define('betreuung:views/archiv', ['view', 'betreuung:views/posteingang/hilfen', 
                 .bt-ar-fassung { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0;
                     border-top: 1px solid var(--default-border-color); }
                 .bt-ar-fassung:first-child { border-top: 0; }
+                /* Name darf umbrechen, die Knöpfe bleiben beisammen auf einer Zeile */
+                .bt-ar-fassung > div { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+                .bt-ar-fassung > .btn-group { flex: 0 0 auto; display: inline-flex; white-space: nowrap; }
                 .bt-ar-fassung.gezeigt .bt-ar-fassung-name { font-weight: 600; }
                 .bt-ar-kopf-rechts { display: inline-flex; align-items: center; gap: 12px; }
                 .bt-ar-hoch-zeile { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
