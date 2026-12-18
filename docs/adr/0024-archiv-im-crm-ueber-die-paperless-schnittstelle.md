@@ -27,6 +27,10 @@ keine Suche nachbauen, die paperless besser kann.
   Herunterladen. Alle Links des CRM auf Dokumente (Posteingang, Schriftstücke, Dokument, Aufgaben aus Posteingang und
   Fristen-Webhook) führen ins Archiv (`Archiv::adresse`), nicht mehr nach paperless; in der Mac-App zeigt der Tab
   „Archiv“ diese Seite, paperless öffnet sich nur noch über „Verwaltung in paperless“ (Administratoren) als eigener Tab.
+- **Kennzeichen „EspoCRM-Ablage“** (vom Büro selbst abgelegt; Posteingang lässt es aus, keine Frist) ist im Archiv kein
+  Tag: nicht in Liste, Filter und Auswahl, im Dokument nur der Hinweis „vom Büro abgelegt“, beim Speichern bleibt es
+  immer erhalten. Sonst holte das Entfernen ein abgelegtes Dokument zurück in den Posteingang. Der Name bleibt, weil
+  der Code den Tag über ihn findet.
 - **Einrichtung bleibt in paperless** (Tags, Korrespondenten, Speicherpfade verwalten, Arbeitsabläufe, E-Mail-Abruf,
   Benutzer, Papierkorb): Knopf „Verwaltung in paperless“.
 

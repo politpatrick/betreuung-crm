@@ -442,7 +442,8 @@ define('betreuung:views/archiv', ['view', 'betreuung:views/posteingang/hilfen', 
                     <select name="vorgang" aria-label="Vorgang"><option value="">– keiner –</option></select></div>
                 <div class="form-group"><label>Tags</label><div data-chips="tags"></div>
                     <select data-hinzu="tags" aria-label="Tag hinzufügen">${opt(paare(this.stamm.tags), '', 'Tag hinzufügen …')}</select></div>
-                <div class="small text-muted">${[`Nr. ${d.id}`, d.datei, d.seiten ? `${d.seiten} ${d.seiten === 1 ? 'Seite' : 'Seiten'}` : ''].filter(Boolean).map(esc).join(' · ')}</div>
+                <div class="small text-muted">${[`Nr. ${d.id}`, d.datei, d.seiten ? `${d.seiten} ${d.seiten === 1 ? 'Seite' : 'Seiten'}` : ''].filter(Boolean).map(esc).join(' · ')}
+                    ${d.vomBuero ? ` · <span title="Im Büro erstellt und abgelegt: erscheint nicht im Posteingang und löst keine Frist aus">vom Büro abgelegt</span>` : ''}</div>
                 <div class="bt-ar-vorschlaege" aria-live="polite"></div>
                 <div class="bt-ar-knoepfe">
                     <button type="submit" class="btn btn-primary">Speichern</button>

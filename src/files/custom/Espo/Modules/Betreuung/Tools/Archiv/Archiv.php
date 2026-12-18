@@ -39,6 +39,9 @@ class Archiv
     private const SORTIERUNG = ['datum' => '-created', 'datumAlt' => 'created', 'titel' => 'title', 'korrespondent' => 'correspondent__name',
         'hinzugefuegt' => '-added'];
 
+    /** Tag-Nummer von Kennzeichen::ABLAGE_TAG je Aufruf, false = gibt es nicht */
+    private int|false|null $ablage = null;
+
     public function __construct(
         private Client $client,
         private EntityManager $entityManager,
@@ -75,7 +78,8 @@ class Archiv
             'enabled' => $this->client->isEnabled(),
             'korrespondenten' => $namen('correspondents/'),
             'typen' => $namen('document_types/'),
-            'tags' => array_values(array_filter($namen('tags/'), fn ($t) => !isset($personTags[$t['id']]))),
+            // ohne Personen-Tags (eigene Auswahl) und ohne das interne Kennzeichen „vom Büro abgelegt“
+            'tags' => array_values(array_filter($namen('tags/'), fn ($t) => !isset($personTags[$t['id']]) && $t['name'] !== Kennzeichen::ABLAGE_TAG)),
             'personen' => array_map(fn ($p) => ['id' => $p['id'], 'name' => $p['name']], array_values($personen)),
             'admin' => $this->user->isAdmin(),
             'paperlessUrl' => $this->client->getPublicUrl(),
@@ -114,7 +118,8 @@ class Archiv
             'korrespondent' => $namen['korrespondenten'][(int) ($d['correspondent'] ?? 0)] ?? '',
             'typ' => $namen['typen'][(int) ($d['document_type'] ?? 0)] ?? '',
             'personen' => array_values(array_filter(array_map(fn ($t) => $jeTag[(int) $t] ?? null, $d['tags'] ?? []))),
-            'tags' => array_values(array_filter(array_map(fn ($t) => isset($jeTag[(int) $t]) ? null : ($namen['tags'][(int) $t] ?? null), $d['tags'] ?? []))),
+            'tags' => array_values(array_filter(array_map(fn ($t) => isset($jeTag[(int) $t]) ? null : ($namen['tags'][(int) $t] ?? null), $d['tags'] ?? []),
+                fn ($n) => $n !== null && $n !== Kennzeichen::ABLAGE_TAG)),
             'stelle' => Volltext::ausschnitt($d['__search_hit__']['highlights'] ?? null),
             'crmId' => $crm[(int) $d['id']] ?? null,
         ], $treffer);
@@ -227,6 +232,7 @@ class Archiv
         }
 
         $vorgang = $vorgangId ? $this->entityManager->getEntityById('Case', $vorgangId) : null;
+        $ablage = $this->ablageTag();
 
         return [
             'id' => (int) $d['id'],
@@ -234,7 +240,9 @@ class Archiv
             'datum' => substr((string) ($d['created'] ?? ''), 0, 10),
             'korrespondent' => $d['correspondent'] ? (int) $d['correspondent'] : null,
             'typ' => $d['document_type'] ? (int) $d['document_type'] : null,
-            'tags' => array_values(array_filter(array_map('intval', $d['tags'] ?? []), fn ($t) => !isset($jeTag[$t]))),
+            'tags' => array_values(array_filter(array_map('intval', $d['tags'] ?? []), fn ($t) => !isset($jeTag[$t]) && $t !== $ablage)),
+            // vom Büro selbst abgelegt (Kennzeichen::ABLAGE_TAG): nicht im Posteingang, keine Frist; bleibt beim Speichern
+            'vomBuero' => $ablage !== null && in_array($ablage, array_map('intval', $d['tags'] ?? []), true),
             'personen' => array_map(fn ($p) => $p['id'], $tagPersonen),
             'vorgang' => $vorgang && $this->acl->checkEntityRead($vorgang) ? ['id' => $vorgang->getId(), 'name' => (string) $vorgang->get('name')] : null,
             'datei' => (string) ($d['original_file_name'] ?? ''),
@@ -281,7 +289,11 @@ class Archiv
         // unsichtbare Personen-Tags (anderer Personen) behalten
         $fremd = array_values(array_filter($vorher, fn ($t) => !in_array($t, $personTags, true) && !isset(array_flip($sachTags)[$t])
             && $this->istPersonTag($t)));
-        $tags = array_values(array_unique([...$sachTags, ...$gewaehlt, ...$fremd]));
+        // Kennzeichen „vom Büro abgelegt“ lässt sich hier weder setzen noch entfernen
+        $ablage = $this->ablageTag();
+        $sachTags = array_values(array_filter($sachTags, fn ($t) => $t !== $ablage));
+        $behalten = $ablage !== null && in_array($ablage, $vorher, true) ? [$ablage] : [];
+        $tags = array_values(array_unique([...$sachTags, ...$gewaehlt, ...$fremd, ...$behalten]));
 
         $patch = ['title' => mb_substr($titel, 0, 128), 'created' => $datum, 'tags' => $tags,
             'correspondent' => !empty($w['korrespondent']) ? (int) $w['korrespondent'] : null,
@@ -378,6 +390,7 @@ class Archiv
             $tid = $tagNamen[$name] ?? null;
 
             return match (true) {
+                $name === Kennzeichen::ABLAGE_TAG => 'Kennzeichen „vom Büro abgelegt“',
                 $tid !== null && isset($personTags[$tid]) => 'Person ' . $personTags[$tid],
                 $tid !== null && $this->istPersonTag($tid) => 'andere Person',
                 default => $name,
@@ -431,7 +444,7 @@ class Archiv
         return [
             'korrespondenten' => array_map('intval', $v['correspondents'] ?? []),
             'typen' => array_map('intval', $v['document_types'] ?? []),
-            'tags' => array_values(array_filter(array_map('intval', $v['tags'] ?? []), fn ($t) => !$this->istPersonTag($t))),
+            'tags' => array_values(array_filter(array_map('intval', $v['tags'] ?? []), fn ($t) => !$this->istPersonTag($t) && $t !== $this->ablageTag())),
             'daten' => array_values(array_filter((array) ($v['dates'] ?? []), fn ($d) => preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $d)
                 && $d >= '1990-01-01' && $d <= date('Y-m-d', strtotime('+1 year')))),
         ];
@@ -593,6 +606,14 @@ class Archiv
         $this->acl->checkScope(Zugriff::SCOPE) && $tags = [...$tags, ...$this->kennzeichen->inboxTagIds()];
 
         return array_values(array_unique($tags));
+    }
+
+    /** Tag „vom Büro abgelegt“ (Kennzeichen::ABLAGE_TAG), null solange es ihn in paperless nicht gibt */
+    private function ablageTag(): ?int
+    {
+        $this->ablage ??= $this->client->tagId(Kennzeichen::ABLAGE_TAG) ?? false;
+
+        return $this->ablage ?: null;
     }
 
     private function istPersonTag(int $tag): bool

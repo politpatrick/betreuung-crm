@@ -11,6 +11,7 @@ require __DIR__ . '/lib/espo-test.php';
 use Espo\Core\Exceptions\BadRequest;
 use Espo\Modules\Betreuung\Tools\Archiv\Archiv;
 use Espo\Modules\Betreuung\Tools\Paperless\Client;
+use Espo\Modules\Betreuung\Tools\Paperless\Kennzeichen;
 
 $t = EspoTest::start();
 $personen = ['p1' => ['id' => 'p1', 'name' => 'Max', 'tag' => 11], 'p2' => ['id' => 'p2', 'name' => 'Erika', 'tag' => 12]];
@@ -37,6 +38,15 @@ $s = $a->stammdaten();
 check('Schnittstelle: Auswahllisten', [$s['enabled'], is_array($s['korrespondenten']), is_array($s['typen']), is_array($s['tags'])],
     [true, true, true, true]);
 $r = $a->suche([]);
+check('Kennzeichen „vom Büro abgelegt“ weder in der Tag-Auswahl noch in der Liste',
+    [in_array(Kennzeichen::ABLAGE_TAG, array_column($s['tags'], 'name'), true),
+        (bool) array_filter($r['liste'], fn ($d) => in_array(Kennzeichen::ABLAGE_TAG, $d['tags'], true))], [false, false]);
+$ablageId = $client->tagId(Kennzeichen::ABLAGE_TAG);
+$abgelegt = $ablageId ? ($client->json('GET', 'documents/', ['tags__id__all' => $ablageId, 'page_size' => 1, 'fields' => 'id'])['results'][0]['id'] ?? null) : null;
+if ($abgelegt) {
+    $dA = $a->dokument((int) $abgelegt);
+    check('Vom Büro abgelegt: Hinweis statt Tag', [$dA['vomBuero'], in_array($ablageId, $dA['tags'], true)], [true, false]);
+}
 check('Schnittstelle: Liste mit Feldern', [$r['anzahl'] > 0, array_keys($r['liste'][0] ?? [])],
     [true, ['id', 'titel', 'datum', 'korrespondent', 'typ', 'personen', 'tags', 'stelle', 'crmId']]);
 $roh = $client->json('GET', 'documents/', ['query' => 'Bescheid*', 'page_size' => 1,
